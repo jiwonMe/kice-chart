@@ -11,6 +11,7 @@ import {
   renderNumericXAxis,
   renderNumericYAxis,
   renderPlotBorder,
+  resolveFrameSides,
   resolveTicks,
   type PlotRect,
 } from "../core/frame";
@@ -120,8 +121,8 @@ export function renderKiceBar(spec: KiceBarSpec, defs = new DefsRegistry(), embe
 
   const body: SvgChild[] = [];
   const linearValueScale = horizontal
-    ? scaleLinear(valDom, [plot.x, plot.x + plot.w])
-    : scaleLinear(valDom, [plot.y + plot.h, plot.y]);
+    ? scaleLinear(valDom, [crisp(plot.x), crisp(plot.x + plot.w)])
+    : scaleLinear(valDom, [crisp(plot.y + plot.h), crisp(plot.y)]);
   const valScale = brokenBarScale(linearValueScale, spec.valueBreak);
   const catScale = barBands(spec, plot);
 
@@ -157,16 +158,17 @@ export function renderKiceBar(spec: KiceBarSpec, defs = new DefsRegistry(), embe
     if (!horizontal && ((spec.axisMode === "value" && numericFrame !== "axes") || (frame === "axes" && valAxisSpec?.arrow === false))) {
       axisNodes.unshift(axisLine(plot.x, plot.y, plot.x, plot.y + plot.h, theme));
     }
-    if (horizontal && numericFrame !== "box") {
-      if (upperAxis) axisNodes.unshift(axisLine(plot.x, plot.y, plot.x + plot.w, plot.y, theme));
-      if (bottomNumeric && (numericFrame === "axes" ? valAxisSpec?.arrow === false : spec.axisMode === "value" || spec.x2Axis)) {
+    const frameSides = resolveFrameSides(numericFrame);
+    if (horizontal) {
+      if (upperAxis && !frameSides?.top) axisNodes.unshift(axisLine(plot.x, plot.y, plot.x + plot.w, plot.y, theme));
+      if (bottomNumeric && !frameSides?.bottom && (numericFrame === "axes" ? valAxisSpec?.arrow === false : spec.axisMode === "value" || spec.x2Axis)) {
         axisNodes.unshift(axisLine(plot.x, plot.y + plot.h, plot.x + plot.w, plot.y + plot.h, theme));
       }
     }
     if (horizontal && spec.x2Axis) {
       const axis = { ...spec.x2Axis, position: "top" as const };
       const [lo, hi] = axis.domain ?? [0, 100];
-      const scale = scaleLinear(axis.reverse ? [hi, lo] : [lo, hi], [plot.x, plot.x + plot.w]);
+      const scale = scaleLinear(axis.reverse ? [hi, lo] : [lo, hi], [crisp(plot.x), crisp(plot.x + plot.w)]);
       const upper = renderNumericXAxis({ scale, ticks: resolveTicks(scale, axis), axis, plot, frame: numericFrame, theme, defs });
       gridNodes.push(...upper.grid);
       axisNodes.push(...upper.axis);
@@ -180,7 +182,10 @@ export function renderKiceBar(spec: KiceBarSpec, defs = new DefsRegistry(), embe
   const lo = Math.min(...valDom), hi = Math.max(...valDom);
   const clampValue = (v: number) => Math.max(lo, Math.min(hi, v));
   const hasNeg = lo < 0 && hi > 0;
+  const drawZeroLine = (hasNeg && !spec.axisMode) || spec.axisMode === "baseline";
   const basePx = valScale(clampValue(0));
+  const zeroLinePx = crisp(basePx);
+  const valueToEdge = (v: number) => (drawZeroLine && v === 0 ? zeroLinePx : valScale(clampValue(v)));
 
   // Work in (category, value) pixel coordinates until emitting SVG. Use the
   // exact same endpoints for neighbors, labels and connectors; snapping only
@@ -200,7 +205,8 @@ export function renderKiceBar(spec: KiceBarSpec, defs = new DefsRegistry(), embe
   const gap = slots === 1 ? 0 : Math.min(Math.max(0, spec.groupGap ?? 2), Math.max(0, bandW - slots) / (slots - 1));
   const thickness = (bandW - (slots - 1) * gap) / slots;
   const inside = (spec.labelPosition ?? (isStacked ? "inside" : "outside")) === "inside";
-  const dataSize = theme.fontSize.dataLabel - (isStacked ? 1.5 : 1);
+  const dataSize = theme.fontSize.dataLabel - (isStacked ? 1.5 : 0.5);
+  const groupThousands = valTicks.some((t) => /\d,\d{3}/.test(t.label));
 
   type Boundary = { edge: number; tip: number; sign: number };
   let previous = new Map<number, Boundary>();
@@ -224,7 +230,7 @@ export function renderKiceBar(spec: KiceBarSpec, defs = new DefsRegistry(), embe
       const end = isPercent && si === lastPositive ? 100 : start + value;
       if (isStacked && value < 0) negative = end;
       if (isStacked && value > 0) positive = end;
-      const p0 = valScale(clampValue(start)), p1 = valScale(clampValue(end));
+      const p0 = valueToEdge(start), p1 = valueToEdge(end);
       const length = Math.abs(p1 - p0);
       const pos = bandStart + (isStacked ? 0 : si * (thickness + gap));
       const minPx = Math.min(p0, p1);
@@ -257,22 +263,23 @@ export function renderKiceBar(spec: KiceBarSpec, defs = new DefsRegistry(), embe
 
       const custom = s.labels?.[ci];
       if ((!spec.showValues && custom == null) || custom === "" || (!inside && (end < lo || end > hi))) return;
-      const lines = (custom ?? formatKiceNumber(value, isPercent ? 1 : undefined)).split("\n");
+      const lines = (custom ?? formatKiceNumber(value, isPercent ? 1 : undefined, groupThousands)).split("\n");
       const leading = dataSize * 1.15;
       const textHeight = dataSize + (lines.length - 1) * leading;
       // Honor explicit labels on small segments; only cull automatic numbers.
       if (inside && custom == null && (measureText(lines[0], dataSize) + 2 > width || textHeight + 2 > height)) return;
       const direction = Math.sign(p1 - p0) || Math.sign(valScale(hi) - valScale(lo));
-      const labelVal = inside ? (p0 + p1) / 2 : p1 + direction * (horizontal ? 5 : 2 + textHeight / 2);
+      const labelVal = inside ? (p0 + p1) / 2 : p1 + direction * (horizontal ? 5 : 3.5 + textHeight / 2);
       const labelCat = pos + thickness / 2;
       const lightInk = inside && (fill === theme.fills.dark || fill === theme.fills.black);
-      const halo = inside && !lightInk && ![theme.fills.white, theme.fills.light, theme.fills.mid].includes(fill);
+      const outsideCrowded = !inside && !horizontal && slots > 1 && measureText(lines[0], dataSize) > width + gap;
+      const halo = outsideCrowded || (inside && !lightInk && ![theme.fills.white, theme.fills.light, theme.fills.mid].includes(fill));
       lines.forEach((line, i) => labelNodes.push(richText(line, {
         x: horizontal ? labelVal : labelCat,
         y: (horizontal ? labelCat : labelVal) + (i - (lines.length - 1) / 2) * leading,
         anchor: horizontal && !inside ? (direction > 0 ? "start" : "end") : "middle",
         size: dataSize, fill: lightInk ? theme.paper : theme.ink,
-        halo, theme,
+        halo, haloWidth: outsideCrowded ? 2.4 : undefined, theme,
       })));
     });
     previous = boundaries;
@@ -282,11 +289,11 @@ export function renderKiceBar(spec: KiceBarSpec, defs = new DefsRegistry(), embe
   body.push(el("g", { class: "kc-bars" }, barNodes));
   if (labelNodes.length > 0) body.push(el("g", { class: "kc-bar-labels" }, labelNodes));
 
-  if ((hasNeg && !spec.axisMode) || spec.axisMode === "baseline") {
+  if (drawZeroLine) {
     body.push(
       horizontal
-        ? el("line", { x1: crisp(basePx), y1: plot.y, x2: crisp(basePx), y2: plot.y + plot.h, stroke: theme.ink, "stroke-width": theme.stroke.zeroLine })
-        : el("line", { x1: plot.x, y1: crisp(basePx), x2: plot.x + plot.w, y2: crisp(basePx), stroke: theme.ink, "stroke-width": theme.stroke.zeroLine }),
+        ? el("line", { x1: zeroLinePx, y1: crisp(plot.y), x2: zeroLinePx, y2: crisp(plot.y + plot.h), stroke: theme.ink, "stroke-width": theme.stroke.zeroLine })
+        : el("line", { x1: crisp(plot.x), y1: zeroLinePx, x2: crisp(plot.x + plot.w), y2: zeroLinePx, stroke: theme.ink, "stroke-width": theme.stroke.zeroLine }),
     );
   }
 
@@ -345,7 +352,7 @@ export function renderKiceBar(spec: KiceBarSpec, defs = new DefsRegistry(), embe
   }
 
   return {
-    node: buildKiceDocument({ width: W, height: H, spec, theme, defs, body, embedded }),
+    node: buildKiceDocument({ width: W, height: H, spec, theme, defs, body, titleCenterX: plot.x + plot.w / 2, embedded }),
     width: W,
     height: H,
   };

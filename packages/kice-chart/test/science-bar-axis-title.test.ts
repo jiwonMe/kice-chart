@@ -4,7 +4,7 @@ import { createKatexRenderer, createMathJaxRenderer, extractTex, texToKiceInline
 import { scaleLinear } from "../src/core/scale";
 import { DefsRegistry, el, isSvgElement, serializeSvg, type SvgChild, type SvgElement } from "../src/core/svg";
 import { KICE_MATH_FONT, kicePrintTheme as theme, type KiceTheme } from "../src/core/theme";
-import { richText } from "../src/core/text";
+import { formatKiceNumber, richText } from "../src/core/text";
 import { renderKiceChart } from "../src/spec/render";
 import type { KiceAxisSpec, KiceAxisTitleRenderer } from "../src/spec/types";
 
@@ -193,6 +193,15 @@ describe("TeX math & pluggable MathJax / KaTeX / custom renderers", () => {
     const mixedSvg = serializeSvg(titleNode(mixedAxis));
     expect(mixedSvg).toContain("의 양(");
     expect(mixedSvg).toMatch(/font-style="italic"[^>]*>l</);
+
+    // Pure math italics use native Unicode Math Italic glyphs WITHOUT CSS font-style="italic" (prevents browser double-slant)
+    const pureMathSvg = serializeSvg(richText("*E*_a", { x: 0, y: 0, theme }));
+    expect(pureMathSvg).toContain("𝐸");
+    expect(pureMathSvg).toContain("𝑎");
+    expect(pureMathSvg).not.toContain('font-style="italic"');
+    const greekSvg = serializeSvg(richText("*χ*", { x: 0, y: 0, theme }));
+    expect(greekSvg).toContain("𝜒");
+    expect(greekSvg).not.toContain('font-style="italic"');
     expect(mixedSvg).not.toContain("𝑙");
   });
 
@@ -328,5 +337,62 @@ describe("TeX math & pluggable MathJax / KaTeX / custom renderers", () => {
     expect(unscaled.attrs.transform).toBeUndefined();
     const circled = richText("㉠", { x: 40, y: 20, anchor: "middle", theme });
     expect(circled.attrs.transform).toBeUndefined();
+  });
+
+  it("renders 2x axis arrowhead markers by default and respects theme.axisArrowScale", () => {
+    const { svg } = renderKiceChart({
+      type: "kice-bar",
+      frame: "axes",
+      categories: ["A"],
+      series: [{ label: "s", values: [5] }],
+      yAxis: { domain: [0, 10], ticks: [0] },
+      legend: { position: "none" },
+    });
+    expect(svg).toContain('id="kc-axis-arrow"');
+    expect(svg).toContain('markerWidth="19.6" markerHeight="15.2"');
+
+    const { svg: customSvg } = renderKiceChart({
+      type: "kice-bar",
+      frame: "axes",
+      categories: ["A"],
+      series: [{ label: "s", values: [5] }],
+      yAxis: { domain: [0, 10], ticks: [0] },
+      legend: { position: "none" },
+      theme: { axisArrowScale: 1.5 },
+    });
+    expect(customSvg).toContain('markerWidth="14.7" markerHeight="11.4"');
+  });
+
+  it("clamps wide left Y-axis units inside the viewBox, formats thousands on bar labels, and defaults (나) titles to serif over the plot", () => {
+    expect(formatKiceNumber(3000, undefined, true)).toBe("3,000");
+    expect(formatKiceNumber(-12500.5, 1, true)).toBe("−12,500.5");
+
+    const { svg, node } = renderKiceChart({
+      type: "kice-bar",
+      width: 248,
+      height: 268,
+      frame: "axes",
+      title: "(나)",
+      plotRect: { x: 54, y: 90, w: 180, h: 149 },
+      categories: ["2010년", "2020년"],
+      series: [{ label: "s", values: [3000, 3500] }],
+      showValues: true,
+      yAxis: {
+        domain: [0, 5000],
+        ticks: [{ value: 0, label: "0" }, { value: 5000, label: "5,000" }],
+        unit: "(단위: 달러)",
+        arrow: false,
+      },
+      legend: { position: "none" },
+    });
+    // Wide unit clamps to x=4 start-anchored instead of clipping left of x=0
+    expect(svg).toMatch(/<text x="4"[^>]*text-anchor="start"[^>]*>.*\(단위: 달러\)/);
+    // Auto bar data labels inherit thousands commas from tick formatting
+    expect(svg).toContain(">3,000<");
+    expect(svg).toContain(">3,500<");
+    // Parenthesized panel title (나) centers on plot (54 + 180/2 = 144) in serif
+    const titleEl = node.children.filter(isSvgElement).find((c) => c.tag === "text" && textOf(c) === "(나)");
+    expect(titleEl?.attrs.x).toBe(144);
+    expect(serializeSvg(titleEl!)).toContain(theme.hangulSerifFont);
   });
 });

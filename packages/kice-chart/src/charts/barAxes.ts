@@ -1,5 +1,5 @@
-import { renderCategoryXAxis, type PlotRect } from "../core/frame";
-import { registerArrowMarker } from "../core/patterns";
+import { renderCategoryXAxis, resolveFrameSides, type PlotRect } from "../core/frame";
+import { registerAxisArrowMarker } from "../core/patterns";
 import { scaleBand, type BandScale } from "../core/scale";
 import { crisp, el, type DefsRegistry, type SvgElement } from "../core/svg";
 import { richText } from "../core/text";
@@ -43,7 +43,7 @@ export function barCategoryAxes(spec: KiceBarSpec, scale: BandScale, plot: PlotR
   const grid: SvgElement[] = [];
   const brackets = !horizontal && spec.categoryBrackets && !spec.axisMode;
   const placement = spec.categoryTicks ?? (horizontal ? (spec.categorySeparators === false ? "none" : "boundary") : "center");
-  const dir = axis?.tickDir ?? (frame === "box" || horizontal || spec.categoryTicks ? "in" : "none");
+  const dir = axis?.tickDir ?? (resolveFrameSides(frame) || horizontal || spec.categoryTicks ? "in" : "none");
   const tickLen = horizontal ? 4 : 3.2;
   const tick = (pos: number) => {
     if (spec.axisMode || dir === "none") return;
@@ -56,7 +56,7 @@ export function barCategoryAxes(spec: KiceBarSpec, scale: BandScale, plot: PlotR
 
   if (horizontal && frame === "axes") {
     const line = axisLine(plot.x, bottom, plot.x, plot.y - (axis?.arrow === false ? 0 : 10), theme);
-    if (axis?.arrow !== false) line.attrs["marker-end"] = `url(#${registerArrowMarker(defs, theme)})`;
+    if (axis?.arrow !== false) line.attrs["marker-end"] = `url(#${registerAxisArrowMarker(defs, theme)})`;
     nodes.push(line);
   } else if (!horizontal) {
     // Shared renderer supplies text (including Korean columns), units, titles and the open-axis shaft.

@@ -107,7 +107,7 @@ describe("kice-chart print SVG rendering", () => {
     const svg = renderKiceSvg(chemPhBarFixture);
     const txt = plainText(svg);
     expect(svg).toContain("marker-end");
-    expect(svg).toContain('font-style="italic"');
+    expect(txt).toContain("𝑎");
     expect(txt).toContain("(가)");
     expect(txt).toContain("(다)");
   });

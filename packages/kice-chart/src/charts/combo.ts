@@ -15,7 +15,7 @@ import {
   type PlotRect,
 } from "../core/frame";
 import { insideLegendCoords, measureLegendBox, renderLegendBox } from "../core/legend";
-import { DEFAULT_BAR_FILLS, DEFAULT_LINE_STYLES, DEFAULT_MARKER_SHAPES, lineDashArray, registerArrowMarker, renderMarker, resolveFill } from "../core/patterns";
+import { DEFAULT_BAR_FILLS, DEFAULT_LINE_STYLES, DEFAULT_MARKER_SHAPES, lineDashArray, registerArrowMarker, registerAxisArrowMarker, renderMarker, resolveFill } from "../core/patterns";
 import { extent, niceDomain, scaleBand, scaleLinear } from "../core/scale";
 import { crisp, DefsRegistry, el, type SvgChild, type SvgElement } from "../core/svg";
 import { richText } from "../core/text";
@@ -137,8 +137,8 @@ export function renderKiceCombo(spec: KiceComboSpec, defs = new DefsRegistry(), 
   };
 
   const xScale = scaleBand(spec.categories, [plot.x, plot.x + plot.w], 0.34, spec.categoryDividers ? 0.17 : 0.3);
-  const y1Scale = brokenBarScale(scaleLinear(y1Dom, [plot.y + plot.h, plot.y]), cut);
-  const y2Scale = y2Dom ? brokenBarScale(scaleLinear(y2Dom, [plot.y + plot.h, plot.y]), cut2) : null;
+  const y1Scale = brokenBarScale(scaleLinear(y1Dom, [crisp(plot.y + plot.h), crisp(plot.y)]), cut);
+  const y2Scale = y2Dom ? brokenBarScale(scaleLinear(y2Dom, [crisp(plot.y + plot.h), crisp(plot.y)]), cut2) : null;
 
   const scaleFor = (axis?: "y" | "y2") => (axis === "y2" && y2Scale ? y2Scale : y1Scale);
 
@@ -173,7 +173,7 @@ export function renderKiceCombo(spec: KiceComboSpec, defs = new DefsRegistry(), 
     y2Rendered.axis.unshift(el("line", {
       x1: crisp(plot.x + plot.w), x2: crisp(plot.x + plot.w), y1: plot.y + plot.h, y2: plot.y - (arrow ? 10 : 0),
       stroke: theme.ink, "stroke-width": theme.stroke.axis,
-      "marker-end": arrow ? `url(#${registerArrowMarker(defs, theme)})` : undefined,
+      "marker-end": arrow ? `url(#${registerAxisArrowMarker(defs, theme)})` : undefined,
     }));
   }
   body.push(el("g", { class: "kc-grid" }, [...y1Rendered.grid, ...y2Rendered.grid]));
@@ -210,8 +210,10 @@ export function renderKiceCombo(spec: KiceComboSpec, defs = new DefsRegistry(), 
       const seg = segments[si][ci];
       const cx = xScale.center(cat);
       if (!seg || cx === undefined) return;
-      const basePx = yS(clamp(seg[0]));
-      const py = yS(clamp(seg[1]));
+      const zeroLineY = drawZero && lo < 0 && hi > 0 ? crisp(yS(0)) : null;
+      const edgeY = (v: number) => (zeroLineY !== null && v === 0 ? zeroLineY : yS(clamp(v)));
+      const basePx = edgeY(seg[0]);
+      const py = edgeY(seg[1]);
       const yTop = Math.min(basePx, py);
       const h = Math.abs(py - basePx);
       if (h === 0) return;

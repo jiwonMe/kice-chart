@@ -28,30 +28,43 @@ const SWATCH_W_LINE = 17;
 const SWATCH_W_SQUARE = 10;
 const SWATCH_H_SQUARE = 9.5;
 const SWATCH_H_WIDE = 8;
-const SWATCH_GAP = 4;
 const DEFAULT_PAD_X = 6;
 const DEFAULT_PAD_Y = 3.5;
 const ITEM_GAP = 11;
 
-function swatchWidthFor(items: readonly KiceLegendItem[], swatchStyle?: "square" | "wide"): number {
-  if (swatchStyle === "wide") return SWATCH_W_LINE;
-  if (swatchStyle === "square") return SWATCH_W_SQUARE;
-  return items.some((it) => it.kind === "line") ? SWATCH_W_LINE : SWATCH_W_SQUARE;
+function legendScale(fs: number): number {
+  return Math.max(1, fs / 13.2);
+}
+
+function swatchGapFor(fs: number): number {
+  return Math.round(4 * legendScale(fs));
+}
+
+function defaultPadFor(fs: number): [number, number] {
+  const s = legendScale(fs);
+  return [Math.round(DEFAULT_PAD_X * s), Math.round(DEFAULT_PAD_Y * s * 2) / 2];
+}
+
+function swatchSizeFor(items: readonly KiceLegendItem[], fs: number, swatchStyle?: "square" | "wide"): [number, number] {
+  const scale = legendScale(fs);
+  const wide = swatchStyle === "wide" || (swatchStyle !== "square" && items.some((it) => it.kind === "line"));
+  if (wide) return [Math.round(SWATCH_W_LINE * scale * 10) / 10, Math.round(SWATCH_H_WIDE * scale * 10) / 10];
+  return [Math.round(SWATCH_W_SQUARE * scale * 10) / 10, Math.round(SWATCH_H_SQUARE * scale * 10) / 10];
+}
+
+/** Width estimate calibrated for Gothic Korean legend labels (including full-width parens/spaces) so left & right box padding stay symmetric */
+function measureLegendLabel(label: string, fs: number, theme: KiceTheme): number {
+  return measureText(label, fs, 400, theme.textScaleX ?? 1) * 1.15;
 }
 
 /** Compute shared column widths so a wrapped legend aligns swatches across rows. */
-function legendColumns(items: readonly KiceLegendItem[], count: number, sw: number, fs: number): number[] {
+function legendColumns(items: readonly KiceLegendItem[], count: number, sw: number, gap: number, fs: number, theme: KiceTheme): number[] {
   const widths = Array<number>(Math.min(items.length, Math.max(1, Math.floor(count)))).fill(0);
   items.forEach((item, i) => {
     const col = i % widths.length;
-    widths[col] = Math.max(widths[col], sw + SWATCH_GAP + measureLegendLabel(item.label, fs));
+    widths[col] = Math.max(widths[col], sw + gap + measureLegendLabel(item.label, fs, theme));
   });
   return widths;
-}
-
-/** Width estimate calibrated for AppleGothic / SM중고딕 legend labels so left & right box padding stay symmetric */
-function measureLegendLabel(label: string, fs: number): number {
-  return measureText(label, fs) * 1.09;
 }
 
 export function measureLegendBox(
@@ -63,30 +76,35 @@ export function measureLegendBox(
 ): LegendBoxMetrics {
   const fs = theme.fontSize.legend - 0.8;
   if (items.length === 0) return { width: 0, height: 0, layout };
-  const sw = pad?.swatchSize?.[0] ?? swatchWidthFor(items, swatchStyle);
-  const padX = pad?.padX ?? DEFAULT_PAD_X;
-  const padY = pad?.padY ?? DEFAULT_PAD_Y;
-  const rowH = pad?.rowHeight ?? Math.max(Math.ceil(fs * 1.28), pad?.swatchSize?.[1] ?? 0);
+  const [defaultSw, defaultSh] = swatchSizeFor(items, fs, swatchStyle);
+  const [defaultPadX, defaultPadY] = defaultPadFor(fs);
+  const sw = pad?.swatchSize?.[0] ?? defaultSw;
+  const sh = pad?.swatchSize?.[1] ?? defaultSh;
+  const swGap = swatchGapFor(fs);
+  const itemGap = Math.round(ITEM_GAP * legendScale(fs));
+  const padX = pad?.padX ?? defaultPadX;
+  const padY = pad?.padY ?? defaultPadY;
+  const rowH = pad?.rowHeight ?? Math.max(Math.ceil(fs * 1.32), sh + 4);
 
   if (pad?.columns !== undefined) {
-    const cols = legendColumns(items, pad.columns, sw, fs);
+    const cols = legendColumns(items, pad.columns, sw, swGap, fs, theme);
     return {
-      width: Math.ceil(cols.reduce((w, col) => w + col, 0) + (cols.length - 1) * ITEM_GAP + padX * 2),
+      width: Math.ceil(cols.reduce((w, col) => w + col, 0) + (cols.length - 1) * itemGap + padX * 2),
       height: Math.ceil(Math.ceil(items.length / cols.length) * rowH + padY * 2), layout,
     };
   }
   if (layout === "row") {
     let totalW = padX * 2;
     items.forEach((item, i) => {
-      totalW += sw + SWATCH_GAP + measureLegendLabel(item.label, fs);
-      if (i < items.length - 1) totalW += ITEM_GAP;
+      totalW += sw + swGap + measureLegendLabel(item.label, fs, theme);
+      if (i < items.length - 1) totalW += itemGap;
     });
     return { width: Math.ceil(totalW), height: Math.ceil(rowH + padY * 2), layout };
   }
 
   let maxItemW = 0;
   for (const item of items) {
-    maxItemW = Math.max(maxItemW, sw + SWATCH_GAP + measureLegendLabel(item.label, fs));
+    maxItemW = Math.max(maxItemW, sw + swGap + measureLegendLabel(item.label, fs, theme));
   }
   return {
     width: Math.ceil(maxItemW + padX * 2),
@@ -114,12 +132,17 @@ export function renderLegendBox(opts: {
   const { items, x, y, layout, theme, defs, swatchStyle, voice } = opts;
   if (items.length === 0) return null;
   const framed = opts.framed !== false;
-  const padX = opts.padX ?? DEFAULT_PAD_X;
-  const padY = opts.padY ?? DEFAULT_PAD_Y;
   const fs = theme.fontSize.legend - 0.8;
-  const rowH = opts.rowHeight ?? Math.max(Math.ceil(fs * 1.28), opts.swatchSize?.[1] ?? 0);
+  const [defaultPadX, defaultPadY] = defaultPadFor(fs);
+  const padX = opts.padX ?? defaultPadX;
+  const padY = opts.padY ?? defaultPadY;
+  const [defaultSw, defaultSh] = swatchSizeFor(items, fs, swatchStyle);
+  const sw = opts.swatchSize?.[0] ?? defaultSw;
+  const sh = opts.swatchSize?.[1] ?? defaultSh;
+  const swGap = swatchGapFor(fs);
+  const itemGap = Math.round(ITEM_GAP * legendScale(fs));
+  const rowH = opts.rowHeight ?? Math.max(Math.ceil(fs * 1.32), sh + 4);
   const metrics = measureLegendBox(items, layout, theme, swatchStyle, opts);
-  const sw = opts.swatchSize?.[0] ?? swatchWidthFor(items, swatchStyle);
   const children: SvgElement[] = [];
 
   if (framed) {
@@ -136,7 +159,7 @@ export function renderLegendBox(opts: {
     );
   }
 
-  const cols = opts.columns === undefined ? undefined : legendColumns(items, opts.columns, sw, fs);
+  const cols = opts.columns === undefined ? undefined : legendColumns(items, opts.columns, sw, swGap, fs, theme);
   let curX = x + padX;
   let curY = y + padY + rowH / 2;
 
@@ -144,7 +167,7 @@ export function renderLegendBox(opts: {
     const kind = item.kind ?? "bar";
     if (kind === "bar") {
       const bw = sw;
-      const bh = opts.swatchSize?.[1] ?? (swatchStyle === "wide" || sw > SWATCH_W_SQUARE ? SWATCH_H_WIDE : SWATCH_H_SQUARE);
+      const bh = sh;
       children.push(
         el("rect", {
           x: crisp(curX),
@@ -181,7 +204,7 @@ export function renderLegendBox(opts: {
 
     children.push(
       richText(item.label, {
-        x: curX + sw + SWATCH_GAP,
+        x: curX + sw + swGap,
         y: curY,
         anchor: "start",
         baseline: "central",
@@ -196,9 +219,9 @@ export function renderLegendBox(opts: {
       if (col === cols.length - 1) {
         curX = x + padX;
         curY += rowH;
-      } else curX += cols[col] + ITEM_GAP;
+      } else curX += cols[col] + itemGap;
     } else if (layout === "row") {
-      curX += sw + SWATCH_GAP + measureLegendLabel(item.label, fs) + ITEM_GAP;
+      curX += sw + swGap + measureLegendLabel(item.label, fs, theme) + itemGap;
     } else {
       curY += rowH;
     }
@@ -245,7 +268,7 @@ export function renderBubbleSizeLegend(opts: {
   const sorted = [...spec.values].sort((a, b) => b - a);
   const maxR = sorted.length > 0 ? Math.max(...sorted.map((v) => radiusOf(v))) : 14;
   const fs = theme.fontSize.legend - 1.2;
-  const titleW = measureLegendLabel(spec.title, fs);
+  const titleW = measureLegendLabel(spec.title, fs, theme);
   const maxValW = Math.max(...sorted.map((v) => measureText(formatKiceNumber(v), fs - 0.5)), 12);
   const contentW = Math.max(titleW, maxR * 2 + 16 + maxValW);
   const boxW = Math.ceil(contentW + 14);

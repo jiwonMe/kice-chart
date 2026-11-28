@@ -107,27 +107,33 @@ export function resolveFill(fillStyle: KiceFillStyle | string | undefined, defs:
       return `url(#${id})`;
     }
     case "crosshatch": {
+      const size = Math.max(0.1, theme.hatch?.spacing ?? 6.5);
+      const weight = Math.min(size, Math.max(0, theme.hatch?.strokeWidth ?? 1.05));
+      const suffix = theme.hatch ? `-${size}-${weight}` : "";
       const id = defs.add(
-        "pat-crosshatch",
+        `pat-crosshatch${suffix}`,
         el(
           "pattern",
-          { width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" },
-          el("rect", { width: 6, height: 6, fill: theme.paper }),
-          el("line", { x1: 0, y1: 0, x2: 0, y2: 6, stroke: theme.ink, "stroke-width": 1.1 }),
-          el("line", { x1: 0, y1: 0, x2: 6, y2: 0, stroke: theme.ink, "stroke-width": 1.1 }),
+          { width: size, height: size, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" },
+          el("rect", { width: size, height: size, fill: theme.paper }),
+          el("line", { x1: size / 2, y1: 0, x2: size / 2, y2: size, stroke: theme.ink, "stroke-width": weight }),
+          el("line", { x1: 0, y1: size / 2, x2: size, y2: size / 2, stroke: theme.ink, "stroke-width": weight }),
         ),
       );
       return `url(#${id})`;
     }
     case "dots": {
+      const size = Math.max(2, theme.dots?.spacing ?? 11.5);
+      const r = Math.min(size / 4, Math.max(0.2, theme.dots?.radius ?? 0.95));
+      const suffix = theme.dots ? `-${size}-${r}` : "";
       const id = defs.add(
-        "pat-dots",
+        `pat-dots${suffix}`,
         el(
           "pattern",
-          { width: 5.5, height: 5.5, patternUnits: "userSpaceOnUse" },
-          el("rect", { width: 5.5, height: 5.5, fill: theme.paper }),
-          el("circle", { cx: 1.8, cy: 1.8, r: 0.95, fill: theme.ink }),
-          el("circle", { cx: 4.5, cy: 4.5, r: 0.95, fill: theme.ink }),
+          { width: size, height: size, patternUnits: "userSpaceOnUse" },
+          el("rect", { width: size, height: size, fill: theme.paper }),
+          el("circle", { cx: size * 0.25, cy: size * 0.25, r, fill: theme.ink }),
+          el("circle", { cx: size * 0.75, cy: size * 0.75, r, fill: theme.ink }),
         ),
       );
       return `url(#${id})`;
@@ -217,17 +223,17 @@ export function renderMarker(
 }
 
 /** Register sharp KICE filled axis/path arrowhead marker in `<defs>` (fixed crisp print size via userSpaceOnUse) */
-export function registerArrowMarker(defs: DefsRegistry, theme: KiceTheme, key = "arrow"): string {
+export function registerArrowMarker(defs: DefsRegistry, theme: KiceTheme, key = "arrow", scale = 1): string {
   return defs.add(
     key,
     el(
       "marker",
       {
         viewBox: "0 0 10 8",
-        refX: 8.6,
+        refX: scale > 1 ? 9.2 : 8.6,
         refY: 4,
-        markerWidth: 9.8,
-        markerHeight: 7.6,
+        markerWidth: 9.8 * scale,
+        markerHeight: 7.6 * scale,
         markerUnits: "userSpaceOnUse",
         orient: "auto",
       },
@@ -236,18 +242,23 @@ export function registerArrowMarker(defs: DefsRegistry, theme: KiceTheme, key = 
   );
 }
 
+/** Register coordinate-axis arrowhead marker using `theme.axisArrowScale` (default 2x). */
+export function registerAxisArrowMarker(defs: DefsRegistry, theme: KiceTheme, key = "axis-arrow"): string {
+  return registerArrowMarker(defs, theme, key, theme.axisArrowScale ?? 2);
+}
+
 /** Register reverse start-arrowhead marker (SVG 1.1 compatible for double-headed arrows) */
-export function registerStartArrowMarker(defs: DefsRegistry, theme: KiceTheme, key = "arrow-start"): string {
+export function registerStartArrowMarker(defs: DefsRegistry, theme: KiceTheme, key = "arrow-start", scale = 1): string {
   return defs.add(
     key,
     el(
       "marker",
       {
         viewBox: "0 0 10 8",
-        refX: 1.4,
+        refX: scale > 1 ? 0.8 : 1.4,
         refY: 4,
-        markerWidth: 9.8,
-        markerHeight: 7.6,
+        markerWidth: 9.8 * scale,
+        markerHeight: 7.6 * scale,
         markerUnits: "userSpaceOnUse",
         orient: "auto",
       },

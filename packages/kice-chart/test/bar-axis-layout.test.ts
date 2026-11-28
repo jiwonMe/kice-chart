@@ -21,7 +21,7 @@ describe("bar frame and category layout", () => {
     expect(body.find(n => n.tag === "rect" && n.attrs.fill === "none")?.attrs).toMatchObject({ x: 42.5, y: 23.5, width: 60, height: 36 });
     expect(bars.map(n => [n.attrs.x, n.attrs.width])).toEqual([[44, 8], [59, 8], [87, 8]]);
     expect(axes.filter(n => n.tag === "text").map(n => [textOf(n), n.attrs.x])).toEqual([["A", 48], ["B", 63], ["A", 91]]);
-    expect(grid.map(n => n.attrs.x1)).toEqual([56.5, 77.5]);
+    expect(grid.map(n => n.attrs.x1)).toEqual([55.5, 77.5]);
     const ticks = axes.filter(n => n.tag === "line");
     expect(ticks.map(n => n.attrs.x1)).toEqual(grid.map(n => n.attrs.x1));
     expect(ticks.every(n => Number(n.attrs.y1) < 59.5 && Number(n.attrs.y2) > 59.5)).toBe(true);
@@ -31,7 +31,7 @@ describe("bar frame and category layout", () => {
     const { axes, bars } = chart({ orientation: "horizontal", axisMode: "value",
       xAxis: { domain: [0, 8], ticks: [4], tickDir: "none" }, x2Axis: { ticks: [{ value: 25, label: "25%" }], tickDir: "none" },
       yAxis: { hideLabels: true } });
-    expect(axes.filter(n => n.tag === "text").map(n => [textOf(n), n.attrs.x, n.attrs.y])).toEqual([["4", 72, 72], ["25%", 57, 12]]);
+    expect(axes.filter(n => n.tag === "text").map(n => [textOf(n), n.attrs.x, n.attrs.y])).toEqual([["4", 72.5, 72], ["25%", 57.5, 12]]);
     expect(axes.filter(n => n.tag === "line").map(n => n.attrs.y1).sort()).toEqual([23.5, 59.5]);
     expect(bars.map(n => n.attrs.width)).toEqual([60, 30, 15]);
   });
@@ -74,6 +74,27 @@ describe("bar frame and category layout", () => {
     const { axes, grid } = chart({ categoryBand: { centers: [8, 19, 42] }, categoryGroups: [
       { first: 0, last: 1, label: "first pair", divider: true }, { first: 2, last: 2, label: "single" }] });
     expect(axes.find(n => textOf(n) === "first pair")?.attrs).toMatchObject({ x: 55.5, y: 11 });
-    expect(grid.map(n => n.attrs.x1)).toEqual([73.5]);
+    expect(grid.map(n => n.attrs.x1)).toEqual([72.5]);
+  });
+
+  it("supports open-top U-frame (frame: \"u\") and custom per-side frame borders without suppressing top gridlines", () => {
+    const { body, grid } = chart({
+      frame: "u",
+      yAxis: { domain: [0, 8], ticks: [0, 4, 8], grid: true },
+    });
+    const border = body.find(n => n.attrs.class === "kc-plot-border")!;
+    expect(border.tag).toBe("path");
+    expect(border.attrs.d).toBe("M 42.5 23.5 V 59.5 H 102.5 V 23.5");
+    // Top gridline at y=8 is NOT suppressed because the top border is open; bottom at y=0 IS suppressed
+    expect(grid.map(n => n.attrs.y1)).toEqual([41.5, 23.5]);
+
+    const custom = chart({
+      frame: { left: true, bottom: true, top: true },
+      yAxis: { domain: [0, 8], ticks: [0, 4, 8], grid: true },
+    });
+    const customBorder = custom.body.find(n => n.attrs.class === "kc-plot-border")!;
+    expect(customBorder.attrs.d).toContain("M 42.5 23.5 H 102.5");
+    expect(customBorder.attrs.d).not.toContain("M 102.5 23.5 V 59.5");
+    expect(custom.grid.map(n => n.attrs.y1)).toEqual([41.5]);
   });
 });

@@ -82,7 +82,7 @@ export function renderKicePyramid(spec: KicePyramidSpec, defs = new DefsRegistry
         nodes.push(label(row.label, center, y, theme.fontSize.axisLabel));
         const pairFill = row.fill ? resolveFill(row.fill, defs, theme) : undefined;
         for (const side of [-1, 1]) {
-          const origin = center + side * gutter / 2;
+          const origin = crisp(center + side * gutter / 2);
           const v = side < 0 ? row.left : row.right;
           const w = length(v);
           const tip = origin + side * w;
@@ -95,9 +95,9 @@ export function renderKicePyramid(spec: KicePyramidSpec, defs = new DefsRegistry
       }
       const bottom = topM + plotH;
       for (const side of [-1, 1]) {
-        const origin = center + side * gutter / 2;
+        const origin = crisp(center + side * gutter / 2);
         const outer = slotX + (side < 0 ? 0 : slotW);
-        nodes.push(el("path", { d: `M ${origin} ${topM} V ${bottom} H ${outer}`, fill: "none", stroke: theme.ink, "stroke-width": theme.stroke.axis }));
+        nodes.push(el("path", { d: `M ${origin} ${crisp(topM)} V ${crisp(bottom)} H ${outer}`, fill: "none", stroke: theme.ink, "stroke-width": theme.stroke.axis }));
         const caption = side < 0 ? leftLabel : rightLabel;
         if (caption) nodes.push(label(caption, (outer + origin) / 2, bottom + theme.fontSize.axisLabel * 0.75 + 2, theme.fontSize.axisLabel));
       }

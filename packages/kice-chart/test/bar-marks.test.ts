@@ -102,4 +102,26 @@ describe("KICE bar marks", () => {
     expect(bars).toHaveLength(1);
     expect(labels.map(text)).toEqual(["0"]);
   });
+
+  it("aligns bar baseline edges directly onto the crisp axis and zero lines without a 0.5px offset", () => {
+    const { node: vNode } = renderKiceBar({
+      type: "kice-bar", frame: "axes", plotRect: { x: 40, y: 20, w: 120, h: 100 },
+      categories: ["A", "B"], series: [{ label: "s", values: [4, 8] }],
+      yAxis: { domain: [0, 10], ticks: [0] }, xAxis: { arrow: false }, legend: { position: "none" },
+    });
+    const vKids = vNode.children.filter((c): c is SvgElement => !!c && typeof c === "object" && "tag" in c);
+    const vBar = (vKids.find(n => n.attrs.class === "kc-bars")!.children[0] as SvgElement);
+    const xAxisLine = (vKids.find(n => n.attrs.class === "kc-axes")!.children as SvgElement[]).find(n => n.tag === "line" && n.attrs.y1 === n.attrs.y2)!;
+    expect(Number(vBar.attrs.y) + Number(vBar.attrs.height)).toBe(Number(xAxisLine.attrs.y1));
+
+    const { node: hNode } = renderKiceBar({
+      type: "kice-bar", orientation: "horizontal", frame: "axes", plotRect: { x: 40, y: 20, w: 120, h: 100 },
+      categories: ["A"], series: [{ label: "s", values: [5] }],
+      xAxis: { domain: [0, 10], ticks: [0] }, legend: { position: "none" },
+    });
+    const hKids = hNode.children.filter((c): c is SvgElement => !!c && typeof c === "object" && "tag" in c);
+    const hBar = (hKids.find(n => n.attrs.class === "kc-bars")!.children[0] as SvgElement);
+    const yAxisLine = (hKids.find(n => n.attrs.class === "kc-axes")!.children as SvgElement[]).find(n => n.tag === "line" && n.attrs.x1 === n.attrs.x2)!;
+    expect(Number(hBar.attrs.x)).toBe(Number(yAxisLine.attrs.x1));
+  });
 });

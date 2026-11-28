@@ -4,7 +4,7 @@
  */
 
 import { buildKiceDocument, measureChrome } from "../core/frame";
-import { registerArrowMarker, resolveFill } from "../core/patterns";
+import { registerAxisArrowMarker, resolveFill } from "../core/patterns";
 import { scaleLinear } from "../core/scale";
 import { crisp, DefsRegistry, el, n, type SvgChild, type SvgElement } from "../core/svg";
 import { richText, verticalStackText, verticalStackWidth } from "../core/text";
@@ -65,7 +65,7 @@ export function renderKiceElevationZone(spec: KiceElevationZoneSpec, defs = new 
 
   const mPath = mountainPath();
   const clipId = defs.add("clip-mountain", el("clipPath", {}, el("path", { d: mPath })));
-  const arrowId = registerArrowMarker(defs, theme);
+  const arrowId = registerAxisArrowMarker(defs, theme);
   const body: SvgChild[] = [];
 
   // Zone bands clipped inside the mountain silhouette

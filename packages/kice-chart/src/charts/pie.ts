@@ -138,7 +138,7 @@ export function renderKicePie(spec: KicePieSpec, defs = new DefsRegistry(), embe
         const y0 = pt.y - ((lines.length - 1) * lh) / 2;
         const needsHalo = !isOuterRing && fill !== theme.fills.white && fill !== theme.fills.light;
         lines.forEach((line, li) => {
-          const badge = renderCircledJamo(line, pt.x, y0 + li * lh, theme.fontSize.dataLabel, theme, needsHalo);
+          const badge = renderCircledJamo(line, pt.x, y0 + li * lh, theme.fontSize.dataLabel, theme, !isOuterRing && fill !== theme.fills.white);
           if (badge) {
             labelNodes.push(badge);
           } else {

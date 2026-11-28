@@ -8,13 +8,23 @@
  */
 
 import { minorTicksBetween, type BandScale, type LinearScale } from "./scale";
-import { registerArrowMarker } from "./patterns";
+import { registerAxisArrowMarker } from "./patterns";
 import { resolveAxisTitle } from "./axisTitle";
 import { extractTex, renderMath } from "./math";
 import { crisp, DefsRegistry, el, n, serializeSvg, type SvgChild, type SvgElement } from "./svg";
 import { formatKiceNumber, measureText, richText, verticalStackText, verticalStackWidth } from "./text";
 import type { KiceTheme } from "./theme";
-import type { KiceAxisSpec, KiceBaseSpec, KiceFrameStyle, KiceTickSpec } from "../spec/types";
+import type { KiceAxisSpec, KiceBaseSpec, KiceFrameSides, KiceFrameStyle, KiceTickSpec } from "../spec/types";
+
+/** Resolve bordered frame styles ("box", "u", or custom sides object) into explicit booleans, or null for "axes"/"none". */
+export function resolveFrameSides(frame: KiceFrameStyle): Required<KiceFrameSides> | null {
+  if (frame === "box") return { top: true, right: true, bottom: true, left: true };
+  if (frame === "u") return { top: false, right: true, bottom: true, left: true };
+  if (typeof frame === "object" && frame !== null) {
+    return { top: Boolean(frame.top), right: Boolean(frame.right), bottom: Boolean(frame.bottom), left: Boolean(frame.left) };
+  }
+  return null;
+}
 
 export interface ResolvedTick {
   value: number;
@@ -148,6 +158,10 @@ export function renderNumericYAxis(opts: {
   const minorLen = tickDir === "none" ? 0 : 2.2;
   const sign = (isRight ? -1 : 1) * (tickDir === "out" ? -1 : 1);
 
+  const sides = resolveFrameSides(frame);
+  const hasTopBorder = sides ? sides.top : false;
+  const hasBottomBorder = sides ? sides.bottom : frame === "axes";
+
   const gridNodes: SvgElement[] = [];
   const axisNodes: SvgElement[] = [];
 
@@ -156,7 +170,7 @@ export function renderNumericYAxis(opts: {
     const py = scale(t.value);
     if (!Number.isFinite(py) || py < plot.y - 1 || py > plot.y + plot.h + 1) continue;
     const cy = crisp(py);
-    const onBorder = Math.abs(py - plot.y) < 1 || Math.abs(py - (plot.y + plot.h)) < 1;
+    const onBorder = (hasTopBorder && Math.abs(py - plot.y) < 1) || (hasBottomBorder && Math.abs(py - (plot.y + plot.h)) < 1);
 
     if (axis?.grid && !onBorder) {
       gridNodes.push(
@@ -239,7 +253,7 @@ export function renderNumericYAxis(opts: {
   const hasArrow = frame === "axes" && !isRight && axis?.arrow !== false;
   const axisTop = hasArrow ? plot.y - 10 : plot.y;
   if (hasArrow) {
-    const arrowId = registerArrowMarker(defs, theme);
+    const arrowId = registerAxisArrowMarker(defs, theme);
     axisNodes.push(
       el("line", {
         x1: crisp(axisX),
@@ -271,8 +285,10 @@ export function renderNumericYAxis(opts: {
   const title = resolveAxisTitle(axis, side, theme);
   if (title && axis) {
     const layout = axis.labelLayout;
+    const fontSize = layout?.fontSize ?? theme.fontSize.axisLabel;
     const align = layout?.align ?? (layout ? "top" : "center");
-    const anchorTop = layout?.anchorTo === "plot" ? plot.y : axisTop;
+    // With an arrowhead, start beside the arrow tip; without an arrowhead, align the first line level with the top tick.
+    const anchorTop = layout?.anchorTo === "plot" ? plot.y : hasArrow ? axisTop : plot.y - fontSize / 2;
     const [dx, dy] = layout?.offset ?? [0, 0];
     const top =
       (align === "center"
@@ -282,7 +298,6 @@ export function renderNumericYAxis(opts: {
           : anchorTop) + dy;
     // Only ticks vertically overlapping a title box displace it, so a lone origin
     // does not push a short upper title away from the axis arrow.
-    const fontSize = layout?.fontSize ?? theme.fontSize.axisLabel;
     const gap = layout?.gap ?? fontSize * 0.28;
     let offset = title.width / 2 + gap;
     if (!axis.hideLabels) {
@@ -301,15 +316,19 @@ export function renderNumericYAxis(opts: {
     return { grid: gridNodes, axis: axisNodes };
   }
 
-  // Top-of-axis unit label (e.g. "(℃)", "(mm)", "(%)") centered cleanly over tick column
+  // Top-of-axis unit label (e.g. "(℃)", "(mm)", "(%)", "(단위: 달러)")
+  // Prevent wide left-side units from clipping past x = 0 by clamping to left-aligned start.
   if (axis?.unit) {
+    const unitW = measureText(axis.unit, theme.fontSize.unit);
+    const clipsLeft = !isRight && axisX - 2 - unitW < 2;
     axisNodes.push(
       richText(axis.unit, {
-        x: isRight ? axisX + 2 : axisX - 2,
-        y: plot.y - 15,
-        anchor: isRight ? "start" : "end",
+        x: isRight ? axisX + 2 : clipsLeft ? 4 : axisX - 2,
+        y: plot.y - Math.max(15, theme.fontSize.unit * 0.95),
+        anchor: isRight || clipsLeft ? "start" : "end",
         baseline: "central",
         size: theme.fontSize.unit,
+        voice: axis.labelVoice,
         theme,
       }),
     );
@@ -376,6 +395,10 @@ export function renderNumericXAxis(opts: {
   const minorLen = tickDir === "none" ? 0 : tickDir === "cross" ? 3.8 : 2.2;
   const sign = (isTop ? 1 : -1) * (tickDir === "out" ? -1 : 1);
 
+  const sides = resolveFrameSides(frame);
+  const hasLeftBorder = sides ? sides.left : frame === "axes";
+  const hasRightBorder = sides ? sides.right : false;
+
   const gridNodes: SvgElement[] = [];
   const axisNodes: SvgElement[] = [];
 
@@ -383,7 +406,7 @@ export function renderNumericXAxis(opts: {
     const px = scale(t.value);
     if (!Number.isFinite(px) || px < plot.x - 1 || px > plot.x + plot.w + 1) continue;
     const cx = crisp(px);
-    const onBorder = Math.abs(px - plot.x) < 1 || Math.abs(px - (plot.x + plot.w)) < 1;
+    const onBorder = (hasLeftBorder && Math.abs(px - plot.x) < 1) || (hasRightBorder && Math.abs(px - (plot.x + plot.w)) < 1);
 
     if (axis?.grid && !onBorder) {
       gridNodes.push(
@@ -447,7 +470,7 @@ export function renderNumericXAxis(opts: {
   }
 
   if (frame === "axes" && !isTop && axis?.arrow !== false) {
-    const arrowId = registerArrowMarker(defs, theme);
+    const arrowId = registerAxisArrowMarker(defs, theme);
     axisNodes.push(
       el("line", {
         x1: crisp(plot.x),
@@ -556,7 +579,7 @@ export function renderCategoryXAxis(opts: {
   const out: SvgElement[] = [];
 
   if (frame === "axes" && axis?.arrow !== false) {
-    const arrowId = registerArrowMarker(defs, theme);
+    const arrowId = registerAxisArrowMarker(defs, theme);
     out.push(
       el("line", {
         x1: crisp(plot.x),
@@ -582,7 +605,7 @@ export function renderCategoryXAxis(opts: {
     );
   }
 
-  const tickDir = axis?.tickDir ?? (frame === "box" ? "in" : "none");
+  const tickDir = axis?.tickDir ?? (resolveFrameSides(frame) ? "in" : "none");
   const tickLen = tickDir === "none" ? 0 : 3.2;
 
   const labelY = axisY + (opts.labelOffset ?? 0);
@@ -626,11 +649,13 @@ export function renderCategoryXAxis(opts: {
         });
       } else {
         const lines = cat.split("\n");
+        const isSingleCharStack = lines.length > 1 && lines.every((l) => [...l.trim()].length <= 1);
+        const lineStep = theme.fontSize.tick * (isSingleCharStack ? 1.03 : 1.12);
         lines.forEach((line, li) => {
           out.push(
             richText(line, {
               x: cx,
-              y: labelY + 13 + li * (theme.fontSize.tick * 1.12),
+              y: labelY + 13 + li * lineStep,
               anchor: "middle",
               baseline: "central",
               size: theme.fontSize.tick,
@@ -695,12 +720,41 @@ export function renderCategoryXAxis(opts: {
 }
 
 export function renderPlotBorder(plot: PlotRect, frame: KiceFrameStyle, theme: KiceTheme): SvgElement | null {
-  if (frame !== "box") return null;
-  return el("rect", {
-    x: crisp(plot.x),
-    y: crisp(plot.y),
-    width: Math.round(plot.w),
-    height: Math.round(plot.h),
+  const sides = resolveFrameSides(frame);
+  if (!sides) return null;
+  const x0 = crisp(plot.x);
+  const y0 = crisp(plot.y);
+  const w = Math.round(plot.w);
+  const h = Math.round(plot.h);
+  const x1 = x0 + w;
+  const y1 = y0 + h;
+
+  if (sides.top && sides.right && sides.bottom && sides.left) {
+    return el("rect", {
+      x: x0,
+      y: y0,
+      width: w,
+      height: h,
+      fill: "none",
+      stroke: theme.ink,
+      "stroke-width": theme.stroke.frame,
+    });
+  }
+
+  // Emit connected path for U-shaped / L-shaped / custom side combinations so corners stay crisp
+  const segs: string[] = [];
+  if (!sides.top && sides.left && sides.bottom && sides.right) {
+    segs.push(`M ${x0} ${y0} V ${y1} H ${x1} V ${y0}`);
+  } else {
+    if (sides.top) segs.push(`M ${x0} ${y0} H ${x1}`);
+    if (sides.right) segs.push(`M ${x1} ${y0} V ${y1}`);
+    if (sides.bottom) segs.push(`M ${x0} ${y1} H ${x1}`);
+    if (sides.left) segs.push(`M ${x0} ${y0} V ${y1}`);
+  }
+  if (segs.length === 0) return null;
+  return el("path", {
+    class: "kc-plot-border",
+    d: segs.join(" "),
     fill: "none",
     stroke: theme.ink,
     "stroke-width": theme.stroke.frame,
@@ -744,10 +798,12 @@ export function buildKiceDocument(opts: {
   theme: KiceTheme;
   defs: DefsRegistry;
   body: SvgChild[];
+  /** Optional horizontal center for top title (defaults to `width / 2`; pass plot center for asymmetric layouts) */
+  titleCenterX?: number;
   /** Optional raw inner mode for panel embedding (no outer <svg>, returns <g>) */
   embedded?: boolean;
 }): SvgElement {
-  const { width, height, spec, theme, defs, body, embedded } = opts;
+  const { width, height, spec, theme, defs, body, titleCenterX, embedded } = opts;
   const pad = spec.padding ?? 8;
   const nodes: SvgChild[] = [];
 
@@ -755,16 +811,17 @@ export function buildKiceDocument(opts: {
     nodes.push(el("rect", { x: 0, y: 0, width, height, fill: theme.paper }));
   }
 
-  // Title centered at top (e.g. 〈작물별 재배 면적〉)
+  // Title centered at top: 〈...〉 / region headings use gothic; parenthesized panel labels (가)/(나)/(다) default to serif
   if (spec.title) {
+    const isPanelTag = /^\([가-힣A-Za-z0-9]+\)$/.test(spec.title.trim());
     nodes.push(
       richText(spec.title, {
-        x: width / 2,
+        x: titleCenterX ?? width / 2,
         y: pad + theme.fontSize.title * 0.55,
         anchor: "middle",
         baseline: "central",
         size: theme.fontSize.title,
-        voice: spec.titleVoice ?? "gothic",
+        voice: spec.titleVoice ?? (isPanelTag ? "serif" : "gothic"),
         theme,
       }),
     );

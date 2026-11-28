@@ -24,7 +24,7 @@ describe("reference bar layout", () => {
 
   it("uses the scale for both bars and ticks, omits break ticks, then masks the plot and both spines", () => {
     const { svg, node } = renderKiceChart(spec);
-    expect(elements(node, "kc-bars").map(n => n.attrs.y)).toEqual([96, 44]);
+    expect(elements(node, "kc-bars").map(n => n.attrs.y)).toEqual([96.5, 44.5]);
     expect(svg).not.toContain("omitted");
     expect(svg.indexOf('class="kc-bar-value-break"')).toBeGreaterThan(svg.indexOf('class="kc-axes"'));
     expect(elements(node, "kc-bar-value-break")).toHaveLength(2);

@@ -14,11 +14,16 @@
 import { el, n, type SvgChild, type SvgElement } from "./svg";
 import type { KiceFontVoice, KiceTheme } from "./theme";
 
-/** Format a numeric tick label with typographic minus sign (−) and optional decimal precision */
-export function formatKiceNumber(v: number, decimals?: number): string {
+/** Format a numeric tick/data label with typographic minus sign (−), optional decimals, and optional thousands grouping */
+export function formatKiceNumber(v: number, decimals?: number, groupThousands = false): string {
   if (!Number.isFinite(v)) return "";
   const clean = Object.is(v, -0) ? 0 : v;
-  const raw = decimals !== undefined ? clean.toFixed(decimals) : String(Number(clean.toPrecision(10)));
+  let raw = decimals !== undefined ? clean.toFixed(decimals) : String(Number(clean.toPrecision(10)));
+  if (groupThousands) {
+    const [intPart, fracPart] = raw.split(".");
+    const grouped = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    raw = fracPart !== undefined ? `${grouped}.${fracPart}` : grouped;
+  }
   return raw.replace(/^-/, "−");
 }
 
@@ -227,8 +232,9 @@ function splitByScript(
 }
 
 /**
- * Convert ASCII letters A-Z / a-z to Unicode Mathematical Italic glyphs (U+1D434..U+1D467)
- * so OpenType Math fonts like `Latin Modern Math` (single Regular face) render true TeX math italics natively.
+ * Convert ASCII letters A-Z / a-z and Greek lowercase α-ω to Unicode Mathematical Italic glyphs
+ * so OpenType Math fonts like `Latin Modern Math` (single Regular face) render true TeX math italics natively
+ * without browser faux-oblique double slanting.
  */
 function toMathItalic(s: string): string {
   let out = "";
@@ -240,6 +246,8 @@ function toMathItalic(s: string): string {
       out += "\u210E";
     } else if (code >= 0x61 && code <= 0x7a) {
       out += String.fromCodePoint(0x1d44e + (code - 0x61));
+    } else if (code >= 0x03b1 && code <= 0x03c9) {
+      out += String.fromCodePoint(0x1d6fc + (code - 0x03b1));
     } else {
       out += ch;
     }
@@ -278,33 +286,39 @@ export function renderRichTextChildren(text: string, theme: KiceTheme, fontSize:
     const tok = m[0];
     if (tok.startsWith("*") && tok.endsWith("*")) {
       const inner = tok.slice(1, -1);
+      const mathGlyph = hasHangul ? inner : toMathItalic(inner);
+      const isUnicodeMathItalic = mathGlyph !== inner;
+      // Never set font-style="italic" on Unicode Mathematical Italic glyphs (𝐸, 𝑡, 𝑎, 𝜒):
+      // browsers synthesize faux oblique on top of already-slanted glyphs (double slant).
       out.push(
         el(
           "tspan",
           {
-            "font-family": hasHangul ? ITALIC_SERIF_FONT : mathFont,
-            "font-style": "italic",
+            "font-family": isUnicodeMathItalic ? mathFont : ITALIC_SERIF_FONT,
+            "font-style": isUnicodeMathItalic ? undefined : "italic",
             "letter-spacing": mathLs,
             "baseline-shift": mathBs,
           },
-          hasHangul ? inner : toMathItalic(inner),
+          mathGlyph,
         ),
       );
     } else if (tok.startsWith("_")) {
       const inner = tok.startsWith("_{") ? tok.slice(2, -1) : tok.slice(1);
       const isAlpha = /^[A-Za-z]+$/.test(inner);
+      const subGlyph = isAlpha && !hasHangul ? toMathItalic(inner) : inner;
+      const isUnicodeSubItalic = subGlyph !== inner;
       out.push(
         el(
           "tspan",
           {
             "font-size": fontSize * 0.72,
             dy: fontSize * 0.24,
-            "font-family": isAlpha && hasHangul ? ITALIC_SERIF_FONT : mathFont,
-            "font-style": isAlpha ? "italic" : undefined,
+            "font-family": isAlpha && !isUnicodeSubItalic ? ITALIC_SERIF_FONT : mathFont,
+            "font-style": isAlpha && !isUnicodeSubItalic ? "italic" : undefined,
             "letter-spacing": mathLs,
             "baseline-shift": mathBs,
           },
-          isAlpha && !hasHangul ? toMathItalic(inner) : inner,
+          subGlyph,
         ),
       );
       out.push(el("tspan", { dy: -fontSize * 0.24 }, "\u200B"));
@@ -388,23 +402,29 @@ export function richText(text: string, opts: RichTextOpts): SvgElement {
 export function renderCircledJamo(symbol: string, cx: number, cy: number, size: number, theme: KiceTheme, halo = false): SvgElement | null {
   const glyph = symbol.trim();
   if (!isCircledSymbol(glyph)) return null;
-  const attrs: Record<string, string | number | undefined> = {
-    class: "kc-circled-jamo",
-    x: cx,
-    y: cy,
-    "text-anchor": "middle",
-    "dominant-baseline": "central",
-    "font-size": size,
-    "font-family": theme.hangulSerifFont,
-    fill: theme.ink,
-  };
-  if (halo) {
-    attrs.stroke = theme.paper;
-    attrs["stroke-width"] = 3.2;
-    attrs["paint-order"] = "stroke";
-    attrs["stroke-linejoin"] = "round";
-  }
-  return el("text", attrs, glyph);
+  const textNode = el(
+    "text",
+    {
+      class: halo ? undefined : "kc-circled-jamo",
+      x: cx,
+      y: cy,
+      "text-anchor": "middle",
+      "dominant-baseline": "central",
+      "font-size": size,
+      "font-family": theme.hangulSerifFont,
+      fill: theme.ink,
+    },
+    glyph,
+  );
+  if (!halo) return textNode;
+  // White paper backing disc fills the glyph interior cleanly over shaded pie slices / gridlines
+  // while still rendering the authentic native Unicode glyph (never a synthetic stroked border).
+  return el(
+    "g",
+    { class: "kc-circled-jamo" },
+    el("circle", { cx, cy, r: size * 0.48, fill: theme.paper, stroke: "none" }),
+    textNode,
+  );
 }
 
 function fractionRuleWidth(num: string, den: string, termSize: number): number {

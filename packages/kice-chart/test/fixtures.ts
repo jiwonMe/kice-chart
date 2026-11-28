@@ -300,13 +300,16 @@ export const geologyDualPieFixture: KiceChartSpec = {
     { label: "ㄱ", value: 34.8, displayValue: "㉠\n34.8", fill: "solid-dark" },
   ],
   outerSlices: [
+    // ㉡ (22.6%): 신생대 + 중생대 + 고생대 = 22.6%
     { label: "신생대", value: 2.2, outside: true },
-    { label: "중생대", value: 11.4 },
-    { label: "고생대", value: 7.0, outside: true },
-    { label: "원생 누대", value: 2.0, outside: true },
-    { label: "시생 누대", value: 42.6 },
-    { label: "신생대", value: 4.0, outside: true },
-    { label: "중생대", value: 30.8 },
+    { label: "중생대", value: 12.6 },
+    { label: "고생대", value: 7.8, outside: true },
+    // ㉢ (42.6%): 원생 누대 + 시생 누대 = 42.6%
+    { label: "원생 누대", value: 2.2, outside: true },
+    { label: "시생 누대", value: 40.4 },
+    // ㉠ (34.8%): 신생대 + 중생대 = 34.8%
+    { label: "신생대", value: 4.2, outside: true },
+    { label: "중생대", value: 30.6 },
   ],
   unitBox: "단위: %",
   caption: "(나)",

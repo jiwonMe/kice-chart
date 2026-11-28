@@ -5,7 +5,22 @@
 import type { KiceFillStyle, KiceLineStyle, KiceMarkerShape } from "../core/patterns";
 import type { KiceFontVoice, KiceTheme, KiceThemePreset } from "../core/theme";
 
-export type KiceFrameStyle = "box" | "axes" | "none";
+export interface KiceFrameSides {
+  top?: boolean;
+  right?: boolean;
+  bottom?: boolean;
+  left?: boolean;
+}
+
+/**
+ * Plot frame style:
+ * - "box": closed 4-sided rectangle (default)
+ * - "u": open-top 3-sided frame (left + bottom + right; classic KICE precipitation/bar style)
+ * - "axes": L-shaped axes with arrowheads
+ * - "none": no outer border
+ * - `{ top?, right?, bottom?, left? }`: custom per-side borders
+ */
+export type KiceFrameStyle = "box" | "u" | "axes" | "none" | KiceFrameSides;
 
 export interface KiceTickSpec {
   value: number;

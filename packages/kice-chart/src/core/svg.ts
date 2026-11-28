@@ -33,9 +33,9 @@ export function n(v: number): number {
   return Math.round(v * 100) / 100;
 }
 
-/** Snap a 1px horizontal/vertical stroke to half-pixel for crisp print & raster edges */
+/** Snap a 1px horizontal/vertical stroke to the nearest half-pixel (idempotent) for crisp print & raster edges */
 export function crisp(v: number): number {
-  return Math.round(v) + 0.5;
+  return Math.floor(v) + 0.5;
 }
 
 export function escXml(s: string): string {

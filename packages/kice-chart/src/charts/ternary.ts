@@ -6,7 +6,7 @@
  */
 
 import { buildKiceDocument, measureChrome } from "../core/frame";
-import { registerArrowMarker } from "../core/patterns";
+import { registerAxisArrowMarker } from "../core/patterns";
 import { DefsRegistry, el, n, type SvgChild, type SvgElement } from "../core/svg";
 import { richText } from "../core/text";
 import { resolveKiceTheme } from "../core/theme";
@@ -105,7 +105,7 @@ export function renderKiceTernary(spec: KiceTernarySpec, defs = new DefsRegistry
     y: oy - y * unitY - z * unitZ * zSin,
   });
 
-  const arrowId = registerArrowMarker(defs, theme);
+  const arrowId = registerAxisArrowMarker(defs, theme);
 
   // Wireframe cube edges (guide box 0..1)
   if (spec.showGuideBox !== false) {

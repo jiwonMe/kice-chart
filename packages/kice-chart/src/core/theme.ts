@@ -22,6 +22,8 @@ export interface KiceTheme {
   gridDash: string;
   /** Diagonal hatch pitch and line weight in native SVG pixels. */
   hatch?: { spacing: number; strokeWidth: number };
+  /** Staggered polka-dot pattern tile pitch and dot radius in native SVG pixels (default spacing 11.5, radius 0.95). */
+  dots?: { spacing?: number; radius?: number };
   /** Grayscale fill ramp for bars, pie slices, areas (light -> dark) */
   fills: {
     white: string;
@@ -53,6 +55,8 @@ export interface KiceTheme {
   mathLetterSpacing: string;
   /** Global horizontal text scale / 장평 (default 0.92, matching KICE exam typesetting; set 1 to disable). Circled glyphs stay circular. */
   textScaleX?: number;
+  /** Scale multiplier for coordinate axis arrowhead markers (default 2). */
+  axisArrowScale?: number;
   /** Vertical baseline-shift for Latin Modern Math runs to optically align with SM중명조 */
   mathBaselineShift: string;
   /** Vertical baseline-shift for Gothic Korean runs (AppleGothic/신명중고딕) to optically align with SM중명조 */
@@ -101,7 +105,7 @@ export const kicePrintTheme: KiceTheme = {
   paper: "#FFFFFF",
   ink: "#0D0D0D",
   inkMuted: "#333333",
-  grid: "#3A3A3A",
+  grid: "#262626",
   gridDash: "2.5 2",
   fills: {
     white: "#FFFFFF",
@@ -114,7 +118,7 @@ export const kicePrintTheme: KiceTheme = {
     frame: 0.9,
     axis: 0.95,
     zeroLine: 0.8,
-    grid: 0.58,
+    grid: 0.78,
     tick: 0.72,
     dataLine: 1.6,
     barOutline: 0.68,
@@ -127,6 +131,7 @@ export const kicePrintTheme: KiceTheme = {
   mathFontFamily: KICE_MATH_FONT,
   mathLetterSpacing: "-0.03em",
   textScaleX: 0.92,
+  axisArrowScale: 2,
   mathBaselineShift: "-0.035em",
   gothicBaselineShift: "-0.05em",
   hangulSerifFont: KICE_HANGUL_SERIF_FONT,

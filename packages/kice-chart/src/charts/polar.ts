@@ -5,7 +5,7 @@
 
 import { buildKiceDocument, measureChrome } from "../core/frame";
 import { measureLegendBox, renderLegendBox } from "../core/legend";
-import { DEFAULT_LINE_STYLES, lineDashArray, registerArrowMarker, renderMarker, resolveFill } from "../core/patterns";
+import { DEFAULT_LINE_STYLES, lineDashArray, registerAxisArrowMarker, renderMarker, resolveFill } from "../core/patterns";
 import { DefsRegistry, el, n, type SvgChild, type SvgElement } from "../core/svg";
 import { renderCircledJamo, richText } from "../core/text";
 import { resolveKiceTheme } from "../core/theme";
@@ -43,7 +43,7 @@ export function renderKicePolar(spec: KicePolarSpec, defs = new DefsRegistry(), 
   const bottomLegendH = legendPos === "bottom" && legendMetrics.height > 0 ? legendMetrics.height + 10 : 0;
 
   const H = spec.height ?? Math.round(pad * 2 + chrome.topTitleH + rows * cellH + (rows - 1) * gap + bottomLegendH + chrome.bottomFooterH);
-  const arrowId = spec.axisArrows !== false ? registerArrowMarker(defs, theme) : null;
+  const arrowId = spec.axisArrows !== false ? registerAxisArrowMarker(defs, theme) : null;
   const body: SvgChild[] = [];
 
   const innerW = W - pad * 2 - (cols - 1) * gap;

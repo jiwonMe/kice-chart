@@ -60,19 +60,16 @@
     }
   ],
   "legend": {
-    "position": "top-left",
-    "origin": [
-      312,
-      60
-    ],
+    "position": "top-right",
+    "inset": 0,
     "layout": "column",
     "swatchSize": [
       16,
       16
     ],
     "rowHeight": 26,
-    "padX": 5,
-    "padY": 4,
+    "padX": 10,
+    "padY": 6,
     "items": [
       {
         "label": "자동차 및 트레일러",
