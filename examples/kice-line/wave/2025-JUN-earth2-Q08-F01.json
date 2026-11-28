@@ -1,0 +1,105 @@
+{
+  "type": "kice-line",
+  "width": 642,
+  "height": 327,
+  "frame": "box",
+  "theme": {
+    "gridDash": "3.5 2.5",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 19,
+      "unit": 17.5,
+      "tick": 19,
+      "dataLabel": 18.5,
+      "legend": 17,
+      "footnote": 15,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1.25,
+      "axis": 1.35,
+      "zeroLine": 1.2,
+      "grid": 0.95,
+      "tick": 1.05,
+      "dataLine": 2.3,
+      "leader": 1,
+      "dropLine": 1,
+      "legendBox": 1.05
+    }
+  },
+  "series": [
+    {
+      "label": "해수면의 높이",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "wave": {
+        "from": 1,
+        "to": 18.5,
+        "amplitude": 4.6,
+        "period": 0.52,
+        "offset": 4.5,
+        "beatPeriod": 14.8,
+        "beatMin": 0.28,
+        "samples": 360
+      }
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      1,
+      18.5
+    ],
+    "ticks": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18
+    ],
+    "label": "시간(일)",
+    "tickDir": "in"
+  },
+  "yAxis": {
+    "domain": [
+      -2,
+      10
+    ],
+    "ticks": [
+      -2,
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "label": "해수면의 높이",
+    "unit": "(m)",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "center"
+    },
+    "tickDir": "in"
+  },
+  "annotations": [
+    {
+      "kind": "xband",
+      "from": 3.6,
+      "to": 4.6,
+      "fill": "solid-light",
+      "opacity": 0.85
+    },
+    {
+      "kind": "xband",
+      "from": 9.7,
+      "to": 10.7,
+      "fill": "solid-light",
+      "opacity": 0.85
+    }
+  ]
+}

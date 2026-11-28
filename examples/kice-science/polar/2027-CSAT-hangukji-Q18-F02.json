@@ -1,0 +1,121 @@
+{
+  "type": "kice-polar",
+  "width": 620,
+  "height": 360,
+  "columns": 3,
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 14,
+      "dataLabel": 15,
+      "legend": 15,
+      "footnote": 13,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.6,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  },
+  "axes": [
+    "범람원\n면적",
+    "하상의\n해발 고도",
+    "하구와의\n거리"
+  ],
+  "centerLabel": "(저)",
+  "outerEndLabel": "(고)",
+  "maxValue": 100,
+  "legend": {
+    "position": "bottom",
+    "framed": true,
+    "layout": "row"
+  },
+  "panels": [
+    {
+      "badge": "①",
+      "series": [
+        {
+          "label": "(가) 하천",
+          "values": [
+            72,
+            72,
+            72
+          ],
+          "lineStyle": "solid",
+          "shape": "circle"
+        },
+        {
+          "label": "(나) 하천",
+          "values": [
+            42,
+            42,
+            42
+          ],
+          "lineStyle": "dashed",
+          "shape": "circle"
+        }
+      ]
+    },
+    {
+      "badge": "②",
+      "series": [
+        {
+          "label": "(가) 하천",
+          "values": [
+            78,
+            38,
+            42
+          ],
+          "lineStyle": "solid",
+          "shape": "polygon"
+        },
+        {
+          "label": "(나) 하천",
+          "values": [
+            42,
+            78,
+            76
+          ],
+          "lineStyle": "dashed",
+          "shape": "polygon"
+        }
+      ]
+    },
+    {
+      "badge": "③",
+      "series": [
+        {
+          "label": "(가) 하천",
+          "values": [
+            42,
+            78,
+            42
+          ],
+          "lineStyle": "solid",
+          "shape": "polygon"
+        },
+        {
+          "label": "(나) 하천",
+          "values": [
+            78,
+            42,
+            78
+          ],
+          "lineStyle": "dashed",
+          "shape": "polygon"
+        }
+      ]
+    }
+  ]
+}

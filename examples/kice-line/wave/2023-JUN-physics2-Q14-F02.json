@@ -1,0 +1,131 @@
+{
+  "type": "kice-line",
+  "width": 489,
+  "height": 342,
+  "frame": "axes",
+  "caption": "(나)",
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.9,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  },
+  "series": [
+    {
+      "label": "P",
+      "lineStyle": "dashed",
+      "strokeWidth": 2.5,
+      "directLabel": "end",
+      "directLabelOffset": [
+        8,
+        -2
+      ],
+      "wave": {
+        "from": 0,
+        "to": 6.4,
+        "amplitude": -3,
+        "period": 4,
+        "kind": "sin",
+        "samples": 120
+      }
+    },
+    {
+      "label": "Q",
+      "lineStyle": "solid",
+      "strokeWidth": 2.9,
+      "directLabel": "end",
+      "directLabelOffset": [
+        8,
+        2
+      ],
+      "wave": {
+        "from": 0,
+        "to": 6.4,
+        "amplitude": 2,
+        "period": 6,
+        "kind": "sin",
+        "samples": 120
+      }
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      7.2
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": ""
+      },
+      {
+        "value": 2,
+        "label": ""
+      },
+      {
+        "value": 3,
+        "label": "3π"
+      },
+      {
+        "value": 4,
+        "label": ""
+      },
+      {
+        "value": 5,
+        "label": ""
+      },
+      {
+        "value": 6,
+        "label": "6π"
+      }
+    ],
+    "crossZero": true,
+    "showOrigin": true,
+    "label": "*t*(s)",
+    "tickDir": "cross"
+  },
+  "yAxis": {
+    "domain": [
+      -3.7,
+      4.1
+    ],
+    "ticks": [
+      {
+        "value": -3,
+        "label": "−3"
+      },
+      {
+        "value": 2,
+        "label": "2"
+      }
+    ],
+    "label": "*a*_y\n(m/s^2)",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "legend": {
+    "position": "none"
+  }
+}

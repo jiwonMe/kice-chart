@@ -15,7 +15,7 @@
 
 import type { KiceMarkerShape } from "../../core/patterns";
 import { n } from "../../core/svg";
-import type { KiceLineSegmentKind, KiceLineSeries, KiceXYPoint } from "../../spec/types";
+import type { KiceLineSegmentKind, KiceLineSeries, KiceWaveConfig, KiceXYPoint } from "../../spec/types";
 
 export interface ResolvedLinePoint {
   x: number;
@@ -204,9 +204,57 @@ function smoothControls(pts: readonly ResolvedLinePoint[]): { c1: { x: number; y
   return out;
 }
 
+/** Generate smooth sampled `[x, y]` points from a declarative `KiceWaveConfig`. */
+export function expandWavePoints(wave: KiceWaveConfig): [number, number][] {
+  const count = Math.max(16, Math.min(480, Math.round(wave.samples ?? 96)));
+  const span = wave.to - wave.from;
+  if (!(wave.period > 0) || !Number.isFinite(span)) return [];
+  const phase = wave.phase ?? 0;
+  const offset = wave.offset ?? 0;
+  const kind = wave.kind ?? "sin";
+  const out: [number, number][] = [];
+  for (let i = 0; i <= count; i++) {
+    const x = wave.from + (span * i) / count;
+    const theta = (2 * Math.PI * (x - phase)) / wave.period;
+    const base = kind === "cos" ? Math.cos(theta) : kind === "sin2" ? Math.sin(theta) * Math.sin(theta) : Math.sin(theta);
+    let amp = wave.amplitude;
+    if (wave.beatPeriod && wave.beatPeriod > 0) {
+      const bMin = wave.beatMin ?? 0.35;
+      const env = bMin + (1 - bMin) * Math.abs(Math.sin((Math.PI * (x - phase)) / wave.beatPeriod));
+      amp *= env;
+    }
+    out.push([x, offset + amp * base]);
+  }
+  return out;
+}
+
+/** Key quarter-period inspection X coordinates (crests, troughs, zero-crossings) for a wave series. */
+export function waveKeyXs(wave: KiceWaveConfig): number[] {
+  if (!(wave.period > 0)) return [];
+  const lo = Math.min(wave.from, wave.to);
+  const hi = Math.max(wave.from, wave.to);
+  const step = wave.period / 4;
+  const phase = wave.phase ?? 0;
+  const startIdx = Math.ceil((lo - phase) / step - 1e-6);
+  const endIdx = Math.floor((hi - phase) / step + 1e-6);
+  const out: number[] = [lo];
+  for (let k = startIdx; k <= endIdx && out.length < 48; k++) {
+    const x = phase + k * step;
+    if (x > lo + 1e-6 && x < hi - 1e-6) out.push(Number(x.toPrecision(10)));
+  }
+  out.push(hi);
+  return out;
+}
+
+/** Return the effective raw points for a line series (expanding `wave` when provided). */
+export function seriesRawPoints(series: KiceLineSeries): ([number, number] | KiceXYPoint | null)[] {
+  if (series.wave) return expandWavePoints(series.wave);
+  return series.points ?? [];
+}
+
 /** Normalize raw series points (preserving `null` gap entries) into pixel coordinates. */
 export function resolveSeriesPoints(
-  points: KiceLineSeries["points"],
+  points: ([number, number] | KiceXYPoint | null)[],
   xToPx: (x: number) => number | undefined,
   yToPx: (y: number) => number,
 ): (ResolvedLinePoint | null)[] {
@@ -508,6 +556,54 @@ export function sampleSeriesAtDataX(
       }
       const p = evalSegmentAtT(seg, (a + b) / 2);
       return { x: p.x, y: p.y, dataY: yInvert(p.y) };
+    }
+  }
+  return null;
+}
+
+/** Evaluate data-space `x` and pixel `px` for a compiled vertical-profile series at data coordinate `targetY`. */
+export function sampleSeriesAtDataY(
+  geom: CompiledSeriesGeometry,
+  targetY: number,
+  xInvert: (px: number) => number,
+): { x: number; y: number; dataX: number } | null {
+  const eps = 1e-6;
+  let exactMatch: ResolvedLinePoint | null = null;
+  for (const run of geom.runs) {
+    for (const pt of run.points) {
+      if (Math.abs(pt.dataY - targetY) <= eps) exactMatch = pt;
+    }
+  }
+  if (exactMatch) {
+    return { x: exactMatch.x, y: exactMatch.y, dataX: exactMatch.dataX };
+  }
+
+  for (const run of geom.runs) {
+    for (const seg of run.segments) {
+      const lo = Math.min(seg.from.dataY, seg.to.dataY);
+      const hi = Math.max(seg.from.dataY, seg.to.dataY);
+      if (targetY < lo - eps || targetY > hi + eps) continue;
+      const span = seg.to.dataY - seg.from.dataY;
+      if (Math.abs(span) <= eps) continue;
+      const frac = Math.max(0, Math.min(1, (targetY - seg.from.dataY) / span));
+
+      if (seg.kind === "linear") {
+        const pt = evalSegmentAtT(seg, frac);
+        return { x: pt.x, y: pt.y, dataX: seg.from.dataX + (seg.to.dataX - seg.from.dataX) * frac };
+      }
+
+      const targetPy = seg.from.y + (seg.to.y - seg.from.y) * frac;
+      const dir = seg.to.y >= seg.from.y ? 1 : -1;
+      let a = 0;
+      let b = 1;
+      for (let iter = 0; iter < 14; iter++) {
+        const mid = (a + b) / 2;
+        const p = evalSegmentAtT(seg, mid);
+        if ((p.y - targetPy) * dir < 0) a = mid;
+        else b = mid;
+      }
+      const p = evalSegmentAtT(seg, (a + b) / 2);
+      return { x: p.x, y: p.y, dataX: xInvert(p.x) };
     }
   }
   return null;

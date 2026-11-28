@@ -1,0 +1,136 @@
+{
+  "type": "kice-line",
+  "width": 477,
+  "height": 255,
+  "frame": "axes",
+  "caption": "(가)",
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.8,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  },
+  "series": [
+    {
+      "label": "매질 A",
+      "lineStyle": "solid",
+      "strokeWidth": 2.8,
+      "wave": {
+        "from": 0,
+        "to": 6,
+        "amplitude": 1,
+        "period": 4,
+        "phase": 1,
+        "kind": "sin",
+        "samples": 90
+      },
+      "milestones": [
+        {
+          "x": 3,
+          "y": 0,
+          "label": "P",
+          "labelOffset": [
+            8,
+            -14
+          ]
+        }
+      ]
+    },
+    {
+      "label": "매질 B",
+      "lineStyle": "solid",
+      "strokeWidth": 2.8,
+      "wave": {
+        "from": 6,
+        "to": 10.6,
+        "amplitude": 1,
+        "period": 2,
+        "phase": 5.5,
+        "kind": "sin",
+        "samples": 90
+      },
+      "milestones": [
+        {
+          "x": 7.5,
+          "y": 0,
+          "label": "Q",
+          "labelOffset": [
+            -6,
+            -14
+          ]
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      12.2
+    ],
+    "ticks": [
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "crossZero": true,
+    "showOrigin": true,
+    "label": "*x*(cm)",
+    "tickDir": "cross"
+  },
+  "yAxis": {
+    "domain": [
+      -1.4,
+      1.75
+    ],
+    "ticks": [],
+    "label": "변위",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "vline",
+      "value": 6,
+      "lineStyle": "dashed"
+    },
+    {
+      "kind": "callout",
+      "x": 3,
+      "y": 1.45,
+      "text": "매질 A"
+    },
+    {
+      "kind": "callout",
+      "x": 8.5,
+      "y": 1.45,
+      "text": "매질 B"
+    }
+  ],
+  "legend": {
+    "position": "none"
+  }
+}

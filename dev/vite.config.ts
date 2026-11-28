@@ -11,7 +11,8 @@ const examplesDir = join(repoRoot, "examples", "kice-bar");
 const pieDir = join(repoRoot, "examples", "kice-pie");
 const lineDir = join(repoRoot, "examples", "kice-line");
 const scatterDir = join(repoRoot, "examples", "kice-scatter");
-const exampleRoots = [examplesDir, pieDir, lineDir, scatterDir];
+const scienceDir = join(repoRoot, "examples", "kice-science");
+const exampleRoots = [examplesDir, pieDir, lineDir, scatterDir, scienceDir];
 const isExample = (path: string) => exampleRoots.some(root => path.startsWith(root + sep));
 
 const GROUP_FOLDERS: Record<string, string[]> = {
@@ -19,7 +20,11 @@ const GROUP_FOLDERS: Record<string, string[]> = {
   piecewise: ["구간별 직선·운동 그래프"],
   step: ["계단형 상태 변화"],
   timeseries: ["시계열·계열 비교선"],
-  scatter: ["산점도·좌표 표지"],
+  function: ["두 변수의 함수·관계 곡선"],
+  wave: ["파형·주기 곡선"],
+  vertical: ["고도·수심별 연직 분포선"],
+  scatter: ["산점도·좌표 표지", "상태 경로·순환선", "두 변수 좌표의 변화 경로", "크기 기호 산점도"],
+  science: ["상평형·상 경계", "에너지 준위·전이", "방사축·극좌표 그래프", "수온·염분도", "변수 평면의 등치선"],
   comparison: ["범주 비교 막대"],
   composition: ["누적 막대·구성비 띠"],
   related: ["막대·선 복합 그래프", "막대·점 복합 그래프", "좌우 대칭 막대·인구 피라미드"],
@@ -127,8 +132,10 @@ function buildCatalog() {
       group === "pie"
         ? pieDir
         : group === "scatter"
-          ? join(scatterDir, "points")
-          : group === "piecewise" || group === "step" || group === "timeseries"
+          ? scatterDir
+          : group === "science"
+            ? scienceDir
+          : group === "piecewise" || group === "step" || group === "timeseries" || group === "function" || group === "wave" || group === "vertical"
             ? join(lineDir, group)
             : join(examplesDir, group);
     const jsonFiles = walkFiles(groupDir, ".json");

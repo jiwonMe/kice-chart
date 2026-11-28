@@ -13,11 +13,16 @@ import { renderKiceChart } from "./spec/render";
 import type { KiceChartSpec } from "./spec/types";
 import { KiceBarChart, type KiceBarChartProps } from "./react/KiceBarChart";
 import { KiceComboChart, type KiceComboChartProps } from "./react/KiceComboChart";
+import { KiceContourChart, type KiceContourChartProps } from "./react/KiceContourChart";
+import { KiceEnergyLevelChart, type KiceEnergyLevelChartProps } from "./react/KiceEnergyLevelChart";
 import { KiceLineChart, type KiceLineChartProps } from "./react/KiceLineChart";
 import { hasInteractivePanelChild, KicePanelChart, type KicePanelChartProps } from "./react/KicePanelChart";
+import { KicePhaseChart, type KicePhaseChartProps } from "./react/KicePhaseChart";
 import { KicePieChart, type KicePieChartProps } from "./react/KicePieChart";
+import { KicePolarChart, type KicePolarChartProps } from "./react/KicePolarChart";
 import { KicePyramidChart, type KicePyramidChartProps } from "./react/KicePyramidChart";
 import { KiceScatterChart, type KiceScatterChartProps } from "./react/KiceScatterChart";
+import { KiceTSDiagramChart, type KiceTSDiagramChartProps } from "./react/KiceTSDiagramChart";
 import type { KiceBaseReactProps } from "./react/types";
 
 export { KiceBarChart, type KiceBarChartProps } from "./react/KiceBarChart";
@@ -26,6 +31,11 @@ export { KiceComboChart, type KiceComboChartProps } from "./react/KiceComboChart
 export { KicePieChart, type KicePieChartProps } from "./react/KicePieChart";
 export { KiceLineChart, type KiceLineChartProps } from "./react/KiceLineChart";
 export { KiceScatterChart, type KiceScatterChartProps } from "./react/KiceScatterChart";
+export { KicePhaseChart, type KicePhaseChartProps } from "./react/KicePhaseChart";
+export { KiceEnergyLevelChart, type KiceEnergyLevelChartProps } from "./react/KiceEnergyLevelChart";
+export { KicePolarChart, type KicePolarChartProps } from "./react/KicePolarChart";
+export { KiceTSDiagramChart, type KiceTSDiagramChartProps } from "./react/KiceTSDiagramChart";
+export { KiceContourChart, type KiceContourChartProps } from "./react/KiceContourChart";
 export { KicePanelChart, type KicePanelChartProps } from "./react/KicePanelChart";
 export { KiceChartFrame, SR_ONLY, type KiceChartFrameProps } from "./react/KiceChartFrame";
 export { useKiceChart, type KiceChartCtx, type KiceActiveVia, type KiceChartSetupDefaults } from "./react/useKiceChart";
@@ -86,6 +96,21 @@ export function KiceChart(props: KiceChartProps) {
   }
   if (spec.type === "kice-scatter") {
     return <KiceScatterChart spec={spec} {...(rest as Omit<KiceScatterChartProps, "spec">)} />;
+  }
+  if (spec.type === "kice-phase") {
+    return <KicePhaseChart spec={spec} {...(rest as Omit<KicePhaseChartProps, "spec">)} />;
+  }
+  if (spec.type === "kice-energy-level") {
+    return <KiceEnergyLevelChart spec={spec} {...(rest as Omit<KiceEnergyLevelChartProps, "spec">)} />;
+  }
+  if (spec.type === "kice-polar") {
+    return <KicePolarChart spec={spec} {...(rest as Omit<KicePolarChartProps, "spec">)} />;
+  }
+  if (spec.type === "kice-ts-diagram") {
+    return <KiceTSDiagramChart spec={spec} {...(rest as Omit<KiceTSDiagramChartProps, "spec">)} />;
+  }
+  if (spec.type === "kice-contour") {
+    return <KiceContourChart spec={spec} {...(rest as Omit<KiceContourChartProps, "spec">)} />;
   }
   if (spec.type === "kice-panel" && hasInteractivePanelChild(spec)) {
     return <KicePanelChart spec={spec} {...(rest as Omit<KicePanelChartProps, "spec">)} />;

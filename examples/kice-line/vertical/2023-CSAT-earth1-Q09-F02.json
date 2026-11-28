@@ -1,0 +1,157 @@
+{
+  "type": "kice-line",
+  "width": 330,
+  "height": 330,
+  "frame": "box",
+  "hoverAxis": "y",
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.8,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  },
+  "series": [
+    {
+      "label": "수온 ㉠",
+      "xAxis": "x",
+      "curve": "smooth",
+      "lineStyle": "solid",
+      "strokeWidth": 2.7,
+      "points": [
+        [
+          11.5,
+          0
+        ],
+        [
+          5.8,
+          0.7
+        ],
+        [
+          3.2,
+          1.3
+        ],
+        [
+          2.6,
+          2.2
+        ],
+        [
+          2.3,
+          3
+        ]
+      ]
+    },
+    {
+      "label": "용존 산소량 ㉡",
+      "xAxis": "x2",
+      "curve": "smooth",
+      "lineStyle": "dashed",
+      "strokeWidth": 2.4,
+      "points": [
+        [
+          8.8,
+          0
+        ],
+        [
+          7.6,
+          0.8
+        ],
+        [
+          8.8,
+          1.4
+        ],
+        [
+          9,
+          2.2
+        ],
+        [
+          9,
+          3
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      24
+    ],
+    "ticks": [
+      0,
+      10,
+      20
+    ],
+    "position": "top",
+    "label": "수온(℃)",
+    "tickDir": "in"
+  },
+  "x2Axis": {
+    "domain": [
+      4,
+      10
+    ],
+    "ticks": [
+      4,
+      6,
+      8,
+      10
+    ],
+    "position": "bottom",
+    "label": "용존 산소량(mL/L)",
+    "tickDir": "in"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      3
+    ],
+    "reverse": true,
+    "ticks": [
+      1,
+      2,
+      3
+    ],
+    "label": "깊이",
+    "unit": "(km)",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "center"
+    },
+    "tickDir": "in"
+  },
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": 7.5,
+      "y": 1.9,
+      "text": "㉠"
+    },
+    {
+      "kind": "callout",
+      "x": 15.5,
+      "y": 1.9,
+      "text": "㉡"
+    }
+  ],
+  "legend": {
+    "position": "none"
+  }
+}

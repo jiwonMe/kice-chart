@@ -1,0 +1,144 @@
+{
+  "type": "kice-line",
+  "width": 537,
+  "height": 384,
+  "frame": "box",
+  "hoverAxis": "y",
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.9,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  },
+  "series": [
+    {
+      "label": "지하의 온도 곡선",
+      "axis": "y",
+      "curve": "smooth",
+      "lineStyle": "solid",
+      "strokeWidth": 2.7,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          180,
+          1.5
+        ],
+        [
+          320,
+          3.6
+        ],
+        [
+          440,
+          6.2
+        ],
+        [
+          580,
+          10
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      900
+    ],
+    "ticks": [
+      0,
+      200,
+      400,
+      600,
+      800
+    ],
+    "position": "top",
+    "label": "온도(℃)",
+    "tickDir": "in"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      10
+    ],
+    "reverse": true,
+    "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "label": "압력",
+    "unit": "(kb)",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "center"
+    },
+    "tickDir": "in"
+  },
+  "y2Axis": {
+    "domain": [
+      0,
+      33
+    ],
+    "reverse": true,
+    "ticks": [
+      0,
+      10,
+      20,
+      30
+    ],
+    "label": "깊이",
+    "unit": "(km)",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "center"
+    },
+    "tickDir": "in"
+  },
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": 550,
+      "y": 0.7,
+      "text": "㉠"
+    },
+    {
+      "kind": "callout",
+      "x": 350,
+      "y": 4.8,
+      "text": "㉡"
+    },
+    {
+      "kind": "callout",
+      "x": 700,
+      "y": 7.5,
+      "text": "지하의\n온도 곡선"
+    }
+  ],
+  "legend": {
+    "position": "none"
+  }
+}

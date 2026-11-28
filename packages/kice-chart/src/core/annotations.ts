@@ -125,6 +125,32 @@ export function renderAnnotationsUnder(annotations: readonly KiceAnnotation[] | 
         );
       }
     } else if (ann.kind === "span" && ann.guides) {
+      if (ann.orientation === "vertical") {
+        const a = yToPx(Number(ann.from));
+        const b = yToPx(Number(ann.to));
+        if (a === undefined || b === undefined) continue;
+        const spanX =
+          ann.x !== undefined
+            ? (xToPx(ann.x) ?? plotX + plotW) + (ann.offset ?? 0)
+            : ann.position === "left"
+              ? plotX + (ann.offset ?? -14)
+              : plotX + plotW + (ann.offset ?? 14);
+        const targetX = ann.guideToX !== undefined ? (xToPx(ann.guideToX) ?? (ctx.yAxisX ?? plotX)) : (ctx.yAxisX ?? plotX);
+        for (const gy of [a, b]) {
+          out.push(
+            el("line", {
+              x1: crisp(targetX),
+              y1: crisp(gy),
+              x2: crisp(spanX),
+              y2: crisp(gy),
+              stroke: theme.ink,
+              "stroke-width": theme.stroke.dropLine,
+              "stroke-dasharray": theme.gridDash,
+            }),
+          );
+        }
+        continue;
+      }
       const a = xToPx(ann.from);
       const b = xToPx(ann.to);
       if (a === undefined || b === undefined) continue;
@@ -390,6 +416,59 @@ export function renderAnnotationsOver(annotations: readonly KiceAnnotation[] | u
         out.push(richText(ann.label, { x: (x1 + x2) / 2 + ldx, y: (y1 + y2) / 2 + ldy, anchor: "middle", size: theme.fontSize.dataLabel - 0.5, voice: ann.voice ?? "gothic", theme, halo: true }));
       }
     } else if (ann.kind === "span") {
+      const arrowMode = ann.arrows ?? "both";
+      const endId = registerArrowMarker(ctx.defs, theme, "span-arrow-end", 0.72);
+      const startId = registerStartArrowMarker(ctx.defs, theme, "span-arrow-start", 0.72);
+      const strokeW = theme.stroke.tick * 1.1;
+
+      if (ann.orientation === "vertical") {
+        const a = yToPx(Number(ann.from));
+        const b = yToPx(Number(ann.to));
+        if (a === undefined || b === undefined) continue;
+        const y0 = Math.min(a, b);
+        const y1 = Math.max(a, b);
+        const sx = crisp(
+          ann.x !== undefined
+            ? (xToPx(ann.x) ?? plotRight) + (ann.offset ?? 0)
+            : ann.position === "left"
+              ? plotX + (ann.offset ?? -14)
+              : plotRight + (ann.offset ?? 14),
+        );
+        if (ann.endCaps) {
+          for (const cy of [y0, y1]) {
+            out.push(el("line", { x1: sx - 5, y1: crisp(cy), x2: sx + 5, y2: crisp(cy), stroke: theme.ink, "stroke-width": strokeW }));
+          }
+        }
+        out.push(
+          el("line", {
+            x1: sx,
+            y1: y0 + (arrowMode === "both" ? 1 : 0),
+            x2: sx,
+            y2: y1 - (arrowMode === "both" ? 1 : 0),
+            stroke: theme.ink,
+            "stroke-width": strokeW,
+            "marker-start": arrowMode === "both" ? `url(#${startId})` : undefined,
+            "marker-end": arrowMode === "both" ? `url(#${endId})` : undefined,
+          }),
+        );
+        if (ann.label) {
+          const lpos = ann.labelPosition ?? "right";
+          const lx = lpos === "left" ? sx - 6 : lpos === "middle" ? sx : sx + 6;
+          out.push(
+            richText(ann.label, {
+              x: lx,
+              y: (y0 + y1) / 2,
+              anchor: lpos === "left" ? "end" : lpos === "middle" ? "middle" : "start",
+              size: theme.fontSize.dataLabel - 0.5,
+              voice: ann.voice,
+              theme,
+              halo: lpos === "middle",
+            }),
+          );
+        }
+        continue;
+      }
+
       const a = xToPx(ann.from);
       const b = xToPx(ann.to);
       if (a === undefined || b === undefined) continue;
@@ -402,10 +481,6 @@ export function renderAnnotationsOver(annotations: readonly KiceAnnotation[] | u
             ? plotBottom + (ann.offset ?? 16)
             : plotY + (ann.offset ?? -12),
       );
-      const arrowMode = ann.arrows ?? "both";
-      const endId = registerArrowMarker(ctx.defs, theme, "span-arrow-end", 0.72);
-      const startId = registerStartArrowMarker(ctx.defs, theme, "span-arrow-start", 0.72);
-      const strokeW = theme.stroke.tick * 1.1;
 
       if (ann.endCaps) {
         for (const cx of [x0, x1]) {
@@ -455,7 +530,8 @@ export function renderAnnotationsOver(annotations: readonly KiceAnnotation[] | u
       const isTop = ann.position === "top";
       const arrowId = registerArrowMarker(ctx.defs, theme, "event-arrow", 0.75);
       const len = 14;
-      const axisY = isTop ? plotY : (ctx.xAxisY ?? plotBottom);
+      const off = ann.offset ?? 0;
+      const axisY = isTop ? plotY - off : (ctx.xAxisY ?? plotBottom) + off;
       const startY = isTop ? axisY - len - 2 : axisY + len + 2;
       const endY = isTop ? axisY - 1.5 : axisY + 1.5;
       out.push(

@@ -1,0 +1,79 @@
+{
+  "type": "kice-polar",
+  "width": 520,
+  "height": 340,
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.6,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  },
+  "axes": [
+    "1차 산업 종사자 비율",
+    "국내 총생산",
+    "국토 면적"
+  ],
+  "maxValue": 100,
+  "rings": 2,
+  "axisArrows": false,
+  "footnotes": [
+    "* 항목별 최댓값을 가진 국가의 값을 100으로 했을 때의 상댓값임."
+  ],
+  "source": "(2022)",
+  "legend": {
+    "position": "top-right",
+    "framed": true,
+    "layout": "column"
+  },
+  "series": [
+    {
+      "label": "(가)",
+      "values": [
+        100,
+        18,
+        22
+      ],
+      "lineStyle": "solid",
+      "shape": "polygon"
+    },
+    {
+      "label": "(나)",
+      "values": [
+        16,
+        42,
+        100
+      ],
+      "lineStyle": "solid",
+      "shape": "polygon"
+    },
+    {
+      "label": "(다)",
+      "values": [
+        32,
+        100,
+        48
+      ],
+      "lineStyle": "dashed",
+      "shape": "polygon"
+    }
+  ]
+}

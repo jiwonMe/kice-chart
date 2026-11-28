@@ -1,0 +1,130 @@
+{
+  "type": "kice-line",
+  "width": 333,
+  "height": 285,
+  "frame": "axes",
+  "caption": "(나)",
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.8,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  },
+  "series": [
+    {
+      "label": "㉠",
+      "lineStyle": "solid",
+      "strokeWidth": 2.8,
+      "directLabel": "end",
+      "directLabelOffset": [
+        12,
+        -2
+      ],
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "label": "㉡",
+      "lineStyle": "solid",
+      "strokeWidth": 2.8,
+      "directLabel": "end",
+      "directLabelOffset": [
+        12,
+        0
+      ],
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      2.75
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": "*V*_0"
+      },
+      {
+        "value": 2,
+        "label": "2*V*_0"
+      }
+    ],
+    "showOrigin": true,
+    "label": "전압",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      2.65
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": "*Q*_0"
+      },
+      {
+        "value": 2,
+        "label": "2*Q*_0"
+      }
+    ],
+    "label": "전하량",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 1,
+      "y": 1
+    },
+    {
+      "kind": "dropline",
+      "x": 2,
+      "y": 2
+    }
+  ],
+  "legend": {
+    "position": "none"
+  }
+}

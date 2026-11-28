@@ -1,0 +1,90 @@
+{
+  "type": "kice-energy-level",
+  "width": 426,
+  "height": 300,
+  "caption": "(가)",
+  "spacing": "compressed",
+  "energyUnit": "eV",
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.6,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  },
+  "axisLabel": "에너지\n(eV)",
+  "levels": [
+    {
+      "id": "5",
+      "energy": -0.54,
+      "rightLabel": "*n*=5",
+      "leftLabel": "−0.54"
+    },
+    {
+      "id": "4",
+      "energy": -0.85,
+      "rightLabel": "*n*=4",
+      "leftLabel": "−0.85"
+    },
+    {
+      "id": "3",
+      "energy": -1.51,
+      "rightLabel": "*n*=3",
+      "leftLabel": "−1.51"
+    },
+    {
+      "id": "2",
+      "energy": -3.4,
+      "rightLabel": "*n*=2",
+      "leftLabel": "−3.40"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "2",
+      "to": "3",
+      "label": "a",
+      "xPos": 0.22,
+      "labelSide": "left"
+    },
+    {
+      "from": "2",
+      "to": "4",
+      "label": "b",
+      "xPos": 0.44,
+      "labelSide": "left"
+    },
+    {
+      "from": "2",
+      "to": "5",
+      "label": "c",
+      "xPos": 0.66,
+      "labelSide": "left"
+    },
+    {
+      "from": "5",
+      "to": "3",
+      "label": "d",
+      "xPos": 0.86,
+      "labelSide": "left"
+    }
+  ]
+}

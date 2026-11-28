@@ -1,0 +1,145 @@
+{
+  "type": "kice-line",
+  "width": 351,
+  "height": 243,
+  "frame": "axes",
+  "caption": "(나)",
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.8,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  },
+  "series": [
+    {
+      "label": "A",
+      "lineStyle": "solid",
+      "strokeWidth": 2.7,
+      "directLabel": "end",
+      "directLabelOffset": [
+        8,
+        0
+      ],
+      "points": [
+        {
+          "x": -2,
+          "y": 0
+        },
+        {
+          "x": 0.4,
+          "y": 3,
+          "segment": "sigmoid"
+        },
+        {
+          "x": 1.6,
+          "y": 3
+        }
+      ]
+    },
+    {
+      "label": "B",
+      "lineStyle": "dashed",
+      "strokeWidth": 2.3,
+      "directLabel": "end",
+      "directLabelOffset": [
+        8,
+        0
+      ],
+      "points": [
+        {
+          "x": -2,
+          "y": 0
+        },
+        {
+          "x": 0.4,
+          "y": 1.7,
+          "segment": "sigmoid"
+        },
+        {
+          "x": 1.6,
+          "y": 1.7
+        }
+      ]
+    },
+    {
+      "label": "C",
+      "lineStyle": "dotted",
+      "strokeWidth": 2.3,
+      "directLabel": "end",
+      "directLabelOffset": [
+        8,
+        0
+      ],
+      "points": [
+        {
+          "x": -1.2,
+          "y": 0
+        },
+        {
+          "x": 0.4,
+          "y": 1,
+          "segment": "sigmoid"
+        },
+        {
+          "x": 1.6,
+          "y": 1
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      -2.4,
+      2.2
+    ],
+    "ticks": [
+      {
+        "value": -2,
+        "label": "−*V*_1"
+      },
+      {
+        "value": -1.2,
+        "label": "−*V*_2"
+      }
+    ],
+    "showOrigin": true,
+    "label": "전압",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      3.9
+    ],
+    "ticks": [],
+    "crossZero": true,
+    "label": "광전류",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "legend": {
+    "position": "none"
+  }
+}

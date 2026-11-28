@@ -1,0 +1,118 @@
+{
+  "type": "kice-line",
+  "width": 320,
+  "height": 380,
+  "frame": "box",
+  "hoverAxis": "y",
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.9,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  },
+  "series": [
+    {
+      "label": "A",
+      "lineStyle": "solid",
+      "strokeWidth": 2.7,
+      "points": [
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          72
+        ]
+      ]
+    },
+    {
+      "label": "B",
+      "curve": "smooth",
+      "lineStyle": "dashed",
+      "strokeWidth": 2.5,
+      "points": [
+        [
+          27.5,
+          0
+        ],
+        [
+          27.5,
+          16
+        ],
+        [
+          19,
+          24
+        ],
+        [
+          10.5,
+          34
+        ],
+        [
+          8,
+          48
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      30
+    ],
+    "ticks": [
+      0,
+      10,
+      20,
+      30
+    ],
+    "position": "top",
+    "label": "수온(℃)",
+    "tickDir": "in"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      200
+    ],
+    "reverse": true,
+    "ticks": [
+      0,
+      50,
+      100,
+      150,
+      200
+    ],
+    "label": "깊이",
+    "unit": "(m)",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "center"
+    },
+    "tickDir": "in"
+  },
+  "legend": {
+    "position": "bottom-right",
+    "framed": true,
+    "layout": "column"
+  }
+}

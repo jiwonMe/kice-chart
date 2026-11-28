@@ -1,0 +1,131 @@
+{
+  "type": "kice-line",
+  "width": 510,
+  "height": 402,
+  "frame": "box",
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.9,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  },
+  "axisIndicators": {
+    "bottom": {
+      "label": "시간",
+      "direction": "right",
+      "voice": "gothic"
+    }
+  },
+  "series": [
+    {
+      "label": "시선 속도",
+      "lineStyle": "solid",
+      "strokeWidth": 2.8,
+      "wave": {
+        "from": 0,
+        "to": 4,
+        "amplitude": -34,
+        "period": 4,
+        "phase": 0.15,
+        "kind": "cos",
+        "samples": 120
+      },
+      "milestones": [
+        {
+          "x": 1.8,
+          "y": 15,
+          "label": "A",
+          "labelOffset": [
+            12,
+            -10
+          ]
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      4
+    ],
+    "ticks": [
+      {
+        "value": 0,
+        "label": "*t*_1"
+      },
+      {
+        "value": 1,
+        "label": "*t*_2"
+      },
+      {
+        "value": 2,
+        "label": "*t*_3"
+      },
+      {
+        "value": 3,
+        "label": "*t*_4"
+      },
+      {
+        "value": 4,
+        "label": "*t*_5"
+      }
+    ],
+    "grid": true,
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      -45,
+      45
+    ],
+    "ticks": [
+      {
+        "value": -30,
+        "label": "−30"
+      },
+      {
+        "value": -15,
+        "label": "−15"
+      },
+      {
+        "value": 0,
+        "label": "0"
+      },
+      {
+        "value": 15,
+        "label": "+15"
+      },
+      {
+        "value": 30,
+        "label": "+30"
+      }
+    ],
+    "grid": true,
+    "label": "시선 속도",
+    "unit": "(m/s)",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "center"
+    },
+    "tickDir": "none"
+  }
+}

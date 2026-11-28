@@ -1,0 +1,153 @@
+{
+  "type": "kice-ts-diagram",
+  "width": 390,
+  "height": 330,
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.6,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  },
+  "xAxis": {
+    "domain": [
+      27,
+      35
+    ],
+    "ticks": [
+      27,
+      29,
+      31,
+      33,
+      35
+    ],
+    "label": "염분(psu)"
+  },
+  "yAxis": {
+    "domain": [
+      6,
+      24
+    ],
+    "ticks": [
+      6,
+      10,
+      14,
+      18,
+      22
+    ],
+    "label": "수온\n(℃)"
+  },
+  "isopycnalLabel": {
+    "x": 28.2,
+    "y": 12.8,
+    "dx": 18,
+    "dy": 18,
+    "text": "등밀도선"
+  },
+  "series": [
+    {
+      "label": "A 해역",
+      "connect": true,
+      "marker": "circle-open",
+      "markerRadius": 3.1,
+      "points": [
+        {
+          "x": 31.2,
+          "y": 21.8,
+          "label": "0 m",
+          "labelOffset": [
+            -24,
+            0
+          ]
+        },
+        {
+          "x": 31.1,
+          "y": 19.6,
+          "label": "A",
+          "labelOffset": [
+            -16,
+            4
+          ]
+        },
+        {
+          "x": 31.5,
+          "y": 17.5
+        },
+        {
+          "x": 31.8,
+          "y": 15.2
+        },
+        {
+          "x": 32.1,
+          "y": 12.5
+        },
+        {
+          "x": 32.3,
+          "y": 9.8
+        },
+        {
+          "x": 32.4,
+          "y": 7.4,
+          "label": "50 m",
+          "labelOffset": [
+            -26,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "label": "B 해역",
+      "connect": true,
+      "marker": "circle",
+      "markerRadius": 2.8,
+      "points": [
+        {
+          "x": 33.9,
+          "y": 14.3,
+          "label": "0 m",
+          "labelOffset": [
+            -8,
+            -16
+          ]
+        },
+        {
+          "x": 34.2,
+          "y": 14.2,
+          "label": "B",
+          "labelOffset": [
+            -18,
+            8
+          ]
+        },
+        {
+          "x": 34.5,
+          "y": 14.1,
+          "label": "50 m",
+          "labelOffset": [
+            -6,
+            18
+          ]
+        }
+      ]
+    }
+  ]
+}

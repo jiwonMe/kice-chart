@@ -22,6 +22,9 @@ const lineExamplesRoot = resolve(__dirname, "../../../examples/kice-line");
 const piecewiseDir = join(lineExamplesRoot, "piecewise");
 const stepDir = join(lineExamplesRoot, "step");
 const tsDir = join(lineExamplesRoot, "timeseries");
+const fnDir = join(lineExamplesRoot, "function");
+const waveDir = join(lineExamplesRoot, "wave");
+const vertDir = join(lineExamplesRoot, "vertical");
 const loadLineSpec = (file: string, dir = piecewiseDir) => JSON.parse(readFileSync(join(dir, file), "utf8")) as KiceChartSpec;
 
 class FakeNode {
@@ -255,11 +258,14 @@ describe("kice-line modular geometry & validation", () => {
   });
 });
 
-describe("kice-line reference corpora (piecewise 18 + step 12 + timeseries 14)", () => {
+describe("kice-line reference corpora (76 plates across 6 categories)", () => {
   it.each([
     ["piecewise", piecewiseDir, 18],
     ["step", stepDir, 12],
     ["timeseries", tsDir, 14],
+    ["function", fnDir, 12],
+    ["wave", waveDir, 10],
+    ["vertical", vertDir, 10],
   ] as const)("validates and renders every %s reference JSON via static SVG and interactive SSR", (_name, dir, minCount) => {
     const files = readdirSync(dir).filter((f) => f.endsWith(".json")).sort();
     expect(files.length).toBeGreaterThanOrEqual(minCount);
@@ -292,6 +298,20 @@ describe("kice-line reference corpora (piecewise 18 + step 12 + timeseries 14)",
     const dualLayout = computeKiceLineLayout(dualSpec);
     expect(dualLayout.series.map((s) => s.axis)).toEqual(["y", "y2"]);
     expect(dualLayout.stops[0].entries).toHaveLength(2);
+
+    // 4. Parametric wave generates clean quarter-period stops (not 120 noisy stops)
+    const waveSpec = loadLineSpec("2023-JUN-physics1-Q10-F01.json", waveDir) as KiceLineSpec;
+    const waveLayout = computeKiceLineLayout(waveSpec);
+    expect(waveLayout.series[0].geometry.runs[0].points.length).toBeGreaterThan(100);
+    expect(waveLayout.stops.length).toBeGreaterThanOrEqual(8);
+    expect(waveLayout.stops.length).toBeLessThan(30);
+
+    // 5. Vertical ocean profile auto-enables hoverAxis="y" & dual x2Axis
+    const vertDual = loadLineSpec("2023-CSAT-earth1-Q09-F02.json", vertDir) as KiceLineSpec;
+    const vertLayout = computeKiceLineLayout(vertDual);
+    expect(vertLayout.hoverAxis).toBe("y");
+    expect(vertLayout.series.map((s) => s.xAxis)).toEqual(["x", "x2"]);
+    expect(vertLayout.stops.some((st) => st.entries.length === 2)).toBe(true);
   });
 });
 
@@ -473,6 +493,26 @@ describe("kice-line browser animation & interaction", () => {
     // End of entrance: all 4 series x 5 years = 20 markers drawn
     await act(async () => flush(6000));
     expect(markerShapes()).toHaveLength(20);
+    await m.unmount();
+  });
+
+  it("uses a horizontal depth crosshair (translateY) when hovering a vertical ocean profile", async () => {
+    const vertSpec = loadLineSpec("2023-JUN-earth1-Q05-F02.json", vertDir) as KiceLineSpec;
+    const m = await mount(<DynKiceLineChart spec={vertSpec} animate={false} />);
+    const hits = findAll(m.container, (n) => n.attrs.get("class") === "kc-line-hit");
+    expect(hits.length).toBeGreaterThan(2);
+
+    await act(async () => {
+      (getReactProps(hits[2]).onPointerEnter as ((e: { pointerType: string }) => void))({ pointerType: "mouse" });
+    });
+
+    const guide = findAll(m.container, (n) => n.attrs.get("class") === "kc-guide")[0];
+    expect(guide).toBeDefined();
+    expect(String(guide.style.transform ?? "")).toContain("translateY(");
+    const tip = findAll(m.container, (n) => n.attrs.get("class") === "kc-tip")[0];
+    expect(tip).toBeDefined();
+    expect(tip.textContent).toContain("A");
+    expect(tip.textContent).toContain("B");
     await m.unmount();
   });
 });

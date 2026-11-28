@@ -1,0 +1,153 @@
+{
+  "type": "kice-phase",
+  "width": 357,
+  "height": 255,
+  "frame": "axes",
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.6,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  },
+  "xAxis": {
+    "domain": [
+      0,
+      10
+    ],
+    "ticks": [],
+    "label": "온도(℃)",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      10
+    ],
+    "ticks": [
+      {
+        "value": 3,
+        "label": "0.006"
+      },
+      {
+        "value": 8.6,
+        "label": "10"
+      }
+    ],
+    "label": "압력(atm)",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "curves": [
+    {
+      "label": "승화 곡선",
+      "strokeWidth": 2.6,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          2.2,
+          0.9
+        ],
+        [
+          4.2,
+          3
+        ]
+      ]
+    },
+    {
+      "label": "융해 곡선",
+      "strokeWidth": 2.6,
+      "points": [
+        [
+          4.2,
+          3
+        ],
+        [
+          3.6,
+          5.8
+        ],
+        [
+          3,
+          9.6
+        ]
+      ]
+    },
+    {
+      "label": "증기 압력 곡선",
+      "strokeWidth": 2.6,
+      "points": [
+        [
+          4.2,
+          3
+        ],
+        [
+          6.4,
+          5
+        ],
+        [
+          8.1,
+          7.6
+        ],
+        [
+          9.2,
+          9.8
+        ]
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "text": "고체",
+      "x": 1.8,
+      "y": 5.5
+    },
+    {
+      "text": "액체",
+      "x": 5.5,
+      "y": 7.4
+    },
+    {
+      "text": "기체",
+      "x": 7.5,
+      "y": 2.6
+    }
+  ],
+  "points": [
+    {
+      "x": 4.2,
+      "y": 3
+    }
+  ],
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 4.2,
+      "y": 3,
+      "toX": false
+    }
+  ]
+}

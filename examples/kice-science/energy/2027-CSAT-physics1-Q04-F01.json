@@ -1,0 +1,96 @@
+{
+  "type": "kice-energy-level",
+  "width": 360,
+  "height": 387,
+  "spacing": "compressed",
+  "energyUnit": "*E*_0",
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.8,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  },
+  "levels": [
+    {
+      "id": "4",
+      "energy": -0.0625,
+      "rightLabel": "*n*=4",
+      "leftLabel": {
+        "sign": "−",
+        "num": "1",
+        "den": "16",
+        "suffix": "*E*_0"
+      }
+    },
+    {
+      "id": "3",
+      "energy": -0.1111,
+      "rightLabel": "*n*=3",
+      "leftLabel": {
+        "sign": "−",
+        "num": "1",
+        "den": "9",
+        "suffix": "*E*_0"
+      }
+    },
+    {
+      "id": "2",
+      "energy": -0.25,
+      "rightLabel": "*n*=2",
+      "leftLabel": {
+        "sign": "−",
+        "num": "1",
+        "den": "4",
+        "suffix": "*E*_0"
+      }
+    },
+    {
+      "id": "1",
+      "energy": -1,
+      "rightLabel": "*n*=1",
+      "leftLabel": "−*E*_0"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "2",
+      "to": "1",
+      "label": "a",
+      "xPos": 0.25,
+      "labelSide": "right"
+    },
+    {
+      "from": "3",
+      "to": "2",
+      "label": "b",
+      "xPos": 0.56,
+      "labelSide": "right"
+    },
+    {
+      "from": "4",
+      "to": "3",
+      "label": "c",
+      "xPos": 0.82,
+      "labelSide": "right"
+    }
+  ]
+}

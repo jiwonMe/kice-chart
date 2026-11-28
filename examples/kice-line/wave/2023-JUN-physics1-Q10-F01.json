@@ -1,0 +1,92 @@
+{
+  "type": "kice-line",
+  "width": 640,
+  "height": 220,
+  "frame": "axes",
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.8,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  },
+  "series": [
+    {
+      "label": "변위",
+      "lineStyle": "solid",
+      "strokeWidth": 2.8,
+      "wave": {
+        "from": 0,
+        "to": 7.7,
+        "amplitude": 1,
+        "period": 2,
+        "kind": "sin",
+        "samples": 120
+      }
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      8.6
+    ],
+    "ticks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "crossZero": true,
+    "showOrigin": true,
+    "label": "*x*(m)",
+    "tickDir": "cross"
+  },
+  "yAxis": {
+    "domain": [
+      -1.45,
+      1.85
+    ],
+    "ticks": [],
+    "label": "변위",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "arrow",
+      "x1": 0.9,
+      "y1": 1.4,
+      "x2": 2.1,
+      "y2": 1.4,
+      "label": "진행 방향",
+      "labelOffset": [
+        0,
+        -14
+      ]
+    }
+  ]
+}

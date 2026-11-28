@@ -1,0 +1,210 @@
+{
+  "type": "kice-line",
+  "width": 378,
+  "height": 276,
+  "frame": "axes",
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.8,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  },
+  "series": [
+    {
+      "label": "A",
+      "curve": "smooth",
+      "lineStyle": "solid",
+      "strokeWidth": 2.8,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.5,
+          50
+        ],
+        [
+          1.5,
+          82
+        ],
+        [
+          2.8,
+          96
+        ],
+        [
+          3.8,
+          100
+        ],
+        [
+          4.5,
+          100
+        ]
+      ]
+    },
+    {
+      "label": "B",
+      "curve": "smooth",
+      "lineStyle": "solid",
+      "strokeWidth": 2.8,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.5,
+          25
+        ],
+        [
+          1.5,
+          42
+        ],
+        [
+          2.8,
+          49
+        ],
+        [
+          3.8,
+          50
+        ],
+        [
+          4.5,
+          50
+        ]
+      ]
+    },
+    {
+      "label": "C",
+      "curve": "smooth",
+      "lineStyle": "solid",
+      "strokeWidth": 2.8,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.5,
+          12
+        ],
+        [
+          1.5,
+          21
+        ],
+        [
+          2.8,
+          24.5
+        ],
+        [
+          3.8,
+          25
+        ],
+        [
+          4.5,
+          25
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      4.9
+    ],
+    "ticks": [
+      {
+        "value": 0.5,
+        "label": "S_1"
+      },
+      {
+        "value": 3.8,
+        "label": "S_2"
+      }
+    ],
+    "showOrigin": true,
+    "label": "기질 농도",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      118
+    ],
+    "ticks": [
+      25,
+      50,
+      100
+    ],
+    "label": "초기 반응 속도\t(상댓값)",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "center"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 0.5,
+      "y": 50
+    },
+    {
+      "kind": "dropline",
+      "x": 3.8,
+      "y": 100
+    },
+    {
+      "kind": "dropline",
+      "x": 3.8,
+      "y": 50,
+      "toX": false
+    },
+    {
+      "kind": "dropline",
+      "x": 3.8,
+      "y": 25,
+      "toX": false
+    },
+    {
+      "kind": "callout",
+      "x": 3.1,
+      "y": 90,
+      "text": "A"
+    },
+    {
+      "kind": "callout",
+      "x": 3.1,
+      "y": 40,
+      "text": "B"
+    },
+    {
+      "kind": "callout",
+      "x": 3.1,
+      "y": 15,
+      "text": "C"
+    }
+  ],
+  "legend": {
+    "position": "none"
+  }
+}

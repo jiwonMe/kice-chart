@@ -1,0 +1,129 @@
+{
+  "type": "kice-line",
+  "width": 381,
+  "height": 231,
+  "frame": "axes",
+  "caption": "(나)",
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.8,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  },
+  "series": [
+    {
+      "label": "A",
+      "lineStyle": "solid",
+      "strokeWidth": 2.8,
+      "wave": {
+        "from": 0,
+        "to": 2.2,
+        "amplitude": 0.5,
+        "period": 1.35,
+        "offset": 0.5,
+        "kind": "cos",
+        "samples": 120
+      }
+    },
+    {
+      "label": "B",
+      "lineStyle": "dashed",
+      "strokeWidth": 2.4,
+      "wave": {
+        "from": 0,
+        "to": 2.2,
+        "amplitude": 0.5,
+        "period": 1,
+        "offset": 0.5,
+        "kind": "cos",
+        "samples": 120
+      }
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      2.5
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": "*x*_0"
+      },
+      {
+        "value": 2,
+        "label": "2*x*_0"
+      }
+    ],
+    "showOrigin": true,
+    "label": "*x*",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      1.32
+    ],
+    "ticks": [],
+    "label": "*I*",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 1,
+      "y": 1,
+      "toY": false
+    },
+    {
+      "kind": "dropline",
+      "x": 2,
+      "y": 1,
+      "toY": false
+    },
+    {
+      "kind": "callout",
+      "x": 0.85,
+      "y": 0.9,
+      "dx": -16,
+      "dy": -20,
+      "text": "B",
+      "leader": true
+    },
+    {
+      "kind": "callout",
+      "x": 1.48,
+      "y": 0.92,
+      "dx": 18,
+      "dy": -20,
+      "text": "A",
+      "leader": true
+    }
+  ],
+  "legend": {
+    "position": "none"
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "type": "kice-line",
+  "width": 456,
+  "height": 320,
+  "frame": "box",
+  "hoverAxis": "y",
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.9,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  },
+  "series": [
+    {
+      "label": "지하 온도 분포",
+      "curve": "smooth",
+      "lineStyle": "solid",
+      "strokeWidth": 2.8,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          430,
+          30
+        ],
+        [
+          750,
+          52
+        ],
+        [
+          1050,
+          82
+        ],
+        [
+          1200,
+          128
+        ]
+      ],
+      "milestones": [
+        {
+          "x": 430,
+          "y": 30,
+          "label": "a",
+          "labelOffset": [
+            -14,
+            2
+          ]
+        },
+        {
+          "x": 820,
+          "y": 30,
+          "label": "a'",
+          "labelOffset": [
+            12,
+            2
+          ]
+        },
+        {
+          "x": 1550,
+          "y": 112,
+          "label": "b",
+          "labelOffset": [
+            12,
+            0
+          ]
+        },
+        {
+          "x": 1150,
+          "y": 112,
+          "label": "b'",
+          "labelOffset": [
+            -16,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "label": "물 포함 맨틀 용융 곡선",
+      "curve": "smooth",
+      "lineStyle": "dashed",
+      "strokeWidth": 2.3,
+      "points": [
+        [
+          1150,
+          0
+        ],
+        [
+          1020,
+          32
+        ],
+        [
+          990,
+          58
+        ],
+        [
+          1060,
+          92
+        ],
+        [
+          1160,
+          128
+        ]
+      ]
+    },
+    {
+      "label": "건조 맨틀 용융 곡선",
+      "curve": "smooth",
+      "lineStyle": "solid",
+      "strokeWidth": 1.8,
+      "points": [
+        [
+          1150,
+          0
+        ],
+        [
+          1340,
+          48
+        ],
+        [
+          1510,
+          95
+        ],
+        [
+          1630,
+          128
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      1750
+    ],
+    "ticks": [
+      0,
+      500,
+      1000,
+      1500
+    ],
+    "position": "top",
+    "label": "온도(℃)",
+    "tickDir": "in"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      130
+    ],
+    "reverse": true,
+    "ticks": [
+      0,
+      50,
+      100
+    ],
+    "label": "깊이",
+    "unit": "(km)",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "center"
+    },
+    "tickDir": "in"
+  },
+  "annotations": [
+    {
+      "kind": "arrow",
+      "x1": 430,
+      "y1": 30,
+      "x2": 820,
+      "y2": 30,
+      "startDot": true,
+      "endDot": true
+    },
+    {
+      "kind": "arrow",
+      "x1": 1550,
+      "y1": 112,
+      "x2": 1150,
+      "y2": 112,
+      "startDot": true,
+      "endDot": true
+    },
+    {
+      "kind": "callout",
+      "x": 640,
+      "y": 95,
+      "text": "지하\n온도 분포"
+    }
+  ],
+  "legend": {
+    "position": "none"
+  }
+}

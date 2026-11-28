@@ -5,6 +5,7 @@
 
 import { renderAnnotationsOver, renderAnnotationsUnder } from "../core/annotations";
 import {
+  buildKiceChromeNodes,
   buildKiceDocument,
   measureChrome,
   measureYAxisMargin,
@@ -14,11 +15,11 @@ import {
   resolveTicks,
   type PlotRect,
 } from "../core/frame";
-import { DEFAULT_MARKER_SHAPES, lineDashArray, renderMarker, resolveFill } from "../core/patterns";
+import { DEFAULT_MARKER_SHAPES, lineDashArray, renderMarker, resolveFill, type KiceLineStyle, type KiceMarkerShape } from "../core/patterns";
 import { extent, niceDomain, scaleLinear } from "../core/scale";
 import { crisp, DefsRegistry, el, n, type SvgChild, type SvgElement } from "../core/svg";
-import { richText } from "../core/text";
-import { resolveKiceTheme } from "../core/theme";
+import { formatKiceNumber, richText, stripMarkup } from "../core/text";
+import { resolveKiceTheme, type KiceTheme } from "../core/theme";
 import type { KiceTSDiagramSpec } from "../spec/types";
 import type { RenderChartResult } from "./combo";
 
@@ -42,7 +43,6 @@ export function seawaterSigmaT(salinityPsu: number, tempC: number): number {
   return rho0 + a * s + b * Math.pow(s, 1.5) + c * s * s - 1000;
 }
 
-/** Solve salinity S for a target sigma_t at temperature T via 5 Newton/bisection steps */
 function salinityForSigmaT(targetSigma: number, tempC: number, sMin: number, sMax: number): number | null {
   let lo = sMin - 4;
   let hi = sMax + 4;
@@ -55,7 +55,55 @@ function salinityForSigmaT(targetSigma: number, tempC: number, sMin: number, sMa
   return (lo + hi) / 2;
 }
 
-export function renderKiceTSDiagram(spec: KiceTSDiagramSpec, defs = new DefsRegistry(), embedded = false): RenderChartResult {
+export interface KiceTSPointLayout {
+  key: string;
+  si: number;
+  pi: number;
+  salinity: number;
+  temp: number;
+  sigmaT: number;
+  px: number;
+  py: number;
+  radius: number;
+  shape: KiceMarkerShape;
+  label: string;
+  richLabel: string;
+  seriesLabel: string;
+  markerNode: SvgElement | null;
+  labelNodes: SvgElement[];
+}
+
+export interface KiceTSSeriesLayout {
+  key: string;
+  si: number;
+  label: string;
+  connect: boolean;
+  pathD: string | null;
+  pathLength: number;
+  lineStyle: KiceLineStyle;
+  dashArray: string | undefined;
+  points: KiceTSPointLayout[];
+}
+
+export interface KiceTSDiagramLayout {
+  spec: KiceTSDiagramSpec;
+  theme: KiceTheme;
+  width: number;
+  height: number;
+  plot: PlotRect;
+  clipId: string;
+  isopycnalPaths: { sigma: number; d: string }[];
+  isopycnalLabelNodes: SvgElement[];
+  series: KiceTSSeriesLayout[];
+  allPoints: KiceTSPointLayout[];
+  defsNodes: SvgElement[];
+  headerNodes: SvgChild[];
+  underlayNodes: SvgChild[];
+  overlayNodes: SvgChild[];
+  footerNodes: SvgChild[];
+}
+
+export function computeKiceTSDiagramLayout(spec: KiceTSDiagramSpec, defs = new DefsRegistry(), embedded = false): KiceTSDiagramLayout {
   const theme = resolveKiceTheme(spec.theme);
   const frame = spec.frame ?? "box";
   const pad = spec.padding ?? 8;
@@ -74,56 +122,35 @@ export function renderKiceTSDiagram(spec: KiceTSDiagramSpec, defs = new DefsRegi
   const leftM = pad + measureYAxisMargin(yTicks, yAxisSpec, theme);
   const rightM = pad + 12;
   const topM = pad + chrome.topTitleH + 6;
-  const bottomM = pad + 22 + 22 + chrome.bottomFooterH;
+  const bottomM = pad + Math.max(22, theme.fontSize.tick * 1.25) + Math.max(22, theme.fontSize.axisLabel * 1.15) + chrome.bottomFooterH;
   const plotW = Math.max(90, W - leftM - rightM);
   const H = spec.height ?? Math.round(topM + plotW * 0.92 + bottomM);
-  const plot: PlotRect = {
-    x: leftM,
-    y: topM,
-    w: plotW,
-    h: Math.max(90, H - topM - bottomM),
-  };
+  const plot: PlotRect = { x: leftM, y: topM, w: plotW, h: Math.max(90, H - topM - bottomM) };
 
   const xScale = scaleLinear(xDom, [plot.x, plot.x + plot.w]);
   const yScale = scaleLinear(yDom, [plot.y + plot.h, plot.y]);
   const clipId = defs.add("clip-ts", el("clipPath", {}, el("rect", { x: plot.x, y: plot.y, width: plot.w, height: plot.h })));
 
-  // Compute physical isopycnal levels across the plot corners
-  const cornerSigmas = [
-    seawaterSigmaT(xDom[0], yDom[1]),
-    seawaterSigmaT(xDom[1], yDom[0]),
-  ];
+  const cornerSigmas = [seawaterSigmaT(xDom[0], yDom[1]), seawaterSigmaT(xDom[1], yDom[0])];
   const sLo = Math.floor(Math.min(...cornerSigmas));
   const sHi = Math.ceil(Math.max(...cornerSigmas));
   const isoLevels = spec.isopycnals ?? Array.from({ length: Math.max(1, sHi - sLo + 1) }, (_, i) => sLo + i);
 
-  const isoNodes: SvgElement[] = [];
+  const isopycnalPaths: { sigma: number; d: string }[] = [];
   const steps = 28;
   for (const sig of isoLevels) {
     const pts: { x: number; y: number }[] = [];
     for (let i = 0; i <= steps; i++) {
       const t = yDom[0] + ((yDom[1] - yDom[0]) * i) / steps;
       const sal = salinityForSigmaT(sig, t, xDom[0], xDom[1]);
-      if (sal !== null) {
-        pts.push({ x: xScale(sal), y: yScale(t) });
-      }
+      if (sal !== null) pts.push({ x: xScale(sal), y: yScale(t) });
     }
     if (pts.length > 1) {
-      const d = pts.map((p, idx) => `${idx === 0 ? "M" : "L"} ${n(p.x)} ${n(p.y)}`).join(" ");
-      isoNodes.push(
-        el("path", {
-          d,
-          fill: "none",
-          stroke: theme.ink,
-          "stroke-width": 0.72,
-          "stroke-dasharray": "3 2.2",
-        }),
-      );
+      isopycnalPaths.push({ sigma: sig, d: pts.map((p, idx) => `${idx === 0 ? "M" : "L"} ${n(p.x)} ${n(p.y)}`).join(" ") });
     }
   }
 
-  const body: SvgChild[] = [];
-  body.push(
+  const underlayNodes: SvgChild[] = [
     ...renderAnnotationsUnder(spec.annotations, {
       plotX: plot.x,
       plotY: plot.y,
@@ -134,18 +161,16 @@ export function renderKiceTSDiagram(spec: KiceTSDiagramSpec, defs = new DefsRegi
       theme,
       defs,
     }),
-  );
+  ];
 
-  body.push(el("g", { class: "kc-ts-isopycnals", "clip-path": `url(#${clipId})` }, isoNodes));
-
-  // Optional isopycnal leader callout (e.g. "등밀도선")
+  const isopycnalLabelNodes: SvgElement[] = [];
   if (spec.isopycnalLabel) {
     const il = spec.isopycnalLabel;
     const px = xScale(il.x);
     const py = yScale(il.y);
     const lx = px + (il.dx ?? 18);
     const ly = py + (il.dy ?? 12);
-    body.push(
+    isopycnalLabelNodes.push(
       el("line", { x1: px, y1: py, x2: lx - 3, y2: ly, stroke: theme.ink, "stroke-width": theme.stroke.leader }),
       richText(il.text, {
         x: lx,
@@ -159,31 +184,31 @@ export function renderKiceTSDiagram(spec: KiceTSDiagramSpec, defs = new DefsRegi
     );
   }
 
-  // Water mass tracks & points
-  const pointNodes: SvgElement[] = [];
-  const labelNodes: SvgElement[] = [];
+  const seriesLayouts: KiceTSSeriesLayout[] = [];
+  const allPoints: KiceTSPointLayout[] = [];
+
   spec.series.forEach((s, si) => {
-    const mapped = s.points.map((p) => ({ pt: p, px: xScale(p.x), py: yScale(p.y) }));
+    const mapped = s.points.map((pt, pi) => ({ pt, pi, px: xScale(pt.x), py: yScale(pt.y) }));
+    let pathD: string | null = null;
+    let pathLength = 0;
     if (s.connect && mapped.length > 1) {
-      const d = mapped.map((m, idx) => `${idx === 0 ? "M" : "L"} ${n(m.px)} ${n(m.py)}`).join(" ");
-      pointNodes.push(
-        el("path", {
-          d,
-          fill: "none",
-          stroke: theme.ink,
-          "stroke-width": 1.1,
-          "stroke-dasharray": lineDashArray(s.lineStyle),
-        }),
-      );
+      pathD = mapped.map((m, idx) => `${idx === 0 ? "M" : "L"} ${n(m.px)} ${n(m.py)}`).join(" ");
+      for (let i = 0; i < mapped.length - 1; i++) {
+        pathLength += Math.hypot(mapped[i + 1].px - mapped[i].px, mapped[i + 1].py - mapped[i].py);
+      }
     }
     const shape = s.marker ?? DEFAULT_MARKER_SHAPES[si % DEFAULT_MARKER_SHAPES.length];
-    const r = s.markerRadius ?? 2.6;
-    for (const { pt, px, py } of mapped) {
-      const mk = renderMarker(pt.marker ?? shape, px, py, r, theme, {
+    const r = s.markerRadius ?? 3.0;
+    const lineStyle: KiceLineStyle = s.lineStyle ?? "solid";
+    const seriesLabel = s.label ? stripMarkup(s.label) : `해역 ${si + 1}`;
+
+    const pts: KiceTSPointLayout[] = mapped.map(({ pt, pi, px, py }) => {
+      const ptShape = pt.marker ?? shape;
+      const markerNode = renderMarker(ptShape, px, py, r, theme, {
         fill: pt.fill ? resolveFill(pt.fill, defs, theme, si) : s.fill ? resolveFill(s.fill, defs, theme, si) : undefined,
-        strokeWidth: 0.85,
+        strokeWidth: 0.95,
       });
-      if (mk) pointNodes.push(mk);
+      const labelNodes: SvgElement[] = [];
       if (pt.label) {
         const [dx, dy] = pt.labelOffset ?? [12, 0];
         const lx = px + dx;
@@ -213,12 +238,42 @@ export function renderKiceTSDiagram(spec: KiceTSDiagramSpec, defs = new DefsRegi
           }),
         );
       }
-    }
-  });
-  body.push(el("g", { class: "kc-ts-points" }, pointNodes));
-  if (labelNodes.length > 0) body.push(el("g", { class: "kc-ts-labels" }, labelNodes));
 
-  // Four-sided inward ticks (matching classic oceanography T-S diagram frame)
+      const richLabel = pt.label ?? `${seriesLabel} #${pi + 1}`;
+      const item: KiceTSPointLayout = {
+        key: `ts-${si}-${pi}`,
+        si,
+        pi,
+        salinity: pt.x,
+        temp: pt.y,
+        sigmaT: seawaterSigmaT(pt.x, pt.y),
+        px,
+        py,
+        radius: r,
+        shape: ptShape,
+        label: stripMarkup(richLabel),
+        richLabel,
+        seriesLabel,
+        markerNode,
+        labelNodes,
+      };
+      allPoints.push(item);
+      return item;
+    });
+
+    seriesLayouts.push({
+      key: `tss-${si}`,
+      si,
+      label: seriesLabel,
+      connect: Boolean(s.connect),
+      pathD,
+      pathLength,
+      lineStyle,
+      dashArray: lineDashArray(lineStyle),
+      points: pts,
+    });
+  });
+
   const yRendered = renderNumericYAxis({ scale: yScale, ticks: yTicks, axis: yAxisSpec, side: "left", plot, frame, theme, defs });
   const xRendered = renderNumericXAxis({ scale: xScale, ticks: xTicks, axis: xAxisSpec, plot, frame, theme, defs });
   const mirrorTicks: SvgElement[] = [];
@@ -235,10 +290,11 @@ export function renderKiceTSDiagram(spec: KiceTSDiagramSpec, defs = new DefsRegi
     }
   }
 
+  const overlayNodes: SvgChild[] = [];
   const border = renderPlotBorder(plot, frame, theme);
-  if (border) body.push(border);
-  body.push(el("g", { class: "kc-axes" }, [...yRendered.axis, ...xRendered.axis, ...mirrorTicks]));
-  body.push(
+  if (border) overlayNodes.push(border);
+  overlayNodes.push(el("g", { class: "kc-axes" }, [...yRendered.axis, ...xRendered.axis, ...mirrorTicks]));
+  overlayNodes.push(
     ...renderAnnotationsOver(spec.annotations, {
       plotX: plot.x,
       plotY: plot.y,
@@ -251,9 +307,66 @@ export function renderKiceTSDiagram(spec: KiceTSDiagramSpec, defs = new DefsRegi
     }),
   );
 
+  const { header: headerNodes, footer: footerNodes } = buildKiceChromeNodes({ width: W, height: H, spec, theme, embedded });
+  const defsNodes = (defs.toElement()?.children ?? []) as SvgElement[];
+
+  // Suppress unused import warning when formatKiceNumber is used only by consumers
+  void formatKiceNumber;
+
   return {
-    node: buildKiceDocument({ width: W, height: H, spec, theme, defs, body, embedded }),
+    spec,
+    theme,
     width: W,
     height: H,
+    plot,
+    clipId,
+    isopycnalPaths,
+    isopycnalLabelNodes,
+    series: seriesLayouts,
+    allPoints,
+    defsNodes,
+    headerNodes,
+    underlayNodes,
+    overlayNodes,
+    footerNodes,
+  };
+}
+
+export function renderKiceTSDiagram(spec: KiceTSDiagramSpec, defs = new DefsRegistry(), embedded = false): RenderChartResult {
+  const layout = computeKiceTSDiagramLayout(spec, defs, embedded);
+  const body: SvgChild[] = [...layout.underlayNodes];
+
+  body.push(
+    el(
+      "g",
+      { class: "kc-ts-isopycnals", "clip-path": `url(#${layout.clipId})` },
+      layout.isopycnalPaths.map((iso) =>
+        el("path", { d: iso.d, fill: "none", stroke: layout.theme.ink, "stroke-width": 0.72, "stroke-dasharray": "3 2.2" }),
+      ),
+    ),
+  );
+  body.push(...layout.isopycnalLabelNodes);
+
+  const pointNodes: SvgElement[] = [];
+  const labelNodes: SvgElement[] = [];
+  for (const s of layout.series) {
+    if (s.pathD) {
+      pointNodes.push(
+        el("path", { d: s.pathD, fill: "none", stroke: layout.theme.ink, "stroke-width": 1.35, "stroke-dasharray": s.dashArray }),
+      );
+    }
+    for (const pt of s.points) {
+      if (pt.markerNode) pointNodes.push(pt.markerNode);
+      labelNodes.push(...pt.labelNodes);
+    }
+  }
+  body.push(el("g", { class: "kc-ts-points" }, pointNodes));
+  if (labelNodes.length > 0) body.push(el("g", { class: "kc-ts-labels" }, labelNodes));
+  body.push(...layout.overlayNodes);
+
+  return {
+    node: buildKiceDocument({ width: layout.width, height: layout.height, spec, theme: layout.theme, defs, body, embedded }),
+    width: layout.width,
+    height: layout.height,
   };
 }

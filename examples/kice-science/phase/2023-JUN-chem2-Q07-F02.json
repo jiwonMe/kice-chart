@@ -1,0 +1,158 @@
+{
+  "type": "kice-phase",
+  "width": 420,
+  "height": 351,
+  "frame": "axes",
+  "caption": "(나)",
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.8,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  },
+  "xAxis": {
+    "domain": [
+      0,
+      10
+    ],
+    "ticks": [
+      {
+        "value": 4.8,
+        "label": "*t*_2"
+      }
+    ],
+    "label": "온도(℃)",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      10
+    ],
+    "ticks": [
+      {
+        "value": 1.5,
+        "label": "1"
+      },
+      {
+        "value": 5.1,
+        "label": "5.1"
+      },
+      {
+        "value": 8.8,
+        "label": "10"
+      }
+    ],
+    "label": "압력(atm)",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "curves": [
+    {
+      "label": "승화 곡선",
+      "strokeWidth": 2.8,
+      "points": [
+        [
+          0,
+          1.5
+        ],
+        [
+          2.4,
+          2.5
+        ],
+        [
+          4.8,
+          5.1
+        ]
+      ]
+    },
+    {
+      "label": "융해 곡선",
+      "strokeWidth": 2.8,
+      "points": [
+        [
+          4.8,
+          5.1
+        ],
+        [
+          5.5,
+          7.5
+        ],
+        [
+          6.2,
+          9.8
+        ]
+      ]
+    },
+    {
+      "label": "증기 압력 곡선",
+      "strokeWidth": 2.8,
+      "points": [
+        [
+          4.8,
+          5.1
+        ],
+        [
+          7.2,
+          6.2
+        ],
+        [
+          9.2,
+          8.8
+        ]
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "text": "고체",
+      "x": 2.4,
+      "y": 7.4
+    },
+    {
+      "text": "액체",
+      "x": 7,
+      "y": 8.2
+    },
+    {
+      "text": "기체",
+      "x": 7.4,
+      "y": 3.1
+    }
+  ],
+  "points": [
+    {
+      "x": 4.8,
+      "y": 5.1
+    }
+  ],
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 4.8,
+      "y": 5.1
+    }
+  ]
+}

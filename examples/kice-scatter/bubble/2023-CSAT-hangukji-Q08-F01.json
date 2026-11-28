@@ -1,0 +1,127 @@
+{
+  "type": "kice-scatter",
+  "width": 440,
+  "height": 340,
+  "frame": "box",
+  "theme": {
+    "gridDash": "3.5 2.5",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 19,
+      "unit": 17.5,
+      "tick": 19,
+      "dataLabel": 18.5,
+      "legend": 17,
+      "footnote": 15,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1.25,
+      "axis": 1.35,
+      "zeroLine": 1.2,
+      "grid": 0.95,
+      "tick": 1.05,
+      "dataLine": 2.2,
+      "leader": 1,
+      "dropLine": 1,
+      "legendBox": 1.05
+    }
+  },
+  "footnotes": [
+    "* 강수 비율은 원의 가운데 값임.",
+    "** 1991~2020년의 평년값임."
+  ],
+  "source": "(기상청)",
+  "sizeRange": [
+    7,
+    22
+  ],
+  "sizeLegend": {
+    "title": "연 강수량(mm)",
+    "values": [
+      2000,
+      1000
+    ],
+    "position": "top-right"
+  },
+  "series": [
+    {
+      "label": "지역",
+      "marker": "circle-open",
+      "fill": "solid-white",
+      "points": [
+        {
+          "x": 43.2,
+          "y": 9.8,
+          "size": 2000,
+          "label": "(가)",
+          "labelOffset": [
+            0,
+            -28
+          ]
+        },
+        {
+          "x": 54.5,
+          "y": 5.5,
+          "size": 1350,
+          "label": "(나)",
+          "labelOffset": [
+            -18,
+            -22
+          ]
+        },
+        {
+          "x": 61.8,
+          "y": 4.5,
+          "size": 1400,
+          "label": "(다)",
+          "labelOffset": [
+            0,
+            -24
+          ]
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      38,
+      65
+    ],
+    "ticks": [
+      40,
+      45,
+      50,
+      55,
+      60,
+      65
+    ],
+    "grid": true,
+    "axisBreak": true,
+    "unit": "(%)",
+    "label": "여름 강수 비율",
+    "tickDir": "in"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      20
+    ],
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20
+    ],
+    "grid": true,
+    "unit": "(%)",
+    "label": "겨울 강수 비율",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "center"
+    },
+    "tickDir": "in"
+  }
+}

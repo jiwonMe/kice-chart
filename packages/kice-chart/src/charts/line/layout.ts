@@ -20,7 +20,15 @@ import { formatKiceNumber, richText, stripMarkup } from "../../core/text";
 import { resolveKiceTheme, type KiceTheme } from "../../core/theme";
 import type { KiceLegendItem, KiceLineSpec } from "../../spec/types";
 import { buildLineAxes } from "./axes";
-import { compileSeriesGeometry, resolveSeriesPoints, sampleSeriesAtDataX, type CompiledSeriesGeometry } from "./geometry";
+import {
+  compileSeriesGeometry,
+  resolveSeriesPoints,
+  sampleSeriesAtDataX,
+  sampleSeriesAtDataY,
+  seriesRawPoints,
+  waveKeyXs,
+  type CompiledSeriesGeometry,
+} from "./geometry";
 
 export interface KiceLineTimedMarker {
   /** Cumulative arc offset along the series where this marker sits */
@@ -32,6 +40,7 @@ export interface KiceLineSeriesLayout {
   si: number;
   key: string;
   axis: "y" | "y2";
+  xAxis: "x" | "x2";
   isStepOpen: boolean;
   label: string;
   richLabel: string;
@@ -58,6 +67,7 @@ export interface KiceLineStopEntry {
   seriesLabel: string;
   seriesRichLabel: string;
   dataY: number;
+  px: number;
   py: number;
   formattedY: string;
   richY: string;
@@ -71,6 +81,7 @@ export interface KiceLineStop {
   key: string;
   dataX: number;
   px: number;
+  py: number;
   formattedX: string;
   richX: string;
   entries: KiceLineStopEntry[];
@@ -82,6 +93,7 @@ export interface KiceLineLayout {
   width: number;
   height: number;
   plot: PlotRect;
+  hoverAxis: "x" | "y";
   xAxisY: number;
   xUnit: string;
   yUnit: string;
@@ -136,15 +148,20 @@ export function computeKiceLineLayout(spec: KiceLineSpec, defs = new DefsRegistr
     }));
 
   const ax = buildLineAxes(spec, theme, defs, legendItems);
-  const { width: W, height: H, plot, xScale, yScale, y2Scale, xAxisY, yAxisX, xToPx, yToPx } = ax;
+  const { width: W, height: H, plot, xScale, x2Scale, yScale, y2Scale, xAxisY, yAxisX, xToPx, yToPx } = ax;
+  const hoverAxis: "x" | "y" = spec.hoverAxis ?? (spec.yAxis?.reverse && spec.xAxis?.position === "top" ? "y" : "x");
 
   // Build symbolic tick maps (from axis ticks + dropline annotations) for accurate KICE tooltips
   const xSymMap: { value: number; rich: string }[] = [];
+  const x2SymMap: { value: number; rich: string }[] = [];
   const ySymMap: { value: number; rich: string }[] = [];
   const y2SymMap: { value: number; rich: string }[] = [];
 
   for (const t of spec.xAxis?.ticks ?? []) {
     if (typeof t === "object") xSymMap.push({ value: t.value, rich: normalizeRich(t.label) });
+  }
+  for (const t of spec.x2Axis?.ticks ?? []) {
+    if (typeof t === "object") x2SymMap.push({ value: t.value, rich: normalizeRich(t.label) });
   }
   for (const t of spec.yAxis?.ticks ?? []) {
     if (typeof t === "object") ySymMap.push({ value: t.value, rich: normalizeRich(t.label) });
@@ -165,6 +182,7 @@ export function computeKiceLineLayout(spec: KiceLineSpec, defs = new DefsRegistr
   }
 
   const xUnitRich = normalizeUnit(spec.xAxis?.unit);
+  const x2UnitRich = normalizeUnit(spec.x2Axis?.unit);
   const yUnitRich = normalizeUnit(spec.yAxis?.unit);
   const y2UnitRich = normalizeUnit(spec.y2Axis?.unit);
   const xUnit = stripMarkup(xUnitRich);
@@ -197,13 +215,16 @@ export function computeKiceLineLayout(spec: KiceLineSpec, defs = new DefsRegistr
 
   // Compile all series geometry
   const seriesLayouts: KiceLineSeriesLayout[] = [];
-  const stopXValues: number[] = [];
+  const stopCoords: number[] = [];
 
   spec.series.forEach((s, si) => {
     const axis: "y" | "y2" = s.axis === "y2" && y2Scale ? "y2" : "y";
-    const resolved = resolveSeriesPoints(s.points, (x) => xToPx(x), (y) => yToPx(y, axis));
+    const xAxisKey: "x" | "x2" = s.xAxis === "x2" && x2Scale ? "x2" : "x";
+    const rawPts = seriesRawPoints(s);
+    const effectiveCurve = s.wave ? "smooth" : s.curve;
+    const resolved = resolveSeriesPoints(rawPts, (x) => xToPx(x, xAxisKey), (y) => yToPx(y, axis));
     const areaBasePx = s.areaFill ? (s.areaBaseY !== undefined ? yToPx(s.areaBaseY, axis) : xAxisY) : null;
-    const geometry = compileSeriesGeometry(resolved, s.curve, areaBasePx);
+    const geometry = compileSeriesGeometry(resolved, effectiveCurve, areaBasePx);
 
     const strokeColor = s.strokeColor ?? theme.ink;
     const strokeWidth = s.strokeWidth ?? theme.stroke.dataLine;
@@ -239,11 +260,15 @@ export function computeKiceLineLayout(spec: KiceLineSpec, defs = new DefsRegistr
     const timedMarkers: KiceLineTimedMarker[] = [];
     const directLabelNodes: SvgElement[] = [];
 
+    if (s.wave && hoverAxis === "x") {
+      stopCoords.push(...waveKeyXs(s.wave));
+    }
+
     for (const run of geometry.runs) {
       let runArc = run.startOffset;
       run.points.forEach((pt, pi) => {
         if (pi > 0 && run.segments[pi - 1]) runArc += run.segments[pi - 1].length;
-        stopXValues.push(pt.dataX);
+        if (!s.wave) stopCoords.push(hoverAxis === "y" ? pt.dataY : pt.dataX);
         const ptMarker = pt.marker ?? marker;
         if (ptMarker && ptMarker !== "none") {
           const mk = renderMarker(ptMarker, pt.x, pt.y, markerRadius, theme);
@@ -267,18 +292,18 @@ export function computeKiceLineLayout(spec: KiceLineSpec, defs = new DefsRegistr
         }
       });
       // For discontinuous step plateaus, also add each plateau midpoint as a crisp hover target
-      if (s.curve === "step-open" && run.points.length === 2) {
-        stopXValues.push((run.points[0].dataX + run.points[1].dataX) / 2);
+      if (s.curve === "step-open" && run.points.length === 2 && hoverAxis === "x") {
+        stopCoords.push((run.points[0].dataX + run.points[1].dataX) / 2);
       }
     }
 
     const milestoneNodes: SvgElement[] = [];
     if (s.milestones?.length) {
       for (const ms of s.milestones) {
-        const mx = xToPx(ms.x);
+        const mx = xToPx(ms.x, xAxisKey);
         const my = yToPx(ms.y, axis);
         if (mx === undefined || !Number.isFinite(my)) continue;
-        stopXValues.push(ms.x);
+        stopCoords.push(hoverAxis === "y" ? ms.y : ms.x);
         const mk = renderMarker(ms.marker ?? "circle", mx, my, 3.2, theme);
         if (mk) milestoneNodes.push(mk);
         if (ms.label) {
@@ -323,6 +348,7 @@ export function computeKiceLineLayout(spec: KiceLineSpec, defs = new DefsRegistr
       si,
       key: `line-${si}-${cleanPlain(s.label) || si}`,
       axis,
+      xAxis: xAxisKey,
       isStepOpen: s.curve === "step-open",
       label: cleanPlain(s.label),
       richLabel,
@@ -345,70 +371,120 @@ export function computeKiceLineLayout(spec: KiceLineSpec, defs = new DefsRegistr
     });
   });
 
-  // Also include dropline & event X positions as interactive inspection stops
+  // Include dropline / event / major axis tick positions as crisp inspection stops
   for (const ann of spec.annotations ?? []) {
-    if ((ann.kind === "dropline" || ann.kind === "event") && typeof ann.x === "number" && Number.isFinite(ann.x)) {
-      stopXValues.push(ann.x);
+    if (hoverAxis === "x" && (ann.kind === "dropline" || ann.kind === "event") && typeof ann.x === "number" && Number.isFinite(ann.x)) {
+      stopCoords.push(ann.x);
+    } else if (hoverAxis === "y" && ann.kind === "dropline" && Number.isFinite(ann.y)) {
+      stopCoords.push(ann.y);
     }
   }
+  if (hoverAxis === "y") {
+    for (const t of ax.yTicks) stopCoords.push(t.value);
+  }
 
-  // Deduplicate sorted X inspection stops (tolerance 1e-5)
-  stopXValues.sort((a, b) => a - b);
-  const uniqueXs: number[] = [];
-  for (const xv of stopXValues) {
-    if (uniqueXs.length === 0 || Math.abs(xv - uniqueXs[uniqueXs.length - 1]) > 1e-5) {
-      uniqueXs.push(xv);
+  // Deduplicate sorted inspection stops
+  stopCoords.sort((a, b) => a - b);
+  const uniqueCoords: number[] = [];
+  for (const cv of stopCoords) {
+    if (uniqueCoords.length === 0 || Math.abs(cv - uniqueCoords[uniqueCoords.length - 1]) > 1e-5) {
+      uniqueCoords.push(cv);
     }
   }
 
   const stops: KiceLineStop[] = [];
-  for (const dataX of uniqueXs) {
-    const px = xToPx(dataX);
-    if (px === undefined || !Number.isFinite(px)) continue;
-    const entries: KiceLineStopEntry[] = [];
-    for (const sl of seriesLayouts) {
-      const symMap = sl.axis === "y2" ? y2SymMap : ySymMap;
-      const unitRich = sl.axis === "y2" ? y2UnitRich : yUnitRich;
-      const scaleInv = sl.axis === "y2" && y2Scale ? (py: number) => y2Scale.invert(py) : (py: number) => yScale.invert(py);
-      const sampled = sampleSeriesAtDataX(sl.geometry, dataX, scaleInv);
-      if (!sampled) continue;
-
-      // For discontinuous step-open jump boundaries, show "before → after" state transition
-      let yFmt = formatCoord(sampled.dataY, symMap, unitRich);
-      if (sl.isStepOpen) {
-        const leftRun = sl.geometry.runs.find((r) => r.points.length === 2 && Math.abs(r.points[1].dataX - dataX) <= 1e-6);
-        const rightRun = sl.geometry.runs.find((r) => r.points.length === 2 && Math.abs(r.points[0].dataX - dataX) <= 1e-6);
-        if (leftRun && rightRun && Math.abs(leftRun.points[0].dataY - rightRun.points[0].dataY) > 1e-6) {
-          const before = formatCoord(leftRun.points[0].dataY, symMap, unitRich);
-          const after = formatCoord(rightRun.points[0].dataY, symMap, unitRich);
-          yFmt = { rich: `${before.rich} → ${after.rich}`, plain: `${before.plain} → ${after.plain}` };
-        }
+  if (hoverAxis === "y") {
+    for (const dataY of uniqueCoords) {
+      const py = yToPx(dataY);
+      if (!Number.isFinite(py)) continue;
+      const entries: KiceLineStopEntry[] = [];
+      for (const sl of seriesLayouts) {
+        const symMap = sl.xAxis === "x2" ? x2SymMap : xSymMap;
+        const unitRich = sl.xAxis === "x2" ? x2UnitRich : xUnitRich;
+        const xInv = sl.xAxis === "x2" && x2Scale ? (px: number) => x2Scale.invert(px) : (px: number) => xScale.invert(px);
+        const sampled = sampleSeriesAtDataY(sl.geometry, dataY, xInv);
+        if (!sampled) continue;
+        const xFmt = formatCoord(sampled.dataX, symMap, unitRich);
+        entries.push({
+          si: sl.si,
+          seriesLabel: sl.label,
+          seriesRichLabel: sl.richLabel,
+          dataY: sampled.dataX,
+          px: sampled.x,
+          py,
+          formattedY: xFmt.plain,
+          richY: xFmt.rich,
+          strokeColor: sl.strokeColor,
+          lineStyle: sl.lineStyle,
+          marker: sl.marker,
+        });
       }
-
-      entries.push({
-        si: sl.si,
-        seriesLabel: sl.label,
-        seriesRichLabel: sl.richLabel,
-        dataY: sampled.dataY,
-        py: sampled.y,
-        formattedY: yFmt.plain,
-        richY: yFmt.rich,
-        strokeColor: sl.strokeColor,
-        lineStyle: sl.lineStyle,
-        marker: sl.marker,
+      if (entries.length === 0) continue;
+      const yFmt = formatCoord(dataY, ySymMap, yUnitRich);
+      const maxPx = Math.max(...entries.map((e) => e.px));
+      stops.push({
+        index: stops.length,
+        key: `y:${dataY}`,
+        dataX: dataY,
+        px: maxPx,
+        py,
+        formattedX: yFmt.plain,
+        richX: yFmt.rich,
+        entries,
       });
     }
-    if (entries.length === 0) continue;
-    const xFmt = formatCoord(dataX, xSymMap, xUnitRich);
-    stops.push({
-      index: stops.length,
-      key: `x:${dataX}`,
-      dataX,
-      px,
-      formattedX: xFmt.plain,
-      richX: xFmt.rich,
-      entries,
-    });
+  } else {
+    for (const dataX of uniqueCoords) {
+      const px = xToPx(dataX);
+      if (px === undefined || !Number.isFinite(px)) continue;
+      const entries: KiceLineStopEntry[] = [];
+      for (const sl of seriesLayouts) {
+        const symMap = sl.axis === "y2" ? y2SymMap : ySymMap;
+        const unitRich = sl.axis === "y2" ? y2UnitRich : yUnitRich;
+        const scaleInv = sl.axis === "y2" && y2Scale ? (py: number) => y2Scale.invert(py) : (py: number) => yScale.invert(py);
+        const sampled = sampleSeriesAtDataX(sl.geometry, dataX, scaleInv);
+        if (!sampled) continue;
+
+        // For discontinuous step-open jump boundaries, show "before → after" state transition
+        let yFmt = formatCoord(sampled.dataY, symMap, unitRich);
+        if (sl.isStepOpen) {
+          const leftRun = sl.geometry.runs.find((r) => r.points.length === 2 && Math.abs(r.points[1].dataX - dataX) <= 1e-6);
+          const rightRun = sl.geometry.runs.find((r) => r.points.length === 2 && Math.abs(r.points[0].dataX - dataX) <= 1e-6);
+          if (leftRun && rightRun && Math.abs(leftRun.points[0].dataY - rightRun.points[0].dataY) > 1e-6) {
+            const before = formatCoord(leftRun.points[0].dataY, symMap, unitRich);
+            const after = formatCoord(rightRun.points[0].dataY, symMap, unitRich);
+            yFmt = { rich: `${before.rich} → ${after.rich}`, plain: `${before.plain} → ${after.plain}` };
+          }
+        }
+
+        entries.push({
+          si: sl.si,
+          seriesLabel: sl.label,
+          seriesRichLabel: sl.richLabel,
+          dataY: sampled.dataY,
+          px,
+          py: sampled.y,
+          formattedY: yFmt.plain,
+          richY: yFmt.rich,
+          strokeColor: sl.strokeColor,
+          lineStyle: sl.lineStyle,
+          marker: sl.marker,
+        });
+      }
+      if (entries.length === 0) continue;
+      const xFmt = formatCoord(dataX, xSymMap, xUnitRich);
+      const minPy = Math.min(...entries.map((e) => e.py));
+      stops.push({
+        index: stops.length,
+        key: `x:${dataX}`,
+        dataX,
+        px,
+        py: minPy,
+        formattedX: xFmt.plain,
+        richX: xFmt.rich,
+        entries,
+      });
+    }
   }
 
   const overlayNodes: SvgChild[] = [];
@@ -487,6 +563,7 @@ export function computeKiceLineLayout(spec: KiceLineSpec, defs = new DefsRegistr
     width: W,
     height: H,
     plot,
+    hoverAxis,
     xAxisY,
     xUnit,
     yUnit,

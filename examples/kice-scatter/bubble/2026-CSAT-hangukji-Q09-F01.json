@@ -1,0 +1,137 @@
+{
+  "type": "kice-scatter",
+  "width": 450,
+  "height": 365,
+  "frame": "box",
+  "theme": {
+    "gridDash": "3.5 2.5",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 19,
+      "unit": 17.5,
+      "tick": 19,
+      "dataLabel": 18.5,
+      "legend": 17,
+      "footnote": 15,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1.25,
+      "axis": 1.35,
+      "zeroLine": 1.2,
+      "grid": 0.95,
+      "tick": 1.05,
+      "dataLine": 2.2,
+      "leader": 1,
+      "dropLine": 1,
+      "legendBox": 1.05
+    }
+  },
+  "footnotes": [
+    "* 폭염 일수와 한파 일수는 원의 가운데 값임.",
+    "** 1991~2020년의 평년값임."
+  ],
+  "source": "(기상청)",
+  "sizeRange": [
+    5,
+    19
+  ],
+  "sizeLegend": {
+    "title": "호우 일수(일)",
+    "values": [
+      4,
+      2,
+      1
+    ],
+    "position": "right"
+  },
+  "series": [
+    {
+      "label": "관측 지점",
+      "marker": "circle-open",
+      "fill": "solid-white",
+      "points": [
+        {
+          "x": 2,
+          "y": 23,
+          "size": 1.8,
+          "label": "(가)",
+          "labelOffset": [
+            16,
+            -2
+          ]
+        },
+        {
+          "x": 6.5,
+          "y": 16,
+          "size": 1.9,
+          "label": "(나)",
+          "labelOffset": [
+            0,
+            -16
+          ]
+        },
+        {
+          "x": 1.2,
+          "y": 12.2,
+          "size": 4,
+          "label": "(다)",
+          "labelOffset": [
+            0,
+            24
+          ]
+        },
+        {
+          "x": 17.5,
+          "y": 11.8,
+          "size": 2.2,
+          "label": "(라)",
+          "labelOffset": [
+            -24,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      20
+    ],
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20
+    ],
+    "grid": true,
+    "unit": "(일)",
+    "label": "한파 일수",
+    "tickDir": "in"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      25
+    ],
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25
+    ],
+    "grid": true,
+    "unit": "(일)",
+    "label": "폭염 일수",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "center"
+    },
+    "tickDir": "in"
+  }
+}

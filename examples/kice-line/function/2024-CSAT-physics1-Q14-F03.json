@@ -1,0 +1,141 @@
+{
+  "type": "kice-line",
+  "width": 327,
+  "height": 273,
+  "frame": "axes",
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.8,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  },
+  "gridBounds": {
+    "xMin": 0,
+    "xMax": 1,
+    "yMin": 0,
+    "yMax": 1
+  },
+  "series": [
+    {
+      "label": "Ⅰ",
+      "lineStyle": "solid",
+      "strokeWidth": 2.8,
+      "directLabel": "end",
+      "directLabelOffset": [
+        0,
+        -14
+      ],
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.667,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "Ⅱ",
+      "lineStyle": "dashed",
+      "strokeWidth": 2.5,
+      "directLabel": "end",
+      "directLabelOffset": [
+        10,
+        0
+      ],
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0.4
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      1.35
+    ],
+    "ticks": [
+      {
+        "value": 0.25,
+        "label": ""
+      },
+      {
+        "value": 0.5,
+        "label": "0.5"
+      },
+      {
+        "value": 0.75,
+        "label": ""
+      },
+      {
+        "value": 1,
+        "label": "1"
+      }
+    ],
+    "grid": true,
+    "showOrigin": true,
+    "label": "sin *i*",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      1.25
+    ],
+    "ticks": [
+      {
+        "value": 0.25,
+        "label": ""
+      },
+      {
+        "value": 0.5,
+        "label": "0.5"
+      },
+      {
+        "value": 0.75,
+        "label": ""
+      },
+      {
+        "value": 1,
+        "label": "1"
+      }
+    ],
+    "grid": true,
+    "label": "sin *r*",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "legend": {
+    "position": "none"
+  }
+}

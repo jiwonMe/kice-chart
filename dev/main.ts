@@ -26,7 +26,7 @@ interface ReferenceInfo {
 interface CatalogItem {
   id: string;
   key: string;
-  group: "comparison" | "composition" | "related" | "fixtures" | "pie" | "piecewise" | "step" | "timeseries" | "scatter";
+  group: "comparison" | "composition" | "related" | "fixtures" | "pie" | "piecewise" | "step" | "timeseries" | "function" | "wave" | "vertical" | "scatter" | "science";
   title?: string;
   chartType: string;
   year: string | null;
@@ -107,7 +107,11 @@ const GROUP_LABELS: Record<CatalogItem["group"], string> = {
   piecewise: "구간별 직선",
   step: "계단형",
   timeseries: "시계열·비교선",
-  scatter: "산점도·좌표",
+  function: "함수·곡선",
+  wave: "파형·주기",
+  vertical: "연직 분포",
+  scatter: "산점도·경로·버블",
+  science: "과학 특화",
   fixtures: "22종 픽스처",
 };
 
@@ -304,10 +308,24 @@ function rerenderGridInteractive() {
   }
 }
 
+const INTERACTIVE_TYPES = new Set([
+  "kice-bar",
+  "kice-pyramid",
+  "kice-combo",
+  "kice-pie",
+  "kice-line",
+  "kice-scatter",
+  "kice-phase",
+  "kice-energy-level",
+  "kice-polar",
+  "kice-ts-diagram",
+  "kice-contour",
+]);
+
 function isInteractiveSpec(spec: KiceChartSpec): boolean {
-  if (spec.type === "kice-bar" || spec.type === "kice-pyramid" || spec.type === "kice-combo" || spec.type === "kice-pie" || spec.type === "kice-line" || spec.type === "kice-scatter") return true;
+  if (INTERACTIVE_TYPES.has(spec.type)) return true;
   if (spec.type === "kice-panel") {
-    return spec.panels.some((p) => p.type === "kice-bar" || p.type === "kice-pyramid" || p.type === "kice-combo" || p.type === "kice-pie" || p.type === "kice-line" || p.type === "kice-scatter");
+    return spec.panels.some((p) => INTERACTIVE_TYPES.has(p.type));
   }
   return false;
 }

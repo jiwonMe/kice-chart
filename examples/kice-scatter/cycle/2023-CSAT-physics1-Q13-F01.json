@@ -1,0 +1,96 @@
+{
+  "type": "kice-scatter",
+  "width": 295,
+  "height": 265,
+  "frame": "axes",
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.7,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  },
+  "series": [
+    {
+      "label": "순환 과정",
+      "connect": true,
+      "closed": true,
+      "connectArrows": true,
+      "strokeWidth": 2.6,
+      "marker": "circle",
+      "markerRadius": 4.2,
+      "points": [
+        {
+          "x": 1.1,
+          "y": 3.2,
+          "label": "A",
+          "labelOffset": [
+            -15,
+            0
+          ]
+        },
+        {
+          "x": 1.8,
+          "y": 3.2,
+          "label": "B",
+          "labelOffset": [
+            15,
+            0
+          ],
+          "curveBulge": 24
+        },
+        {
+          "x": 3.3,
+          "y": 1,
+          "label": "C",
+          "labelOffset": [
+            15,
+            4
+          ],
+          "curveBulge": -26
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      4
+    ],
+    "ticks": [],
+    "showOrigin": true,
+    "label": "부피",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      4.1
+    ],
+    "ticks": [],
+    "label": "압력",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  }
+}

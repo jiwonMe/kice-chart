@@ -1,0 +1,83 @@
+{
+  "type": "kice-line",
+  "width": 324,
+  "height": 303,
+  "frame": "axes",
+  "caption": "(나)",
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.9,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  },
+  "series": [
+    {
+      "label": "자기장",
+      "lineStyle": "solid",
+      "strokeWidth": 3,
+      "points": [
+        [
+          0,
+          -1
+        ],
+        [
+          1.9,
+          1
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      2.35
+    ],
+    "ticks": [
+      {
+        "value": 0.95,
+        "label": "*I*_C"
+      }
+    ],
+    "crossZero": true,
+    "showOrigin": true,
+    "label": "*I*",
+    "tickDir": "cross"
+  },
+  "yAxis": {
+    "domain": [
+      -1.4,
+      1.5
+    ],
+    "ticks": [
+      {
+        "value": -1,
+        "label": "−*B*_0"
+      }
+    ],
+    "label": "자기장",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  }
+}

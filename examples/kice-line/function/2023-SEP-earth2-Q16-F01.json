@@ -1,0 +1,224 @@
+{
+  "type": "kice-line",
+  "width": 528,
+  "height": 365,
+  "frame": "box",
+  "theme": {
+    "gridDash": "3.5 2.5",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 19,
+      "unit": 17.5,
+      "tick": 19,
+      "dataLabel": 18.5,
+      "legend": 17,
+      "footnote": 15,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1.25,
+      "axis": 1.35,
+      "zeroLine": 1.2,
+      "grid": 0.95,
+      "tick": 1.05,
+      "dataLine": 2.3,
+      "leader": 1,
+      "dropLine": 1,
+      "legendBox": 1.05
+    }
+  },
+  "series": [
+    {
+      "label": "A",
+      "curve": "smooth",
+      "lineStyle": "solid",
+      "strokeWidth": 2.4,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          2.5,
+          250
+        ],
+        [
+          5,
+          315
+        ],
+        [
+          10,
+          338
+        ],
+        [
+          15,
+          348
+        ],
+        [
+          25,
+          350
+        ]
+      ]
+    },
+    {
+      "label": "우리은하",
+      "curve": "smooth",
+      "lineStyle": "dashed",
+      "strokeWidth": 2.3,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1.2,
+          245
+        ],
+        [
+          3.5,
+          228
+        ],
+        [
+          6,
+          232
+        ],
+        [
+          8.5,
+          220
+        ],
+        [
+          11,
+          218
+        ],
+        [
+          14,
+          240
+        ],
+        [
+          20,
+          250
+        ],
+        [
+          25,
+          252
+        ]
+      ]
+    },
+    {
+      "label": "B",
+      "curve": "smooth",
+      "lineStyle": "dotted",
+      "strokeWidth": 2.2,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          2.5,
+          145
+        ],
+        [
+          6,
+          185
+        ],
+        [
+          10,
+          198
+        ],
+        [
+          15,
+          188
+        ],
+        [
+          25,
+          196
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      25
+    ],
+    "ticks": [
+      5,
+      10,
+      15,
+      20,
+      25
+    ],
+    "label": "은하 중심으로부터의 거리(kpc)",
+    "tickDir": "in"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      400
+    ],
+    "ticks": [
+      50,
+      150,
+      250,
+      350
+    ],
+    "label": "회전 속도",
+    "unit": "(km/s)",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "center"
+    },
+    "tickDir": "in"
+  },
+  "annotations": [
+    {
+      "kind": "xband",
+      "from": 8,
+      "to": 9.5,
+      "fill": "solid-light",
+      "opacity": 0.75
+    },
+    {
+      "kind": "xband",
+      "from": 22.5,
+      "to": 24,
+      "fill": "solid-light",
+      "opacity": 0.75
+    },
+    {
+      "kind": "callout",
+      "x": 8.75,
+      "y": 60,
+      "text": "㉠"
+    },
+    {
+      "kind": "callout",
+      "x": 23.25,
+      "y": 60,
+      "text": "㉡"
+    },
+    {
+      "kind": "callout",
+      "x": 18,
+      "y": 368,
+      "text": "A"
+    },
+    {
+      "kind": "callout",
+      "x": 18,
+      "y": 270,
+      "text": "우리은하"
+    },
+    {
+      "kind": "callout",
+      "x": 18,
+      "y": 162,
+      "text": "B"
+    }
+  ],
+  "legend": {
+    "position": "none"
+  }
+}

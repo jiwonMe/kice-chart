@@ -5,6 +5,7 @@
 
 import { renderAnnotationsOver, renderAnnotationsUnder } from "../core/annotations";
 import {
+  buildKiceChromeNodes,
   buildKiceDocument,
   measureChrome,
   measureYAxisMargin,
@@ -15,17 +16,16 @@ import {
   resolveTicks,
   type PlotRect,
 } from "../core/frame";
-import { lineDashArray } from "../core/patterns";
+import { lineDashArray, type KiceLineStyle } from "../core/patterns";
 import { extent, scaleLinear } from "../core/scale";
 import { DefsRegistry, el, n, type SvgChild, type SvgElement } from "../core/svg";
 import { formatKiceNumber, richText } from "../core/text";
-import { resolveKiceTheme } from "../core/theme";
+import { resolveKiceTheme, type KiceTheme } from "../core/theme";
 import type { KiceContourLine, KiceContourSpec } from "../spec/types";
 import type { RenderChartResult } from "./combo";
 
 type Seg = [[number, number], [number, number]];
 
-/** Zero-dependency Marching Squares contour segment extractor + polyline stitcher */
 function extractContours(xVals: readonly number[], yVals: readonly number[], z: readonly (readonly number[])[], level: number): [number, number][][] {
   const segs: Seg[] = [];
   const rows = yVals.length;
@@ -91,7 +91,6 @@ function extractContours(xVals: readonly number[], yVals: readonly number[], z: 
     }
   }
 
-  // Stitch connected segments into polylines
   const used = new Uint8Array(segs.length);
   const paths: [number, number][][] = [];
   const same = (a: [number, number], b: [number, number]) => Math.abs(a[0] - b[0]) < 1e-5 && Math.abs(a[1] - b[1]) < 1e-5;
@@ -130,7 +129,35 @@ function extractContours(xVals: readonly number[], yVals: readonly number[], z: 
   return paths;
 }
 
-export function renderKiceContour(spec: KiceContourSpec, defs = new DefsRegistry(), embedded = false): RenderChartResult {
+export interface KiceContourLevelLayout {
+  li: number;
+  key: string;
+  level: number;
+  label: string;
+  lineStyle: KiceLineStyle;
+  dashArray: string | undefined;
+  strokeWidth: number;
+  branches: { d: string; length: number; midX: number; midY: number }[];
+  labelNodes: SvgElement[];
+}
+
+export interface KiceContourLayout {
+  spec: KiceContourSpec;
+  theme: KiceTheme;
+  width: number;
+  height: number;
+  plot: PlotRect;
+  clipId: string;
+  unit: string;
+  levels: KiceContourLevelLayout[];
+  defsNodes: SvgElement[];
+  headerNodes: SvgChild[];
+  underlayNodes: SvgChild[];
+  overlayNodes: SvgChild[];
+  footerNodes: SvgChild[];
+}
+
+export function computeKiceContourLayout(spec: KiceContourSpec, defs = new DefsRegistry(), embedded = false): KiceContourLayout {
   const theme = resolveKiceTheme(spec.theme);
   const frame = spec.frame ?? "box";
   const pad = spec.padding ?? 8;
@@ -146,7 +173,7 @@ export function renderKiceContour(spec: KiceContourSpec, defs = new DefsRegistry
           level: lv,
           paths,
           lineStyle: lv < 0 ? "dashed" : "solid",
-          strokeWidth: lv === 0 ? 1.5 : 0.85,
+          strokeWidth: lv === 0 ? 1.7 : 0.95,
           label: formatKiceNumber(lv),
         });
       }
@@ -167,21 +194,15 @@ export function renderKiceContour(spec: KiceContourSpec, defs = new DefsRegistry
   const leftM = pad + measureYAxisMargin(yTicks, spec.yAxis, theme);
   const rightM = pad + (spec.rightLabels?.length ? 22 : 10);
   const topM = pad + chrome.topTitleH + 6;
-  const bottomM = pad + (spec.xAxis?.hideLabels ? 8 : 22) + (spec.xAxis?.label ? 22 : 0) + chrome.bottomFooterH;
+  const bottomM = pad + (spec.xAxis?.hideLabels ? 8 : Math.max(22, theme.fontSize.tick * 1.25)) + (spec.xAxis?.label ? Math.max(22, theme.fontSize.axisLabel * 1.15) : 0) + chrome.bottomFooterH;
   const H = spec.height ?? Math.round(topM + 200 + bottomM);
-  const plot: PlotRect = {
-    x: leftM,
-    y: topM,
-    w: Math.max(90, W - leftM - rightM),
-    h: Math.max(80, H - topM - bottomM),
-  };
+  const plot: PlotRect = { x: leftM, y: topM, w: Math.max(90, W - leftM - rightM), h: Math.max(80, H - topM - bottomM) };
 
   const xScale = scaleLinear(xDom, [plot.x, plot.x + plot.w]);
   const yScale = scaleLinear(yDom, [plot.y + plot.h, plot.y]);
   const clipId = defs.add("clip-contour", el("clipPath", {}, el("rect", { x: plot.x, y: plot.y, width: plot.w, height: plot.h })));
 
-  const body: SvgChild[] = [];
-  body.push(
+  const underlayNodes: SvgChild[] = [
     ...renderAnnotationsUnder(spec.annotations, {
       plotX: plot.x,
       plotY: plot.y,
@@ -192,30 +213,25 @@ export function renderKiceContour(spec: KiceContourSpec, defs = new DefsRegistry
       theme,
       defs,
     }),
-  );
+  ];
 
-  // Contour lines + inline haloed value labels
-  const lineNodes: SvgElement[] = [];
-  const labelNodes: SvgElement[] = [];
+  const levels: KiceContourLevelLayout[] = contours.map((c, li) => {
+    const lineStyle: KiceLineStyle = c.lineStyle ?? (c.level < 0 ? "dashed" : "solid");
+    const dashArray = lineDashArray(lineStyle);
+    const strokeWidth = c.strokeWidth ?? (c.level === 0 ? 1.65 : 0.9);
+    const branches: { d: string; length: number; midX: number; midY: number }[] = [];
+    const labelNodes: SvgElement[] = [];
 
-  for (const c of contours) {
-    const dash = lineDashArray(c.lineStyle ?? (c.level < 0 ? "dashed" : "solid"));
-    const sw = c.strokeWidth ?? (c.level === 0 ? 1.55 : 0.8);
     for (const poly of c.paths) {
       if (poly.length < 2) continue;
       const pts = poly.map(([x, y]) => ({ x: xScale(x), y: yScale(y) }));
       const d = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${n(p.x)} ${n(p.y)}`).join(" ");
-      lineNodes.push(
-        el("path", {
-          d,
-          fill: "none",
-          stroke: theme.ink,
-          "stroke-width": sw,
-          "stroke-dasharray": dash,
-        }),
-      );
+      let len = 0;
+      for (let i = 0; i < pts.length - 1; i++) len += Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y);
+      const mid = pts[Math.floor(pts.length / 2)];
+      branches.push({ d, length: len, midX: mid.x, midY: mid.y });
+
       if (c.label && pts.length >= 4) {
-        const mid = pts[Math.floor(pts.length / 2)];
         if (mid.x > plot.x + 14 && mid.x < plot.x + plot.w - 14 && mid.y > plot.y + 12 && mid.y < plot.y + plot.h - 12) {
           labelNodes.push(
             richText(c.label, {
@@ -231,39 +247,43 @@ export function renderKiceContour(spec: KiceContourSpec, defs = new DefsRegistry
         }
       }
     }
-  }
 
-  body.push(el("g", { class: "kc-contours", "clip-path": `url(#${clipId})` }, [...lineNodes, ...labelNodes]));
+    return {
+      li,
+      key: `ct-${li}-${c.level}`,
+      level: c.level,
+      label: c.label ?? formatKiceNumber(c.level),
+      lineStyle,
+      dashArray,
+      strokeWidth,
+      branches,
+      labelNodes,
+    };
+  });
 
   const yRendered = renderNumericYAxis({ scale: yScale, ticks: yTicks, axis: { tickDir: "out", ...spec.yAxis }, side: "left", plot, frame, theme, defs });
   const xRendered = renderNumericXAxis({ scale: xScale, ticks: xTicks, axis: { tickDir: "out", ...spec.xAxis }, plot, frame, theme, defs });
+
+  const overlayNodes: SvgChild[] = [];
   const border = renderPlotBorder(plot, frame, theme);
-  if (border) body.push(border);
-  body.push(el("g", { class: "kc-axes" }, [...yRendered.axis, ...xRendered.axis]));
+  if (border) overlayNodes.push(border);
+  overlayNodes.push(el("g", { class: "kc-axes" }, [...yRendered.axis, ...xRendered.axis]));
 
   if (spec.rightLabels?.length) {
-    body.push(
+    overlayNodes.push(
       el(
         "g",
         { class: "kc-contour-right-labels" },
         spec.rightLabels.map((rl) =>
-          richText(rl.text, {
-            x: plot.x + plot.w + 6,
-            y: yScale(rl.y),
-            anchor: "start",
-            size: theme.fontSize.dataLabel,
-            theme,
-          }),
+          richText(rl.text, { x: plot.x + plot.w + 6, y: yScale(rl.y), anchor: "start", size: theme.fontSize.dataLabel, theme }),
         ),
       ),
     );
   }
-
   if (spec.unitBox) {
-    body.push(renderUnitBox(spec.unitBox, Math.round(plot.x + plot.w), Math.round(plot.y), theme, "end"));
+    overlayNodes.push(renderUnitBox(spec.unitBox, Math.round(plot.x + plot.w), Math.round(plot.y), theme, "end"));
   }
-
-  body.push(
+  overlayNodes.push(
     ...renderAnnotationsOver(spec.annotations, {
       plotX: plot.x,
       plotY: plot.y,
@@ -276,9 +296,48 @@ export function renderKiceContour(spec: KiceContourSpec, defs = new DefsRegistry
     }),
   );
 
+  const { header: headerNodes, footer: footerNodes } = buildKiceChromeNodes({ width: W, height: H, spec, theme, embedded });
+  const defsNodes = (defs.toElement()?.children ?? []) as SvgElement[];
+  const unitMatch = spec.unitBox ? /단위\s*:\s*(.+)$/.exec(spec.unitBox) : null;
+
   return {
-    node: buildKiceDocument({ width: W, height: H, spec, theme, defs, body, embedded }),
+    spec,
+    theme,
     width: W,
     height: H,
+    plot,
+    clipId,
+    unit: unitMatch ? unitMatch[1].trim() : "",
+    levels,
+    defsNodes,
+    headerNodes,
+    underlayNodes,
+    overlayNodes,
+    footerNodes,
+  };
+}
+
+export function renderKiceContour(spec: KiceContourSpec, defs = new DefsRegistry(), embedded = false): RenderChartResult {
+  const layout = computeKiceContourLayout(spec, defs, embedded);
+  const body: SvgChild[] = [...layout.underlayNodes];
+
+  const lineNodes: SvgElement[] = [];
+  const labelNodes: SvgElement[] = [];
+  for (const lv of layout.levels) {
+    for (const br of lv.branches) {
+      lineNodes.push(
+        el("path", { d: br.d, fill: "none", stroke: layout.theme.ink, "stroke-width": lv.strokeWidth, "stroke-dasharray": lv.dashArray }),
+      );
+    }
+    labelNodes.push(...lv.labelNodes);
+  }
+
+  body.push(el("g", { class: "kc-contours", "clip-path": `url(#${layout.clipId})` }, [...lineNodes, ...labelNodes]));
+  body.push(...layout.overlayNodes);
+
+  return {
+    node: buildKiceDocument({ width: layout.width, height: layout.height, spec, theme: layout.theme, defs, body, embedded }),
+    width: layout.width,
+    height: layout.height,
   };
 }

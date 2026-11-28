@@ -6,10 +6,15 @@ import { resolveKiceTheme } from "../core/theme";
 import type { KiceLeafSpec, KicePanelSpec } from "../spec/types";
 import { KiceBarChart } from "./KiceBarChart";
 import { KiceComboChart } from "./KiceComboChart";
+import { KiceContourChart } from "./KiceContourChart";
+import { KiceEnergyLevelChart } from "./KiceEnergyLevelChart";
 import { KiceLineChart } from "./KiceLineChart";
+import { KicePhaseChart } from "./KicePhaseChart";
 import { KicePieChart } from "./KicePieChart";
+import { KicePolarChart } from "./KicePolarChart";
 import { KicePyramidChart } from "./KicePyramidChart";
 import { KiceScatterChart } from "./KiceScatterChart";
+import { KiceTSDiagramChart } from "./KiceTSDiagramChart";
 import { SvgAstList } from "./svgAst";
 import type { KiceBaseReactProps } from "./types";
 
@@ -17,7 +22,19 @@ export interface KicePanelChartProps extends KiceBaseReactProps {
   spec: KicePanelSpec;
 }
 
-const INTERACTIVE_LEAF_TYPES = new Set<KiceLeafSpec["type"]>(["kice-bar", "kice-pyramid", "kice-combo", "kice-pie", "kice-line", "kice-scatter"]);
+const INTERACTIVE_LEAF_TYPES = new Set<KiceLeafSpec["type"]>([
+  "kice-bar",
+  "kice-pyramid",
+  "kice-combo",
+  "kice-pie",
+  "kice-line",
+  "kice-scatter",
+  "kice-phase",
+  "kice-energy-level",
+  "kice-polar",
+  "kice-ts-diagram",
+  "kice-contour",
+]);
 
 export function hasInteractivePanelChild(spec: KicePanelSpec): boolean {
   return spec.panels.some((child) => INTERACTIVE_LEAF_TYPES.has(child.type));
@@ -169,6 +186,41 @@ export function KicePanelChart(props: KicePanelChartProps) {
           return (
             <div key={item.idx} style={childStyle}>
               <KiceScatterChart spec={item.spec} {...common} />
+            </div>
+          );
+        }
+        if (item.spec.type === "kice-phase") {
+          return (
+            <div key={item.idx} style={childStyle}>
+              <KicePhaseChart spec={item.spec} {...common} />
+            </div>
+          );
+        }
+        if (item.spec.type === "kice-energy-level") {
+          return (
+            <div key={item.idx} style={childStyle}>
+              <KiceEnergyLevelChart spec={item.spec} {...common} />
+            </div>
+          );
+        }
+        if (item.spec.type === "kice-polar") {
+          return (
+            <div key={item.idx} style={childStyle}>
+              <KicePolarChart spec={item.spec} {...common} />
+            </div>
+          );
+        }
+        if (item.spec.type === "kice-ts-diagram") {
+          return (
+            <div key={item.idx} style={childStyle}>
+              <KiceTSDiagramChart spec={item.spec} {...common} />
+            </div>
+          );
+        }
+        if (item.spec.type === "kice-contour") {
+          return (
+            <div key={item.idx} style={childStyle}>
+              <KiceContourChart spec={item.spec} {...common} />
             </div>
           );
         }

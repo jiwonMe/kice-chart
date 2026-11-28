@@ -19,18 +19,22 @@ import { crisp, el, type DefsRegistry, type SvgElement } from "../../core/svg";
 import { measureText, richText, verticalStackText } from "../../core/text";
 import type { KiceTheme } from "../../core/theme";
 import type { KiceBoxAxisIndicators, KiceFrameStyle, KiceLegendItem, KiceLegendPosition, KiceLineSpec, KiceXYPoint } from "../../spec/types";
+import { seriesRawPoints } from "./geometry";
 
 export interface LineAxisSetup {
   width: number;
   height: number;
   plot: PlotRect;
   xDom: [number, number];
+  x2Dom: [number, number] | null;
   yDom: [number, number];
   y2Dom: [number, number] | null;
   xTicks: ResolvedTick[];
+  x2Ticks: ResolvedTick[];
   yTicks: ResolvedTick[];
   y2Ticks: ResolvedTick[];
   xScale: LinearScale;
+  x2Scale: LinearScale | null;
   yScale: LinearScale;
   y2Scale: LinearScale | null;
   catScale: BandScale | null;
@@ -38,7 +42,7 @@ export interface LineAxisSetup {
   yAxisX: number;
   crossZeroY: number | undefined;
   crossZeroX: number | undefined;
-  xToPx: (x: number | string) => number | undefined;
+  xToPx: (x: number | string, axis?: "x" | "x2") => number | undefined;
   yToPx: (y: number, axis?: "y" | "y2") => number;
   legendPos: KiceLegendPosition;
   legendLayout: "row" | "column";
@@ -49,20 +53,22 @@ export interface LineAxisSetup {
   axisNodes: SvgElement[];
 }
 
-function collectRawCoords(spec: KiceLineSpec): { xs: number[]; y1s: number[]; y2s: number[] } {
-  const xs: number[] = [];
+function collectRawCoords(spec: KiceLineSpec): { x1s: number[]; x2s: number[]; y1s: number[]; y2s: number[] } {
+  const x1s: number[] = [];
+  const x2s: number[] = [];
   const y1s: number[] = [];
   const y2s: number[] = [];
   for (const s of spec.series) {
+    const targetX = s.xAxis === "x2" ? x2s : x1s;
     const targetY = s.axis === "y2" ? y2s : y1s;
-    for (const raw of s.points) {
+    for (const raw of seriesRawPoints(s)) {
       if (raw === null) continue;
       const pt: KiceXYPoint = Array.isArray(raw) ? { x: raw[0], y: raw[1] } : raw;
-      if (Number.isFinite(pt.x)) xs.push(pt.x);
+      if (Number.isFinite(pt.x)) targetX.push(pt.x);
       if (Number.isFinite(pt.y)) targetY.push(pt.y);
     }
   }
-  return { xs, y1s, y2s };
+  return { x1s, x2s, y1s, y2s };
 }
 
 function renderAxisIndicators(
@@ -213,12 +219,18 @@ export function buildLineAxes(
   const pad = spec.padding ?? 8;
   const W = spec.width ?? 360;
   const chrome = measureChrome(spec, theme);
-  const { xs, y1s, y2s } = collectRawCoords(spec);
+  const { x1s, x2s, y1s, y2s } = collectRawCoords(spec);
+  const hasX2 = Boolean(spec.x2Axis) || x2s.length > 0;
   const hasY2 = Boolean(spec.y2Axis) || y2s.length > 0;
 
   const xDomBase: [number, number] =
-    spec.xAxis?.domain ?? niceDomain(...extent(xs.length ? xs : [0, 1]), 5, { zero: spec.xAxis?.zero ?? false, step: spec.xAxis?.step });
+    spec.xAxis?.domain ?? niceDomain(...extent(x1s.length ? x1s : [0, 1]), 5, { zero: spec.xAxis?.zero ?? false, step: spec.xAxis?.step });
   const xDom: [number, number] = spec.xAxis?.reverse ? [xDomBase[1], xDomBase[0]] : xDomBase;
+  const x2DomBase: [number, number] | null = hasX2
+    ? (spec.x2Axis?.domain ?? niceDomain(...extent(x2s.length ? x2s : [0, 1]), 5, { zero: spec.x2Axis?.zero ?? false, step: spec.x2Axis?.step }))
+    : null;
+  const x2Dom: [number, number] | null = x2DomBase ? (spec.x2Axis?.reverse ? [x2DomBase[1], x2DomBase[0]] : x2DomBase) : null;
+
   const yDomBase: [number, number] =
     spec.yAxis?.domain ?? niceDomain(...extent(y1s.length ? y1s : [0, 1]), 5, { zero: spec.yAxis?.zero ?? false, step: spec.yAxis?.step });
   const yDom: [number, number] = spec.yAxis?.reverse ? [yDomBase[1], yDomBase[0]] : yDomBase;
@@ -233,6 +245,8 @@ export function buildLineAxes(
   const y2Ticks = y2ScaleDummy ? resolveTicks(y2ScaleDummy, spec.y2Axis, 5) : [];
   const xScaleDummy = spec.xAxis?.scale === "log" ? scaleLog(xDom, [0, 100]) : scaleLinear(xDom, [0, 100]);
   const xTicks = resolveTicks(xScaleDummy, spec.xAxis, 5);
+  const x2ScaleDummy = x2Dom ? (spec.x2Axis?.scale === "log" ? scaleLog(x2Dom, [0, 100]) : scaleLinear(x2Dom, [0, 100])) : null;
+  const x2Ticks = x2ScaleDummy ? resolveTicks(x2ScaleDummy, spec.x2Axis, 5) : [];
 
   const hasDirectLabels = spec.series.some((s) => Boolean(s.directLabel));
   const defaultLegendPos: KiceLegendPosition = hasDirectLabels || spec.series.length <= 1 ? "none" : "bottom-right";
@@ -272,14 +286,21 @@ export function buildLineAxes(
     ? Math.max(...spec.series.filter((s) => s.directLabel).map((s) => measureText(s.label, theme.fontSize.dataLabel) + 12), 18)
     : 0;
   const rightUnitPad = spec.xAxis?.unit ? measureText(spec.xAxis.unit, theme.fontSize.unit) + 12 : 0;
+  const hasRightSpan = Boolean(spec.annotations?.some((a) => a.kind === "span" && a.orientation === "vertical" && a.x === undefined && (a.position ?? "right") === "right"));
   const rightY2Pad = y2Dom ? measureYAxisMargin(y2Ticks, spec.y2Axis, theme) : 0;
   const rightLegendPad = !spec.legend?.origin && legendPos === "right" ? legendMetrics.width + 12 : 0;
-  const rightM = pad + Math.max(frame === "axes" ? 20 : 12, directLabelPad, rightUnitPad, rightY2Pad + rightLegendPad);
+  const rightSpanPad = hasRightSpan ? Math.max(34, theme.fontSize.dataLabel * 1.8) : 0;
+  const rightM = pad + Math.max(frame === "axes" ? 20 : 12, directLabelPad, rightUnitPad, rightY2Pad + rightLegendPad, rightSpanPad);
+
+  const x2Position = spec.x2Axis?.position ?? (isTopX ? "bottom" : "top");
+  const hasTopX = isTopX || (hasX2 && x2Position === "top");
+  const topXSpec = isTopX ? spec.xAxis : hasX2 && x2Position === "top" ? spec.x2Axis : undefined;
+  const bottomXSpec = !isTopX ? spec.xAxis : hasX2 && x2Position === "bottom" ? spec.x2Axis : undefined;
 
   const topAxisH = Math.max(
     indicatorTopH,
-    isTopX
-      ? (spec.xAxis?.hideLabels ? 8 : 22) + (spec.xAxis?.label ? 20 : 0)
+    hasTopX
+      ? (topXSpec?.hideLabels ? 8 : Math.max(22, theme.fontSize.tick * 1.25)) + (topXSpec?.label ? Math.max(20, theme.fontSize.axisLabel * 1.2) : 0)
       : spec.yAxis?.unit || (spec.yAxis?.label && spec.yAxis.verticalStack === false)
         ? spec.yAxis?.unit && spec.yAxis?.label && spec.yAxis.verticalStack === false
           ? 36
@@ -290,16 +311,17 @@ export function buildLineAxes(
   );
   const topM = pad + chrome.topTitleH + topLegendH + topAxisH;
 
-  const hasVisibleXTicks = !spec.xAxis?.hideLabels && xTicks.some((t) => Boolean(t.label));
-  const tickBandH = spec.xAxis?.hideLabels ? 8 : Math.max(22, theme.fontSize.tick * 1.25);
-  const labelBandH = spec.xAxis?.label
-    ? frame === "axes" && (!hasVisibleXTicks || measureText(spec.xAxis.label, theme.fontSize.axisLabel) <= Math.max(36, theme.fontSize.axisLabel * 2.25))
+  const bottomXTicks = !isTopX ? xTicks : x2Ticks;
+  const hasVisibleXTicks = Boolean(bottomXSpec) && !bottomXSpec?.hideLabels && bottomXTicks.some((t) => Boolean(t.label));
+  const tickBandH = bottomXSpec?.hideLabels ? 8 : Math.max(22, theme.fontSize.tick * 1.25);
+  const labelBandH = bottomXSpec?.label
+    ? frame === "axes" && (!hasVisibleXTicks || measureText(bottomXSpec.label, theme.fontSize.axisLabel) <= Math.max(36, theme.fontSize.axisLabel * 2.25))
       ? Math.max(6, theme.fontSize.axisLabel * 0.35)
       : Math.max(20, theme.fontSize.axisLabel * 1.2)
     : 0;
   const bottomAxisH = Math.max(
     indicatorBottomH,
-    isTopX || isCrossZeroX ? Math.max(12, spec.yAxis?.arrowStart ? 20 : 12) : tickBandH + labelBandH,
+    !bottomXSpec || isCrossZeroX ? Math.max(12, spec.yAxis?.arrowStart || (frame === "axes" && spec.yAxis?.reverse) ? 20 : 12) : tickBandH + labelBandH,
   );
   const bottomM = pad + bottomAxisH + bottomLegendH + chrome.bottomFooterH;
 
@@ -313,14 +335,16 @@ export function buildLineAxes(
 
   const catScale = spec.categories ? scaleBand(spec.categories, [plot.x, plot.x + plot.w], 0.2, 0.25) : null;
   const xScale = spec.xAxis?.scale === "log" ? scaleLog(xDom, [plot.x, plot.x + plot.w]) : scaleLinear(xDom, [plot.x, plot.x + plot.w]);
+  const x2Scale = x2Dom ? (spec.x2Axis?.scale === "log" ? scaleLog(x2Dom, [plot.x, plot.x + plot.w]) : scaleLinear(x2Dom, [plot.x, plot.x + plot.w])) : null;
   const yScale = spec.yAxis?.scale === "log" ? scaleLog(yDom, [plot.y + plot.h, plot.y]) : scaleLinear(yDom, [plot.y + plot.h, plot.y]);
   const y2Scale = y2Dom ? (spec.y2Axis?.scale === "log" ? scaleLog(y2Dom, [plot.y + plot.h, plot.y]) : scaleLinear(y2Dom, [plot.y + plot.h, plot.y])) : null;
   const crossZeroY = isCrossZeroX ? yScale(0) : undefined;
   const crossZeroX = isCrossZeroY ? xScale(0) : undefined;
-  const xAxisY = crossZeroY ?? plot.y + plot.h;
+  const xAxisY = crossZeroY ?? (isTopX ? plot.y : plot.y + plot.h);
   const yAxisX = crossZeroX ?? plot.x;
 
-  const xToPx = (x: number | string): number | undefined => {
+  const xToPx = (x: number | string, axis?: "x" | "x2"): number | undefined => {
+    if (axis === "x2" && x2Scale) return x2Scale(Number(x));
     if (catScale) {
       return typeof x === "string" ? catScale.center(x) : catScale.center(spec.categories![x] ?? "");
     }
@@ -381,6 +405,18 @@ export function buildLineAxes(
         originX: crossZeroX,
         gridRange: gridRangeY,
       });
+  const x2Rendered = x2Scale
+    ? renderNumericXAxis({
+        scale: x2Scale,
+        ticks: x2Ticks,
+        axis: { ...spec.x2Axis, position: x2Position },
+        plot,
+        frame,
+        theme,
+        defs,
+        gridRange: gridRangeY,
+      })
+    : { grid: [], axis: [] };
 
   const indicatorNodes = renderAxisIndicators(spec.axisIndicators, plot, theme, defs);
 
@@ -389,12 +425,15 @@ export function buildLineAxes(
     height: H,
     plot,
     xDom,
+    x2Dom,
     yDom,
     y2Dom,
     xTicks,
+    x2Ticks,
     yTicks,
     y2Ticks,
     xScale,
+    x2Scale,
     yScale,
     y2Scale,
     catScale,
@@ -409,7 +448,7 @@ export function buildLineAxes(
     legendMetrics,
     bottomAxisH,
     topTitleH: chrome.topTitleH,
-    gridNodes: [...yRendered.grid, ...y2Rendered.grid, ...xRendered.grid],
-    axisNodes: [...yRendered.axis, ...y2Rendered.axis, ...xRendered.axis, ...indicatorNodes],
+    gridNodes: [...yRendered.grid, ...y2Rendered.grid, ...xRendered.grid, ...x2Rendered.grid],
+    axisNodes: [...yRendered.axis, ...y2Rendered.axis, ...xRendered.axis, ...x2Rendered.axis, ...indicatorNodes],
   };
 }

@@ -1,0 +1,133 @@
+{
+  "type": "kice-line",
+  "width": 345,
+  "height": 270,
+  "frame": "axes",
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.8,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  },
+  "gridBounds": {
+    "xMin": 0,
+    "xMax": 3,
+    "yMin": 0,
+    "yMax": 5
+  },
+  "series": [
+    {
+      "label": "P",
+      "lineStyle": "solid",
+      "strokeWidth": 2.8,
+      "directLabel": "end",
+      "directLabelOffset": [
+        8,
+        -4
+      ],
+      "points": [
+        [
+          0.5,
+          0
+        ],
+        [
+          3.2,
+          5.4
+        ]
+      ]
+    },
+    {
+      "label": "Q",
+      "lineStyle": "dashed",
+      "strokeWidth": 2.5,
+      "directLabel": "end",
+      "directLabelOffset": [
+        8,
+        -4
+      ],
+      "points": [
+        [
+          1.5,
+          0
+        ],
+        [
+          3.5,
+          4
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      4.1
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": "*f*_0"
+      },
+      {
+        "value": 2,
+        "label": "2*f*_0"
+      },
+      {
+        "value": 3,
+        "label": "3*f*_0"
+      }
+    ],
+    "grid": true,
+    "showOrigin": true,
+    "label": "진동수",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      6.2
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": "*E*_0"
+      },
+      {
+        "value": 3,
+        "label": "3*E*_0"
+      },
+      {
+        "value": 5,
+        "label": "5*E*_0"
+      }
+    ],
+    "grid": true,
+    "label": "*E*_K",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "legend": {
+    "position": "none"
+  }
+}

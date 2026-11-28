@@ -1,0 +1,129 @@
+{
+  "type": "kice-scatter",
+  "width": 384,
+  "height": 357,
+  "frame": "axes",
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.8,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  },
+  "series": [
+    {
+      "label": "순환 과정",
+      "connect": true,
+      "closed": true,
+      "connectArrows": true,
+      "strokeWidth": 2.8,
+      "marker": "circle",
+      "markerRadius": 4.3,
+      "points": [
+        {
+          "x": 1,
+          "y": 2.9,
+          "label": "A",
+          "labelOffset": [
+            -16,
+            4
+          ]
+        },
+        {
+          "x": 1,
+          "y": 3.5,
+          "label": "B",
+          "labelOffset": [
+            -16,
+            -2
+          ],
+          "curveBulge": 26
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "label": "C",
+          "labelOffset": [
+            16,
+            0
+          ]
+        },
+        {
+          "x": 3,
+          "y": 1.1,
+          "label": "D",
+          "labelOffset": [
+            16,
+            0
+          ],
+          "curveBulge": -26
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      3.9
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": "*V*_1"
+      },
+      {
+        "value": 3,
+        "label": "*V*_2"
+      }
+    ],
+    "axisBreak": true,
+    "showOrigin": true,
+    "label": "부피",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      4.2
+    ],
+    "ticks": [],
+    "label": "압력",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 1,
+      "y": 2.9,
+      "toY": false
+    },
+    {
+      "kind": "dropline",
+      "x": 3,
+      "y": 1.1,
+      "toY": false
+    }
+  ]
+}

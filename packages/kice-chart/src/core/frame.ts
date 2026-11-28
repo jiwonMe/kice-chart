@@ -260,18 +260,20 @@ export function renderNumericYAxis(opts: {
     }
   }
 
-  // Axis arrow for open "axes" frame
+  // Axis arrow for open "axes" frame (flips downward when yAxis.reverse is true, e.g. depth profiles)
   const hasArrow = frame === "axes" && !isRight && axis?.arrow !== false;
-  const axisTop = hasArrow ? plot.y - 10 : plot.y;
+  const isReversedY = Boolean(axis?.reverse);
+  const axisTop = hasArrow && !isReversedY ? plot.y - 10 : plot.y;
+  const axisBottom = hasArrow && isReversedY ? plot.y + plot.h + 10 : plot.y + plot.h;
   if (hasArrow) {
     const arrowId = registerAxisArrowMarker(defs, theme);
     const startArrowId = axis?.arrowStart ? registerStartArrowMarker(defs, theme, "axis-arrow-start", theme.axisArrowScale ?? 2) : null;
     axisNodes.push(
       el("line", {
         x1: crisp(axisX),
-        y1: crisp(plot.y + plot.h + (axis?.arrowStart ? 10 : 0)),
+        y1: crisp(isReversedY ? plot.y - (axis?.arrowStart ? 10 : 0) : plot.y + plot.h + (axis?.arrowStart ? 10 : 0)),
         x2: crisp(axisX),
-        y2: crisp(axisTop),
+        y2: crisp(isReversedY ? axisBottom : axisTop),
         stroke: theme.ink,
         "stroke-width": theme.stroke.axis,
         "marker-start": startArrowId ? `url(#${startArrowId})` : undefined,
@@ -490,7 +492,7 @@ export function renderNumericXAxis(opts: {
     }
   }
 
-  if (frame === "axes" && !isTop && axis?.arrow !== false) {
+  if (frame === "axes" && axis?.arrow !== false) {
     const arrowId = registerAxisArrowMarker(defs, theme);
     const startArrowId = axis?.arrowStart ? registerStartArrowMarker(defs, theme, "axis-arrow-start", theme.axisArrowScale ?? 2) : null;
     axisNodes.push(
@@ -524,7 +526,9 @@ export function renderNumericXAxis(opts: {
 
   const originOffset = Math.max(12, theme.fontSize.tick * 0.68);
   const xTickDown = Math.max(tickDir === "out" ? tickLen + 10 : tickDir === "cross" ? 15 : 13, theme.fontSize.tick * (tickDir === "cross" ? 0.8 : 0.72));
+  const xTickUp = Math.max(tickDir === "out" ? tickLen + 8 : 11, theme.fontSize.tick * 0.68);
   const xTitleDown = Math.max(35, xTickDown + theme.fontSize.tick * 0.55 + theme.fontSize.axisLabel * 0.65);
+  const xTitleUp = Math.max(33, xTickUp + theme.fontSize.tick * 0.55 + theme.fontSize.axisLabel * 0.65);
 
   // Optional origin "0" label at bottom-left / zero-cross intersection
   if (axis?.showOrigin) {
@@ -564,14 +568,14 @@ export function renderNumericXAxis(opts: {
   if (xTitle && axis) {
     const [dx, dy] = axis.labelLayout?.offset ?? [0, 0];
     const ly = isTop
-      ? axisY - (axis.hideLabels ? 16 : 33) - xTitle.height / 2
+      ? axisY - (axis.hideLabels ? 16 : xTitleUp) - xTitle.height / 2
       : axisY + (axis.hideLabels ? Math.max(18, theme.fontSize.axisLabel * 0.9) : xTitleDown) - xTitle.height / 2;
     axisNodes.push(xTitle.render(plot.x + plot.w / 2 + dx, ly + dy));
   } else if (axis?.label) {
     const isShortSymbol = frame === "axes" && measureText(axis.label, theme.fontSize.axisLabel) <= Math.max(36, theme.fontSize.axisLabel * 2.25);
     const hasVisibleTicks = !axis.hideLabels && ticks.some((t) => Boolean(t.label));
     const ly = isTop
-      ? axisY - (axis.hideLabels ? 16 : 33)
+      ? axisY - (axis.hideLabels ? 16 : xTitleUp)
       : opts.axisYOverride !== undefined || isShortSymbol || !hasVisibleTicks
         ? axisY + Math.max(tickDir === "cross" ? 16 : 14, theme.fontSize.axisLabel * 0.78)
         : axisY + xTitleDown;

@@ -22,8 +22,10 @@ export {
 export {
   animatedDashArray,
   compileSeriesGeometry,
+  expandWavePoints,
   resolveSeriesPoints,
   sampleSeriesAtDataX,
+  sampleSeriesAtDataY,
   type CompiledJump,
   type CompiledLineRun,
   type CompiledSegment,

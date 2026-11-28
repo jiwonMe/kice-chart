@@ -18,8 +18,14 @@ export function validateLine(spec: KiceLineSpec, prefix: string, errors: KiceVal
 
   spec.series.forEach((s, si) => {
     const base = `${prefix}.series[${si}]`;
+    if (s.wave) {
+      if (!finite(s.wave.from) || !finite(s.wave.to) || !finite(s.wave.amplitude) || !(finite(s.wave.period) && s.wave.period > 0)) {
+        errors.push({ path: `${base}.wave`, message: "wave requires finite from, to, amplitude, and positive period" });
+      }
+      return;
+    }
     if (!Array.isArray(s.points) || s.points.length === 0) {
-      errors.push({ path: `${base}.points`, message: "must contain at least one point" });
+      errors.push({ path: `${base}.points`, message: "must contain at least one point (or a wave config)" });
       return;
     }
     let validPts = 0;

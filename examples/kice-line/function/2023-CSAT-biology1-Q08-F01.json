@@ -1,0 +1,172 @@
+{
+  "type": "kice-line",
+  "width": 387,
+  "height": 306,
+  "frame": "axes",
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.9,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  },
+  "series": [
+    {
+      "label": "Ⅰ",
+      "curve": "smooth",
+      "lineStyle": "solid",
+      "strokeWidth": 2.9,
+      "points": [
+        [
+          -20,
+          9.5
+        ],
+        [
+          -15,
+          4.6
+        ],
+        [
+          -10,
+          2.4
+        ],
+        [
+          0,
+          1.2
+        ],
+        [
+          15,
+          0.55
+        ]
+      ]
+    },
+    {
+      "label": "Ⅱ",
+      "curve": "smooth",
+      "lineStyle": "dashed",
+      "strokeWidth": 2.5,
+      "points": [
+        [
+          -8,
+          9.5
+        ],
+        [
+          -3,
+          5.2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          15,
+          1.5
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      -22,
+      23
+    ],
+    "ticks": [
+      {
+        "value": -20,
+        "label": "−20"
+      },
+      {
+        "value": -10,
+        "label": "−10"
+      },
+      {
+        "value": 0,
+        "label": "0"
+      },
+      {
+        "value": 10,
+        "label": "+10"
+      },
+      {
+        "value": 20,
+        "label": "+20"
+      }
+    ],
+    "label": "변화량(%)",
+    "tickDir": "in"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      10.5
+    ],
+    "ticks": [
+      {
+        "value": 0,
+        "label": "0"
+      }
+    ],
+    "label": "혈중 ADH 농도\t(상댓값)",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "event",
+      "x": -10,
+      "offset": 24,
+      "label": "*V*_1"
+    },
+    {
+      "kind": "event",
+      "x": 0,
+      "offset": 24,
+      "label": "*V*_2"
+    },
+    {
+      "kind": "callout",
+      "x": -15,
+      "y": 7.2,
+      "dx": 24,
+      "dy": 0,
+      "text": "Ⅰ",
+      "leader": true
+    },
+    {
+      "kind": "callout",
+      "x": -3,
+      "y": 7.2,
+      "dx": 24,
+      "dy": 0,
+      "text": "Ⅱ",
+      "leader": true
+    }
+  ],
+  "legend": {
+    "position": "none"
+  }
+}

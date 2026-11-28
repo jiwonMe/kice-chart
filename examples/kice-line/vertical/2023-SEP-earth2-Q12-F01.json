@@ -1,0 +1,145 @@
+{
+  "type": "kice-line",
+  "width": 510,
+  "height": 410,
+  "frame": "axes",
+  "hoverAxis": "y",
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.9,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  },
+  "series": [
+    {
+      "label": "기압",
+      "curve": "smooth",
+      "lineStyle": "solid",
+      "strokeWidth": 2.8,
+      "points": [
+        [
+          1000,
+          0
+        ],
+        [
+          700,
+          3
+        ],
+        [
+          500,
+          5.5
+        ],
+        [
+          300,
+          9.2
+        ],
+        [
+          150,
+          14
+        ],
+        [
+          90,
+          17.5
+        ],
+        [
+          40,
+          22
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          5,
+          34
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      1120
+    ],
+    "ticks": [
+      200,
+      400,
+      600,
+      800,
+      1000
+    ],
+    "label": "기압(hPa)",
+    "tickDir": "in"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      38
+    ],
+    "ticks": [
+      8,
+      16,
+      24,
+      32
+    ],
+    "label": "높이\n(km)",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "in"
+  },
+  "annotations": [
+    {
+      "kind": "yband",
+      "from": 1.5,
+      "to": 3.5,
+      "fill": "solid-light",
+      "opacity": 0.75
+    },
+    {
+      "kind": "yband",
+      "from": 15.5,
+      "to": 17.5,
+      "fill": "solid-light",
+      "opacity": 0.75
+    },
+    {
+      "kind": "span",
+      "orientation": "vertical",
+      "from": 1.5,
+      "to": 3.5,
+      "x": 1080,
+      "label": "L_1",
+      "arrows": "both"
+    },
+    {
+      "kind": "span",
+      "orientation": "vertical",
+      "from": 15.5,
+      "to": 17.5,
+      "x": 1080,
+      "label": "L_2",
+      "arrows": "both"
+    }
+  ]
+}

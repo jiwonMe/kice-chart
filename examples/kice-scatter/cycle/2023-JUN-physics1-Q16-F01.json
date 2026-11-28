@@ -1,0 +1,119 @@
+{
+  "type": "kice-scatter",
+  "width": 345,
+  "height": 275,
+  "frame": "axes",
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.7,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  },
+  "series": [
+    {
+      "label": "카르노 유사 순환",
+      "connect": true,
+      "closed": true,
+      "connectArrows": true,
+      "strokeWidth": 2.6,
+      "marker": "circle",
+      "markerRadius": 4.2,
+      "points": [
+        {
+          "x": 1,
+          "y": 3.1,
+          "label": "A",
+          "labelOffset": [
+            -4,
+            -16
+          ]
+        },
+        {
+          "x": 1.7,
+          "y": 3.1,
+          "label": "B",
+          "labelOffset": [
+            4,
+            -16
+          ],
+          "curveBulge": 28
+        },
+        {
+          "x": 3.4,
+          "y": 0.8,
+          "label": "C",
+          "labelOffset": [
+            15,
+            4
+          ]
+        },
+        {
+          "x": 1.7,
+          "y": 0.8,
+          "label": "D",
+          "labelOffset": [
+            -15,
+            4
+          ],
+          "curveBulge": -20
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      4.2
+    ],
+    "ticks": [],
+    "showOrigin": true,
+    "label": "부피",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      4
+    ],
+    "ticks": [],
+    "label": "압력",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": 0.72,
+      "y": 1.65,
+      "text": "단열"
+    },
+    {
+      "kind": "callout",
+      "x": 2.9,
+      "y": 2.2,
+      "text": "단열"
+    }
+  ]
+}

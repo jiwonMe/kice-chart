@@ -1,0 +1,168 @@
+{
+  "type": "kice-line",
+  "width": 366,
+  "height": 294,
+  "frame": "axes",
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.9,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  },
+  "series": [
+    {
+      "label": "A",
+      "curve": "smooth",
+      "lineStyle": "solid",
+      "strokeWidth": 2.9,
+      "points": [
+        [
+          0.9,
+          8.8
+        ],
+        [
+          1,
+          6.4
+        ],
+        [
+          1.1,
+          4.9
+        ],
+        [
+          1.2,
+          3.8
+        ],
+        [
+          1.3,
+          3.1
+        ]
+      ]
+    },
+    {
+      "label": "B",
+      "curve": "smooth",
+      "lineStyle": "dashed",
+      "strokeWidth": 2.5,
+      "points": [
+        [
+          1,
+          0
+        ],
+        [
+          1.1,
+          0.55
+        ],
+        [
+          1.2,
+          1.65
+        ],
+        [
+          1.3,
+          3.1
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0.9,
+      1.38
+    ],
+    "ticks": [
+      {
+        "value": 0.9,
+        "label": "0.9"
+      },
+      {
+        "value": 1,
+        "label": "1.0"
+      },
+      {
+        "value": 1.1,
+        "label": "*V*_1"
+      },
+      {
+        "value": 1.2,
+        "label": "*V*_2"
+      },
+      {
+        "value": 1.3,
+        "label": "*V*_3"
+      }
+    ],
+    "label": "세포의 부피(상댓값)",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      10.5
+    ],
+    "ticks": [
+      {
+        "value": 0,
+        "label": "0"
+      }
+    ],
+    "label": "압력",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 1.1,
+      "y": 4.9,
+      "toY": false
+    },
+    {
+      "kind": "dropline",
+      "x": 1.2,
+      "y": 3.8,
+      "toY": false
+    },
+    {
+      "kind": "dropline",
+      "x": 1.3,
+      "y": 3.1,
+      "toY": false
+    },
+    {
+      "kind": "callout",
+      "x": 1.23,
+      "y": 4.1,
+      "text": "A"
+    },
+    {
+      "kind": "callout",
+      "x": 1.24,
+      "y": 1.6,
+      "text": "B"
+    }
+  ],
+  "legend": {
+    "position": "none"
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "type": "kice-ts-diagram",
+  "width": 390,
+  "height": 360,
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.6,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  },
+  "xAxis": {
+    "domain": [
+      31.5,
+      37
+    ],
+    "ticks": [
+      32,
+      34,
+      36
+    ],
+    "label": "염분(psu)"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      29
+    ],
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25
+    ],
+    "label": "수온\n(℃)"
+  },
+  "isopycnalLabel": {
+    "x": 35.1,
+    "y": 23,
+    "dx": 12,
+    "dy": 14,
+    "text": "등밀도선"
+  },
+  "series": [
+    {
+      "label": "A",
+      "connect": true,
+      "marker": "circle",
+      "markerRadius": 3.4,
+      "points": [
+        {
+          "x": 33,
+          "y": 25.8,
+          "label": "0 m",
+          "labelOffset": [
+            -14,
+            14
+          ]
+        },
+        {
+          "x": 34.4,
+          "y": 18.8,
+          "label": "50 m",
+          "labelOffset": [
+            -28,
+            4
+          ]
+        },
+        {
+          "x": 34.6,
+          "y": 16,
+          "label": "100 m",
+          "labelOffset": [
+            -34,
+            4
+          ]
+        },
+        {
+          "x": 34.4,
+          "y": 10.6,
+          "label": "150 m",
+          "labelOffset": [
+            -34,
+            4
+          ]
+        },
+        {
+          "x": 34.1,
+          "y": 4.5,
+          "label": "200 m",
+          "labelOffset": [
+            -32,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "label": "B",
+      "connect": true,
+      "marker": "circle",
+      "markerRadius": 3.4,
+      "points": [
+        {
+          "x": 34.9,
+          "y": 13.4,
+          "label": "0 m",
+          "labelOffset": [
+            10,
+            -14
+          ]
+        },
+        {
+          "x": 35.1,
+          "y": 13,
+          "label": "50 m",
+          "labelOffset": [
+            26,
+            -6
+          ]
+        },
+        {
+          "x": 35,
+          "y": 12.7,
+          "label": "100 m",
+          "labelOffset": [
+            28,
+            10
+          ]
+        },
+        {
+          "x": 34.7,
+          "y": 9.8,
+          "label": "150 m",
+          "labelOffset": [
+            28,
+            6
+          ]
+        },
+        {
+          "x": 34.1,
+          "y": 3.8,
+          "label": "200 m",
+          "labelOffset": [
+            30,
+            8
+          ]
+        }
+      ]
+    }
+  ]
+}

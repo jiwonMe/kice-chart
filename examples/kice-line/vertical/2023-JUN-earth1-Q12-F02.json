@@ -1,0 +1,130 @@
+{
+  "type": "kice-line",
+  "width": 426,
+  "height": 312,
+  "frame": "box",
+  "hoverAxis": "y",
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.9,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  },
+  "series": [
+    {
+      "label": "T_1",
+      "lineStyle": "dashed",
+      "strokeWidth": 2.6,
+      "points": [
+        [
+          17.5,
+          0
+        ],
+        [
+          9.5,
+          1
+        ],
+        [
+          7.2,
+          1.35
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "label": "T_2",
+      "lineStyle": "solid",
+      "strokeWidth": 2.9,
+      "points": [
+        [
+          11.8,
+          0
+        ],
+        [
+          8.5,
+          0.7
+        ],
+        [
+          7,
+          1.35
+        ],
+        [
+          3.2,
+          2
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      20
+    ],
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20
+    ],
+    "label": "기온(℃)",
+    "tickDir": "in"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      2.15
+    ],
+    "ticks": [
+      0,
+      1,
+      2
+    ],
+    "label": "높이",
+    "unit": "(km)",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "center"
+    },
+    "tickDir": "in"
+  },
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": 11.8,
+      "y": 0.35,
+      "text": "T_2"
+    },
+    {
+      "kind": "callout",
+      "x": 17.5,
+      "y": 0.35,
+      "text": "T_1"
+    }
+  ],
+  "legend": {
+    "position": "none"
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "type": "kice-line",
+  "width": 417,
+  "height": 390,
+  "frame": "axes",
+  "hoverAxis": "y",
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.9,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  },
+  "series": [
+    {
+      "label": "기온선",
+      "lineStyle": "solid",
+      "strokeWidth": 2.8,
+      "points": [
+        [
+          6,
+          9
+        ],
+        [
+          8,
+          7.2
+        ],
+        [
+          5.8,
+          5.2
+        ],
+        [
+          7.2,
+          2.5
+        ],
+        [
+          13,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "건조 단열선",
+      "lineStyle": "dashdot",
+      "strokeWidth": 2.1,
+      "points": [
+        [
+          1.2,
+          9
+        ],
+        [
+          5.8,
+          5.2
+        ],
+        [
+          11.5,
+          0
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      16
+    ],
+    "ticks": [],
+    "label": "온도",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      10
+    ],
+    "ticks": [],
+    "label": "높이",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "span",
+      "orientation": "vertical",
+      "from": 5.2,
+      "to": 7.2,
+      "x": 14.2,
+      "label": "A",
+      "arrows": "both",
+      "guides": true
+    },
+    {
+      "kind": "span",
+      "orientation": "vertical",
+      "from": 2.5,
+      "to": 5.2,
+      "x": 14.2,
+      "label": "B",
+      "arrows": "both",
+      "guides": true
+    },
+    {
+      "kind": "span",
+      "orientation": "vertical",
+      "from": 0,
+      "to": 2.5,
+      "x": 14.2,
+      "label": "C",
+      "arrows": "both",
+      "guides": true
+    },
+    {
+      "kind": "callout",
+      "x": 7.2,
+      "y": 6.4,
+      "dx": 28,
+      "dy": 0,
+      "text": "기온선",
+      "leader": true
+    },
+    {
+      "kind": "callout",
+      "x": 7.2,
+      "y": 3.8,
+      "dx": 36,
+      "dy": 0,
+      "text": "건조 단열선",
+      "leader": true
+    }
+  ],
+  "legend": {
+    "position": "none"
+  }
+}

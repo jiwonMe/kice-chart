@@ -1,0 +1,147 @@
+{
+  "type": "kice-line",
+  "width": 432,
+  "height": 410,
+  "frame": "axes",
+  "caption": "(나)",
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.9,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  },
+  "series": [
+    {
+      "label": "P",
+      "lineStyle": "solid",
+      "strokeWidth": 2.7,
+      "wave": {
+        "from": 0,
+        "to": 4.15,
+        "amplitude": 4,
+        "period": 2,
+        "kind": "sin",
+        "samples": 120
+      }
+    },
+    {
+      "label": "Q",
+      "lineStyle": "dashed",
+      "strokeWidth": 2.4,
+      "wave": {
+        "from": 0,
+        "to": 4.15,
+        "amplitude": 1,
+        "period": 4,
+        "kind": "sin",
+        "samples": 120
+      }
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      4.9
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": "*t*_0"
+      },
+      {
+        "value": 2,
+        "label": "2*t*_0"
+      },
+      {
+        "value": 3,
+        "label": "3*t*_0"
+      },
+      {
+        "value": 4,
+        "label": "4*t*_0"
+      }
+    ],
+    "crossZero": true,
+    "showOrigin": true,
+    "label": "*t*",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      -4.8,
+      5.5
+    ],
+    "ticks": [
+      {
+        "value": -4,
+        "label": "−4*v*_0"
+      },
+      {
+        "value": -1,
+        "label": "−*v*_0"
+      },
+      {
+        "value": 1,
+        "label": "*v*_0"
+      },
+      {
+        "value": 4,
+        "label": "4*v*_0"
+      }
+    ],
+    "label": "*v*_x",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 0.5,
+      "y": 4,
+      "toX": false
+    },
+    {
+      "kind": "dropline",
+      "x": 1.5,
+      "y": -4,
+      "toX": false
+    },
+    {
+      "kind": "callout",
+      "x": 1,
+      "y": 3,
+      "text": "P"
+    },
+    {
+      "kind": "callout",
+      "x": 1.45,
+      "y": 1.45,
+      "text": "Q"
+    }
+  ],
+  "legend": {
+    "position": "none"
+  }
+}

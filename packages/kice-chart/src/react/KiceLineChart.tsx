@@ -16,7 +16,7 @@ export interface KiceLineChartProps extends KiceBaseReactProps {
 
 function lineDataKey(spec: KiceLineSpec): string {
   return JSON.stringify({
-    s: spec.series.map((sr) => [sr.label, sr.curve, sr.points]),
+    s: spec.series.map((sr) => [sr.label, sr.curve, sr.points, sr.wave]),
     xd: spec.xAxis?.domain,
     yd: spec.yAxis?.domain,
   });
@@ -117,26 +117,38 @@ export function KiceLineChart(props: KiceLineChartProps) {
       .map((st) => `${st.formattedX}: ${st.entries.map((e) => e.formattedY).join("/")}`)
       .join(", ")}`;
 
-  // Compute Voronoi-like horizontal hit strips for every stop so pointer/touch works even without getBoundingClientRect
+  // Compute Voronoi hit strips (vertical strips along X, or horizontal strips along Y for vertical depth/altitude profiles)
+  const isVerticalHover = layout.hoverAxis === "y";
   const stopHitBands = useMemo(() => {
     const stops = layout.stops;
-    const { x, w } = layout.plot;
-    return stops.map((st, i) => {
-      const left = i === 0 ? x - 6 : (stops[i - 1].px + st.px) / 2;
-      const right = i === stops.length - 1 ? x + w + 6 : (st.px + stops[i + 1].px) / 2;
-      return { index: st.index, x: left, width: Math.max(4, right - left) };
+    const { x, y, w, h } = layout.plot;
+    if (isVerticalHover) {
+      const ordered = [...stops].sort((a, b) => a.py - b.py);
+      return ordered.map((st, i) => {
+        const top = i === 0 ? y - 6 : (ordered[i - 1].py + st.py) / 2;
+        const bot = i === ordered.length - 1 ? y + h + 6 : (st.py + ordered[i + 1].py) / 2;
+        return { index: st.index, x, y: top, width: w, height: Math.max(4, bot - top) };
+      });
+    }
+    const ordered = [...stops].sort((a, b) => a.px - b.px);
+    return ordered.map((st, i) => {
+      const left = i === 0 ? x - 6 : (ordered[i - 1].px + st.px) / 2;
+      const right = i === ordered.length - 1 ? x + w + 6 : (st.px + ordered[i + 1].px) / 2;
+      return { index: st.index, x: left, y, width: Math.max(4, right - left), height: h };
     });
-  }, [layout.stops, layout.plot]);
+  }, [layout.stops, layout.plot, isVerticalHover]);
 
   const onOverlayPointerMove = (e: ReactPointerEvent<SVGRectElement>) => {
     if (layout.stops.length === 0) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    if (!rect.width) return;
-    const svgX = layout.plot.x + ((e.clientX - rect.left) / rect.width) * layout.plot.w;
+    if (!rect.width || !rect.height) return;
+    const coord = isVerticalHover
+      ? layout.plot.y + ((e.clientY - rect.top) / rect.height) * layout.plot.h
+      : layout.plot.x + ((e.clientX - rect.left) / rect.width) * layout.plot.w;
     let best = 0;
     let bestDist = Infinity;
     for (let i = 0; i < layout.stops.length; i++) {
-      const d = Math.abs(layout.stops[i].px - svgX);
+      const d = Math.abs((isVerticalHover ? layout.stops[i].py : layout.stops[i].px) - coord);
       if (d < bestDist) {
         bestDist = d;
         best = i;
@@ -190,20 +202,35 @@ export function KiceLineChart(props: KiceLineChartProps) {
         </g>
       ) : null}
 
-      {/* Hover crosshair guide line */}
+      {/* Hover crosshair guide line (vertical for X-axis charts, horizontal for vertical depth/altitude profiles) */}
       {activeStop ? (
-        <line
-          className="kc-guide"
-          x1={0}
-          y1={crisp(layout.plot.y)}
-          x2={0}
-          y2={crisp(layout.plot.y + layout.plot.h)}
-          stroke={layout.theme.inkMuted}
-          strokeWidth={0.85}
-          strokeDasharray="3 2.5"
-          opacity={0.75}
-          style={{ transform: `translateX(${crisp(activeStop.px)}px)`, pointerEvents: "none" }}
-        />
+        isVerticalHover ? (
+          <line
+            className="kc-guide"
+            x1={crisp(layout.plot.x)}
+            y1={0}
+            x2={crisp(layout.plot.x + layout.plot.w)}
+            y2={0}
+            stroke={layout.theme.inkMuted}
+            strokeWidth={0.85}
+            strokeDasharray="3 2.5"
+            opacity={0.75}
+            style={{ transform: `translateY(${crisp(activeStop.py)}px)`, pointerEvents: "none" }}
+          />
+        ) : (
+          <line
+            className="kc-guide"
+            x1={0}
+            y1={crisp(layout.plot.y)}
+            x2={0}
+            y2={crisp(layout.plot.y + layout.plot.h)}
+            stroke={layout.theme.inkMuted}
+            strokeWidth={0.85}
+            strokeDasharray="3 2.5"
+            opacity={0.75}
+            style={{ transform: `translateX(${crisp(activeStop.px)}px)`, pointerEvents: "none" }}
+          />
+        )
       ) : null}
 
       {/* Data lines & jumps drawn strictly in declared SVG point order via progressive dasharray */}
@@ -302,7 +329,7 @@ export function KiceLineChart(props: KiceLineChartProps) {
 
       <SvgAstList nodes={layout.overlayNodes} />
 
-      {/* Active hover/keyboard highlight dots on every series at the active X stop */}
+      {/* Active hover/keyboard highlight dots on every series at the active stop */}
       {activeStop ? (
         <g className="kc-line-active-dots" style={{ pointerEvents: "none" }}>
           {activeStop.entries.map((entry) => {
@@ -310,7 +337,7 @@ export function KiceLineChart(props: KiceLineChartProps) {
             return (
               <g key={entry.si} opacity={op}>
                 <circle
-                  cx={n(activeStop.px)}
+                  cx={n(entry.px)}
                   cy={n(entry.py)}
                   r={4.2}
                   fill={entry.strokeColor}
@@ -319,7 +346,7 @@ export function KiceLineChart(props: KiceLineChartProps) {
                 />
                 {c.via === "keyboard" ? (
                   <circle
-                    cx={n(activeStop.px)}
+                    cx={n(entry.px)}
                     cy={n(entry.py)}
                     r={7.5}
                     fill="none"
@@ -341,9 +368,9 @@ export function KiceLineChart(props: KiceLineChartProps) {
               key={band.index}
               className="kc-line-hit"
               x={n(band.x)}
-              y={n(layout.plot.y)}
+              y={n(band.y)}
               width={n(band.width)}
-              height={n(layout.plot.h)}
+              height={n(band.height)}
               fill="transparent"
               onPointerEnter={(e) => c.setActive(band.index, e.pointerType === "touch" ? "touch" : "pointer")}
               onClick={() => c.click(band.index)}

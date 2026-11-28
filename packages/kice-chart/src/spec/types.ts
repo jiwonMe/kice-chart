@@ -273,23 +273,29 @@ export interface KiceSpanAnnotation {
   kind: "span";
   from: number | string;
   to: number | string;
-  /** Data Y coordinate for the span bar; omit to anchor relative to plot top/bottom via `position` */
+  /** Axis orientation of the span bar: "horizontal" (default, along X) or "vertical" (along Y, e.g. atmospheric layers) */
+  orientation?: "horizontal" | "vertical";
+  /** Data Y coordinate for horizontal span (or data X for vertical span); omit to anchor via `position` */
   y?: number;
-  /** Anchor relative to plot edge when `y` is omitted (default "top") */
-  position?: "top" | "bottom";
-  /** Vertical pixel offset from `y` or plot edge */
+  /** Data X coordinate for vertical span; omit to anchor via `position` ("right" | "left") */
+  x?: number;
+  /** Anchor relative to plot edge when coordinate is omitted (default "top" for horizontal, "right" for vertical) */
+  position?: "top" | "bottom" | "left" | "right";
+  /** Pixel offset from anchor coordinate or plot edge */
   offset?: number;
-  /** Interval label (e.g. "2*t*_0", "Ⅰ", "해양 지각") */
+  /** Interval label (e.g. "2*t*_0", "Ⅰ", "해양 지각", "L_1") */
   label?: string;
-  /** Label placement relative to the span bar (default "above") */
-  labelPosition?: "above" | "below" | "middle";
+  /** Label placement relative to the span bar (default "above" for horizontal, "right" for vertical) */
+  labelPosition?: "above" | "below" | "middle" | "left" | "right";
   /** Arrowhead style: "both" (|← →|), "inward" (→| |←), or "none" */
   arrows?: "both" | "inward" | "none";
-  /** Draw dashed vertical guide lines from span endpoints down to `guideToY` (or X-axis) */
+  /** Draw dashed guide lines from span endpoints to axis or `guideToY`/`guideToX` */
   guides?: boolean;
-  /** Data Y coordinate where dashed guides end (defaults to X-axis) */
+  /** Data Y coordinate where horizontal span guides end (defaults to X-axis) */
   guideToY?: number;
-  /** Draw crisp vertical end-cap ticks at `from` and `to` */
+  /** Data X coordinate where vertical span guides end (defaults to Y-axis) */
+  guideToX?: number;
+  /** Draw crisp end-cap ticks at `from` and `to` */
   endCaps?: boolean;
   voice?: KiceFontVoice;
 }
@@ -302,6 +308,8 @@ export interface KiceEventAnnotation {
   label?: string;
   /** Place arrow below the X-axis pointing up (default "bottom") or above plot pointing down ("top") */
   position?: "bottom" | "top";
+  /** Extra outward pixel offset from the axis (useful when placed below X tick labels) */
+  offset?: number;
   /** Draw dashed vertical guideline across plot at this x */
   guide?: boolean;
   /** Optional data Y end for dashed guideline */
@@ -507,12 +515,39 @@ export interface KiceXYPoint {
   labelOffset?: [number, number];
 }
 
+export interface KiceWaveConfig {
+  /** Domain start X */
+  from: number;
+  /** Domain end X */
+  to: number;
+  /** Wave amplitude (half peak-to-trough height) */
+  amplitude: number;
+  /** Spatial wavelength or temporal period */
+  period: number;
+  /** Horizontal phase shift x0 where wave = offset + A * f(2π(x - phase)/period). Default 0 */
+  phase?: number;
+  /** Vertical baseline offset. Default 0 */
+  offset?: number;
+  /** Waveform function: "sin" (default), "cos", or "sin2" (intensity / kinetic energy) */
+  kind?: "sin" | "cos" | "sin2";
+  /** Optional smooth envelope modulation period (for spring/neap tidal beats) */
+  beatPeriod?: number;
+  /** Minimum envelope ratio when beatPeriod is set (default 0.35) */
+  beatMin?: number;
+  /** Sampling resolution (default 96) */
+  samples?: number;
+}
+
 export interface KiceLineSeries {
   label: string;
-  /** Numeric [x, y] pairs, rich KiceXYPoint objects, or null to create a clean discontinuity gap */
-  points: ([number, number] | KiceXYPoint | null)[];
+  /** Numeric [x, y] pairs, rich KiceXYPoint objects, or null to create a clean discontinuity gap. Optional when `wave` is supplied. */
+  points?: ([number, number] | KiceXYPoint | null)[];
+  /** Optional parametric periodic waveform specification (파형·주기 곡선); overrides or generates `points` cleanly */
+  wave?: KiceWaveConfig;
   /** Target Y axis when chart defines a dual `y2Axis` (default "y") */
   axis?: "y" | "y2";
+  /** Target X axis when chart defines a dual `x2Axis` (default "x"; e.g. depth profiles with top temperature + bottom oxygen axes) */
+  xAxis?: "x" | "x2";
   lineStyle?: KiceLineStyle;
   strokeWidth?: number;
   /** Optional stroke color override (e.g. "#666666" for secondary curves) */
@@ -563,8 +598,12 @@ export interface KiceLineSpec extends KiceBaseSpec {
   /** Optional categorical X-axis labels (maps index 0..n-1) */
   categories?: string[];
   xAxis?: KiceAxisSpec;
+  /** Optional secondary X-axis (placed opposite `xAxis`, e.g. bottom oxygen axis paired with top temperature axis) */
+  x2Axis?: KiceAxisSpec;
   yAxis?: KiceAxisSpec;
   y2Axis?: KiceAxisSpec;
+  /** Interactive hover crosshair orientation ("x" for standard charts, "y" for vertical depth/altitude profiles). Auto-detected when omitted. */
+  hoverAxis?: "x" | "y";
   legend?: KiceMeasuredLegendSpec;
   /** Clamp dashed gridlines to specific data bounds so open-axis grids stop cleanly before arrow tips */
   gridBounds?: { xMin?: number; xMax?: number; yMin?: number; yMax?: number };
@@ -751,6 +790,7 @@ export interface KicePiePlateSpec extends KicePieDocument {
 // 7. kice-phase: 상평형·상 경계 (Phase diagram: T vs P)
 // ---------------------------------------------------------------------------
 export interface KicePhaseCurve {
+  label?: string;
   points: [number, number][];
   lineStyle?: KiceLineStyle;
   strokeWidth?: number;
@@ -797,11 +837,15 @@ export interface KiceEnergyTransition {
   xPos?: number;
   /** Label side relative to arrow (default "right") */
   labelSide?: "left" | "right";
+  /** Draw outgoing sinusoidal photon arrow beside the transition (e.g. ⇝ f_a) */
+  wavy?: boolean;
 }
 
 export interface KiceEnergyLevelSpec extends KiceBaseSpec {
   type: "kice-energy-level";
   axisLabel?: string;
+  /** Optional energy unit shown in interactive ΔE tooltips (e.g. "eV", "*E*_0") */
+  energyUnit?: string;
   levels: KiceEnergyLevelItem[];
   transitions: KiceEnergyTransition[];
   /** Vertical spacing mode: "proportional" (exact energy) or "compressed" (gentle power compression for tight n=3,4) */

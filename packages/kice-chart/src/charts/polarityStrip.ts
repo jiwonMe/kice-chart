@@ -30,7 +30,7 @@ export function renderKicePolarityStrip(spec: KicePolarityStripSpec, defs = new 
 
   const normalized = spec.series.map((s) => ({
     ...s,
-    pts: s.points
+    pts: (s.points ?? [])
       .filter((p): p is NonNullable<typeof p> => p !== null)
       .map((p) => (Array.isArray(p) ? { x: p[0], y: p[1] } : p)),
   }));

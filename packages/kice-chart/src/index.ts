@@ -80,8 +80,10 @@ export {
   computeKiceLineLayout,
   animatedDashArray,
   compileSeriesGeometry,
+  expandWavePoints,
   resolveSeriesPoints,
   sampleSeriesAtDataX,
+  sampleSeriesAtDataY,
   type KiceLineLayout,
   type KiceLineSeriesLayout,
   type KiceLineTimedMarker,
@@ -117,11 +119,11 @@ export {
   type KicePiePlotLayout,
   type KicePieSliceLayout,
 } from "./charts/pie";
-export { renderKicePhase } from "./charts/phase";
-export { renderKiceEnergyLevel } from "./charts/energyLevel";
-export { renderKicePolar } from "./charts/polar";
-export { renderKiceContour } from "./charts/contour";
-export { renderKiceTSDiagram, seawaterSigmaT } from "./charts/tsDiagram";
+export { renderKicePhase, computeKicePhaseLayout, type KicePhaseLayout, type KicePhaseCurveLayout, type KicePhasePointLayout } from "./charts/phase";
+export { renderKiceEnergyLevel, computeKiceEnergyLevelLayout, type KiceEnergyLevelLayout, type KiceEnergyLevelRowLayout, type KiceEnergyTransitionLayout } from "./charts/energyLevel";
+export { renderKicePolar, computeKicePolarLayout, type KicePolarLayout, type KicePolarPanelLayout, type KicePolarSeriesLayout } from "./charts/polar";
+export { renderKiceContour, computeKiceContourLayout, type KiceContourLayout, type KiceContourLevelLayout } from "./charts/contour";
+export { renderKiceTSDiagram, computeKiceTSDiagramLayout, seawaterSigmaT, type KiceTSDiagramLayout, type KiceTSSeriesLayout, type KiceTSPointLayout } from "./charts/tsDiagram";
 export { renderKiceWindBarb, renderWindBarbGlyph } from "./charts/windBarb";
 export { renderKiceSpectrum } from "./charts/spectrum";
 export { renderKiceNumberLine } from "./charts/numberLine";
@@ -166,6 +168,7 @@ export type {
   KiceBarValueBreak,
   KiceLineSpec,
   KiceLineSeries,
+  KiceWaveConfig,
   KiceLineSegmentKind,
   KiceBoxAxisIndicators,
   KiceXYPoint,

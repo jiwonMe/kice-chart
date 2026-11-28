@@ -1,0 +1,217 @@
+{
+  "type": "kice-line",
+  "width": 531,
+  "height": 333,
+  "frame": "box",
+  "theme": {
+    "gridDash": "3.5 2.5",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 19,
+      "unit": 17.5,
+      "tick": 19,
+      "dataLabel": 18.5,
+      "legend": 17,
+      "footnote": 15,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1.25,
+      "axis": 1.35,
+      "zeroLine": 1.2,
+      "grid": 0.95,
+      "tick": 1.05,
+      "dataLine": 2.3,
+      "leader": 1,
+      "dropLine": 1,
+      "legendBox": 1.05
+    }
+  },
+  "series": [
+    {
+      "label": "에너지 수송량",
+      "curve": "smooth",
+      "lineStyle": "solid",
+      "strokeWidth": 2.5,
+      "points": [
+        [
+          -90,
+          0
+        ],
+        [
+          -75,
+          0.7
+        ],
+        [
+          -55,
+          2.75
+        ],
+        [
+          -38,
+          2.3
+        ],
+        [
+          -20,
+          2.5
+        ],
+        [
+          -8,
+          0.8
+        ],
+        [
+          0,
+          -1.8
+        ],
+        [
+          15,
+          -3.5
+        ],
+        [
+          35,
+          -2.55
+        ],
+        [
+          55,
+          -2.35
+        ],
+        [
+          75,
+          -0.7
+        ],
+        [
+          90,
+          0
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      -90,
+      90
+    ],
+    "ticks": [
+      {
+        "value": -90,
+        "label": "90"
+      },
+      {
+        "value": -60,
+        "label": "60"
+      },
+      {
+        "value": -30,
+        "label": "30"
+      },
+      {
+        "value": 0,
+        "label": "0"
+      },
+      {
+        "value": 30,
+        "label": "30"
+      },
+      {
+        "value": 60,
+        "label": "60"
+      },
+      {
+        "value": 90,
+        "label": "90"
+      }
+    ],
+    "label": "위도(°)",
+    "tickDir": "in"
+  },
+  "yAxis": {
+    "domain": [
+      -4.2,
+      4.2
+    ],
+    "ticks": [
+      {
+        "value": -3,
+        "label": "−3"
+      },
+      {
+        "value": -2,
+        "label": "−2"
+      },
+      {
+        "value": -1,
+        "label": "−1"
+      },
+      {
+        "value": 0,
+        "label": "0"
+      },
+      {
+        "value": 1,
+        "label": "+1"
+      },
+      {
+        "value": 2,
+        "label": "+2"
+      },
+      {
+        "value": 3,
+        "label": "+3"
+      }
+    ],
+    "label": "연평균 에너지 수송량",
+    "unit": "(×10^{15} W)",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "center"
+    },
+    "tickDir": "in"
+  },
+  "annotations": [
+    {
+      "kind": "xband",
+      "from": -50,
+      "to": -40,
+      "fill": "solid-light",
+      "opacity": 0.8
+    },
+    {
+      "kind": "xband",
+      "from": -20,
+      "to": -10,
+      "fill": "solid-light",
+      "opacity": 0.8
+    },
+    {
+      "kind": "xband",
+      "from": 40,
+      "to": 50,
+      "fill": "solid-light",
+      "opacity": 0.8
+    },
+    {
+      "kind": "span",
+      "from": -50,
+      "to": -40,
+      "y": -3.7,
+      "label": "A",
+      "arrows": "both"
+    },
+    {
+      "kind": "span",
+      "from": -20,
+      "to": -10,
+      "y": -3.7,
+      "label": "B",
+      "arrows": "both"
+    },
+    {
+      "kind": "span",
+      "from": 40,
+      "to": 50,
+      "y": -3.7,
+      "label": "C",
+      "arrows": "both"
+    }
+  ]
+}

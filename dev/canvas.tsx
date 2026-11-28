@@ -4,7 +4,7 @@ import { renderKiceChart, type KiceChartSpec } from "kice-chart";
 import { KiceChart } from "kice-chart/react";
 import { ALL_TYPE_FIXTURES } from "./fixtures";
 
-type GroupKey = "all" | "comparison" | "composition" | "related" | "pie" | "piecewise" | "step" | "timeseries" | "scatter" | "fixtures";
+type GroupKey = "all" | "comparison" | "composition" | "related" | "pie" | "piecewise" | "step" | "timeseries" | "function" | "wave" | "vertical" | "scatter" | "science" | "fixtures";
 type WheelMode = "pan" | "zoom";
 
 interface CatalogItem {
@@ -87,14 +87,32 @@ const GROUP_TABS: { key: GroupKey; label: string }[] = [
   { key: "piecewise", label: "구간별 직선" },
   { key: "step", label: "계단형" },
   { key: "timeseries", label: "시계열·비교선" },
-  { key: "scatter", label: "산점도·좌표" },
+  { key: "function", label: "함수·곡선" },
+  { key: "wave", label: "파형·주기" },
+  { key: "vertical", label: "연직 분포" },
+  { key: "scatter", label: "산점도·경로" },
+  { key: "science", label: "과학 특화" },
   { key: "fixtures", label: "픽스처" },
 ];
 
+const INTERACTIVE_TYPES = new Set([
+  "kice-bar",
+  "kice-pyramid",
+  "kice-combo",
+  "kice-pie",
+  "kice-line",
+  "kice-scatter",
+  "kice-phase",
+  "kice-energy-level",
+  "kice-polar",
+  "kice-ts-diagram",
+  "kice-contour",
+]);
+
 function isInteractiveSpec(spec: KiceChartSpec): boolean {
-  if (spec.type === "kice-bar" || spec.type === "kice-pyramid" || spec.type === "kice-combo" || spec.type === "kice-pie" || spec.type === "kice-line" || spec.type === "kice-scatter") return true;
+  if (INTERACTIVE_TYPES.has(spec.type)) return true;
   if (spec.type === "kice-panel") {
-    return spec.panels.some((p) => p.type === "kice-bar" || p.type === "kice-pyramid" || p.type === "kice-combo" || p.type === "kice-pie" || p.type === "kice-line" || p.type === "kice-scatter");
+    return spec.panels.some((p) => INTERACTIVE_TYPES.has(p.type));
   }
   return false;
 }
@@ -364,7 +382,7 @@ function InfiniteCanvasApp() {
           catalogInteractive.push({
             id: raw.id,
             key: raw.key,
-            group: (raw.group === "comparison" || raw.group === "composition" || raw.group === "related" || raw.group === "pie" || raw.group === "piecewise" || raw.group === "step" || raw.group === "timeseries" || raw.group === "scatter"
+            group: (raw.group === "comparison" || raw.group === "composition" || raw.group === "related" || raw.group === "pie" || raw.group === "piecewise" || raw.group === "step" || raw.group === "timeseries" || raw.group === "function" || raw.group === "wave" || raw.group === "vertical" || raw.group === "scatter" || raw.group === "science"
               ? raw.group
               : "fixtures") as Exclude<GroupKey, "all">,
             title: raw.title,

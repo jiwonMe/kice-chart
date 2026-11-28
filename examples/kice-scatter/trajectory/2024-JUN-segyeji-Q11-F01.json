@@ -1,0 +1,158 @@
+{
+  "type": "kice-scatter",
+  "width": 480,
+  "height": 360,
+  "frame": "box",
+  "theme": {
+    "gridDash": "3.5 2.5",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 19,
+      "unit": 17.5,
+      "tick": 19,
+      "dataLabel": 18.5,
+      "legend": 17,
+      "footnote": 15,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1.25,
+      "axis": 1.35,
+      "zeroLine": 1.2,
+      "grid": 0.95,
+      "tick": 1.05,
+      "dataLine": 2.2,
+      "leader": 1,
+      "dropLine": 1,
+      "legendBox": 1.05
+    }
+  },
+  "series": [
+    {
+      "label": "(가) 1950→2020",
+      "connect": true,
+      "connectArrows": true,
+      "strokeWidth": 1.6,
+      "marker": "circle",
+      "markerRadius": 4.2,
+      "points": [
+        {
+          "x": 42.5,
+          "y": 4.2,
+          "marker": "circle-open",
+          "label": "1950",
+          "labelOffset": [
+            0,
+            -14
+          ]
+        },
+        {
+          "x": 39.8,
+          "y": 4.1,
+          "marker": "circle",
+          "label": "(가)",
+          "labelOffset": [
+            0,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "label": "(나) 1950→2020",
+      "connect": true,
+      "connectArrows": true,
+      "strokeWidth": 1.6,
+      "marker": "triangle",
+      "markerRadius": 4.5,
+      "points": [
+        {
+          "x": 36.8,
+          "y": 5,
+          "marker": "triangle-open"
+        },
+        {
+          "x": 24,
+          "y": 9.2,
+          "marker": "triangle",
+          "label": "(나)",
+          "labelOffset": [
+            0,
+            -14
+          ]
+        }
+      ]
+    },
+    {
+      "label": "(다) 1950→2020",
+      "connect": true,
+      "connectArrows": true,
+      "strokeWidth": 1.6,
+      "marker": "square",
+      "markerRadius": 4,
+      "points": [
+        {
+          "x": 26.8,
+          "y": 7.5,
+          "marker": "square-open"
+        },
+        {
+          "x": 16,
+          "y": 19,
+          "marker": "square",
+          "label": "(다)",
+          "labelOffset": [
+            0,
+            -14
+          ]
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      50
+    ],
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "grid": true,
+    "unit": "(%)",
+    "label": "0~14세 인구 비율",
+    "tickDir": "in"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      50
+    ],
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "grid": true,
+    "unit": "(%)",
+    "label": "65세 이상 인구 비율",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "center"
+    },
+    "tickDir": "in"
+  },
+  "legend": {
+    "position": "top-right",
+    "framed": true,
+    "layout": "column"
+  }
+}
