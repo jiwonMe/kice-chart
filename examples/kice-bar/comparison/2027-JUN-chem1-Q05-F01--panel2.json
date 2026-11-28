@@ -1,0 +1,99 @@
+{
+  "type": "kice-bar",
+  "width": 296,
+  "height": 312,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "*t*_1",
+    "*t*_2",
+    "*t*_3"
+  ],
+  "series": [
+    {
+      "label": "㉡",
+      "values": [
+        0.67,
+        1,
+        1
+      ],
+      "fill": "#b1b1b1"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "㉡",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "domain": [
+      0,
+      1.35
+    ],
+    "ticks": [
+      0,
+      {
+        "value": 1,
+        "label": "*b*"
+      }
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 25,
+      "axisLabel": 24,
+      "unit": 23,
+      "caption": 27,
+      "legend": 23,
+      "dataLabel": 25,
+      "title": 25,
+      "footnote": 19
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      44,
+      107,
+      170
+    ],
+    "width": 30
+  },
+  "groupGap": 0,
+  "categoryTicks": "none",
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": "*t*_3",
+      "y": 1,
+      "toX": false,
+      "toY": true
+    },
+    {
+      "kind": "callout",
+      "x": "*t*_1",
+      "y": 0,
+      "text": "시간",
+      "dx": 63,
+      "dy": 59,
+      "anchor": "middle",
+      "voice": "gothic"
+    }
+  ],
+  "caption": "(나)",
+  "plotRect": {
+    "x": 51,
+    "y": 20,
+    "w": 215,
+    "h": 168
+  }
+}

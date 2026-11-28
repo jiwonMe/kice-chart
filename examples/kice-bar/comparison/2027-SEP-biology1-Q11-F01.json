@@ -1,0 +1,77 @@
+{
+  "type": "kice-bar",
+  "width": 225,
+  "height": 216,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "Ⅰ",
+    "Ⅱ",
+    "Ⅲ"
+  ],
+  "series": [
+    {
+      "label": "혈중 ADH 농도",
+      "values": [
+        130,
+        27,
+        154
+      ],
+      "fill": "#cacaca"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "혈중 ADH 농도",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "top",
+      "columns": [
+        "혈중 ADH 농도",
+        "(상댓값)"
+      ]
+    },
+    "domain": [
+      0,
+      156
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 26,
+      "axisLabel": 25,
+      "unit": 24,
+      "caption": 28,
+      "legend": 24,
+      "dataLabel": 26,
+      "title": 26,
+      "footnote": 20
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      29.0,
+      74.0,
+      118.0
+    ],
+    "width": 25
+  },
+  "plotRect": {
+    "x": 67,
+    "y": 21,
+    "w": 146,
+    "h": 156
+  }
+}

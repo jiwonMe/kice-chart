@@ -1,0 +1,102 @@
+{
+  "type": "kice-bar",
+  "width": 456,
+  "height": 360,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "W",
+    "X",
+    "Y"
+  ],
+  "series": [
+    {
+      "label": "*E*_3",
+      "values": [
+        29,
+        21,
+        19
+      ],
+      "fill": "#ffffff"
+    },
+    {
+      "label": "*E*_4",
+      "values": [
+        39,
+        28,
+        31
+      ],
+      "fill": "hatch-45"
+    },
+    {
+      "label": "*E*_5",
+      "values": [
+        239,
+        102,
+        40
+      ],
+      "fill": "#313131"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "에너지",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "domain": [
+      0,
+      248
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "top-right",
+    "origin": [
+      367,
+      23
+    ],
+    "framed": true,
+    "layout": "column",
+    "padX": 4,
+    "padY": 3
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 25,
+      "axisLabel": 24,
+      "unit": 23,
+      "caption": 27,
+      "legend": 23,
+      "dataLabel": 25,
+      "title": 25,
+      "footnote": 19
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      68,
+      179,
+      290
+    ],
+    "width": 84
+  },
+  "groupGap": 6,
+  "categoryTicks": "none",
+  "caption": "(가)",
+  "plotRect": {
+    "x": 88,
+    "y": 19,
+    "w": 358,
+    "h": 248
+  }
+}

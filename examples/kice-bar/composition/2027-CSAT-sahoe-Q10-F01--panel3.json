@@ -1,0 +1,113 @@
+{
+  "type": "kice-bar",
+  "width": 275,
+  "height": 317,
+  "padding": 8,
+  "orientation": "vertical",
+  "layout": "stacked",
+  "frame": "box",
+  "plotRect": {
+    "x": 8,
+    "y": 45,
+    "w": 174,
+    "h": 213
+  },
+  "categories": ["상승\n이동", "계층\n대물림", "하강\n이동"],
+  "series": [
+    {
+      "label": "하층",
+      "fill": "solid-white",
+      "values": [0, 10, 25],
+      "labels": ["", "10", "25"]
+    },
+    {
+      "label": "중층",
+      "fill": "hatch-45",
+      "values": [10, 30, 5],
+      "labels": ["10", "30", "5"]
+    },
+    {
+      "label": "상층",
+      "fill": "#b3b3b3",
+      "values": [10, 10, 0],
+      "labels": ["10", "10", ""]
+    }
+  ],
+  "theme": {
+    "fontSize": {
+      "title": 22,
+      "axisLabel": 21,
+      "unit": 19,
+      "tick": 19,
+      "dataLabel": 21,
+      "legend": 18,
+      "footnote": 17,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1,
+      "axis": 1,
+      "zeroLine": 1,
+      "grid": 0.85,
+      "tick": 0.9,
+      "dataLine": 1.6,
+      "barOutline": 1,
+      "leader": 0.8,
+      "dropLine": 0.8,
+      "legendBox": 0.9
+    }
+  },
+  "legend": {
+    "position": "right",
+    "layout": "column",
+    "origin": [196, 176],
+    "framed": true,
+    "swatchStyle": "square",
+    "items": [
+      {
+        "label": "상층",
+        "fill": "#b3b3b3"
+      },
+      {
+        "label": "중층",
+        "fill": "hatch-45"
+      },
+      {
+        "label": "하층",
+        "fill": "solid-white"
+      }
+    ],
+    "swatchSize": [19, 18],
+    "rowHeight": 25
+  },
+  "axisMode": "baseline",
+  "xAxis": {
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "domain": [0, 50],
+    "grid": false,
+    "tickDir": "none",
+    "hideLabels": true
+  },
+  "title": "을국",
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": 0,
+      "y": 47.4178,
+      "text": "(단위: %)",
+      "dx": 133.0,
+      "dy": 0,
+      "leader": false,
+      "anchor": "middle",
+      "voice": "gothic"
+    }
+  ],
+  "categoryBand": {
+    "width": 38,
+    "centers": [29.0, 87.0, 145.0]
+  },
+  "categoryTicks": "none"
+}

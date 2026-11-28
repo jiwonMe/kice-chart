@@ -1,0 +1,78 @@
+{
+  "type": "kice-bar",
+  "width": 202,
+  "height": 352,
+  "padding": 9,
+  "frame": "box",
+  "plotRect": {
+    "x": 51,
+    "y": 49,
+    "w": 147,
+    "h": 259
+  },
+  "categories": [
+    "(가)",
+    "(나)",
+    "(다)"
+  ],
+  "categoryBand": {
+    "centers": [
+      29,
+      74,
+      119.5
+    ],
+    "width": 30.5
+  },
+  "categoryTicks": "none",
+  "groupGap": 0,
+  "series": [
+    {
+      "label": "1월 강수량",
+      "values": [
+        11.2,
+        100.7,
+        71.8
+      ],
+      "fill": "#ffffff",
+      "fills": [
+        "#ffffff",
+        "#cccccc",
+        "#7f7f7f"
+      ]
+    }
+  ],
+  "legend": {
+    "position": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      160
+    ],
+    "ticks": [
+      0,
+      50,
+      100,
+      150
+    ],
+    "grid": true,
+    "tickDir": "in",
+    "unit": "(mm)"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 22,
+      "axisLabel": 22,
+      "unit": 18,
+      "legend": 17,
+      "footnote": 16,
+      "title": 19,
+      "dataLabel": 19,
+      "caption": 19
+    },
+    "gridDash": "4 2.5"
+  },
+  "showValues": true,
+  "title": "〈1월 강수량〉",
+  "categoryLabelOffset": 18
+}

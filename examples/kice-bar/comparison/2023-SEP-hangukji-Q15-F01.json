@@ -1,0 +1,109 @@
+{
+  "type": "kice-bar",
+  "width": 440,
+  "height": 378,
+  "padding": 14,
+  "frame": "box",
+  "plotRect": {
+    "x": 60,
+    "y": 21,
+    "w": 367,
+    "h": 258
+  },
+  "categories": [
+    "(가)",
+    "(나)",
+    "(다)"
+  ],
+  "categoryBand": {
+    "centers": [
+      61,
+      183.5,
+      306
+    ],
+    "width": 64
+  },
+  "categoryTicks": "boundary",
+  "groupGap": 7,
+  "series": [
+    {
+      "label": "1910년대 (도판 판독 추정값)",
+      "values": [
+        8.55,
+        9.7,
+        0.87
+      ],
+      "fill": "#737373"
+    },
+    {
+      "label": "2000년대 (도판 판독 추정값)",
+      "values": [
+        7.9,
+        5.2,
+        0.85
+      ],
+      "fill": "#e4e4e4"
+    }
+  ],
+  "legend": {
+    "position": "top-left",
+    "origin": [
+      295,
+      29
+    ],
+    "layout": "column",
+    "swatchSize": [
+      19,
+      19
+    ],
+    "rowHeight": 31,
+    "padX": 10,
+    "padY": 5,
+    "items": [
+      {
+        "label": "1910년대",
+        "fill": "#737373"
+      },
+      {
+        "label": "2000년대",
+        "fill": "#e4e4e4"
+      }
+    ]
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      10
+    ],
+    "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "grid": true,
+    "tickDir": "none",
+    "label": "굴곡도"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 23,
+      "axisLabel": 23,
+      "unit": 20,
+      "legend": 20,
+      "footnote": 18,
+      "title": 24,
+      "dataLabel": 23,
+      "caption": 24
+    },
+    "gridDash": "4 2.5"
+  },
+  "categoryLabelOffset": 18,
+  "footnotes": [
+    "* 굴곡도가 클수록 해안선의 굴곡이 심함.",
+    "(2009)"
+  ],
+  "source": "(국립환경과학원)"
+}

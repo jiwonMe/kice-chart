@@ -1,0 +1,74 @@
+{
+  "type": "kice-bar",
+  "width": 171,
+  "height": 162,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "Ⅰ",
+    "Ⅱ"
+  ],
+  "series": [
+    {
+      "label": "철분의 양",
+      "values": [
+        50,
+        71
+      ],
+      "fill": "#cacaca"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "철분의 양",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "top",
+      "columns": [
+        "철분의 양",
+        "(상댓값)"
+      ]
+    },
+    "domain": [
+      0,
+      99
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 24,
+      "axisLabel": 23,
+      "unit": 22,
+      "caption": 26,
+      "legend": 22,
+      "dataLabel": 24,
+      "title": 24,
+      "footnote": 18
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      27.0,
+      65.0
+    ],
+    "width": 21.0
+  },
+  "plotRect": {
+    "x": 69,
+    "y": 22,
+    "w": 91,
+    "h": 99
+  }
+}

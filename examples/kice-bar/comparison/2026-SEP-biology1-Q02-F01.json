@@ -1,0 +1,93 @@
+{
+  "type": "kice-bar",
+  "width": 303,
+  "height": 186,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "A",
+    "B"
+  ],
+  "series": [
+    {
+      "label": "㉠",
+      "values": [
+        67,
+        89
+      ],
+      "fill": "#ffffff"
+    },
+    {
+      "label": "㉡",
+      "values": [
+        89,
+        70
+      ],
+      "fill": "#cacaca"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "에너지양",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "top",
+      "columns": [
+        "에너지양",
+        "(상댓값)"
+      ]
+    },
+    "domain": [
+      0,
+      95
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "top-right",
+    "origin": [
+      230,
+      68
+    ],
+    "framed": false,
+    "layout": "column",
+    "padX": 4,
+    "padY": 3
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 23,
+      "axisLabel": 22,
+      "unit": 21,
+      "caption": 25,
+      "legend": 21,
+      "dataLabel": 23,
+      "title": 23,
+      "footnote": 17
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      41,
+      106
+    ],
+    "width": 46
+  },
+  "groupGap": 4,
+  "categoryTicks": "none",
+  "categoryBrackets": true,
+  "plotRect": {
+    "x": 74,
+    "y": 35,
+    "w": 147,
+    "h": 95
+  }
+}

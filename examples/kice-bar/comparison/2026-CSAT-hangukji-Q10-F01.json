@@ -1,0 +1,161 @@
+{
+  "type": "kice-bar",
+  "width": 464,
+  "height": 450,
+  "padding": 10,
+  "frame": "box",
+  "plotRect": {
+    "x": 53,
+    "y": 47.5,
+    "w": 398,
+    "h": 284.0
+  },
+  "categories": [
+    "(가)",
+    "(나)",
+    "(다)",
+    "(라)",
+    "구미"
+  ],
+  "categoryBand": {
+    "centers": [
+      39.8,
+      119.4,
+      199.0,
+      278.6,
+      358.2
+    ],
+    "width": 54.5
+  },
+  "categoryTicks": "boundary",
+  "groupGap": 3.3,
+  "series": [
+    {
+      "label": "A (도판 판독 추정값)",
+      "values": [
+        71.6,
+        36,
+        null,
+        0.25,
+        0.75
+      ],
+      "fill": "#ffffff"
+    },
+    {
+      "label": "B (도판 판독 추정값)",
+      "values": [
+        0.3,
+        68.5,
+        null,
+        0.3,
+        32.4
+      ],
+      "fill": "hatch-135"
+    },
+    {
+      "label": "C (도판 판독 추정값)",
+      "values": [
+        44.4,
+        4.6,
+        41.7,
+        1.4,
+        4
+      ],
+      "fill": "#e4e4e4"
+    },
+    {
+      "label": "D (도판 판독 추정값)",
+      "values": [
+        23.2,
+        3.1,
+        null,
+        29.8,
+        3
+      ],
+      "fill": "#494949"
+    }
+  ],
+  "legend": {
+    "position": "top-left",
+    "origin": [
+      211,
+      58
+    ],
+    "layout": "row",
+    "swatchSize": [
+      21,
+      15
+    ],
+    "rowHeight": 25,
+    "padX": 8,
+    "padY": 2,
+    "items": [
+      {
+        "label": "A",
+        "fill": "#ffffff"
+      },
+      {
+        "label": "B",
+        "fill": "hatch-135"
+      },
+      {
+        "label": "C",
+        "fill": "#e4e4e4"
+      },
+      {
+        "label": "D",
+        "fill": "#494949"
+      }
+    ]
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      80
+    ],
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80
+    ],
+    "grid": false,
+    "tickDir": "in"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 22,
+      "axisLabel": 22,
+      "unit": 19,
+      "legend": 23,
+      "footnote": 17,
+      "title": 22,
+      "dataLabel": 19,
+      "caption": 22
+    },
+    "gridDash": "4 2.5"
+  },
+  "categoryLabelOffset": 19,
+  "footnotes": [
+    "　* 종사자 수 10인 이상 사업체를 대상으로 함.",
+    "** 사업체가 2개 이하인 경우에는 제외함.",
+    "(2023)"
+  ],
+  "source": "(통계청)",
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": "(가)",
+      "y": 80,
+      "dx": -56.8,
+      "dy": -24.5,
+      "text": "(조 원)",
+      "anchor": "middle"
+    }
+  ]
+}

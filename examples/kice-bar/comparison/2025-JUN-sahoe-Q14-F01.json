@@ -1,0 +1,91 @@
+{
+  "type": "kice-bar",
+  "width": 529,
+  "height": 252,
+  "padding": 5,
+  "frame": "box",
+  "categories": [
+    "t시기",
+    "t＋1시기"
+  ],
+  "series": [
+    {
+      "label": "(가)",
+      "values": [
+        1,
+        1
+      ],
+      "fill": "#e4e4e4",
+      "labels": [
+        "(가)",
+        "(가)"
+      ]
+    },
+    {
+      "label": "(나)",
+      "values": [
+        1,
+        4.8
+      ],
+      "fill": "#b1b1b1",
+      "labels": [
+        "(나)",
+        "(나)"
+      ]
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      6
+    ],
+    "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "tickDir": "in",
+    "labelVoice": "gothic",
+    "grid": true,
+    "label": "평\n균\n범\n죄\n횟\n수\n(건)"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 20,
+      "axisLabel": 19,
+      "unit": 18,
+      "caption": 22,
+      "legend": 18,
+      "dataLabel": 20,
+      "title": 20,
+      "footnote": 14
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      125,
+      318
+    ],
+    "width": 97
+  },
+  "groupGap": 14,
+  "categoryTicks": "none",
+  "plotRect": {
+    "x": 73,
+    "y": 13,
+    "w": 443,
+    "h": 207
+  }
+}

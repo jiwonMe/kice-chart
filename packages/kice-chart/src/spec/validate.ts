@@ -2,6 +2,7 @@
  * Runtime validation for all 22 KICE chart specs with concise diagnostic paths.
  */
 
+import { validateBar } from "./validateBar";
 import type { KiceChartSpec } from "./types";
 
 export interface KiceValidationIssue {
@@ -69,12 +70,7 @@ export function validateKiceSpec(spec: unknown): KiceValidationResult {
         }
         break;
       case "kice-bar":
-        if (!Array.isArray(typed.categories) || typed.categories.length === 0) {
-          errors.push({ path: `${prefix}.categories`, message: "must be a non-empty string array" });
-        }
-        if (!Array.isArray(typed.series) || typed.series.length === 0) {
-          errors.push({ path: `${prefix}.series`, message: "must contain at least one series" });
-        }
+        validateBar(typed, prefix, errors);
         break;
       case "kice-line":
       case "kice-scatter":

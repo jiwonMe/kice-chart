@@ -1,0 +1,85 @@
+{
+  "type": "kice-bar",
+  "width": 262,
+  "height": 300,
+  "padding": 5,
+  "frame": "box",
+  "categories": [
+    "브라질",
+    "인도",
+    "미국",
+    "에티\n오피아",
+    "중국"
+  ],
+  "series": [
+    {
+      "label": "비율",
+      "values": [
+        14.3,
+        12.7,
+        6.3,
+        4.8,
+        4.1
+      ],
+      "fill": "#666666"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      50
+    ],
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "tickDir": "in",
+    "labelVoice": "gothic",
+    "grid": true,
+    "unit": "(%)"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 18,
+      "axisLabel": 17,
+      "unit": 16,
+      "caption": 20,
+      "legend": 16,
+      "dataLabel": 18,
+      "title": 18,
+      "footnote": 12
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      21,
+      64,
+      107,
+      150,
+      193
+    ],
+    "width": 16
+  },
+  "groupGap": 0,
+  "categoryTicks": "none",
+  "title": "(다)",
+  "source": "(2020)",
+  "plotRect": {
+    "x": 39,
+    "y": 54,
+    "w": 214,
+    "h": 174
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "type": "kice-bar",
+  "width": 757,
+  "height": 333,
+  "padding": 8,
+  "orientation": "horizontal",
+  "layout": "percent",
+  "frame": "box",
+  "plotRect": {
+    "x": 61,
+    "y": 61,
+    "w": 594,
+    "h": 188
+  },
+  "categories": ["(가)", "(나)", "(다)"],
+  "series": [
+    {
+      "label": "1위",
+      "fill": "#b3b3b3",
+      "values": [29.1, 26, 26.3],
+      "labels": ["29.1", "26.0", "26.3"]
+    },
+    {
+      "label": "2위",
+      "fill": "dots",
+      "values": [13.2, 18.7, 15.1],
+      "labels": ["13.2", "18.7", "15.1"]
+    },
+    {
+      "label": "3위",
+      "fill": "#494949",
+      "values": [5.6, 8.8, 12.1],
+      "labels": ["5.6", "8.8", "12.1"]
+    },
+    {
+      "label": "4위",
+      "fill": "hatch-45",
+      "values": [5.4, 8, 6.3],
+      "labels": ["5.4", "8.0", "6.3"]
+    },
+    {
+      "label": "기타",
+      "fill": "solid-white",
+      "values": [46.7, 38.5, 40.2],
+      "labels": ["46.7", "38.5", "40.2"]
+    }
+  ],
+  "theme": {
+    "fontSize": {
+      "title": 22,
+      "axisLabel": 21,
+      "unit": 19,
+      "tick": 21,
+      "dataLabel": 17.5,
+      "legend": 17,
+      "footnote": 16,
+      "caption": 22
+    }
+  },
+  "legend": {
+    "position": "right",
+    "layout": "column",
+    "origin": [662, 80],
+    "framed": true,
+    "swatchStyle": "square",
+    "swatchSize": [18, 18],
+    "rowHeight": 27
+  },
+  "title": "〈인구 규모에 따른 도시 및 군(郡) 지역의 인구 비율〉",
+  "xAxis": {
+    "domain": [0, 100],
+    "ticks": [],
+    "grid": false,
+    "tickDir": "none",
+    "hideLabels": true
+  },
+  "yAxis": {
+    "tickDir": "none",
+    "labelVoice": "serif"
+  },
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": 100.0,
+      "y": 0,
+      "text": "(단위: %)",
+      "dx": 0,
+      "dy": -50.5,
+      "leader": false,
+      "anchor": "end",
+      "voice": "gothic"
+    },
+    {
+      "kind": "callout",
+      "x": 0,
+      "y": 0,
+      "text": "(2020)",
+      "dx": -53,
+      "dy": 219.5,
+      "leader": false,
+      "anchor": "start",
+      "voice": "serif"
+    }
+  ],
+  "source": "(통계청)",
+  "categoryBand": {
+    "width": 36,
+    "centers": [37.5, 94, 150.5]
+  },
+  "categoryTicks": "none",
+  "footnotes": ["* 상위 4개 도시만 표현하고, 나머지 도시 및 군 지역은 기타로 함.", "** 광역시에 속한 군 지역의 인구는 광역시 인구에 포함함.", ""]
+}

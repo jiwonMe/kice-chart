@@ -1,0 +1,77 @@
+{
+  "type": "kice-bar",
+  "width": 705,
+  "height": 300,
+  "padding": 8,
+  "orientation": "horizontal",
+  "layout": "percent",
+  "frame": "box",
+  "plotRect": {
+    "x": 59,
+    "y": 8,
+    "w": 587,
+    "h": 230
+  },
+  "categories": ["(가)", "(나)", "(다)", "(라)"],
+  "series": [
+    {
+      "label": "농림축수산물",
+      "fill": "#8c8c8c",
+      "values": [44.5, 65.8, 9.4, 29.5]
+    },
+    {
+      "label": "광물 및 에너지 자원",
+      "fill": "hatch-45",
+      "values": [27.9, 3.0, 6.8, 57.7]
+    },
+    {
+      "label": "공산품",
+      "fill": "#e5e5e5",
+      "values": [24.9, 14.5, 79.2, 11.6]
+    },
+    {
+      "label": "기타",
+      "fill": "h-stripe",
+      "values": [2.7, 16.7, 4.6, 1.2]
+    }
+  ],
+  "theme": {
+    "fontSize": {
+      "title": 22,
+      "axisLabel": 21,
+      "unit": 19,
+      "tick": 21,
+      "dataLabel": 21,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 22
+    }
+  },
+  "legend": {
+    "position": "bottom",
+    "layout": "row",
+    "origin": [74, 265],
+    "framed": false,
+    "swatchStyle": "square",
+    "swatchSize": [17, 17],
+    "rowHeight": 26
+  },
+  "xAxis": {
+    "domain": [0, 100],
+    "ticks": [0, 20, 40, 60, 80, 100],
+    "grid": false,
+    "tickDir": "in",
+    "unit": "(%)",
+    "minorSubdivisions": 2
+  },
+  "yAxis": {
+    "tickDir": "in",
+    "labelVoice": "serif"
+  },
+  "source": "(2020)",
+  "categoryBand": {
+    "width": 33,
+    "centers": [37.0, 89.0, 141.0, 193.0]
+  },
+  "categoryTicks": "boundary"
+}

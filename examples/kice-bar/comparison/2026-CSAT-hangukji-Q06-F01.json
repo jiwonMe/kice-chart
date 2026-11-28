@@ -1,0 +1,163 @@
+{
+  "type": "kice-bar",
+  "width": 434,
+  "height": 415,
+  "padding": 12,
+  "frame": "box",
+  "plotRect": {
+    "x": 65,
+    "y": 39,
+    "w": 356,
+    "h": 250.5
+  },
+  "categories": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "categoryBand": {
+    "centers": [
+      44.5,
+      133.5,
+      222.5,
+      311.5
+    ],
+    "width": 52
+  },
+  "categoryTicks": "none",
+  "groupGap": 10,
+  "series": [
+    {
+      "label": "(가) (도판 판독 추정값)",
+      "values": [
+        273,
+        230,
+        198,
+        -195
+      ],
+      "fill": "#ffffff"
+    },
+    {
+      "label": "(나) (도판 판독 추정값)",
+      "values": [
+        8,
+        -65,
+        60,
+        208
+      ],
+      "fill": "#7f7f7f"
+    }
+  ],
+  "legend": {
+    "position": "top-left",
+    "origin": [
+      157,
+      297
+    ],
+    "layout": "row",
+    "swatchSize": [
+      15,
+      15
+    ],
+    "rowHeight": 32,
+    "padX": 10,
+    "padY": 2,
+    "items": [
+      {
+        "label": "(가)",
+        "fill": "#ffffff"
+      },
+      {
+        "label": "(나)",
+        "fill": "#7f7f7f"
+      }
+    ]
+  },
+  "yAxis": {
+    "domain": [
+      -300,
+      300
+    ],
+    "ticks": [
+      -300,
+      -200,
+      -100,
+      0,
+      100,
+      200,
+      300
+    ],
+    "grid": true,
+    "tickDir": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 21,
+      "axisLabel": 21,
+      "unit": 20,
+      "legend": 24,
+      "footnote": 16.5,
+      "title": 22,
+      "dataLabel": 21,
+      "caption": 22
+    },
+    "gridDash": "4 2.5"
+  },
+  "footnotes": [
+    "　* 강수량 차이는 (가), (나) 계절의 각 지역 강수량에서",
+    "　　강릉의 각 계절 강수량을 뺀 값임.",
+    "** 1991~2020년의 평년값임."
+  ],
+  "source": "(기상청)",
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": "A",
+      "y": 300,
+      "dx": -67.5,
+      "dy": -20,
+      "text": "(mm)",
+      "anchor": "middle"
+    },
+    {
+      "kind": "callout",
+      "x": "A",
+      "y": 0,
+      "dx": 0,
+      "dy": 15,
+      "text": "A",
+      "anchor": "middle"
+    },
+    {
+      "kind": "callout",
+      "x": "B",
+      "y": 0,
+      "dx": -6,
+      "dy": 15,
+      "text": "B",
+      "anchor": "middle"
+    },
+    {
+      "kind": "callout",
+      "x": "C",
+      "y": 0,
+      "dx": 0,
+      "dy": 15,
+      "text": "C",
+      "anchor": "middle"
+    },
+    {
+      "kind": "callout",
+      "x": "D",
+      "y": 0,
+      "dx": 7,
+      "dy": 15,
+      "text": "D",
+      "anchor": "middle"
+    }
+  ],
+  "xAxis": {
+    "hideLabels": true
+  }
+}

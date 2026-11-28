@@ -1,0 +1,147 @@
+{
+  "type": "kice-bar",
+  "width": 230,
+  "height": 470,
+  "padding": 8,
+  "orientation": "vertical",
+  "layout": "stacked",
+  "frame": "axes",
+  "plotRect": {
+    "x": 90,
+    "y": 86,
+    "w": 102,
+    "h": 368
+  },
+  "categories": ["인도"],
+  "series": [
+    {
+      "label": "기타",
+      "fill": "v-stripe",
+      "values": [0.33]
+    },
+    {
+      "label": "(라)",
+      "fill": "#d8d8d8",
+      "values": [10.95]
+    },
+    {
+      "label": "(다)",
+      "fill": "#494949",
+      "values": [0.1]
+    },
+    {
+      "label": "(나)",
+      "fill": "solid-white",
+      "values": [2.15]
+    },
+    {
+      "label": "(가)",
+      "fill": "#808080",
+      "values": [0.32]
+    }
+  ],
+  "theme": {
+    "fontSize": {
+      "title": 18,
+      "axisLabel": 21,
+      "unit": 19,
+      "tick": 18,
+      "dataLabel": 19,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1,
+      "axis": 1,
+      "zeroLine": 1,
+      "grid": 0.85,
+      "tick": 0.9,
+      "dataLine": 1.6,
+      "barOutline": 1,
+      "leader": 0.8,
+      "dropLine": 0.8,
+      "legendBox": 0.9
+    }
+  },
+  "legend": {
+    "position": "none"
+  },
+  "title": "〈인도의 종교별 신자 수〉",
+  "xAxis": {
+    "tickDir": "none",
+    "labelVoice": "serif",
+    "hideLabels": true,
+    "arrow": false
+  },
+  "yAxis": {
+    "domain": [0, 14],
+    "ticks": [0, 2, 4, 6, 8, 10, 12, 14],
+    "grid": false,
+    "tickDir": "in",
+    "unit": "(억 명)",
+    "arrow": false
+  },
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": 0,
+      "y": 0.17,
+      "text": "기타",
+      "dx": 26,
+      "dy": -8,
+      "leader": true,
+      "anchor": "start",
+      "voice": "gothic"
+    },
+    {
+      "kind": "callout",
+      "x": 0,
+      "y": 5.7,
+      "text": "(라)",
+      "dx": 26,
+      "dy": 0,
+      "leader": true,
+      "anchor": "start",
+      "voice": "gothic"
+    },
+    {
+      "kind": "callout",
+      "x": 0,
+      "y": 11.34,
+      "text": "(다)",
+      "dx": 26,
+      "dy": 0,
+      "leader": true,
+      "anchor": "start",
+      "voice": "gothic"
+    },
+    {
+      "kind": "callout",
+      "x": 0,
+      "y": 12.5,
+      "text": "(나)",
+      "dx": 26,
+      "dy": 0,
+      "leader": true,
+      "anchor": "start",
+      "voice": "gothic"
+    },
+    {
+      "kind": "callout",
+      "x": 0,
+      "y": 13.7,
+      "text": "(가)",
+      "dx": 26,
+      "dy": 0,
+      "leader": true,
+      "anchor": "start",
+      "voice": "gothic"
+    }
+  ],
+  "categoryBand": {
+    "width": 31,
+    "centers": [30]
+  },
+  "categoryTicks": "none"
+}

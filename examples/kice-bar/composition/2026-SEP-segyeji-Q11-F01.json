@@ -1,0 +1,128 @@
+{
+  "type": "kice-bar",
+  "width": 692,
+  "height": 437,
+  "padding": 8,
+  "orientation": "horizontal",
+  "layout": "percent",
+  "frame": "none",
+  "plotRect": {
+    "x": 137,
+    "y": 0,
+    "w": 492,
+    "h": 333
+  },
+  "categories": ["1950년 수출", "1950년 수입", "2020년 수출", "2020년 수입"],
+  "series": [
+    {
+      "label": "1번째 구간",
+      "fill": "solid-white",
+      "values": [38.8, 55.5, 40.8, 29.1],
+      "labels": ["영국", "영국", "B", "B"],
+      "fills": ["solid-white", "solid-white", "solid-white", "solid-white"]
+    },
+    {
+      "label": "2번째 구간",
+      "fill": "solid-white",
+      "values": [9.2, 9.2, 12.6, 12],
+      "labels": ["A", "A", "C", "A"],
+      "fills": ["solid-white", "solid-white", "solid-white", "solid-white"]
+    },
+    {
+      "label": "3번째 구간",
+      "fill": "solid-white",
+      "values": [8.7, 5, 6.5, 6.1],
+      "labels": ["", "", "", "C"],
+      "fills": ["solid-white", "solid-white", "solid-white", "solid-white"]
+    },
+    {
+      "label": "4번째 구간",
+      "fill": "solid-white",
+      "values": [43.3, 30.3, 40.1, 52.8],
+      "labels": ["기타", "기타", "기타", "기타"],
+      "fills": ["solid-white", "solid-white", "solid-white", "solid-white"]
+    }
+  ],
+  "theme": {
+    "fontSize": {
+      "title": 22,
+      "axisLabel": 21,
+      "unit": 19,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 22
+    }
+  },
+  "legend": {
+    "position": "none"
+  },
+  "categoryLabels": ["수출", "수입", "수출", "수입"],
+  "xAxis": {
+    "domain": [0, 100],
+    "ticks": [0, 20, 40, 60, 80, 100],
+    "grid": false,
+    "tickDir": "in",
+    "unit": "(%)",
+    "minorSubdivisions": 2
+  },
+  "yAxis": {
+    "tickDir": "none",
+    "labelVoice": "serif"
+  },
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": 52.35,
+      "y": 0,
+      "text": "프랑스",
+      "dx": 13,
+      "dy": 34,
+      "leader": true,
+      "anchor": "start",
+      "voice": "gothic"
+    },
+    {
+      "kind": "callout",
+      "x": 67.2,
+      "y": 1,
+      "text": "인도",
+      "dx": 13,
+      "dy": 34,
+      "leader": true,
+      "anchor": "start",
+      "voice": "gothic"
+    },
+    {
+      "kind": "callout",
+      "x": 56.65,
+      "y": 2,
+      "text": "대한민국",
+      "dx": 13,
+      "dy": 34,
+      "leader": true,
+      "anchor": "start",
+      "voice": "gothic"
+    }
+  ],
+  "footnotes": ["* 오스트레일리아의 전체 무역액에서 각 국가가 차지하는 비율을 나타낸 것이고,", "   상위 3개국 이외는 기타로 처리함."],
+  "categoryBand": {
+    "width": 42,
+    "centers": [29, 104, 193, 268]
+  },
+  "categoryTicks": "none",
+  "categoryGroups": [
+    {
+      "first": 0,
+      "last": 1,
+      "label": "1950년"
+    },
+    {
+      "first": 2,
+      "last": 3,
+      "label": "2020년"
+    }
+  ],
+  "axisMode": "value"
+}

@@ -1,0 +1,86 @@
+{
+  "type": "kice-combo",
+  "plotRect": { "x": 51, "y": 37, "w": 276, "h": 361 },
+  "width": 395,
+  "theme": {
+    "fontSize": {"title": 21, "axisLabel": 19, "unit": 19, "tick": 20, "dataLabel": 21, "legend": 14, "footnote": 16, "caption": 21}
+  },
+  "height": 431,
+  "categories": [
+    "A",
+    "B",
+    "C"
+  ],
+  "categoryDividers": true,
+  "barWidthRatio": 0.64,
+  "yAxis": {
+    "unit": "(℃)",
+    "domain": [
+      -20,
+      20
+    ],
+    "step": 10,
+    "grid": true
+  },
+  "y2Axis": {
+    "unit": "(mm)",
+    "domain": [
+      -300,
+      300
+    ],
+    "step": 150
+  },
+  "bars": [
+    {
+      "label": "1월 강수량 차이",
+      "values": [
+        -231,
+        203,
+        -196
+      ],
+      "fill": "#e5e5e5",
+      "axis": "y2"
+    },
+    {
+      "label": "7월 강수량 차이",
+      "values": [
+        15,
+        -156,
+        -32
+      ],
+      "fill": "#b3b3b3",
+      "axis": "y2"
+    }
+  ],
+  "lines": [
+    {
+      "label": "1월 평균 기온 차이",
+      "values": [
+        0.7,
+        1.6,
+        -15.4
+      ],
+      "marker": "circle-open",
+      "pointsOnly": true,
+      "alignToBar": 0
+    },
+    {
+      "label": "7월 평균 기온 차이",
+      "values": [
+        1.4,
+        -3.2,
+        1.3
+      ],
+      "marker": "circle",
+      "pointsOnly": true,
+      "alignToBar": 1
+    }
+  ],
+  "xAxis": {
+    "tickDir": "none"
+  },
+  "legend": {
+    "position": "top-right",
+    "inset": 0
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "type": "kice-bar",
+  "width": 396,
+  "height": 204,
+  "padding": 5,
+  "frame": "box",
+  "categories": [
+    "W",
+    "X",
+    "Y",
+    "Z"
+  ],
+  "series": [
+    {
+      "label": "값",
+      "values": [
+        58.33,
+        68.06,
+        -72.22,
+        -75.0
+      ],
+      "fill": "#e4e4e4"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "domain": [
+      -100,
+      100
+    ],
+    "ticks": [
+      -100,
+      0,
+      100
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic",
+    "label": "㉠−㉡\n(pm)"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 26,
+      "axisLabel": 25,
+      "unit": 24,
+      "caption": 28,
+      "legend": 24,
+      "dataLabel": 26,
+      "title": 26,
+      "footnote": 20
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      37.5,
+      96.0,
+      154.0,
+      212.5
+    ],
+    "width": 30.5
+  },
+  "plotRect": {
+    "x": 138,
+    "y": 20,
+    "w": 250,
+    "h": 144
+  }
+}

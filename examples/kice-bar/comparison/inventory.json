@@ -1,0 +1,1913 @@
+{
+  "category": "범주 비교 막대",
+  "sourcePathsRelativeTo": "repository root",
+  "references": [
+    {
+      "id": "2023-CSAT-biology1-Q18-F02",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2023-CSAT-biology1-Q18-F02.png",
+      "pixels": [
+        216,
+        207
+      ],
+      "sheet": 1,
+      "slot": 1,
+      "subject": "생명과학Ⅰ",
+      "role": "대표",
+      "figure": "Frequency, A vs B",
+      "specs": [
+        "2023-CSAT-biology1-Q18-F02.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2023-CSAT-chem1-Q07-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2023-CSAT-chem1-Q07-F01.png",
+      "pixels": [
+        729,
+        237
+      ],
+      "sheet": 1,
+      "slot": 2,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "Liquid/gas water ratio, two vessels over time",
+      "specs": [
+        "2023-CSAT-chem1-Q07-F01.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2023-CSAT-chem1-Q12-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2023-CSAT-chem1-Q12-F01.png",
+      "pixels": [
+        456,
+        360
+      ],
+      "sheet": 1,
+      "slot": 3,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "Energy, three subscripted series",
+      "specs": [
+        "2023-CSAT-chem1-Q12-F01.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2023-CSAT-chem1-Q12-F02",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2023-CSAT-chem1-Q12-F02.png",
+      "pixels": [
+        405,
+        360
+      ],
+      "sheet": 1,
+      "slot": 4,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "Atomic radius, X/Y/Z",
+      "specs": [
+        "2023-CSAT-chem1-Q12-F02.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2023-CSAT-sahoe-Q12-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_사회·문화_2023-CSAT-sahoe-Q12-F01.png",
+      "pixels": [
+        332,
+        230
+      ],
+      "sheet": 1,
+      "slot": 5,
+      "subject": "사회·문화",
+      "role": "대표",
+      "figure": "End-labeled horizontal percentages",
+      "specs": [
+        "2023-CSAT-sahoe-Q12-F01.json"
+      ],
+      "status": "implemented",
+      "values": "printed values",
+      "gaps": [
+        "Cropped to the interior chart; outside 자료 1 header/border omitted."
+      ]
+    },
+    {
+      "id": "2023-CSAT-segyeji-Q18-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/부도구_세계지리_2023-CSAT-segyeji-Q18-F01.png",
+      "pixels": [
+        753,
+        645
+      ],
+      "sheet": 1,
+      "slot": 6,
+      "subject": "세계지리",
+      "role": "부도구",
+      "figure": "Two resource-dependence panels over map and answer grid",
+      "specs": [
+        "2023-CSAT-segyeji-Q18-F01--ga.json",
+        "2023-CSAT-segyeji-Q18-F01--na.json"
+      ],
+      "status": "implemented",
+      "owner": "geography"
+    },
+    {
+      "id": "2023-JUN-biology1-Q15-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2023-JUN-biology1-Q15-F01.png",
+      "pixels": [
+        417,
+        252
+      ],
+      "sheet": 1,
+      "slot": 7,
+      "subject": "생명과학Ⅰ",
+      "role": "대표",
+      "figure": "A+B+D, guides ending at individual bars",
+      "specs": [
+        "2023-JUN-biology1-Q15-F01.json"
+      ],
+      "status": "implemented",
+      "values": "tick-aligned"
+    },
+    {
+      "id": "2023-JUN-earth1-Q03-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_지구과학Ⅰ_2023-JUN-earth1-Q03-F01.png",
+      "pixels": [
+        654,
+        258
+      ],
+      "sheet": 1,
+      "slot": 8,
+      "subject": "지구과학Ⅰ",
+      "role": "대표",
+      "figure": "Signed warming contributions, annotated greenhouse stack",
+      "specs": [
+        "2023-JUN-earth1-Q03-F01.json"
+      ],
+      "status": "implemented",
+      "values": "estimated from printed scale",
+      "gaps": [
+        "Group label present but source brace and short segment-label leaders omitted."
+      ]
+    },
+    {
+      "id": "2023-JUN-earth2-Q09-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_지구과학Ⅱ_2023-JUN-earth2-Q09-F01.png",
+      "pixels": [
+        378,
+        369
+      ],
+      "sheet": 1,
+      "slot": 9,
+      "subject": "지구과학Ⅱ",
+      "role": "대표",
+      "figure": "Mean fog days by month",
+      "specs": [
+        "2023-JUN-earth2-Q09-F01.json"
+      ],
+      "status": "implemented",
+      "values": "estimated from printed scale"
+    },
+    {
+      "id": "2023-JUN-jungchi-Q20-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_정치와법_2023-JUN-jungchi-Q20-F01.png",
+      "pixels": [
+        607,
+        320
+      ],
+      "sheet": 2,
+      "slot": 1,
+      "subject": "정치와법",
+      "role": "대표",
+      "figure": "Preference scores, number of members",
+      "specs": [
+        "2023-JUN-jungchi-Q20-F01.json"
+      ],
+      "status": "implemented",
+      "values": "printed values"
+    },
+    {
+      "id": "2023-JUN-sahoe-Q12-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_사회·문화_2023-JUN-sahoe-Q12-F01.png",
+      "pixels": [
+        740,
+        318
+      ],
+      "sheet": 2,
+      "slot": 2,
+      "subject": "사회·문화",
+      "role": "대표",
+      "figure": "Social strata in 갑국/을국, paired years",
+      "specs": [
+        "2023-JUN-sahoe-Q12-F01--panel1.json",
+        "2023-JUN-sahoe-Q12-F01--panel2.json"
+      ],
+      "status": "implemented",
+      "values": "printed values",
+      "gaps": [
+        "Shared footnote outside panel crops."
+      ]
+    },
+    {
+      "id": "2023-JUN-segyeji-Q09-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/부도구_세계지리_2023-JUN-segyeji-Q09-F01.png",
+      "pixels": [
+        775,
+        935
+      ],
+      "sheet": 2,
+      "slot": 3,
+      "subject": "세계지리",
+      "role": "부도구",
+      "figure": "Immigration share ranks beside table and world map",
+      "specs": [
+        "2023-JUN-segyeji-Q09-F01--ga.json",
+        "2023-JUN-segyeji-Q09-F01--na.json"
+      ],
+      "status": "implemented",
+      "owner": "geography"
+    },
+    {
+      "id": "2023-JUN-segyeji-Q10-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_세계지리_2023-JUN-segyeji-Q10-F01.png",
+      "pixels": [
+        660,
+        353
+      ],
+      "sheet": 2,
+      "slot": 4,
+      "subject": "세계지리",
+      "role": "대표",
+      "figure": "Regional GDP and intra-/extra-regional trade",
+      "specs": [
+        "2023-JUN-segyeji-Q10-F01--panel1.json",
+        "2023-JUN-segyeji-Q10-F01--panel2.json"
+      ],
+      "status": "implemented",
+      "values": "estimated from printed scale"
+    },
+    {
+      "id": "2023-SEP-biology1-Q20-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2023-SEP-biology1-Q20-F01.png",
+      "pixels": [
+        204,
+        222
+      ],
+      "sheet": 2,
+      "slot": 5,
+      "subject": "생명과학Ⅰ",
+      "role": "대표",
+      "figure": "Frequency, single column with relative-value qualifier",
+      "specs": [
+        "2023-SEP-biology1-Q20-F01.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2023-SEP-hangukji-Q02-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_한국지리_2023-SEP-hangukji-Q02-F01.png",
+      "pixels": [
+        705,
+        445
+      ],
+      "sheet": 2,
+      "slot": 6,
+      "subject": "한국지리",
+      "role": "대표",
+      "figure": "Monthly typhoon / heat wave / heavy snow occurrence",
+      "specs": [
+        "2023-SEP-hangukji-Q02-F01.json"
+      ],
+      "status": "implemented",
+      "owner": "geography"
+    },
+    {
+      "id": "2023-SEP-hangukji-Q15-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_한국지리_2023-SEP-hangukji-Q15-F01.png",
+      "pixels": [
+        440,
+        378
+      ],
+      "sheet": 2,
+      "slot": 7,
+      "subject": "한국지리",
+      "role": "대표",
+      "figure": "Coastline sinuosity in two decades",
+      "specs": [
+        "2023-SEP-hangukji-Q15-F01.json"
+      ],
+      "status": "implemented",
+      "owner": "geography"
+    },
+    {
+      "id": "2023-SEP-hangukji-Q16-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_한국지리_2023-SEP-hangukji-Q16-F01.png",
+      "pixels": [
+        510,
+        407
+      ],
+      "sheet": 2,
+      "slot": 8,
+      "subject": "한국지리",
+      "role": "대표",
+      "figure": "Manufacturing shipments by region",
+      "specs": [
+        "2023-SEP-hangukji-Q16-F01.json"
+      ],
+      "status": "implemented",
+      "owner": "geography"
+    },
+    {
+      "id": "2023-SEP-sahoe-Q10-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_사회·문화_2023-SEP-sahoe-Q10-F01.png",
+      "pixels": [
+        735,
+        315
+      ],
+      "sheet": 2,
+      "slot": 9,
+      "subject": "사회·문화",
+      "role": "대표",
+      "figure": "Three panels with different units, male/female",
+      "specs": [
+        "2023-SEP-sahoe-Q10-F01--panel1.json",
+        "2023-SEP-sahoe-Q10-F01--panel2.json",
+        "2023-SEP-sahoe-Q10-F01--panel3.json"
+      ],
+      "status": "implemented",
+      "values": "printed values",
+      "gaps": [
+        "Shared bottom legend omitted from the three panel crops."
+      ]
+    },
+    {
+      "id": "2023-SEP-segyeji-Q05-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/부도구_세계지리_2023-SEP-segyeji-Q05-F01.png",
+      "pixels": [
+        785,
+        352
+      ],
+      "sheet": 3,
+      "slot": 1,
+      "subject": "세계지리",
+      "role": "부도구",
+      "figure": "January and July precipitation and world map",
+      "specs": [
+        "2023-SEP-segyeji-Q05-F01--january.json",
+        "2023-SEP-segyeji-Q05-F01--july.json"
+      ],
+      "status": "implemented",
+      "owner": "geography"
+    },
+    {
+      "id": "2023-SEP-segyeji-Q12-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_세계지리_2023-SEP-segyeji-Q12-F01.png",
+      "pixels": [
+        782,
+        300
+      ],
+      "sheet": 3,
+      "slot": 2,
+      "subject": "세계지리",
+      "role": "대표",
+      "figure": "Three country-share panels",
+      "specs": [
+        "2023-SEP-segyeji-Q12-F01--panel1.json",
+        "2023-SEP-segyeji-Q12-F01--panel2.json",
+        "2023-SEP-segyeji-Q12-F01--panel3.json"
+      ],
+      "status": "implemented",
+      "values": "estimated from printed scale"
+    },
+    {
+      "id": "2024-CSAT-biology1-Q05-F02",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2024-CSAT-biology1-Q05-F02.png",
+      "pixels": [
+        225,
+        225
+      ],
+      "sheet": 3,
+      "slot": 3,
+      "subject": "생명과학Ⅰ",
+      "role": "대표",
+      "figure": "Blood lipid concentration, A/B/C",
+      "specs": [
+        "2024-CSAT-biology1-Q05-F02.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2024-CSAT-biology1-Q15-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2024-CSAT-biology1-Q15-F01.png",
+      "pixels": [
+        444,
+        195
+      ],
+      "sheet": 3,
+      "slot": 4,
+      "subject": "생명과학Ⅰ",
+      "role": "대표",
+      "figure": "Cell DNA amount, four series and group brackets",
+      "specs": [
+        "2024-CSAT-biology1-Q15-F01.json"
+      ],
+      "status": "implemented",
+      "values": "tick-aligned",
+      "gaps": [
+        "Two plain title columns in source; qualifier styling adds parentheses."
+      ]
+    },
+    {
+      "id": "2024-CSAT-chem1-Q15-F02",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2024-CSAT-chem1-Q15-F02.png",
+      "pixels": [
+        384,
+        375
+      ],
+      "sheet": 3,
+      "slot": 5,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "Electronegativity, C/D/E",
+      "specs": [
+        "2024-CSAT-chem1-Q15-F02.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2024-CSAT-chem2-Q09-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅱ_2024-CSAT-chem2-Q09-F01.png",
+      "pixels": [
+        441,
+        348
+      ],
+      "sheet": 3,
+      "slot": 6,
+      "subject": "화학Ⅱ",
+      "role": "대표",
+      "figure": "Signed enthalpies of formation, a/b/c",
+      "specs": [
+        "2024-CSAT-chem2-Q09-F01.json"
+      ],
+      "status": "implemented",
+      "values": "symbolic axis; coordinates encode only the printed geometry",
+      "gaps": [
+        "Value-only axis has no arrowhead."
+      ]
+    },
+    {
+      "id": "2024-CSAT-earth2-Q05-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_지구과학Ⅱ_2024-CSAT-earth2-Q05-F01.png",
+      "pixels": [
+        411,
+        519
+      ],
+      "sheet": 3,
+      "slot": 7,
+      "subject": "지구과학Ⅱ",
+      "role": "대표",
+      "figure": "Potassium and uranium content, stacked with broken scale",
+      "specs": [
+        "2024-CSAT-earth2-Q05-F01.json"
+      ],
+      "status": "implemented",
+      "values": "estimated from printed scale",
+      "gaps": [
+        "Stack heights read from ticks; break endpoints inferred from scan."
+      ]
+    },
+    {
+      "id": "2024-CSAT-earth2-Q05-F02",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_지구과학Ⅱ_2024-CSAT-earth2-Q05-F02.png",
+      "pixels": [
+        426,
+        516
+      ],
+      "sheet": 3,
+      "slot": 8,
+      "subject": "지구과학Ⅱ",
+      "role": "대표",
+      "figure": "Radioactive heat release, contrasting components",
+      "specs": [
+        "2024-CSAT-earth2-Q05-F02.json"
+      ],
+      "status": "implemented",
+      "values": "estimated from printed scale"
+    },
+    {
+      "id": "2024-CSAT-hangukji-Q06-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_한국지리_2024-CSAT-hangukji-Q06-F01.png",
+      "pixels": [
+        775,
+        833
+      ],
+      "sheet": 3,
+      "slot": 9,
+      "subject": "한국지리",
+      "role": "대표",
+      "figure": "Monthly natural disaster losses in textbook handout",
+      "specs": [
+        "2024-CSAT-hangukji-Q06-F01.json"
+      ],
+      "status": "implemented",
+      "owner": "geography"
+    },
+    {
+      "id": "2024-CSAT-hangukji-Q15-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_한국지리_2024-CSAT-hangukji-Q15-F01.png",
+      "pixels": [
+        775,
+        957
+      ],
+      "sheet": 4,
+      "slot": 1,
+      "subject": "한국지리",
+      "role": "대표",
+      "figure": "Electric vehicles by type, newspaper/webpage with comments",
+      "specs": [
+        "2024-CSAT-hangukji-Q15-F01.json"
+      ],
+      "status": "implemented",
+      "owner": "geography"
+    },
+    {
+      "id": "2024-CSAT-hangukji-Q18-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/부도구_한국지리_2024-CSAT-hangukji-Q18-F01.png",
+      "pixels": [
+        775,
+        497
+      ],
+      "sheet": 4,
+      "slot": 2,
+      "subject": "한국지리",
+      "role": "부도구",
+      "figure": "Housing completions over three periods + table/map",
+      "specs": [
+        "2024-CSAT-hangukji-Q18-F01.json"
+      ],
+      "status": "implemented",
+      "owner": "geography"
+    },
+    {
+      "id": "2024-CSAT-segyeji-Q14-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_세계지리_2024-CSAT-segyeji-Q14-F01.png",
+      "pixels": [
+        750,
+        450
+      ],
+      "sheet": 4,
+      "slot": 3,
+      "subject": "세계지리",
+      "role": "대표",
+      "figure": "Fertility change and companion migration table",
+      "specs": [
+        "2024-CSAT-segyeji-Q14-F01.json"
+      ],
+      "status": "implemented",
+      "values": "estimated from printed scale",
+      "gaps": [
+        "Chart crop only; migration table and shared notes excluded."
+      ]
+    },
+    {
+      "id": "2024-JUN-hangukji-Q13-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/부도구_한국지리_2024-JUN-hangukji-Q13-F01.png",
+      "pixels": [
+        763,
+        387
+      ],
+      "sheet": 4,
+      "slot": 4,
+      "subject": "한국지리",
+      "role": "부도구",
+      "figure": "Housing by construction period beside map",
+      "specs": [
+        "2024-JUN-hangukji-Q13-F01.json"
+      ],
+      "status": "implemented",
+      "owner": "geography"
+    },
+    {
+      "id": "2024-SEP-chem1-Q11-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2024-SEP-chem1-Q11-F01.png",
+      "pixels": [
+        315,
+        255
+      ],
+      "sheet": 4,
+      "slot": 5,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "Energy ratio E₁/E₂, W/X/Y/Z",
+      "specs": [
+        "2024-SEP-chem1-Q11-F01.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2024-SEP-chem2-Q12-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅱ_2024-SEP-chem2-Q12-F01.png",
+      "pixels": [
+        441,
+        408
+      ],
+      "sheet": 4,
+      "slot": 6,
+      "subject": "화학Ⅱ",
+      "role": "대표",
+      "figure": "Signed enthalpies with local break below zero",
+      "specs": [
+        "2024-SEP-chem2-Q12-F01.json"
+      ],
+      "status": "implemented",
+      "values": "symbolic axis; coordinates encode only the printed geometry",
+      "gaps": [
+        "Hidden interval endpoints are illustrative; the interruption is local to the axis and first bar."
+      ]
+    },
+    {
+      "id": "2024-SEP-sahoe-Q15-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_사회·문화_2024-SEP-sahoe-Q15-F01.png",
+      "pixels": [
+        555,
+        263
+      ],
+      "sheet": 4,
+      "slot": 7,
+      "subject": "사회·문화",
+      "role": "대표",
+      "figure": "Male/female counts, dotted second year",
+      "specs": [
+        "2024-SEP-sahoe-Q15-F01--panel1.json",
+        "2024-SEP-sahoe-Q15-F01--panel2.json"
+      ],
+      "status": "implemented",
+      "values": "printed values",
+      "gaps": [
+        "Panel title is auto-centered at the top. Shared unit (단위: 만 명) is not placed."
+      ]
+    },
+    {
+      "id": "2024-SEP-segyeji-Q06-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/부도구_세계지리_2024-SEP-segyeji-Q06-F01.png",
+      "pixels": [
+        720,
+        310
+      ],
+      "sheet": 4,
+      "slot": 8,
+      "subject": "세계지리",
+      "role": "부도구",
+      "figure": "January and July precipitation mapped to four places",
+      "specs": [
+        "2024-SEP-segyeji-Q06-F01--january.json",
+        "2024-SEP-segyeji-Q06-F01--july.json"
+      ],
+      "status": "implemented",
+      "owner": "geography"
+    },
+    {
+      "id": "2025-CSAT-biology1-Q02-F02",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2025-CSAT-biology1-Q02-F02.png",
+      "pixels": [
+        240,
+        219
+      ],
+      "sheet": 4,
+      "slot": 9,
+      "subject": "생명과학Ⅰ",
+      "role": "대표",
+      "figure": "Blood lipid concentration over t₁/t₂, paired A/B",
+      "specs": [
+        "2025-CSAT-biology1-Q02-F02.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2025-CSAT-biology1-Q04-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2025-CSAT-biology1-Q04-F01.png",
+      "pixels": [
+        162,
+        195
+      ],
+      "sheet": 5,
+      "slot": 1,
+      "subject": "생명과학Ⅰ",
+      "role": "대표",
+      "figure": "Insect counts identified by circled letters",
+      "specs": [
+        "2025-CSAT-biology1-Q04-F01.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2025-CSAT-chem1-Q05-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2025-CSAT-chem1-Q05-F01.png",
+      "pixels": [
+        306,
+        279
+      ],
+      "sheet": 5,
+      "slot": 2,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "Evaporation/condensation rates at time t",
+      "specs": [
+        "2025-CSAT-chem1-Q05-F01.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2025-CSAT-chem1-Q15-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2025-CSAT-chem1-Q15-F01.png",
+      "pixels": [
+        462,
+        402
+      ],
+      "sheet": 5,
+      "slot": 3,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "First ionization energy / atomic radius",
+      "specs": [
+        "2025-CSAT-chem1-Q15-F01.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2025-CSAT-chem1-Q15-F02",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2025-CSAT-chem1-Q15-F02.png",
+      "pixels": [
+        456,
+        402
+      ],
+      "sheet": 5,
+      "slot": 4,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "Ionic radius / absolute ionic charge",
+      "specs": [
+        "2025-CSAT-chem1-Q15-F02.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2025-CSAT-segyeji-Q12-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_세계지리_2025-CSAT-segyeji-Q12-F01.png",
+      "pixels": [
+        757,
+        612
+      ],
+      "sheet": 5,
+      "slot": 5,
+      "subject": "세계지리",
+      "role": "대표",
+      "figure": "Regional grain exports/imports and ranking table",
+      "specs": [
+        "2025-CSAT-segyeji-Q12-F01.json"
+      ],
+      "status": "implemented",
+      "values": "estimated from printed scale",
+      "gaps": [
+        "Bar panel only; ranking table outside crop."
+      ]
+    },
+    {
+      "id": "2025-JUN-chem1-Q10-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2025-JUN-chem1-Q10-F01.png",
+      "pixels": [
+        582,
+        288
+      ],
+      "sheet": 5,
+      "slot": 6,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "Radii of X/Y/Z, two series and full-width break",
+      "specs": [
+        "2025-JUN-chem1-Q10-F01.json"
+      ],
+      "status": "implemented",
+      "values": "display units only: unknown break endpoints",
+      "gaps": [
+        "Omitted interval chosen to match the visible wave and bar heights; radius values not printed."
+      ]
+    },
+    {
+      "id": "2025-JUN-chem2-Q10-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅱ_2025-JUN-chem2-Q10-F01.png",
+      "pixels": [
+        420,
+        381
+      ],
+      "sheet": 5,
+      "slot": 7,
+      "subject": "화학Ⅱ",
+      "role": "대표",
+      "figure": "Bond energies, two close numeric ticks and symbolic guides",
+      "specs": [
+        "2025-JUN-chem2-Q10-F01.json"
+      ],
+      "status": "implemented",
+      "values": "343 and 351 printed; a, b and omitted interval are illustrative",
+      "gaps": [
+        "Crowded 343/351 tick labels lack source leader arrows."
+      ]
+    },
+    {
+      "id": "2025-JUN-hangukji-Q08-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/부도구_한국지리_2025-JUN-hangukji-Q08-F01.png",
+      "pixels": [
+        740,
+        390
+      ],
+      "sheet": 5,
+      "slot": 8,
+      "subject": "한국지리",
+      "role": "부도구",
+      "figure": "Cold-month temperature dots over annual precipitation bars, plus map",
+      "specs": [
+        "2025-JUN-hangukji-Q08-F01.json"
+      ],
+      "status": "implemented",
+      "owner": "geography"
+    },
+    {
+      "id": "2025-JUN-sahoe-Q10-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_사회·문화_2025-JUN-sahoe-Q10-F01.png",
+      "pixels": [
+        600,
+        360
+      ],
+      "sheet": 5,
+      "slot": 9,
+      "subject": "사회·문화",
+      "role": "대표",
+      "figure": "Three countries, horizontal grouped percent bars",
+      "specs": [
+        "2025-JUN-sahoe-Q10-F01.json"
+      ],
+      "status": "implemented",
+      "values": "tick-aligned",
+      "gaps": [
+        "Grid dash length and label position are approximate."
+      ]
+    },
+    {
+      "id": "2025-JUN-sahoe-Q14-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_사회·문화_2025-JUN-sahoe-Q14-F01.png",
+      "pixels": [
+        775,
+        433
+      ],
+      "sheet": 6,
+      "slot": 1,
+      "subject": "사회·문화",
+      "role": "대표",
+      "figure": "Crime counts under sanctions, illustrated board excerpt",
+      "specs": [
+        "2025-JUN-sahoe-Q14-F01.json"
+      ],
+      "status": "implemented",
+      "values": "estimated from printed scale",
+      "gaps": [
+        "Board contents only; speech balloon, board frame and illustration excluded."
+      ]
+    },
+    {
+      "id": "2025-SEP-biology1-Q04-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2025-SEP-biology1-Q04-F01.png",
+      "pixels": [
+        162,
+        195
+      ],
+      "sheet": 6,
+      "slot": 2,
+      "subject": "생명과학Ⅰ",
+      "role": "대표",
+      "figure": "Frequency R/S, tiny second bar",
+      "specs": [
+        "2025-SEP-biology1-Q04-F01.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2025-SEP-biology1-Q05-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2025-SEP-biology1-Q05-F01.png",
+      "pixels": [
+        264,
+        165
+      ],
+      "sheet": 6,
+      "slot": 3,
+      "subject": "생명과학Ⅰ",
+      "role": "대표",
+      "figure": "Organism counts, two unnumbered panels",
+      "specs": [
+        "2025-SEP-biology1-Q05-F01--panel1.json",
+        "2025-SEP-biology1-Q05-F01--panel2.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2025-SEP-biology1-Q12-F02",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2025-SEP-biology1-Q12-F02.png",
+      "pixels": [
+        249,
+        222
+      ],
+      "sheet": 6,
+      "slot": 4,
+      "subject": "생명과학Ⅰ",
+      "role": "대표",
+      "figure": "Relative body fat at t₁/t₂",
+      "specs": [
+        "2025-SEP-biology1-Q12-F02.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2025-SEP-chem1-Q10-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2025-SEP-chem1-Q10-F01.png",
+      "pixels": [
+        285,
+        252
+      ],
+      "sheet": 6,
+      "slot": 5,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "Boxed ㉠, calibration tick at 1",
+      "specs": [
+        "2025-SEP-chem1-Q10-F01.json"
+      ],
+      "status": "implemented",
+      "values": "estimated from printed scale",
+      "gaps": [
+        "㉠ title rendered without the outer rectangular box."
+      ]
+    },
+    {
+      "id": "2025-SEP-chem1-Q10-F02",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2025-SEP-chem1-Q10-F02.png",
+      "pixels": [
+        252,
+        258
+      ],
+      "sheet": 6,
+      "slot": 6,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "Ratio E₂/E₁, X/Y/Z",
+      "specs": [
+        "2025-SEP-chem1-Q10-F02.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2025-SEP-chem1-Q17-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2025-SEP-chem1-Q17-F01.png",
+      "pixels": [
+        315,
+        330
+      ],
+      "sheet": 6,
+      "slot": 7,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "pH/pOH with 2k, 4k, 9k guides",
+      "specs": [
+        "2025-SEP-chem1-Q17-F01.json"
+      ],
+      "status": "implemented",
+      "values": "symbolic axis; coordinates encode only the printed geometry"
+    },
+    {
+      "id": "2025-SEP-sahoe-Q10-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_사회·문화_2025-SEP-sahoe-Q10-F01.png",
+      "pixels": [
+        713,
+        230
+      ],
+      "sheet": 6,
+      "slot": 8,
+      "subject": "사회·문화",
+      "role": "대표",
+      "figure": "Class ratios by country; three disconnected baselines",
+      "specs": [
+        "2025-SEP-sahoe-Q10-F01--panel1.json",
+        "2025-SEP-sahoe-Q10-F01--panel2.json",
+        "2025-SEP-sahoe-Q10-F01--panel3.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights on common unnumbered scale",
+      "gaps": [
+        "Shared heading outside crop; baselines are separate in source."
+      ]
+    },
+    {
+      "id": "2026-CSAT-biology1-Q03-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2026-CSAT-biology1-Q03-F01.png",
+      "pixels": [
+        249,
+        189
+      ],
+      "sheet": 6,
+      "slot": 9,
+      "subject": "생명과학Ⅰ",
+      "role": "대표",
+      "figure": "Relative heartbeat counts in four cases",
+      "specs": [
+        "2026-CSAT-biology1-Q03-F01.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2026-CSAT-biology1-Q07-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2026-CSAT-biology1-Q07-F01.png",
+      "pixels": [
+        174,
+        174
+      ],
+      "sheet": 7,
+      "slot": 1,
+      "subject": "생명과학Ⅰ",
+      "role": "대표",
+      "figure": "Thyroxine concentration, I/II",
+      "specs": [
+        "2026-CSAT-biology1-Q07-F01.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2026-CSAT-biology1-Q07-F02",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2026-CSAT-biology1-Q07-F02.png",
+      "pixels": [
+        174,
+        174
+      ],
+      "sheet": 7,
+      "slot": 2,
+      "subject": "생명과학Ⅰ",
+      "role": "대표",
+      "figure": "TSH concentration, I/II",
+      "specs": [
+        "2026-CSAT-biology1-Q07-F02.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2026-CSAT-biology1-Q20-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2026-CSAT-biology1-Q20-F01.png",
+      "pixels": [
+        171,
+        162
+      ],
+      "sheet": 7,
+      "slot": 3,
+      "subject": "생명과학Ⅰ",
+      "role": "대표",
+      "figure": "Iron quantity, I/II",
+      "specs": [
+        "2026-CSAT-biology1-Q20-F01.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2026-CSAT-chem1-Q13-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2026-CSAT-chem1-Q13-F01.png",
+      "pixels": [
+        243,
+        252
+      ],
+      "sheet": 7,
+      "slot": 4,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "㉡ / ㉠ ratio with reference tick at 1",
+      "specs": [
+        "2026-CSAT-chem1-Q13-F01.json"
+      ],
+      "status": "implemented",
+      "values": "estimated from printed scale"
+    },
+    {
+      "id": "2026-CSAT-chem1-Q13-F02",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2026-CSAT-chem1-Q13-F02.png",
+      "pixels": [
+        258,
+        252
+      ],
+      "sheet": 7,
+      "slot": 5,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "㉠ across A/C/D",
+      "specs": [
+        "2026-CSAT-chem1-Q13-F02.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2026-CSAT-chem2-Q16-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅱ_2026-CSAT-chem2-Q16-F01.png",
+      "pixels": [
+        321,
+        291
+      ],
+      "sheet": 7,
+      "slot": 6,
+      "subject": "화학Ⅱ",
+      "role": "대표",
+      "figure": "A solution concentration, symbolic x and a axes",
+      "specs": [
+        "2026-CSAT-chem2-Q16-F01.json"
+      ],
+      "status": "implemented",
+      "values": "symbolic axis; coordinates encode only the printed geometry"
+    },
+    {
+      "id": "2026-CSAT-hangukji-Q06-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/부도구_한국지리_2026-CSAT-hangukji-Q06-F01.png",
+      "pixels": [
+        775,
+        415
+      ],
+      "sheet": 7,
+      "slot": 7,
+      "subject": "한국지리",
+      "role": "부도구",
+      "figure": "Monthly precipitation differences around zero with map",
+      "specs": [
+        "2026-CSAT-hangukji-Q06-F01.json"
+      ],
+      "status": "implemented",
+      "owner": "geography"
+    },
+    {
+      "id": "2026-CSAT-hangukji-Q10-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/부도구_한국지리_2026-CSAT-hangukji-Q10-F01.png",
+      "pixels": [
+        775,
+        450
+      ],
+      "sheet": 7,
+      "slot": 8,
+      "subject": "한국지리",
+      "role": "부도구",
+      "figure": "Business output by industry and city with map",
+      "specs": [
+        "2026-CSAT-hangukji-Q10-F01.json"
+      ],
+      "status": "implemented",
+      "owner": "geography"
+    },
+    {
+      "id": "2026-CSAT-jungchi-Q15-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_정치와법_2026-CSAT-jungchi-Q15-F01.png",
+      "pixels": [
+        710,
+        170
+      ],
+      "sheet": 7,
+      "slot": 9,
+      "subject": "정치와법",
+      "role": "대표",
+      "figure": "Constituency seats vs party vote share",
+      "specs": [
+        "2026-CSAT-jungchi-Q15-F01.json"
+      ],
+      "status": "implemented",
+      "values": "printed values"
+    },
+    {
+      "id": "2026-JUN-biology1-Q09-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2026-JUN-biology1-Q09-F01.png",
+      "pixels": [
+        186,
+        180
+      ],
+      "sheet": 8,
+      "slot": 1,
+      "subject": "생명과학Ⅰ",
+      "role": "대표",
+      "figure": "Relative bone growth, three cases",
+      "specs": [
+        "2026-JUN-biology1-Q09-F01.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2026-JUN-chem1-Q07-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2026-JUN-chem1-Q07-F01.png",
+      "pixels": [
+        354,
+        126
+      ],
+      "sheet": 8,
+      "slot": 2,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "Two χ panels within a ruled row, no category labels",
+      "specs": [
+        "2026-JUN-chem1-Q07-F01--panel1.json",
+        "2026-JUN-chem1-Q07-F01--panel2.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)",
+      "gaps": [
+        "No category names in original. Panel table rules not drawn."
+      ]
+    },
+    {
+      "id": "2026-JUN-chem1-Q12-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2026-JUN-chem1-Q12-F01.png",
+      "pixels": [
+        393,
+        243
+      ],
+      "sheet": 8,
+      "slot": 3,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "Atomic radius / ionic radius",
+      "specs": [
+        "2026-JUN-chem1-Q12-F01.json"
+      ],
+      "status": "implemented",
+      "values": "estimated from printed scale"
+    },
+    {
+      "id": "2026-JUN-chem1-Q12-F02",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2026-JUN-chem1-Q12-F02.png",
+      "pixels": [
+        408,
+        243
+      ],
+      "sheet": 8,
+      "slot": 4,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "Atomic radius / effective nuclear charge Z*, local high break",
+      "specs": [
+        "2026-JUN-chem1-Q12-F02.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)",
+      "gaps": [
+        "Wave at source height, but spans plot rather than just the y axis and first bar. Break endpoints are display coordinates only."
+      ]
+    },
+    {
+      "id": "2026-JUN-earth2-Q04-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_지구과학Ⅱ_2026-JUN-earth2-Q04-F01.png",
+      "pixels": [
+        420,
+        363
+      ],
+      "sheet": 8,
+      "slot": 5,
+      "subject": "지구과학Ⅱ",
+      "role": "대표",
+      "figure": "Heat released per unit mass, granite/basalt",
+      "specs": [
+        "2026-JUN-earth2-Q04-F01.json"
+      ],
+      "status": "implemented",
+      "values": "estimated from printed scale"
+    },
+    {
+      "id": "2026-JUN-earth2-Q04-F02",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_지구과학Ⅱ_2026-JUN-earth2-Q04-F02.png",
+      "pixels": [
+        432,
+        363
+      ],
+      "sheet": 8,
+      "slot": 6,
+      "subject": "지구과학Ⅱ",
+      "role": "대표",
+      "figure": "Continental/oceanic crust heat flux",
+      "specs": [
+        "2026-JUN-earth2-Q04-F02.json"
+      ],
+      "status": "implemented",
+      "values": "estimated from printed scale"
+    },
+    {
+      "id": "2026-JUN-kyungje-Q17-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_경제_2026-JUN-kyungje-Q17-F01.png",
+      "pixels": [
+        490,
+        245
+      ],
+      "sheet": 8,
+      "slot": 7,
+      "subject": "경제",
+      "role": "대표",
+      "figure": "Price vs supply/demand ratio: two dots with drop lines",
+      "specs": [],
+      "status": "not-a-bar-chart",
+      "gaps": [
+        "Numeric scatter/droplines."
+      ]
+    },
+    {
+      "id": "2026-JUN-segyeji-Q18-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_세계지리_2026-JUN-segyeji-Q18-F01.png",
+      "pixels": [
+        457,
+        315
+      ],
+      "sheet": 8,
+      "slot": 8,
+      "subject": "세계지리",
+      "role": "대표",
+      "figure": "Annual urban population growth over two periods",
+      "specs": [
+        "2026-JUN-segyeji-Q18-F01.json"
+      ],
+      "status": "implemented",
+      "values": "estimated from printed scale"
+    },
+    {
+      "id": "2026-SEP-biology1-Q02-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2026-SEP-biology1-Q02-F01.png",
+      "pixels": [
+        303,
+        186
+      ],
+      "sheet": 8,
+      "slot": 9,
+      "subject": "생명과학Ⅰ",
+      "role": "대표",
+      "figure": "Relative energy, paired bars A/B",
+      "specs": [
+        "2026-SEP-biology1-Q02-F01.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2026-SEP-biology1-Q05-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2026-SEP-biology1-Q05-F01.png",
+      "pixels": [
+        174,
+        228
+      ],
+      "sheet": 9,
+      "slot": 1,
+      "subject": "생명과학Ⅰ",
+      "role": "대표",
+      "figure": "Relative average sleep duration",
+      "specs": [
+        "2026-SEP-biology1-Q05-F01.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2026-SEP-biology1-Q09-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2026-SEP-biology1-Q09-F01.png",
+      "pixels": [
+        210,
+        165
+      ],
+      "sheet": 9,
+      "slot": 2,
+      "subject": "생명과학Ⅰ",
+      "role": "대표",
+      "figure": "Relative antibacterial effect, three cases",
+      "specs": [
+        "2026-SEP-biology1-Q09-F01.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2026-SEP-chem1-Q06-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2026-SEP-chem1-Q06-F01.png",
+      "pixels": [
+        336,
+        264
+      ],
+      "sheet": 9,
+      "slot": 3,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "㉡ / ㉠ with guides at 2, 4 and 7",
+      "specs": [
+        "2026-SEP-chem1-Q06-F01.json"
+      ],
+      "status": "implemented",
+      "values": "estimated from printed scale"
+    },
+    {
+      "id": "2026-SEP-chem1-Q09-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2026-SEP-chem1-Q09-F01.png",
+      "pixels": [
+        396,
+        204
+      ],
+      "sheet": 9,
+      "slot": 4,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "Signed difference in pm, box frame",
+      "specs": [
+        "2026-SEP-chem1-Q09-F01.json"
+      ],
+      "status": "implemented",
+      "values": "estimated from printed scale"
+    },
+    {
+      "id": "2026-SEP-chem1-Q15-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2026-SEP-chem1-Q15-F01.png",
+      "pixels": [
+        582,
+        315
+      ],
+      "sheet": 9,
+      "slot": 5,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "Side-by-side energy ratios sharing reference ticks",
+      "specs": [
+        "2026-SEP-chem1-Q15-F01--panel1.json",
+        "2026-SEP-chem1-Q15-F01--panel2.json"
+      ],
+      "status": "implemented",
+      "values": "estimated from printed scale"
+    },
+    {
+      "id": "2026-SEP-chem1-Q18-F02",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2026-SEP-chem1-Q18-F02.png",
+      "pixels": [
+        726,
+        306
+      ],
+      "sheet": 9,
+      "slot": 6,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "Mass panels, numeric and symbolic tick labels",
+      "specs": [
+        "2026-SEP-chem1-Q18-F02--panel1.json",
+        "2026-SEP-chem1-Q18-F02--panel2.json"
+      ],
+      "status": "implemented",
+      "values": "symbolic axis; coordinates encode only the printed geometry",
+      "gaps": [
+        "Visible numeric labels are not proportional to distance from the baseline; do not interpret unprinted heights in grams."
+      ]
+    },
+    {
+      "id": "2026-SEP-hangukji-Q18-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_한국지리_2026-SEP-hangukji-Q18-F01.png",
+      "pixels": [
+        775,
+        552
+      ],
+      "sheet": 9,
+      "slot": 7,
+      "subject": "한국지리",
+      "role": "대표",
+      "figure": "Land area and farm demographics in illustrated discussion",
+      "specs": [
+        "2026-SEP-hangukji-Q18-F01--farm-population.json",
+        "2026-SEP-hangukji-Q18-F01--farmland-households.json"
+      ],
+      "status": "implemented",
+      "owner": "geography"
+    },
+    {
+      "id": "2026-SEP-kyungje-Q07-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_경제_2026-SEP-kyungje-Q07-F01.png",
+      "pixels": [
+        557,
+        318
+      ],
+      "sheet": 9,
+      "slot": 8,
+      "subject": "경제",
+      "role": "대표",
+      "figure": "Employment vs participation: directed time path, no rectangles",
+      "specs": [],
+      "status": "not-a-bar-chart",
+      "gaps": [
+        "Directed numeric point path, not bars."
+      ]
+    },
+    {
+      "id": "2027-CSAT-biology1-Q06-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2027-CSAT-biology1-Q06-F01.png",
+      "pixels": [
+        162,
+        156
+      ],
+      "sheet": 9,
+      "slot": 9,
+      "subject": "생명과학Ⅰ",
+      "role": "대표",
+      "figure": "Relative antibody concentration",
+      "specs": [
+        "2027-CSAT-biology1-Q06-F01.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2027-CSAT-biology1-Q11-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2027-CSAT-biology1-Q11-F01.png",
+      "pixels": [
+        231,
+        183
+      ],
+      "sheet": 10,
+      "slot": 1,
+      "subject": "생명과학Ⅰ",
+      "role": "대표",
+      "figure": "TSH concentration in three cases",
+      "specs": [
+        "2027-CSAT-biology1-Q11-F01.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2027-CSAT-chem1-Q13-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2027-CSAT-chem1-Q13-F01.png",
+      "pixels": [
+        324,
+        255
+      ],
+      "sheet": 10,
+      "slot": 2,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "Eₐ/Eᵦ with ticks at 1 and 10",
+      "specs": [
+        "2027-CSAT-chem1-Q13-F01.json"
+      ],
+      "status": "implemented",
+      "values": "estimated from printed scale"
+    },
+    {
+      "id": "2027-CSAT-chem1-Q13-F02",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2027-CSAT-chem1-Q13-F02.png",
+      "pixels": [
+        327,
+        255
+      ],
+      "sheet": 10,
+      "slot": 3,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "Eᵦ/E꜀ with reference tick at 1",
+      "specs": [
+        "2027-CSAT-chem1-Q13-F02.json"
+      ],
+      "status": "implemented",
+      "values": "estimated from printed scale"
+    },
+    {
+      "id": "2027-CSAT-chem1-Q16-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2027-CSAT-chem1-Q16-F01.png",
+      "pixels": [
+        498,
+        228
+      ],
+      "sheet": 10,
+      "slot": 4,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "Absolute difference |pH−pOH| with a−2 and a guides",
+      "specs": [
+        "2027-CSAT-chem1-Q16-F01.json"
+      ],
+      "status": "implemented",
+      "owner": "coordinator"
+    },
+    {
+      "id": "2027-CSAT-kyungje-Q10-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_경제_2027-CSAT-kyungje-Q10-F01.png",
+      "pixels": [
+        735,
+        295
+      ],
+      "sheet": 10,
+      "slot": 5,
+      "subject": "경제",
+      "role": "대표",
+      "figure": "Willingness to pay vs minimum ask; stippled and hatched panels",
+      "specs": [
+        "2027-CSAT-kyungje-Q10-F01--panel1.json",
+        "2027-CSAT-kyungje-Q10-F01--panel2.json"
+      ],
+      "status": "implemented",
+      "values": "tick-aligned",
+      "gaps": [
+        "Dot fill approximates the first panel’s fine stipple."
+      ]
+    },
+    {
+      "id": "2027-JUN-chem1-Q05-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2027-JUN-chem1-Q05-F01.png",
+      "pixels": [
+        591,
+        312
+      ],
+      "sheet": 10,
+      "slot": 6,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "Two variables over time with symbolic a/b lines",
+      "specs": [
+        "2027-JUN-chem1-Q05-F01--panel1.json",
+        "2027-JUN-chem1-Q05-F01--panel2.json"
+      ],
+      "status": "implemented",
+      "values": "symbolic axis; coordinates encode only the printed geometry"
+    },
+    {
+      "id": "2027-JUN-chem1-Q07-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2027-JUN-chem1-Q07-F01.png",
+      "pixels": [
+        414,
+        297
+      ],
+      "sheet": 10,
+      "slot": 7,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "Electronegativity differences with symbolic m/n/㉠ guides",
+      "specs": [
+        "2027-JUN-chem1-Q07-F01.json"
+      ],
+      "status": "implemented",
+      "values": "symbolic axis; coordinates encode only the printed geometry"
+    },
+    {
+      "id": "2027-JUN-chem1-Q13-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2027-JUN-chem1-Q13-F01.png",
+      "pixels": [
+        384,
+        327
+      ],
+      "sheet": 10,
+      "slot": 8,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "E₃/E₁ across A/B/C/D",
+      "specs": [
+        "2027-JUN-chem1-Q13-F01.json"
+      ],
+      "status": "implemented",
+      "values": "estimated from printed scale"
+    },
+    {
+      "id": "2027-JUN-chem1-Q13-F02",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2027-JUN-chem1-Q13-F02.png",
+      "pixels": [
+        297,
+        327
+      ],
+      "sheet": 10,
+      "slot": 9,
+      "subject": "화학Ⅰ",
+      "role": "대표",
+      "figure": "㉠ across B/C/D",
+      "specs": [
+        "2027-JUN-chem1-Q13-F02.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2027-JUN-earth2-Q05-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_지구과학Ⅱ_2027-JUN-earth2-Q05-F01.png",
+      "pixels": [
+        453,
+        393
+      ],
+      "sheet": 11,
+      "slot": 1,
+      "subject": "지구과학Ⅱ",
+      "role": "대표",
+      "figure": "Reserve percentages with four distinct fills",
+      "specs": [
+        "2027-JUN-earth2-Q05-F01.json"
+      ],
+      "status": "implemented",
+      "values": "printed values"
+    },
+    {
+      "id": "2027-JUN-earth2-Q05-F02",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_지구과학Ⅱ_2027-JUN-earth2-Q05-F02.png",
+      "pixels": [
+        453,
+        393
+      ],
+      "sheet": 11,
+      "slot": 2,
+      "subject": "지구과학Ⅱ",
+      "role": "대표",
+      "figure": "Reserve percentages, 20→80 omitted span indicated by wave",
+      "specs": [
+        "2027-JUN-earth2-Q05-F02.json"
+      ],
+      "status": "implemented",
+      "owner": "coordinator"
+    },
+    {
+      "id": "2027-JUN-jungchi-Q05-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_정치와법_2027-JUN-jungchi-Q05-F01.png",
+      "pixels": [
+        715,
+        218
+      ],
+      "sheet": 11,
+      "slot": 3,
+      "subject": "정치와법",
+      "role": "대표",
+      "figure": "Regional preferences, horizontal grouped bars with % suffixes",
+      "specs": [
+        "2027-JUN-jungchi-Q05-F01.json"
+      ],
+      "status": "implemented",
+      "values": "printed values"
+    },
+    {
+      "id": "2027-JUN-sahoe-Q10-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_사회·문화_2027-JUN-sahoe-Q10-F01.png",
+      "pixels": [
+        657,
+        335
+      ],
+      "sheet": 11,
+      "slot": 4,
+      "subject": "사회·문화",
+      "role": "대표",
+      "figure": "Parent vs child generation, baseline only and three patterns",
+      "specs": [
+        "2027-JUN-sahoe-Q10-F01.json"
+      ],
+      "status": "implemented",
+      "values": "printed values"
+    },
+    {
+      "id": "2027-JUN-sahoe-Q20-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_사회·문화_2027-JUN-sahoe-Q20-F01.png",
+      "pixels": [
+        765,
+        815
+      ],
+      "sheet": 11,
+      "slot": 5,
+      "subject": "사회·문화",
+      "role": "대표",
+      "figure": "Dependency ratio growth, horizontal bars in text excerpt",
+      "specs": [
+        "2027-JUN-sahoe-Q20-F01.json"
+      ],
+      "status": "implemented",
+      "values": "printed values",
+      "gaps": [
+        "Chart crop only; surrounding definitions/paragraphs omitted."
+      ]
+    },
+    {
+      "id": "2027-SEP-biology1-Q08-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2027-SEP-biology1-Q08-F01.png",
+      "pixels": [
+        150,
+        150
+      ],
+      "sheet": 11,
+      "slot": 6,
+      "subject": "생명과학Ⅰ",
+      "role": "대표",
+      "figure": "Unnamed ㉠, I/II",
+      "specs": [
+        "2027-SEP-biology1-Q08-F01.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2027-SEP-biology1-Q11-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2027-SEP-biology1-Q11-F01.png",
+      "pixels": [
+        225,
+        216
+      ],
+      "sheet": 11,
+      "slot": 7,
+      "subject": "생명과학Ⅰ",
+      "role": "대표",
+      "figure": "Relative blood ADH concentration",
+      "specs": [
+        "2027-SEP-biology1-Q11-F01.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2027-SEP-biology1-Q11-F02",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2027-SEP-biology1-Q11-F02.png",
+      "pixels": [
+        222,
+        216
+      ],
+      "sheet": 11,
+      "slot": 8,
+      "subject": "생명과학Ⅰ",
+      "role": "대표",
+      "figure": "Relative urine osmotic pressure",
+      "specs": [
+        "2027-SEP-biology1-Q11-F02.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2027-SEP-biology1-Q18-F02",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2027-SEP-biology1-Q18-F02.png",
+      "pixels": [
+        150,
+        159
+      ],
+      "sheet": 11,
+      "slot": 9,
+      "subject": "생명과학Ⅰ",
+      "role": "대표",
+      "figure": "ⓐ for ㉠ and ㉡",
+      "specs": [
+        "2027-SEP-biology1-Q18-F02.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)"
+    },
+    {
+      "id": "2027-SEP-earth1-Q12-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/대표_지구과학Ⅰ_2027-SEP-earth1-Q12-F01.png",
+      "pixels": [
+        378,
+        213
+      ],
+      "sheet": 12,
+      "slot": 1,
+      "subject": "지구과학Ⅰ",
+      "role": "대표",
+      "figure": "Relative duration in a boxed bar plot with separate upward arrow",
+      "specs": [
+        "2027-SEP-earth1-Q12-F01.json"
+      ],
+      "status": "implemented",
+      "values": "relative heights (source pixels; no numeric scale)",
+      "gaps": [
+        "Separate upward arrow beside the axis title is not drawn."
+      ]
+    },
+    {
+      "id": "2027-SEP-segyeji-Q11-F01",
+      "source": "references/01_데이터·함수·통계 그래프/범주 비교 막대/부도구_세계지리_2027-SEP-segyeji-Q11-F01.png",
+      "pixels": [
+        593,
+        737
+      ],
+      "sheet": 12,
+      "slot": 2,
+      "subject": "세계지리",
+      "role": "부도구",
+      "figure": "Seasonal deviations from mean precipitation, signed pairs over map",
+      "specs": [
+        "2027-SEP-segyeji-Q11-F01.json"
+      ],
+      "status": "implemented",
+      "owner": "geography"
+    }
+  ]
+}

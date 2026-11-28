@@ -1,0 +1,27 @@
+{
+  "type": "kice-table",
+  "width": 341,
+  "height": 267,
+  "headers": ["지역", "주민 수(명)", "성비"],
+  "rows": [
+    ["(가)", "22,928", "84"],
+    ["(나)", "79,498", "129"],
+    ["(다)", "779", "67"]
+  ],
+  "colWidths": [0.25, 0.5, 0.25],
+  "padding": 31,
+  "rowHeight": 41,
+  "theme": {
+    "fontSize": {
+      "title": 18,
+      "axisLabel": 21,
+      "unit": 19,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 22
+    }
+  },
+  "title": "〈외국인 주민 수 및 성비〉"
+}

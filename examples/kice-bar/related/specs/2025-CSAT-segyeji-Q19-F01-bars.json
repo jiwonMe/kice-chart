@@ -1,0 +1,41 @@
+{
+  "type": "kice-bar",
+  "width": 325,
+  "theme": {
+    "fontSize": {"title": 21, "axisLabel": 19, "unit": 19, "tick": 20, "dataLabel": 21, "legend": 18, "footnote": 16, "caption": 21}
+  },
+  "height": 313,
+  "title": "〈(나) 시기 강수량 차이〉",
+  "categorySeparators": true,
+  "xAxis": { "tickDir": "none" },
+  "categories": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "yAxis": {
+    "unit": "(mm)",
+    "domain": [
+      -250,
+      250
+    ],
+    "step": 50,
+    "grid": true
+  },
+  "series": [
+    {
+      "label": "강수량 차이",
+      "values": [
+        -150,
+        -170,
+        215,
+        105
+      ],
+      "fill": "#a6a6a6"
+    }
+  ],
+  "legend": {
+    "position": "none"
+  }
+}

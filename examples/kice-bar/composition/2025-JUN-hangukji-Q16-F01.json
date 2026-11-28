@@ -1,0 +1,132 @@
+{
+  "type": "kice-bar",
+  "width": 775,
+  "height": 425,
+  "padding": 8,
+  "orientation": "horizontal",
+  "layout": "stacked",
+  "frame": "box",
+  "plotRect": {
+    "x": 147,
+    "y": 8,
+    "w": 595,
+    "h": 298
+  },
+  "categories": ["(가)", "(나)", "화학 물질 및\n화학 제품 제조업\n(의약품 제외)", "1차 금속 제조업"],
+  "series": [
+    {
+      "label": "1번째 구간",
+      "fill": "dots",
+      "values": [188, 61, 51, 45],
+      "labels": ["A", "B", "B", "경북"],
+      "fills": ["dots", "#b3b3b3", "#b3b3b3", "solid-white"]
+    },
+    {
+      "label": "2번째 구간",
+      "fill": "hatch-135",
+      "values": [48, 58, 50, 30],
+      "labels": ["C", "A", "D", "C"],
+      "fills": ["hatch-135", "dots", "#494949", "hatch-135"]
+    },
+    {
+      "label": "3번째 구간",
+      "fill": "solid-white",
+      "values": [35, 29, 48, 30],
+      "labels": ["경북", "C", "C", "D"],
+      "fills": ["solid-white", "hatch-135", "hatch-135", "#494949"]
+    },
+    {
+      "label": "4번째 구간",
+      "fill": "solid-white",
+      "values": [18, 19, 24, 24],
+      "labels": ["", "", "A", "B"],
+      "fills": ["solid-white", "solid-white", "dots", "#b3b3b3"]
+    },
+    {
+      "label": "5번째 구간",
+      "fill": "solid-white",
+      "values": [32, 81, 45, 72],
+      "labels": ["기타", "기타", "기타", "기타"],
+      "fills": ["solid-white", "solid-white", "solid-white", "solid-white"]
+    }
+  ],
+  "theme": {
+    "fontSize": {
+      "title": 22,
+      "axisLabel": 18,
+      "unit": 19,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 20,
+      "footnote": 16,
+      "caption": 22
+    },
+    "defaultVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "xAxis": {
+    "domain": [0, 350],
+    "ticks": [0, 50, 100, 150, 200, 250, 300, 350],
+    "grid": true,
+    "tickDir": "in"
+  },
+  "yAxis": {
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": 280.0,
+      "y": 0,
+      "text": "충북",
+      "dx": -10,
+      "dy": 36,
+      "leader": true,
+      "anchor": "end",
+      "voice": "gothic"
+    },
+    {
+      "kind": "callout",
+      "x": 157.5,
+      "y": 1,
+      "text": "경남",
+      "dx": -10,
+      "dy": 36,
+      "leader": true,
+      "anchor": "end",
+      "voice": "gothic"
+    },
+    {
+      "kind": "callout",
+      "x": 350,
+      "y": 3,
+      "text": "(조 원)",
+      "dx": 0,
+      "dy": 82,
+      "leader": false,
+      "anchor": "middle",
+      "voice": "gothic"
+    },
+    {
+      "kind": "callout",
+      "x": 0,
+      "y": 0,
+      "text": "(2022)",
+      "dx": -139,
+      "dy": 362,
+      "leader": false,
+      "anchor": "start",
+      "voice": "serif"
+    }
+  ],
+  "source": "(통계청)",
+  "categoryBand": {
+    "width": 42,
+    "centers": [40, 112, 184, 257]
+  },
+  "categoryTicks": "none",
+  "footnotes": ["* 종사자 수 10인 이상 사업체를 대상으로 함.", "** 제조업 출하액 기준 상위 4개 지역만 표현하며, 나머지 지역은 기타로 함.", ""]
+}

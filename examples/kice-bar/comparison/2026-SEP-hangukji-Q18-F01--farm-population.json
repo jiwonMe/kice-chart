@@ -1,0 +1,146 @@
+{
+  "type": "kice-bar",
+  "width": 266,
+  "height": 352,
+  "padding": 6,
+  "frame": "box",
+  "plotRect": {
+    "x": 28,
+    "y": 65,
+    "w": 235,
+    "h": 205
+  },
+  "categories": [
+    "1980",
+    "1990",
+    "2000",
+    "2010",
+    "2020",
+    "2024"
+  ],
+  "categoryBand": {
+    "centers": [
+      19.8,
+      59.0,
+      98.2,
+      137.4,
+      176.6,
+      215.8
+    ],
+    "width": 15.5
+  },
+  "categoryTicks": "boundary",
+  "groupGap": 0,
+  "series": [
+    {
+      "label": "0~14세 (도판 판독 추정값)",
+      "values": [
+        3.55,
+        1.4,
+        0.48,
+        0.25,
+        0.13,
+        0.06
+      ],
+      "fill": "#393939"
+    },
+    {
+      "label": "15~64세 (도판 판독 추정값)",
+      "values": [
+        6.5,
+        4.5,
+        2.68,
+        1.8,
+        1.2,
+        0.82
+      ],
+      "fill": "hatch-45"
+    },
+    {
+      "label": "65세 이상 (도판 판독 추정값)",
+      "values": [
+        0.8,
+        0.79,
+        0.84,
+        0.92,
+        0.98,
+        1.12
+      ],
+      "fill": "#d7d7d7"
+    }
+  ],
+  "legend": {
+    "position": "top-left",
+    "origin": [
+      38,
+      300
+    ],
+    "layout": "row",
+    "swatchSize": [
+      11,
+      11
+    ],
+    "rowHeight": 22,
+    "padX": 16,
+    "padY": 2,
+    "items": [
+      {
+        "label": "0~14세",
+        "fill": "#393939"
+      },
+      {
+        "label": "15~64세",
+        "fill": "hatch-45"
+      },
+      {
+        "label": "65세 이상",
+        "fill": "#d7d7d7"
+      }
+    ],
+    "columns": 2
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      12
+    ],
+    "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12
+    ],
+    "grid": true,
+    "tickDir": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 17,
+      "axisLabel": 17,
+      "unit": 17,
+      "legend": 17,
+      "footnote": 15,
+      "title": 19,
+      "dataLabel": 17,
+      "caption": 19
+    },
+    "gridDash": "4 2.5"
+  },
+  "title": "〈농가 인구 구조 변화〉",
+  "layout": "stacked",
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": "1980",
+      "y": 12,
+      "dx": -45,
+      "dy": -21,
+      "text": "(백만 명)",
+      "anchor": "start"
+    }
+  ],
+  "categoryLabelOffset": 12
+}

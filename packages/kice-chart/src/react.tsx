@@ -4,18 +4,24 @@
  */
 
 import { useMemo, type CSSProperties } from "react";
+import type { KiceMathRenderer } from "./core/math";
 import { renderKiceChart } from "./spec/render";
-import type { KiceChartSpec } from "./spec/types";
+import type { KiceAxisTitleRenderer, KiceChartSpec } from "./spec/types";
 
 export interface KiceChartProps {
   spec: KiceChartSpec;
   idPrefix?: string;
+  mathRenderer?: KiceMathRenderer;
+  axisTitleRenderer?: KiceAxisTitleRenderer;
   className?: string;
   style?: CSSProperties;
 }
 
-export function KiceChart({ spec, idPrefix, className, style }: KiceChartProps) {
-  const rendered = useMemo(() => renderKiceChart(spec, { idPrefix }), [spec, idPrefix]);
+export function KiceChart({ spec, idPrefix, mathRenderer, axisTitleRenderer, className, style }: KiceChartProps) {
+  const rendered = useMemo(
+    () => renderKiceChart(spec, { idPrefix, mathRenderer, axisTitleRenderer }),
+    [spec, idPrefix, mathRenderer, axisTitleRenderer],
+  );
   return (
     <div
       className={className}

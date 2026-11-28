@@ -1,0 +1,93 @@
+{
+  "type": "kice-bar",
+  "width": 657,
+  "height": 335,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "부모 세대",
+    "자녀 세대"
+  ],
+  "series": [
+    {
+      "label": "A",
+      "values": [
+        100,
+        100
+      ],
+      "fill": "#b1b1b1"
+    },
+    {
+      "label": "B",
+      "values": [
+        160,
+        60
+      ],
+      "fill": "hatch-45"
+    },
+    {
+      "label": "C",
+      "values": [
+        140,
+        40
+      ],
+      "fill": "#ffffff"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      180
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "top-right",
+    "origin": [
+      578,
+      16
+    ],
+    "framed": true,
+    "layout": "column",
+    "padX": 4,
+    "padY": 3
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 23,
+      "axisLabel": 22,
+      "unit": 21,
+      "caption": 25,
+      "legend": 21,
+      "dataLabel": 23,
+      "title": 23,
+      "footnote": 17
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      159,
+      479
+    ],
+    "width": 135
+  },
+  "groupGap": 14,
+  "categoryTicks": "none",
+  "axisMode": "baseline",
+  "showValues": true,
+  "plotRect": {
+    "x": 10,
+    "y": 0,
+    "w": 638,
+    "h": 300
+  }
+}

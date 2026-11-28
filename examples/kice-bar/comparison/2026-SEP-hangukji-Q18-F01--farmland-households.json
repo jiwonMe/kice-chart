@@ -1,0 +1,231 @@
+{
+  "type": "kice-bar",
+  "width": 297,
+  "height": 352,
+  "padding": 6,
+  "frame": "box",
+  "plotRect": {
+    "x": 25.5,
+    "y": 65,
+    "w": 245.0,
+    "h": 205
+  },
+  "categories": [
+    "1980 경지 면적",
+    "1980 농가",
+    "1990 경지 면적",
+    "1990 농가",
+    "2000 경지 면적",
+    "2000 농가",
+    "2010 경지 면적",
+    "2010 농가",
+    "2020 경지 면적",
+    "2020 농가",
+    "2024 경지 면적",
+    "2024 농가"
+  ],
+  "categoryBand": {
+    "centers": [
+      14.05,
+      26.75,
+      54.95,
+      67.65,
+      95.85,
+      108.55,
+      136.75,
+      149.45,
+      177.65,
+      190.35,
+      218.55,
+      231.25
+    ],
+    "width": 12.8
+  },
+  "categoryTicks": "none",
+  "groupGap": 0,
+  "series": [
+    {
+      "label": "경지 면적 (도판 판독 추정값)",
+      "values": [
+        22,
+        null,
+        21,
+        null,
+        18.9,
+        null,
+        17.1,
+        null,
+        15.6,
+        null,
+        15,
+        null
+      ],
+      "fill": "#999999"
+    },
+    {
+      "label": "전업 농가 (도판 판독 추정값)",
+      "values": [
+        null,
+        16.5,
+        null,
+        10.6,
+        null,
+        9,
+        null,
+        6.3,
+        null,
+        6.2,
+        null,
+        5.4
+      ],
+      "fill": "#393939"
+    },
+    {
+      "label": "겸업 농가 (도판 판독 추정값)",
+      "values": [
+        null,
+        5.1,
+        null,
+        7.1,
+        null,
+        4.9,
+        null,
+        5.5,
+        null,
+        4.2,
+        null,
+        4.3
+      ],
+      "fill": "hatch-45"
+    }
+  ],
+  "legend": {
+    "position": "top-left",
+    "origin": [
+      39,
+      300
+    ],
+    "layout": "row",
+    "swatchSize": [
+      13,
+      17
+    ],
+    "rowHeight": 20,
+    "padX": 8,
+    "padY": 3,
+    "items": [
+      {
+        "label": "경지 면적",
+        "fill": "#999999"
+      },
+      {
+        "label": "겸업 농가",
+        "fill": "hatch-45"
+      },
+      {
+        "label": "전업 농가",
+        "fill": "#393939"
+      }
+    ],
+    "columns": 2
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      25
+    ],
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25
+    ],
+    "grid": true,
+    "tickDir": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 17,
+      "axisLabel": 17,
+      "unit": 17,
+      "legend": 16,
+      "footnote": 15,
+      "title": 19,
+      "dataLabel": 17,
+      "caption": 19
+    },
+    "gridDash": "4 2.5"
+  },
+  "title": "〈경지 면적과 농가 수 변화〉",
+  "layout": "stacked",
+  "xAxis": {
+    "hideLabels": true
+  },
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": "1980 경지 면적",
+      "y": 0,
+      "dx": 6.4,
+      "dy": 13,
+      "anchor": "middle",
+      "text": "1980"
+    },
+    {
+      "kind": "callout",
+      "x": "1990 경지 면적",
+      "y": 0,
+      "dx": 6.4,
+      "dy": 13,
+      "anchor": "middle",
+      "text": "1990"
+    },
+    {
+      "kind": "callout",
+      "x": "2000 경지 면적",
+      "y": 0,
+      "dx": 6.4,
+      "dy": 13,
+      "anchor": "middle",
+      "text": "2000"
+    },
+    {
+      "kind": "callout",
+      "x": "2010 경지 면적",
+      "y": 0,
+      "dx": 6.4,
+      "dy": 13,
+      "anchor": "middle",
+      "text": "2010"
+    },
+    {
+      "kind": "callout",
+      "x": "2020 경지 면적",
+      "y": 0,
+      "dx": 6.4,
+      "dy": 13,
+      "anchor": "middle",
+      "text": "2020"
+    },
+    {
+      "kind": "callout",
+      "x": "2024 경지 면적",
+      "y": 0,
+      "dx": 16.4,
+      "dy": 13,
+      "anchor": "middle",
+      "text": "2024(년)"
+    },
+    {
+      "kind": "callout",
+      "x": "1980 경지 면적",
+      "y": 25,
+      "dx": -37,
+      "dy": -21,
+      "text": "(십만 ha, 십만 가구)",
+      "anchor": "start"
+    }
+  ]
+}

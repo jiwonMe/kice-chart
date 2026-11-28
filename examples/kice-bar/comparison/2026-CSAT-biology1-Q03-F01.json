@@ -1,0 +1,80 @@
+{
+  "type": "kice-bar",
+  "width": 249,
+  "height": 189,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "Ⅰ",
+    "Ⅱ",
+    "Ⅲ",
+    "Ⅳ"
+  ],
+  "series": [
+    {
+      "label": "심장 박동 수",
+      "values": [
+        100,
+        88,
+        113,
+        82
+      ],
+      "fill": "#cacaca"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "심장 박동 수",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "top",
+      "columns": [
+        "심장 박동 수",
+        "(상댓값)"
+      ]
+    },
+    "domain": [
+      0,
+      127
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 26,
+      "axisLabel": 22.5,
+      "unit": 24,
+      "caption": 28,
+      "legend": 24,
+      "dataLabel": 26,
+      "title": 26,
+      "footnote": 20
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      28.0,
+      66.0,
+      104.0,
+      142.0
+    ],
+    "width": 21.0
+  },
+  "plotRect": {
+    "x": 67,
+    "y": 22,
+    "w": 169,
+    "h": 127
+  }
+}

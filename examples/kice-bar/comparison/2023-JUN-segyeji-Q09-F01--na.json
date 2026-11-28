@@ -1,0 +1,109 @@
+{
+  "type": "kice-bar",
+  "width": 236,
+  "height": 426,
+  "padding": 7,
+  "frame": "box",
+  "plotRect": {
+    "x": 40,
+    "y": 55,
+    "w": 185,
+    "h": 259
+  },
+  "categories": [
+    "멕시코",
+    "중국",
+    "인도",
+    "필리핀",
+    "엘살바도르"
+  ],
+  "categoryBand": {
+    "centers": [
+      25.5,
+      58.9,
+      92.3,
+      125.7,
+      159.1
+    ],
+    "width": 16.7
+  },
+  "categoryTicks": "none",
+  "groupGap": 0,
+  "series": [
+    {
+      "label": "이주자의 출신 국가별 비율 (도판 판독 추정값)",
+      "values": [
+        22.7,
+        5.7,
+        5.3,
+        4,
+        2.8
+      ],
+      "fill": "#7f7f7f"
+    }
+  ],
+  "legend": {
+    "position": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      25
+    ],
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25
+    ],
+    "grid": true,
+    "tickDir": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 18.5,
+      "axisLabel": 19,
+      "unit": 20,
+      "legend": 18,
+      "footnote": 16,
+      "title": 24,
+      "dataLabel": 20,
+      "caption": 24
+    },
+    "stroke": {
+      "frame": 0.9,
+      "axis": 0.95,
+      "zeroLine": 0.8,
+      "grid": 0.58,
+      "tick": 0.72,
+      "dataLine": 1.6,
+      "barOutline": 0,
+      "leader": 0.68,
+      "dropLine": 0.68,
+      "legendBox": 0.8
+    },
+    "gridDash": "4 2.5"
+  },
+  "title": "(나)",
+  "categoryLabels": [
+    "멕\n시\n코",
+    "중\n국",
+    "인\n도",
+    "필\n리\n핀",
+    "엘\n살\n바\n도\n르"
+  ],
+  "categoryLabelOffset": 14,
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": "멕시코",
+      "y": 25,
+      "dx": -43.5,
+      "dy": -17,
+      "text": "(%)",
+      "anchor": "middle"
+    }
+  ]
+}

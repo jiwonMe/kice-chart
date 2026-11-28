@@ -1,0 +1,80 @@
+{
+  "type": "kice-combo",
+  "plotRect": { "x": 49, "y": 51, "w": 334, "h": 198 },
+  "width": 454,
+  "height": 370,
+  "categories": [
+    "(가)",
+    "(나)",
+    "(다)",
+    "(라)"
+  ],
+  "yAxis": {
+    "unit": "(℃)",
+    "domain": [
+      0,
+      50
+    ],
+    "step": 10
+  },
+  "y2Axis": {
+    "unit": "(mm)",
+    "domain": [
+      0,
+      1600
+    ],
+    "step": 400
+  },
+  "xAxis": {
+    "tickDir": "none"
+  },
+  "categorySeparators": true,
+  "bars": [
+    {
+      "label": "연 강수량",
+      "values": [
+        675,
+        615,
+        1080,
+        1500
+      ],
+      "fill": "#989898",
+      "axis": "y2"
+    }
+  ],
+  "lines": [
+    {
+      "label": "기온의 연교차",
+      "values": [
+        38.8,
+        26.8,
+        25.6,
+        21.1
+      ],
+      "axis": "y",
+      "marker": "circle",
+      "markerRadius": 3.6,
+      "pointsOnly": true
+    }
+  ],
+  "barWidthRatio": 0.32,
+  "padding": 6,
+  "theme": {
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 20,
+      "dataLabel": 20,
+      "legend": 16,
+      "footnote": 13,
+      "caption": 20
+    }
+  },
+  "legend": {
+    "position": "bottom",
+    "swatchStyle": "wide"
+  },
+  "source": "(기상청 · 눈금 판독 근삿값)",
+  "leftNote": "1991~2020년 평년값"
+}

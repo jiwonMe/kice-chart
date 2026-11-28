@@ -1,0 +1,127 @@
+{
+  "type": "kice-bar",
+  "width": 432,
+  "height": 387,
+  "padding": 13,
+  "frame": "box",
+  "plotRect": {
+    "x": 56,
+    "y": 36,
+    "w": 362,
+    "h": 245.5
+  },
+  "categories": [
+    "(가)",
+    "(나)",
+    "(다)"
+  ],
+  "categoryBand": {
+    "centers": [
+      60.5,
+      181.4,
+      301.8
+    ],
+    "width": 64.5
+  },
+  "categoryTicks": "boundary",
+  "groupGap": 0,
+  "series": [
+    {
+      "label": "1990~2000년 (도판 판독 추정값)",
+      "values": [
+        121,
+        18.6,
+        12.5
+      ],
+      "fill": "#ffffff"
+    },
+    {
+      "label": "2000~2010년 (도판 판독 추정값)",
+      "values": [
+        44,
+        93,
+        8.5
+      ],
+      "fill": "#e4e4e4"
+    },
+    {
+      "label": "2010~2020년 (도판 판독 추정값)",
+      "values": [
+        40,
+        157.5,
+        12.3
+      ],
+      "fill": "#999999"
+    }
+  ],
+  "legend": {
+    "position": "top-left",
+    "origin": [
+      56,
+      319
+    ],
+    "layout": "row",
+    "swatchSize": [
+      14,
+      14
+    ],
+    "rowHeight": 25,
+    "padX": 5,
+    "padY": 2,
+    "items": [
+      {
+        "label": "1990~2000년",
+        "fill": "#ffffff"
+      },
+      {
+        "label": "2000~2010년",
+        "fill": "#e4e4e4"
+      },
+      {
+        "label": "2010~2020년",
+        "fill": "#999999"
+      }
+    ]
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      200
+    ],
+    "ticks": [
+      0,
+      50,
+      100,
+      150,
+      200
+    ],
+    "grid": true,
+    "tickDir": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 21,
+      "axisLabel": 21,
+      "unit": 18,
+      "legend": 16.5,
+      "footnote": 17,
+      "title": 22,
+      "dataLabel": 18,
+      "caption": 22
+    },
+    "gridDash": "4 2.5"
+  },
+  "categoryLabelOffset": 17,
+  "source": "(통계청)",
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": "(가)",
+      "y": 200,
+      "dx": -83.5,
+      "dy": -19,
+      "text": "(천 호)",
+      "anchor": "middle"
+    }
+  ]
+}

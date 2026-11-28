@@ -1,0 +1,74 @@
+{
+  "type": "kice-bar",
+  "width": 162,
+  "height": 156,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "㉠",
+    "㉡"
+  ],
+  "series": [
+    {
+      "label": "항체 농도",
+      "values": [
+        89,
+        43
+      ],
+      "fill": "#cacaca"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "항체 농도",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "top",
+      "columns": [
+        "항체 농도",
+        "(상댓값)"
+      ]
+    },
+    "domain": [
+      0,
+      94
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 24,
+      "axisLabel": 23,
+      "unit": 22,
+      "caption": 26,
+      "legend": 22,
+      "dataLabel": 24,
+      "title": 24,
+      "footnote": 18
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      27.5,
+      65.5
+    ],
+    "width": 24.0
+  },
+  "plotRect": {
+    "x": 62,
+    "y": 16,
+    "w": 92,
+    "h": 94
+  }
+}

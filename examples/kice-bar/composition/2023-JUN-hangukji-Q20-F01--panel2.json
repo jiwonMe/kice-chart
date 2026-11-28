@@ -1,0 +1,96 @@
+{
+  "type": "kice-bar",
+  "width": 431,
+  "height": 417,
+  "padding": 8,
+  "orientation": "vertical",
+  "layout": "percent",
+  "frame": "box",
+  "plotRect": {
+    "x": 47,
+    "y": 62,
+    "w": 375,
+    "h": 238
+  },
+  "categories": ["(가)", "(나)", "(다)"],
+  "series": [
+    {
+      "label": "A",
+      "fill": "#808080",
+      "values": [25.2, 1.7, 0]
+    },
+    {
+      "label": "B",
+      "fill": "hatch-45",
+      "values": [15.8, 6.5, 25]
+    },
+    {
+      "label": "C",
+      "fill": "#d8d8d8",
+      "values": [12.2, 26.9, 25.7]
+    },
+    {
+      "label": "기타",
+      "fill": "solid-white",
+      "values": [46.8, 64.9, 49.3]
+    }
+  ],
+  "theme": {
+    "fontSize": {
+      "title": 22,
+      "axisLabel": 21,
+      "unit": 19,
+      "tick": 21,
+      "dataLabel": 21,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1,
+      "axis": 1,
+      "zeroLine": 1,
+      "grid": 0.85,
+      "tick": 0.9,
+      "dataLine": 1.6,
+      "barOutline": 1,
+      "leader": 0.8,
+      "dropLine": 0.8,
+      "legendBox": 0.9
+    }
+  },
+  "legend": {
+    "position": "bottom",
+    "layout": "row",
+    "origin": [125, 337],
+    "framed": true,
+    "swatchStyle": "square",
+    "swatchSize": [18, 18],
+    "rowHeight": 23
+  },
+  "valueBreak": {
+    "domain": [62.4, 98],
+    "at": 0.959,
+    "gap": 4,
+    "amplitude": 1.5,
+    "waveLength": 42
+  },
+  "title": "〈유형별 외국인 주민 구성〉",
+  "source": "(통계청)",
+  "xAxis": {
+    "tickDir": "in",
+    "labelVoice": "serif"
+  },
+  "yAxis": {
+    "domain": [0, 100],
+    "ticks": [0, 10, 20, 30, 40, 50, 60, 100],
+    "grid": true,
+    "tickDir": "in",
+    "unit": "(%)"
+  },
+  "categoryBand": {
+    "width": 51,
+    "centers": [60, 186, 312]
+  },
+  "categoryTicks": "boundary"
+}

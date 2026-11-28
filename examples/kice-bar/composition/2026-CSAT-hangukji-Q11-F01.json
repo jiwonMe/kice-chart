@@ -1,0 +1,96 @@
+{
+  "type": "kice-bar",
+  "width": 407,
+  "height": 416,
+  "padding": 8,
+  "orientation": "vertical",
+  "layout": "stacked",
+  "frame": "box",
+  "plotRect": {
+    "x": 66.5,
+    "y": 36,
+    "w": 306.0,
+    "h": 250
+  },
+  "categories": ["(가)", "(나)", "(다)"],
+  "series": [
+    {
+      "label": "외국인 근로자",
+      "fill": "#d8d8d8",
+      "values": [2.56, 0.9, 0.99]
+    },
+    {
+      "label": "결혼 이민자",
+      "fill": "#7f7f7f",
+      "values": [0.65, 0.56, 0.34]
+    },
+    {
+      "label": "유학생",
+      "fill": "hatch-45",
+      "values": [0.43, 0.78, 0.17]
+    },
+    {
+      "label": "기타",
+      "fill": "solid-white",
+      "values": [2.59, 2.06, 1.66]
+    }
+  ],
+  "xAxis": {
+    "tickDir": "in",
+    "labelVoice": "serif"
+  },
+  "yAxis": {
+    "domain": [0, 7],
+    "ticks": [0, 1, 2, 3, 4, 5, 6, 7],
+    "unit": "(만 명)",
+    "grid": true,
+    "tickDir": "none",
+    "labelVoice": "gothic",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "gap": 0,
+      "offset": [12.83, -30.25]
+    }
+  },
+  "categoryBand": {
+    "width": 39,
+    "centers": [54.0, 153.0, 251.5]
+  },
+  "categoryTicks": "boundary",
+  "legend": {
+    "position": "bottom",
+    "layout": "row",
+    "origin": [10, 328],
+    "framed": true,
+    "swatchSize": [15, 15],
+    "rowHeight": 22,
+    "padX": 6,
+    "padY": 2.5
+  },
+  "theme": {
+    "fontSize": {
+      "title": 20,
+      "tick": 21,
+      "axisLabel": 23,
+      "unit": 17.5,
+      "dataLabel": 21,
+      "legend": 16.8,
+      "footnote": 15.8,
+      "caption": 21
+    },
+    "stroke": {
+      "frame": 1,
+      "axis": 1,
+      "grid": 0.85,
+      "tick": 0.9,
+      "barOutline": 1,
+      "leader": 0.8,
+      "legendBox": 1
+    },
+    "gridDash": "4 2",
+    "grid": "#333333"
+  },
+  "categoryLabelOffset": 18,
+  "footnotes": ["* 외국인 주민은 한국 국적을 가지지 않은 자만 고려함.", "(2023)"],
+  "source": "(통계청)"
+}

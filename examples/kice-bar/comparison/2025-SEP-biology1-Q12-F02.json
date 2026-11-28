@@ -1,0 +1,93 @@
+{
+  "type": "kice-bar",
+  "width": 249,
+  "height": 222,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "*t*_1",
+    "*t*_2"
+  ],
+  "series": [
+    {
+      "label": "㉠",
+      "values": [
+        108,
+        117
+      ],
+      "fill": "#cacaca"
+    },
+    {
+      "label": "㉡",
+      "values": [
+        108,
+        45
+      ],
+      "fill": "#ffffff"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "체지방량",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "top",
+      "columns": [
+        "체지방량",
+        "(상댓값)"
+      ]
+    },
+    "domain": [
+      0,
+      144
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "top-right",
+    "origin": [
+      184,
+      11
+    ],
+    "framed": false,
+    "layout": "column",
+    "padX": 4,
+    "padY": 3
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 23,
+      "axisLabel": 22,
+      "unit": 21,
+      "caption": 25,
+      "legend": 21,
+      "dataLabel": 23,
+      "title": 23,
+      "footnote": 17
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      30,
+      90
+    ],
+    "width": 31
+  },
+  "groupGap": 0,
+  "categoryTicks": "none",
+  "categoryBrackets": true,
+  "plotRect": {
+    "x": 71,
+    "y": 23,
+    "w": 117,
+    "h": 144
+  }
+}

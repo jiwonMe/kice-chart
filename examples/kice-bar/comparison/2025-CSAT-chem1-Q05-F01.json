@@ -1,0 +1,96 @@
+{
+  "type": "kice-bar",
+  "width": 306,
+  "height": 279,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "*t*"
+  ],
+  "series": [
+    {
+      "label": "A",
+      "values": [
+        60
+      ],
+      "fill": "#ffffff"
+    },
+    {
+      "label": "B",
+      "values": [
+        167
+      ],
+      "fill": "#b1b1b1"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "증발 속도\n또는\n응축 속도",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "domain": [
+      0,
+      187
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "top-right",
+    "origin": [
+      230,
+      76
+    ],
+    "framed": true,
+    "layout": "column",
+    "padX": 4,
+    "padY": 3
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 23,
+      "axisLabel": 22,
+      "unit": 21,
+      "caption": 25,
+      "legend": 21,
+      "dataLabel": 23,
+      "title": 23,
+      "footnote": 17
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      59
+    ],
+    "width": 77
+  },
+  "groupGap": 9,
+  "categoryTicks": "none",
+  "plotRect": {
+    "x": 112,
+    "y": 20,
+    "w": 119,
+    "h": 187
+  },
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": "*t*",
+      "y": 0,
+      "text": "시간",
+      "dx": 1,
+      "dy": 45,
+      "anchor": "middle",
+      "voice": "gothic"
+    }
+  ]
+}

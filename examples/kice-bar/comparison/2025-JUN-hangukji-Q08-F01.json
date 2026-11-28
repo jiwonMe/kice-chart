@@ -1,0 +1,146 @@
+{
+  "type": "kice-combo",
+  "width": 416,
+  "height": 366,
+  "padding": 0,
+  "frame": "box",
+  "categories": [
+    "(가)",
+    "(나)",
+    "(다)",
+    "(라)"
+  ],
+  "legend": {
+    "position": "bottom",
+    "layout": "row",
+    "swatchStyle": "wide",
+    "items": [
+      {
+        "label": "최한월 평균 기온",
+        "kind": "marker",
+        "marker": "circle-open"
+      },
+      {
+        "label": "연 강수량",
+        "fill": "#b2b2b2"
+      }
+    ],
+    "padY": 12,
+    "padX": 9
+  },
+  "yAxis": {
+    "domain": [
+      -5,
+      3
+    ],
+    "ticks": [
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3
+    ],
+    "grid": true,
+    "tickDir": "none",
+    "unit": "(℃)"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 21,
+      "axisLabel": 22,
+      "unit": 20,
+      "legend": 18,
+      "footnote": 18,
+      "title": 22,
+      "dataLabel": 22,
+      "caption": 22
+    },
+    "gridDash": "4 2.5"
+  },
+  "bars": [
+    {
+      "label": "연 강수량 (도판 판독 추정값)",
+      "values": [
+        1350,
+        765,
+        1295,
+        1240
+      ],
+      "fill": "#b2b2b2",
+      "axis": "y2"
+    }
+  ],
+  "lines": [
+    {
+      "label": "최한월 평균 기온 (도판 판독 추정값)",
+      "values": [
+        -1.7,
+        -4.4,
+        2.4,
+        -0.2
+      ],
+      "pointsOnly": true,
+      "marker": "circle-open",
+      "markerRadius": 4.5
+    }
+  ],
+  "barWidthRatio": 0.5,
+  "zeroLine": false,
+  "y2Axis": {
+    "unit": "(mm)",
+    "domain": [
+      0,
+      1600
+    ],
+    "ticks": [
+      {
+        "value": 0,
+        "label": "0"
+      },
+      {
+        "value": 200,
+        "label": "200"
+      },
+      {
+        "value": 400,
+        "label": "400"
+      },
+      {
+        "value": 600,
+        "label": "600"
+      },
+      {
+        "value": 800,
+        "label": "800"
+      },
+      {
+        "value": 1000,
+        "label": "1,000"
+      },
+      {
+        "value": 1200,
+        "label": "1,200"
+      },
+      {
+        "value": 1400,
+        "label": "1,400"
+      },
+      {
+        "value": 1600,
+        "label": "1,600"
+      }
+    ],
+    "tickDir": "none"
+  },
+  "xAxis": {
+    "tickDir": "none"
+  },
+  "footnotes": [
+    "* 1991~2020년 평년값임."
+  ],
+  "source": "(기상청)"
+}

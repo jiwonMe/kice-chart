@@ -1,0 +1,98 @@
+{
+  "type": "kice-bar",
+  "width": 327,
+  "height": 353,
+  "padding": 5,
+  "frame": "box",
+  "categories": [
+    "(가)",
+    "(나)",
+    "(다)",
+    "(라)"
+  ],
+  "series": [
+    {
+      "label": "역내 무역액",
+      "values": [
+        6,
+        2.1,
+        0.55,
+        0.08
+      ],
+      "fill": "#7e7e7e"
+    },
+    {
+      "label": "역외 무역액",
+      "values": [
+        4.35,
+        3.4,
+        2,
+        0.4
+      ],
+      "fill": "#cacaca"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      8
+    ],
+    "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ],
+    "tickDir": "in",
+    "labelVoice": "gothic",
+    "unit": "(조 달러)"
+  },
+  "legend": {
+    "position": "top-right",
+    "origin": [
+      194,
+      65
+    ],
+    "framed": true,
+    "layout": "column",
+    "padX": 4,
+    "padY": 3
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 20,
+      "axisLabel": 19,
+      "unit": 18,
+      "caption": 22,
+      "legend": 18,
+      "dataLabel": 20,
+      "title": 20,
+      "footnote": 14
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      38,
+      100,
+      162,
+      224
+    ],
+    "width": 40
+  },
+  "groupGap": 0,
+  "categoryTicks": "none",
+  "title": "〈역내·외 무역액〉",
+  "source": "(2020)",
+  "plotRect": {
+    "x": 61,
+    "y": 65,
+    "w": 258,
+    "h": 218
+  }
+}

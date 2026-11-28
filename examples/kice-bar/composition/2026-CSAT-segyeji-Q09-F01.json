@@ -1,0 +1,109 @@
+{
+  "type": "kice-bar",
+  "width": 665,
+  "height": 328,
+  "padding": 8,
+  "orientation": "horizontal",
+  "layout": "stacked",
+  "frame": "none",
+  "plotRect": {
+    "x": 112,
+    "y": 20,
+    "w": 492,
+    "h": 199
+  },
+  "categories": ["철광석", "다이아몬드", "구리"],
+  "series": [
+    {
+      "label": "1번째 구간",
+      "fill": "solid-white",
+      "values": [16.2, 21.6, 24],
+      "labels": ["(가)", "보츠와나", "(다)"],
+      "fills": ["solid-white", "solid-white", "solid-white"]
+    },
+    {
+      "label": "2번째 구간",
+      "fill": "solid-white",
+      "values": [2.7, 9.6, 11.3],
+      "labels": ["", "앙골라", ""],
+      "fills": ["solid-white", "solid-white", "solid-white"]
+    },
+    {
+      "label": "3번째 구간",
+      "fill": "solid-white",
+      "values": [0.9, 5.3, 11],
+      "labels": ["", "(나)", "페루"],
+      "fills": ["solid-white", "solid-white", "solid-white"]
+    }
+  ],
+  "theme": {
+    "fontSize": {
+      "title": 22,
+      "axisLabel": 21,
+      "unit": 19,
+      "tick": 21,
+      "dataLabel": 21,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 22
+    }
+  },
+  "legend": {
+    "position": "none"
+  },
+  "xAxis": {
+    "domain": [0, 50],
+    "ticks": [0, 10, 20, 30, 40, 50],
+    "grid": false,
+    "tickDir": "in",
+    "unit": "(%)",
+    "minorSubdivisions": 2
+  },
+  "yAxis": {
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": 17.55,
+      "y": 0,
+      "text": "(나)",
+      "dx": -23,
+      "dy": -35,
+      "leader": true,
+      "anchor": "end",
+      "voice": "gothic"
+    },
+    {
+      "kind": "callout",
+      "x": 19.35,
+      "y": 0,
+      "text": "페루",
+      "dx": 21,
+      "dy": -35,
+      "leader": true,
+      "anchor": "start",
+      "voice": "gothic"
+    },
+    {
+      "kind": "callout",
+      "x": 29.65,
+      "y": 2,
+      "text": "콩고 민주 공화국",
+      "dx": 23,
+      "dy": -31,
+      "leader": true,
+      "anchor": "start",
+      "voice": "gothic"
+    }
+  ],
+  "footnotes": ["* 중·남부 아메리카와 아프리카 전체 국가 중 해당 광물의 생산량 상위 3개국이", "   전 세계 생산량에서 차지하는 비율을 나타냄.", "** 다이아몬드는 보석용 다이아몬드 생산량을 기준으로 함."],
+  "source": "(2022)",
+  "categoryBand": {
+    "width": 34,
+    "centers": [33, 97, 161]
+  },
+  "categoryTicks": "none",
+  "axisMode": "value"
+}

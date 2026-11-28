@@ -1,0 +1,88 @@
+{
+  "type": "kice-bar",
+  "width": 733,
+  "height": 330,
+  "padding": 8,
+  "orientation": "horizontal",
+  "layout": "stacked",
+  "frame": "box",
+  "plotRect": {
+    "x": 107,
+    "y": 8,
+    "w": 568,
+    "h": 285
+  },
+  "categories": ["A 1990년", "A 2020년", "B 1990년", "B 2020년", "C 1990년", "C 2020년"],
+  "series": [
+    {
+      "label": "미국",
+      "fill": "#b3b3b3",
+      "values": [18.8, 29.9, 33.5, 32.6, 19.2, 9.3]
+    },
+    {
+      "label": "(가)",
+      "fill": "solid-white",
+      "values": [0.4, 12.0, 4.9, 28.0, 22.2, 82.2]
+    },
+    {
+      "label": "(나)",
+      "fill": "#666666",
+      "values": [14.8, 14.8, 10.5, 6.3, 7.5, 3.2]
+    }
+  ],
+  "theme": {
+    "fontSize": {
+      "title": 22,
+      "axisLabel": 21,
+      "unit": 19,
+      "tick": 21,
+      "dataLabel": 21,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 22
+    }
+  },
+  "legend": {
+    "position": "right",
+    "layout": "column",
+    "origin": [595, 8],
+    "framed": true,
+    "swatchStyle": "square",
+    "swatchSize": [18, 19],
+    "rowHeight": 30
+  },
+  "categoryLabels": ["1990년", "2020년", "1990년", "2020년", "1990년", "2020년"],
+  "xAxis": {
+    "domain": [0, 100],
+    "ticks": [0, 20, 40, 60, 80, 100],
+    "grid": true,
+    "tickDir": "in",
+    "unit": "(EJ)"
+  },
+  "yAxis": {
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "categoryBand": {
+    "width": 25,
+    "centers": [29, 66, 124, 162, 218, 256]
+  },
+  "categoryTicks": "none",
+  "categoryGroups": [
+    {
+      "first": 0,
+      "last": 1,
+      "label": "A"
+    },
+    {
+      "first": 2,
+      "last": 3,
+      "label": "B"
+    },
+    {
+      "first": 4,
+      "last": 5,
+      "label": "C"
+    }
+  ]
+}

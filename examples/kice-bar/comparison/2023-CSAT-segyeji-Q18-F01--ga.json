@@ -1,0 +1,83 @@
+{
+  "type": "kice-bar",
+  "width": 380,
+  "height": 292,
+  "padding": 9,
+  "frame": "box",
+  "plotRect": {
+    "x": 62,
+    "y": 52,
+    "w": 298,
+    "h": 205
+  },
+  "categories": [
+    "구리",
+    "코발트",
+    "다이아몬드"
+  ],
+  "categoryBand": {
+    "centers": [
+      50,
+      149.5,
+      249
+    ],
+    "width": 37
+  },
+  "categoryTicks": "none",
+  "groupGap": 0,
+  "series": [
+    {
+      "label": "수출액 비율 (도판 판독 추정값)",
+      "values": [
+        64,
+        29.4,
+        1.2
+      ],
+      "fill": "#999999"
+    }
+  ],
+  "legend": {
+    "position": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      80
+    ],
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80
+    ],
+    "grid": true,
+    "tickDir": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 21,
+      "axisLabel": 21,
+      "unit": 21,
+      "legend": 19,
+      "footnote": 16,
+      "title": 25,
+      "dataLabel": 21,
+      "caption": 25
+    },
+    "gridDash": "4 2.5"
+  },
+  "title": "(가)",
+  "categoryLabelOffset": 17,
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": "구리",
+      "y": 80,
+      "dx": -66,
+      "dy": -21,
+      "text": "(%)",
+      "anchor": "middle"
+    }
+  ]
+}

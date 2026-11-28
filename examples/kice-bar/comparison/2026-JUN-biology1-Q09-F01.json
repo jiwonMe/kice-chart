@@ -1,0 +1,77 @@
+{
+  "type": "kice-bar",
+  "width": 186,
+  "height": 180,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "Ⅰ",
+    "Ⅱ",
+    "Ⅲ"
+  ],
+  "series": [
+    {
+      "label": "뼈 생장",
+      "values": [
+        84,
+        42,
+        93
+      ],
+      "fill": "#cacaca"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "뼈 생장",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "top",
+      "columns": [
+        "뼈 생장",
+        "(상댓값)"
+      ]
+    },
+    "domain": [
+      0,
+      112
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 24,
+      "axisLabel": 23,
+      "unit": 22,
+      "caption": 26,
+      "legend": 22,
+      "dataLabel": 24,
+      "title": 24,
+      "footnote": 18
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      23.5,
+      57.0,
+      90.5
+    ],
+    "width": 20
+  },
+  "plotRect": {
+    "x": 60,
+    "y": 22,
+    "w": 114,
+    "h": 112
+  }
+}

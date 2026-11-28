@@ -1,0 +1,93 @@
+{
+  "type": "kice-bar",
+  "width": 240,
+  "height": 219,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "*t*_1",
+    "*t*_2"
+  ],
+  "series": [
+    {
+      "label": "A",
+      "values": [
+        104,
+        108
+      ],
+      "fill": "#cacaca"
+    },
+    {
+      "label": "B",
+      "values": [
+        104,
+        91
+      ],
+      "fill": "#ffffff"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "혈중 지질 농도",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "top",
+      "columns": [
+        "혈중 지질 농도",
+        "(상댓값)"
+      ]
+    },
+    "domain": [
+      0,
+      143
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "top-right",
+    "origin": [
+      184,
+      18
+    ],
+    "framed": false,
+    "layout": "column",
+    "padX": 4,
+    "padY": 3
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 23,
+      "axisLabel": 22,
+      "unit": 21,
+      "caption": 25,
+      "legend": 21,
+      "dataLabel": 23,
+      "title": 23,
+      "footnote": 17
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      31,
+      91
+    ],
+    "width": 31
+  },
+  "groupGap": 0,
+  "categoryTicks": "none",
+  "categoryBrackets": true,
+  "plotRect": {
+    "x": 69,
+    "y": 31,
+    "w": 118,
+    "h": 143
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "type": "kice-bar",
+  "width": 533,
+  "height": 320,
+  "padding": 12,
+  "orientation": "vertical",
+  "layout": "percent",
+  "frame": "box",
+  "plotRect": {
+    "x": 48.5,
+    "y": 42,
+    "w": 362.5,
+    "h": 170.5
+  },
+  "categories": ["A", "B", "C"],
+  "series": [
+    {
+      "label": "충남",
+      "fill": "solid-white",
+      "values": [56.9, 5.3, -0.0]
+    },
+    {
+      "label": "전남",
+      "fill": "#dfdfdf",
+      "values": [24.6, 10.2, 27.3]
+    },
+    {
+      "label": "경북",
+      "fill": "#999999",
+      "values": [18.5, 84.5, 72.7]
+    }
+  ],
+  "categoryBand": {
+    "centers": [71.5, 181.5, 291.5],
+    "width": 34.5
+  },
+  "categoryTicks": "boundary",
+  "categoryLabelOffset": 18,
+  "legend": {
+    "position": "right",
+    "layout": "column",
+    "origin": [435.5, 69.5],
+    "framed": true,
+    "swatchSize": [16.5, 16.5],
+    "rowHeight": 36.5,
+    "padX": 10,
+    "padY": 2.5,
+    "items": [
+      {
+        "label": "경북",
+        "fill": "#999999"
+      },
+      {
+        "label": "전남",
+        "fill": "#dfdfdf"
+      },
+      {
+        "label": "충남",
+        "fill": "solid-white"
+      }
+    ]
+  },
+  "theme": {
+    "paper": "#ffffff",
+    "ink": "#171717",
+    "grid": "#343434",
+    "gridDash": "4 2.5",
+    "fontSize": {
+      "title": 21,
+      "axisLabel": 22,
+      "unit": 19,
+      "tick": 22,
+      "dataLabel": 16.4,
+      "legend": 21,
+      "footnote": 17,
+      "caption": 22
+    }
+  },
+  "xAxis": {
+    "tickDir": "in",
+    "labelVoice": "serif"
+  },
+  "yAxis": {
+    "domain": [0, 100],
+    "ticks": [0, 20, 40, 60, 80, 100],
+    "grid": true,
+    "tickDir": "none",
+    "unit": "(%)"
+  },
+  "leftNote": "(2020)",
+  "source": "(에너지경제연구원)",
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": 0,
+      "y": -31.3783,
+      "dx": -106.0,
+      "dy": 0,
+      "text": "* 에너지원별 세 지역 에너지 공급량의 합을 100으로 했을 때의 값임.",
+      "anchor": "start",
+      "voice": "gothic",
+      "leader": false
+    }
+  ]
+}

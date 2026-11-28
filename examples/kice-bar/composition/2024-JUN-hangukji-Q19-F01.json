@@ -1,0 +1,97 @@
+{
+  "type": "kice-bar",
+  "width": 386,
+  "height": 409,
+  "padding": 8,
+  "orientation": "vertical",
+  "layout": "grouped",
+  "frame": "box",
+  "plotRect": {
+    "x": 48.5,
+    "y": 88.5,
+    "w": 330.0,
+    "h": 227.0
+  },
+  "categories": ["(가)", "(나)", "(다)"],
+  "series": [
+    {
+      "label": "제조업",
+      "fill": "#e5e5e5",
+      "values": [27.8, 4.3, 40.4]
+    },
+    {
+      "label": "금융 및 보험업",
+      "fill": "#999999",
+      "values": [60.6, 3.9, 2.9]
+    }
+  ],
+  "categoryBand": {
+    "centers": [55.0, 165.0, 275.0],
+    "width": 43
+  },
+  "categoryTicks": "boundary",
+  "categoryLabelOffset": 18,
+  "legend": {
+    "position": "right",
+    "layout": "column",
+    "origin": [216, 94.5],
+    "framed": true,
+    "swatchSize": [23, 15],
+    "rowHeight": 22.5,
+    "padX": 8,
+    "padY": 4
+  },
+  "theme": {
+    "paper": "#ffffff",
+    "ink": "#171717",
+    "grid": "#343434",
+    "gridDash": "4 2.5",
+    "fontSize": {
+      "title": 19.5,
+      "axisLabel": 22,
+      "unit": 16,
+      "tick": 22,
+      "dataLabel": 16.9,
+      "legend": 17,
+      "footnote": 17,
+      "caption": 22
+    }
+  },
+  "xAxis": {
+    "tickDir": "in",
+    "labelVoice": "serif"
+  },
+  "yAxis": {
+    "domain": [0, 70],
+    "ticks": [0, 10, 20, 30, 40, 50, 60, 70],
+    "grid": true,
+    "tickDir": "none"
+  },
+  "groupGap": 0,
+  "title": "〈주요 업종별 종사자 수〉",
+  "source": "(통계청)",
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": 0,
+      "y": -15.5727,
+      "dx": -76.5,
+      "dy": 0,
+      "text": "* 전 사업체를 대상으로 함.",
+      "anchor": "start",
+      "voice": "gothic",
+      "leader": false
+    },
+    {
+      "kind": "callout",
+      "x": 0,
+      "y": 76.63,
+      "dx": -69.5,
+      "dy": 0,
+      "text": "(천 명)",
+      "anchor": "middle",
+      "voice": "serif",
+      "leader": false
+    }
+  ]
+}

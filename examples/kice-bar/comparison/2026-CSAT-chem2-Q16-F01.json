@@ -1,0 +1,119 @@
+{
+  "type": "kice-bar",
+  "width": 321,
+  "height": 291,
+  "padding": 5,
+  "frame": "box",
+  "categories": [
+    "*a*",
+    "2*a*",
+    "3*a*"
+  ],
+  "series": [
+    {
+      "label": "값",
+      "values": [
+        1,
+        2,
+        3
+      ],
+      "fill": "#cacaca",
+      "labels": [
+        "(가)",
+        "(나)",
+        "(다)"
+      ]
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      4
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": "*x*"
+      },
+      {
+        "value": 2,
+        "label": "2*x*"
+      },
+      {
+        "value": 3,
+        "label": "3*x*"
+      }
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic",
+    "label": "A(aq)의\n퍼센트\n농도\n(%)",
+    "verticalStack": true
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 26,
+      "axisLabel": 23,
+      "unit": 24,
+      "caption": 28,
+      "legend": 24,
+      "dataLabel": 26,
+      "title": 26,
+      "footnote": 20
+    }
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": "*a*",
+      "y": 1,
+      "toX": false,
+      "toY": true
+    },
+    {
+      "kind": "dropline",
+      "x": "2*a*",
+      "y": 2,
+      "toX": false,
+      "toY": true
+    },
+    {
+      "kind": "dropline",
+      "x": "3*a*",
+      "y": 3,
+      "toX": false,
+      "toY": true
+    },
+    {
+      "kind": "callout",
+      "x": "*a*",
+      "y": 0,
+      "text": "A의 질량(g)",
+      "dx": 49.0,
+      "dy": 45,
+      "anchor": "middle",
+      "voice": "gothic"
+    }
+  ],
+  "categoryBand": {
+    "centers": [
+      37.0,
+      86.0,
+      135.0
+    ],
+    "width": 17
+  },
+  "plotRect": {
+    "x": 139,
+    "y": 12,
+    "w": 171,
+    "h": 210
+  }
+}

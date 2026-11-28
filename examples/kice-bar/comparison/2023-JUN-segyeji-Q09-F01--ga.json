@@ -1,0 +1,109 @@
+{
+  "type": "kice-bar",
+  "width": 236,
+  "height": 426,
+  "padding": 7,
+  "frame": "box",
+  "plotRect": {
+    "x": 42,
+    "y": 55,
+    "w": 186,
+    "h": 259
+  },
+  "categories": [
+    "인도",
+    "인도네시아",
+    "파키스탄",
+    "방글라데시",
+    "이집트"
+  ],
+  "categoryBand": {
+    "centers": [
+      26.0,
+      59.4,
+      92.8,
+      126.2,
+      159.6
+    ],
+    "width": 16.7
+  },
+  "categoryTicks": "none",
+  "groupGap": 0,
+  "series": [
+    {
+      "label": "이주자의 출신 국가별 비율 (도판 판독 추정값)",
+      "values": [
+        18.6,
+        12.7,
+        11,
+        9.5,
+        7.2
+      ],
+      "fill": "#7f7f7f"
+    }
+  ],
+  "legend": {
+    "position": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      25
+    ],
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25
+    ],
+    "grid": true,
+    "tickDir": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 18.5,
+      "axisLabel": 19,
+      "unit": 20,
+      "legend": 18,
+      "footnote": 16,
+      "title": 24,
+      "dataLabel": 20,
+      "caption": 24
+    },
+    "stroke": {
+      "frame": 0.9,
+      "axis": 0.95,
+      "zeroLine": 0.8,
+      "grid": 0.58,
+      "tick": 0.72,
+      "dataLine": 1.6,
+      "barOutline": 0,
+      "leader": 0.68,
+      "dropLine": 0.68,
+      "legendBox": 0.8
+    },
+    "gridDash": "4 2.5"
+  },
+  "title": "(가)",
+  "categoryLabels": [
+    "인\n도",
+    "인\n도\n네\n시\n아",
+    "파\n키\n스\n탄",
+    "방\n글\n라\n데\n시",
+    "이\n집\n트"
+  ],
+  "categoryLabelOffset": 14,
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": "인도",
+      "y": 25,
+      "dx": -44.0,
+      "dy": -17,
+      "text": "(%)",
+      "anchor": "middle"
+    }
+  ]
+}

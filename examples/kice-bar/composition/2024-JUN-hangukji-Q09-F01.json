@@ -1,0 +1,168 @@
+{
+  "type": "kice-panel",
+  "width": 416,
+  "height": 385,
+  "padding": 0,
+  "gap": 0,
+  "panels": [
+    {
+      "type": "kice-combo",
+      "width": 416,
+      "height": 316,
+      "padding": 4,
+      "categories": ["(가)", "(나)", "(다)"],
+      "barLayout": "stacked",
+      "barWidthRatio": 0.375,
+      "categorySeparators": true,
+      "bars": [
+        {
+          "label": "15세 미만",
+          "fill": "#999999",
+          "values": [7.6, 11.9, 14.7]
+        },
+        {
+          "label": "15~64세",
+          "fill": "#dfdfdf",
+          "values": [55.4, 67.6, 66.3]
+        },
+        {
+          "label": "65세 이상",
+          "fill": "solid-white",
+          "values": [37.0, 20.5, 19.0]
+        }
+      ],
+      "lines": [
+        {
+          "label": "외국인 주민 성비",
+          "axis": "y2",
+          "values": [48, 224, 127],
+          "pointsOnly": true,
+          "marker": "circle",
+          "markerRadius": 3.6
+        }
+      ],
+      "yAxis": {
+        "domain": [0, 100],
+        "ticks": [0, 20, 40, 60, 80, 100],
+        "grid": true,
+        "tickDir": "none",
+        "unit": "(%)",
+        "label": "연령층별 인구 비율",
+        "labelVoice": "gothic"
+      },
+      "y2Axis": {
+        "domain": [0, 250],
+        "ticks": [0, 50, 100, 150, 200, 250],
+        "grid": false,
+        "tickDir": "none",
+        "label": "외국인 주민 성비",
+        "labelVoice": "gothic"
+      },
+      "xAxis": {
+        "tickDir": "none"
+      },
+      "theme": {
+        "paper": "#ffffff",
+        "ink": "#171717",
+        "grid": "#343434",
+        "gridDash": "4 2.5",
+        "fontSize": {
+          "title": 21,
+          "axisLabel": 17,
+          "unit": 21,
+          "tick": 19,
+          "dataLabel": 15.55,
+          "legend": 18,
+          "footnote": 15.9,
+          "caption": 22
+        },
+        "inkMuted": "#ffffff00"
+      },
+      "legend": {
+        "position": "bottom",
+        "layout": "row",
+        "items": [
+          {
+            "label": "15세 미만",
+            "fill": "#999999"
+          },
+          {
+            "label": "15~64세",
+            "fill": "#dfdfdf"
+          },
+          {
+            "label": "65세 이상",
+            "fill": "solid-white"
+          }
+        ],
+        "padX": 14,
+        "padY": 10.5,
+        "swatchStyle": "wide",
+        "framed": false
+      },
+      "annotations": [
+        {
+          "kind": "callout",
+          "x": 0,
+          "y": 0,
+          "dx": -69,
+          "dy": 75,
+          "text": "● 외국인 주민 성비",
+          "anchor": "start",
+          "voice": "gothic",
+          "leader": false
+        },
+        {
+          "kind": "callout",
+          "x": 0,
+          "y": 0,
+          "dx": -105,
+          "dy": 106,
+          "text": "* 외국인 주민은 한국 국적을 가지지 않는 사람만 해당함.",
+          "anchor": "start",
+          "voice": "gothic",
+          "leader": false
+        },
+        {
+          "kind": "callout",
+          "x": 0,
+          "y": 0,
+          "dx": -107,
+          "dy": 131,
+          "text": "(2021)",
+          "anchor": "start",
+          "voice": "serif",
+          "leader": false
+        },
+        {
+          "kind": "callout",
+          "x": 2,
+          "y": 0,
+          "dx": 110,
+          "dy": 131,
+          "text": "(통계청)",
+          "anchor": "end",
+          "voice": "serif",
+          "leader": false
+        }
+      ],
+      "categoryDividers": true
+    }
+  ],
+  "theme": {
+    "paper": "#ffffff",
+    "ink": "#171717",
+    "grid": "#343434",
+    "gridDash": "4 2.5",
+    "fontSize": {
+      "title": 21,
+      "axisLabel": 22,
+      "unit": 19,
+      "tick": 22,
+      "dataLabel": 18,
+      "legend": 18,
+      "footnote": 16.5,
+      "caption": 22
+    }
+  }
+}

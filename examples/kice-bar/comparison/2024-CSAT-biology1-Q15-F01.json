@@ -1,0 +1,119 @@
+{
+  "type": "kice-bar",
+  "width": 444,
+  "height": 195,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "㉠",
+    "㉡",
+    "㉢"
+  ],
+  "series": [
+    {
+      "label": "ⓐ",
+      "values": [
+        1,
+        0,
+        2
+      ],
+      "fill": "#4b4b4b"
+    },
+    {
+      "label": "ⓑ",
+      "values": [
+        0,
+        0,
+        0
+      ],
+      "fill": "hatch-45"
+    },
+    {
+      "label": "ⓒ",
+      "values": [
+        2,
+        1,
+        2
+      ],
+      "fill": "#cacaca"
+    },
+    {
+      "label": "ⓓ",
+      "values": [
+        1,
+        1,
+        0
+      ],
+      "fill": "#ffffff"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "세포 1개당",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "top",
+      "columns": [
+        "세포 1개당",
+        "DNA 상대량"
+      ]
+    },
+    "domain": [
+      0,
+      2.35
+    ],
+    "ticks": [
+      0,
+      1,
+      2
+    ],
+    "tickDir": "in",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "top-right",
+    "origin": [
+      380,
+      11
+    ],
+    "framed": false,
+    "layout": "column",
+    "padX": 4,
+    "padY": 3,
+    "swatchSize": [15, 15],
+    "rowHeight": 32
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 22,
+      "axisLabel": 21,
+      "unit": 20,
+      "caption": 24,
+      "legend": 20,
+      "dataLabel": 22,
+      "title": 22,
+      "footnote": 16
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      60,
+      152,
+      243
+    ],
+    "width": 61
+  },
+  "groupGap": 0,
+  "categoryTicks": "none",
+  "categoryBrackets": true,
+  "plotRect": {
+    "x": 86,
+    "y": 23,
+    "w": 286,
+    "h": 119
+  }
+}

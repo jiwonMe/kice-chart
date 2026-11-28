@@ -1,0 +1,86 @@
+{
+  "type": "kice-bar",
+  "width": 275,
+  "height": 263,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "(가)",
+    "(나)"
+  ],
+  "series": [
+    {
+      "label": "t년",
+      "values": [
+        45,
+        40
+      ],
+      "fill": "#e4e4e4"
+    },
+    {
+      "label": "t＋30년",
+      "values": [
+        60,
+        80
+      ],
+      "fill": "dots"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      90
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "top-right",
+    "origin": [
+      96,
+      222
+    ],
+    "framed": true,
+    "layout": "row",
+    "padX": 4,
+    "padY": 3
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 20,
+      "axisLabel": 19,
+      "unit": 18,
+      "caption": 22,
+      "legend": 18,
+      "dataLabel": 20,
+      "title": 20,
+      "footnote": 14
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      74,
+      186
+    ],
+    "width": 65
+  },
+  "groupGap": 8,
+  "categoryTicks": "none",
+  "axisMode": "baseline",
+  "showValues": true,
+  "title": "〈여성〉",
+  "plotRect": {
+    "x": 10,
+    "y": 62,
+    "w": 250,
+    "h": 126
+  }
+}

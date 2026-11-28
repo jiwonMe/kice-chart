@@ -1,0 +1,77 @@
+{
+  "type": "kice-bar",
+  "width": 705,
+  "height": 285,
+  "padding": 8,
+  "orientation": "horizontal",
+  "layout": "percent",
+  "frame": "box",
+  "plotRect": {
+    "x": 59,
+    "y": 7,
+    "w": 589,
+    "h": 172
+  },
+  "categories": ["세계", "(가)", "(나)"],
+  "series": [
+    {
+      "label": "A",
+      "fill": "#ccc",
+      "values": [51.4, 34.0, 46.5]
+    },
+    {
+      "label": "B",
+      "fill": "hatch-45",
+      "values": [27.9, 26.6, 35.5]
+    },
+    {
+      "label": "태양광·태양열",
+      "fill": "solid-white",
+      "values": [19.5, 32.9, 17.3]
+    },
+    {
+      "label": "C",
+      "fill": "#404040",
+      "values": [1.2, 6.5, 0.7]
+    }
+  ],
+  "theme": {
+    "fontSize": {
+      "title": 22,
+      "axisLabel": 21,
+      "unit": 19,
+      "tick": 21,
+      "dataLabel": 21,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 22
+    }
+  },
+  "legend": {
+    "position": "bottom",
+    "layout": "row",
+    "origin": [184, 207],
+    "framed": true,
+    "swatchStyle": "square",
+    "swatchSize": [29, 28],
+    "rowHeight": 31
+  },
+  "source": "(2023)",
+  "xAxis": {
+    "domain": [0, 100],
+    "ticks": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
+    "grid": true,
+    "tickDir": "in",
+    "unit": "(%)"
+  },
+  "yAxis": {
+    "tickDir": "none",
+    "labelVoice": "serif"
+  },
+  "footnotes": ["* 수력, 지열, 태양광·태양열, 풍력의 발전량 합을 100%로 하여 나타냄."],
+  "categoryBand": {
+    "width": 29,
+    "centers": [36.0, 86.0, 136.0]
+  },
+  "categoryTicks": "none"
+}

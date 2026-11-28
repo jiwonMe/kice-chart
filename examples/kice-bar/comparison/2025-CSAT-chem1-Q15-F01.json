@@ -1,0 +1,74 @@
+{
+  "type": "kice-bar",
+  "width": 462,
+  "height": 402,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "W",
+    "X",
+    "Y"
+  ],
+  "series": [
+    {
+      "label": "제1 이온화 에너지 / 원자 반지름",
+      "values": [
+        247,
+        181,
+        47
+      ],
+      "fill": "#e4e4e4"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top",
+      "math": "\\frac{\\text{제1 이온화 에너지}}{\\text{원자 반지름}}"
+    },
+    "domain": [
+      0,
+      288
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 26,
+      "axisLabel": 25,
+      "unit": 24,
+      "caption": 28,
+      "legend": 24,
+      "dataLabel": 26,
+      "title": 26,
+      "footnote": 20
+    }
+  },
+  "caption": "(가)",
+  "categoryBand": {
+    "centers": [
+      57.0,
+      127.5,
+      198.0
+    ],
+    "width": 35
+  },
+  "plotRect": {
+    "x": 211,
+    "y": 25,
+    "w": 250,
+    "h": 288
+  }
+}

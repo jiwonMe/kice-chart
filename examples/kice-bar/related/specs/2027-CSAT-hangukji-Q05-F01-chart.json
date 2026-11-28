@@ -1,0 +1,97 @@
+{
+  "type": "kice-combo",
+  "plotRect": { "x": 47, "y": 36, "w": 254, "h": 178 },
+  "width": 349,
+  "height": 367,
+  "categories": [
+    "(가)",
+    "(나)",
+    "(다)",
+    "(라)"
+  ],
+  "yAxis": {
+    "unit": "(만 명)",
+    "domain": [
+      0,
+      40
+    ],
+    "step": 10,
+    "grid": true,
+    "tickDir": "none"
+  },
+  "y2Axis": {
+    "unit": "(%)",
+    "domain": [
+      0,
+      80
+    ],
+    "step": 20,
+    "tickDir": "none"
+  },
+  "xAxis": {
+    "tickDir": "none"
+  },
+  "categorySeparators": true,
+  "bars": [
+    {
+      "label": "2020년 통근·통학 인구",
+      "values": [
+        18.9,
+        25.8,
+        10.5,
+        1.8
+      ],
+      "fill": "#e5e5e5",
+      "axis": "y"
+    }
+  ],
+  "lines": [
+    {
+      "label": "2005년 대비 2025년 인구 증가율",
+      "values": [
+        3.9,
+        40.6,
+        74.1,
+        45.8
+      ],
+      "axis": "y2",
+      "marker": "circle",
+      "markerRadius": 4.5,
+      "pointsOnly": true
+    }
+  ],
+  "barWidthRatio": 0.425,
+  "padding": 6,
+  "theme": {
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 20,
+      "dataLabel": 20,
+      "legend": 16,
+      "footnote": 13,
+      "caption": 20
+    }
+  },
+  "legend": {
+    "position": "bottom",
+    "layout": "column",
+    "items": [
+      {
+        "kind": "bar",
+        "label": "2020년 통근·통학 인구",
+        "fill": "#e5e5e5"
+      },
+      {
+        "kind": "marker",
+        "marker": "circle",
+        "label": "2005년 대비 2025년 인구 증가율"
+      }
+    ]
+  },
+  "source": "(국가데이터처 · 근삿값)",
+  "footnotes": [
+    "* 시군구 내 이동 제외."
+  ]
+}

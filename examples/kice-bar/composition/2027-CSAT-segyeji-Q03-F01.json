@@ -1,0 +1,77 @@
+{
+  "type": "kice-bar",
+  "width": 610,
+  "height": 245,
+  "padding": 8,
+  "orientation": "horizontal",
+  "layout": "percent",
+  "frame": "box",
+  "plotRect": {
+    "x": 57,
+    "y": 8,
+    "w": 493,
+    "h": 152
+  },
+  "categories": ["(가)", "(나)", "(다)"],
+  "series": [
+    {
+      "label": "농축산물",
+      "fill": "#ccc",
+      "values": [63.1, 28.2, 3.0]
+    },
+    {
+      "label": "연료 및 광물",
+      "fill": "#404040",
+      "values": [0.4, 57.6, 51.0]
+    },
+    {
+      "label": "공산품",
+      "fill": "solid-white",
+      "values": [3.2, 13.0, 29.0]
+    },
+    {
+      "label": "기타",
+      "fill": "hatch-45",
+      "values": [33.3, 1.2, 17.0]
+    }
+  ],
+  "theme": {
+    "fontSize": {
+      "title": 22,
+      "axisLabel": 21,
+      "unit": 19,
+      "tick": 21,
+      "dataLabel": 21,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 22
+    }
+  },
+  "legend": {
+    "position": "bottom",
+    "layout": "row",
+    "origin": [78, 196],
+    "framed": true,
+    "swatchStyle": "square",
+    "swatchSize": [22, 21],
+    "rowHeight": 29
+  },
+  "source": "(2024)",
+  "xAxis": {
+    "domain": [0, 100],
+    "ticks": [0, 20, 40, 60, 80, 100],
+    "grid": false,
+    "tickDir": "in",
+    "unit": "(%)",
+    "minorSubdivisions": 2
+  },
+  "yAxis": {
+    "tickDir": "none",
+    "labelVoice": "serif"
+  },
+  "categoryBand": {
+    "width": 30,
+    "centers": [30.5, 76.0, 121.5]
+  },
+  "categoryTicks": "none"
+}

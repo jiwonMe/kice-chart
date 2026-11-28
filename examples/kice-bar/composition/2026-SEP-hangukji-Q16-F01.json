@@ -1,0 +1,112 @@
+{
+  "type": "kice-bar",
+  "width": 373,
+  "height": 435,
+  "padding": 8,
+  "orientation": "vertical",
+  "layout": "percent",
+  "frame": "box",
+  "plotRect": {
+    "x": 44,
+    "y": 36,
+    "w": 320,
+    "h": 310
+  },
+  "categories": ["(가)", "(나)", "(다)"],
+  "series": [
+    {
+      "label": "1위",
+      "fill": "hatch-135",
+      "values": [47.7, 47.1, 48.7],
+      "labels": ["A", "B", "C"],
+      "fills": ["hatch-135", "dots", "#e5e5e5"]
+    },
+    {
+      "label": "2위",
+      "fill": "h-stripe",
+      "values": [22.6, 24.2, 14.8],
+      "labels": ["경남", "전남", "인천"],
+      "fills": ["h-stripe", "#494949", "#b3b3b3"]
+    },
+    {
+      "label": "3위",
+      "fill": "#b3b3b3",
+      "values": [13.6, 16.1, 7.5],
+      "labels": ["인천", "부산", "A"],
+      "fills": ["#b3b3b3", "hatch-45", "hatch-135"]
+    },
+    {
+      "label": "4위",
+      "fill": "hatch-45",
+      "values": [9.0, 12.6, 6.7],
+      "labels": ["강원", "울산", "전남"],
+      "fills": ["hatch-45", "v-stripe", "#494949"]
+    },
+    {
+      "label": "기타",
+      "fill": "solid-white",
+      "values": [7.1, 0.0, 22.3],
+      "labels": ["기타", "", "기타"],
+      "fills": ["solid-white", "solid-white", "solid-white"]
+    }
+  ],
+  "theme": {
+    "fontSize": {
+      "title": 22,
+      "axisLabel": 21,
+      "unit": 19,
+      "tick": 21,
+      "dataLabel": 15.8,
+      "legend": 20,
+      "footnote": 15.5,
+      "caption": 22
+    },
+    "defaultVoice": "gothic",
+    "stroke": {
+      "frame": 1,
+      "axis": 1,
+      "zeroLine": 1,
+      "grid": 0.85,
+      "tick": 0.9,
+      "dataLine": 1.6,
+      "barOutline": 1,
+      "leader": 0.8,
+      "dropLine": 0.8,
+      "legendBox": 0.9
+    }
+  },
+  "legend": {
+    "position": "none"
+  },
+  "xAxis": {
+    "tickDir": "in",
+    "labelVoice": "serif"
+  },
+  "yAxis": {
+    "domain": [0, 100],
+    "ticks": [0, 20, 40, 60, 80, 100],
+    "grid": true,
+    "tickDir": "none",
+    "unit": "(%)"
+  },
+  "source": "(한국전력공사)",
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": 0,
+      "y": 0,
+      "text": "(2024)",
+      "dx": -101.0,
+      "dy": 74,
+      "leader": false,
+      "anchor": "start",
+      "voice": "serif"
+    }
+  ],
+  "categoryBand": {
+    "width": 59,
+    "centers": [65.0, 160.0, 255.0]
+  },
+  "categoryTicks": "boundary",
+  "footnotes": ["* 각 에너지원의 발전량 상위 4개 시·도만 표현함.", ""]
+}

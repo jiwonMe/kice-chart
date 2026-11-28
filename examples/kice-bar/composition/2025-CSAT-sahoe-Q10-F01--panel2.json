@@ -1,0 +1,89 @@
+{
+  "type": "kice-bar",
+  "width": 247,
+  "height": 160,
+  "padding": 8,
+  "orientation": "horizontal",
+  "layout": "percent",
+  "frame": "box",
+  "plotRect": {
+    "x": 10,
+    "y": 40,
+    "w": 223,
+    "h": 55
+  },
+  "categories": ["2000년"],
+  "series": [
+    {
+      "label": "A",
+      "fill": "solid-white",
+      "values": [55],
+      "labels": ["55"]
+    },
+    {
+      "label": "B",
+      "fill": "#dfdfdf",
+      "values": [20],
+      "labels": ["20"]
+    },
+    {
+      "label": "C",
+      "fill": "#808080",
+      "values": [25],
+      "labels": ["25"]
+    }
+  ],
+  "theme": {
+    "fontSize": {
+      "title": 21,
+      "axisLabel": 21,
+      "unit": 19,
+      "tick": 21,
+      "dataLabel": 21,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1,
+      "axis": 1,
+      "zeroLine": 1,
+      "grid": 0.85,
+      "tick": 0.9,
+      "dataLine": 1.6,
+      "barOutline": 1,
+      "leader": 0.8,
+      "dropLine": 0.8,
+      "legendBox": 0.9
+    }
+  },
+  "legend": {
+    "position": "bottom",
+    "layout": "row",
+    "origin": [53, 114],
+    "framed": true,
+    "swatchStyle": "wide",
+    "swatchSize": [19, 19],
+    "rowHeight": 30
+  },
+  "axisMode": "none",
+  "showValues": true,
+  "title": "2000년",
+  "xAxis": {
+    "domain": [0, 100],
+    "grid": false,
+    "tickDir": "none",
+    "hideLabels": true
+  },
+  "yAxis": {
+    "tickDir": "none",
+    "labelVoice": "serif",
+    "hideLabels": true
+  },
+  "categoryBand": {
+    "width": 55,
+    "centers": [27.5]
+  },
+  "categoryTicks": "none",
+  "titleVoice": "serif"
+}

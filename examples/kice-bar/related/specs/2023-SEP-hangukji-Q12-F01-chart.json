@@ -1,0 +1,97 @@
+{
+  "type": "kice-combo",
+  "plotRect": { "x": 44, "y": 66, "w": 276, "h": 245 },
+  "width": 351,
+  "theme": {
+    "fontSize": {"title": 20, "axisLabel": 19, "unit": 19, "tick": 20, "dataLabel": 21, "legend": 16, "footnote": 16, "caption": 21}
+  },
+  "height": 440,
+  "title": "〈연령층별 인구 비율 및 아파트 비율〉",
+  "categorySeparators": true,
+  "xAxis": { "tickDir": "none" },
+  "categories": [
+    "(가)",
+    "(나)",
+    "(다)"
+  ],
+  "barLayout": "stacked",
+  "barWidthRatio": 0.39,
+  "yAxis": {
+    "unit": "(%)",
+    "domain": [
+      0,
+      100
+    ],
+    "step": 20,
+    "grid": true
+  },
+  "bars": [
+    {
+      "label": "0~14세",
+      "values": [
+        8,
+        12,
+        13
+      ],
+      "fill": "#999"
+    },
+    {
+      "label": "15~64세",
+      "values": [
+        57,
+        68.5,
+        73
+      ],
+      "fill": "#ddd"
+    },
+    {
+      "label": "65세 이상",
+      "values": [
+        35,
+        19.5,
+        14
+      ],
+      "fill": "solid-white"
+    }
+  ],
+  "lines": [
+    {
+      "label": "주택 유형 중 아파트 비율",
+      "values": [
+        8.6,
+        61.3,
+        80.4
+      ],
+      "marker": "circle",
+      "pointsOnly": true
+    }
+  ],
+  "legend": {
+    "position": "bottom",
+    "layout": "column",
+    "items": [
+      {
+        "kind": "bar",
+        "label": "0~14세",
+        "fill": "#999"
+      },
+      {
+        "kind": "bar",
+        "label": "15~64세",
+        "fill": "#ddd"
+      },
+      {
+        "kind": "bar",
+        "label": "65세 이상",
+        "fill": "solid-white"
+      },
+      {
+        "kind": "marker",
+        "label": "주택 유형 중 아파트 비율",
+        "marker": "circle"
+      }
+    ]
+  },
+  "leftNote": "(2020)",
+  "source": "(통계청)"
+}

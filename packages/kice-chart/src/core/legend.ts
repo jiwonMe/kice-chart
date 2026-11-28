@@ -17,6 +17,9 @@ export interface LegendBoxMetrics {
 }
 
 export interface LegendPaddingOpts {
+  columns?: number;
+  swatchSize?: [number, number];
+  rowHeight?: number;
   padX?: number;
   padY?: number;
 }
@@ -36,6 +39,16 @@ function swatchWidthFor(items: readonly KiceLegendItem[], swatchStyle?: "square"
   return items.some((it) => it.kind === "line") ? SWATCH_W_LINE : SWATCH_W_SQUARE;
 }
 
+/** Compute shared column widths so a wrapped legend aligns swatches across rows. */
+function legendColumns(items: readonly KiceLegendItem[], count: number, sw: number, fs: number): number[] {
+  const widths = Array<number>(Math.min(items.length, Math.max(1, Math.floor(count)))).fill(0);
+  items.forEach((item, i) => {
+    const col = i % widths.length;
+    widths[col] = Math.max(widths[col], sw + SWATCH_GAP + measureLegendLabel(item.label, fs));
+  });
+  return widths;
+}
+
 /** Width estimate calibrated for AppleGothic / SM중고딕 legend labels so left & right box padding stay symmetric */
 function measureLegendLabel(label: string, fs: number): number {
   return measureText(label, fs) * 1.09;
@@ -50,11 +63,18 @@ export function measureLegendBox(
 ): LegendBoxMetrics {
   const fs = theme.fontSize.legend - 0.8;
   if (items.length === 0) return { width: 0, height: 0, layout };
-  const sw = swatchWidthFor(items, swatchStyle);
+  const sw = pad?.swatchSize?.[0] ?? swatchWidthFor(items, swatchStyle);
   const padX = pad?.padX ?? DEFAULT_PAD_X;
   const padY = pad?.padY ?? DEFAULT_PAD_Y;
-  const rowH = Math.ceil(fs * 1.28);
+  const rowH = pad?.rowHeight ?? Math.max(Math.ceil(fs * 1.28), pad?.swatchSize?.[1] ?? 0);
 
+  if (pad?.columns !== undefined) {
+    const cols = legendColumns(items, pad.columns, sw, fs);
+    return {
+      width: Math.ceil(cols.reduce((w, col) => w + col, 0) + (cols.length - 1) * ITEM_GAP + padX * 2),
+      height: Math.ceil(Math.ceil(items.length / cols.length) * rowH + padY * 2), layout,
+    };
+  }
   if (layout === "row") {
     let totalW = padX * 2;
     items.forEach((item, i) => {
@@ -81,6 +101,9 @@ export function renderLegendBox(opts: {
   y: number;
   layout: "row" | "column";
   framed?: boolean;
+  columns?: number;
+  swatchSize?: [number, number];
+  rowHeight?: number;
   swatchStyle?: "square" | "wide";
   voice?: KiceFontVoice;
   padX?: number;
@@ -94,9 +117,9 @@ export function renderLegendBox(opts: {
   const padX = opts.padX ?? DEFAULT_PAD_X;
   const padY = opts.padY ?? DEFAULT_PAD_Y;
   const fs = theme.fontSize.legend - 0.8;
-  const rowH = Math.ceil(fs * 1.28);
-  const metrics = measureLegendBox(items, layout, theme, swatchStyle, { padX, padY });
-  const sw = swatchWidthFor(items, swatchStyle);
+  const rowH = opts.rowHeight ?? Math.max(Math.ceil(fs * 1.28), opts.swatchSize?.[1] ?? 0);
+  const metrics = measureLegendBox(items, layout, theme, swatchStyle, opts);
+  const sw = opts.swatchSize?.[0] ?? swatchWidthFor(items, swatchStyle);
   const children: SvgElement[] = [];
 
   if (framed) {
@@ -113,6 +136,7 @@ export function renderLegendBox(opts: {
     );
   }
 
+  const cols = opts.columns === undefined ? undefined : legendColumns(items, opts.columns, sw, fs);
   let curX = x + padX;
   let curY = y + padY + rowH / 2;
 
@@ -120,7 +144,7 @@ export function renderLegendBox(opts: {
     const kind = item.kind ?? "bar";
     if (kind === "bar") {
       const bw = sw;
-      const bh = swatchStyle === "wide" || sw > SWATCH_W_SQUARE ? SWATCH_H_WIDE : SWATCH_H_SQUARE;
+      const bh = opts.swatchSize?.[1] ?? (swatchStyle === "wide" || sw > SWATCH_W_SQUARE ? SWATCH_H_WIDE : SWATCH_H_SQUARE);
       children.push(
         el("rect", {
           x: crisp(curX),
@@ -167,7 +191,13 @@ export function renderLegendBox(opts: {
       }),
     );
 
-    if (layout === "row") {
+    if (cols) {
+      const col = i % cols.length;
+      if (col === cols.length - 1) {
+        curX = x + padX;
+        curY += rowH;
+      } else curX += cols[col] + ITEM_GAP;
+    } else if (layout === "row") {
       curX += sw + SWATCH_GAP + measureLegendLabel(item.label, fs) + ITEM_GAP;
     } else {
       curY += rowH;

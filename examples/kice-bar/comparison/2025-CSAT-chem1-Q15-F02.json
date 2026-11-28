@@ -1,0 +1,74 @@
+{
+  "type": "kice-bar",
+  "width": 456,
+  "height": 402,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "X",
+    "Y",
+    "Z"
+  ],
+  "series": [
+    {
+      "label": "이온 반지름 / ∣이온의 전하∣",
+      "values": [
+        261,
+        134,
+        67
+      ],
+      "fill": "#989898"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top",
+      "math": "\\frac{\\text{이온 반지름}}{\\text{∣이온의 전하∣}}"
+    },
+    "domain": [
+      0,
+      288
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 26,
+      "axisLabel": 25,
+      "unit": 24,
+      "caption": 28,
+      "legend": 24,
+      "dataLabel": 26,
+      "title": 26,
+      "footnote": 20
+    }
+  },
+  "caption": "(나)",
+  "categoryBand": {
+    "centers": [
+      57.0,
+      127.5,
+      198.5
+    ],
+    "width": 36
+  },
+  "plotRect": {
+    "x": 190,
+    "y": 25,
+    "w": 255,
+    "h": 288
+  }
+}

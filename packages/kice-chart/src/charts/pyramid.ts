@@ -7,7 +7,7 @@ import { buildKiceDocument, measureChrome } from "../core/frame";
 import { resolveFill } from "../core/patterns";
 import { niceStep, scaleLinear } from "../core/scale";
 import { crisp, DefsRegistry, el, type SvgChild, type SvgElement } from "../core/svg";
-import { formatKiceNumber, richText } from "../core/text";
+import { formatKiceNumber, measureText, richText } from "../core/text";
 import { resolveKiceTheme } from "../core/theme";
 import type { KicePyramidPanel, KicePyramidSpec } from "../spec/types";
 import type { RenderChartResult } from "./combo";
@@ -34,20 +34,28 @@ export function renderKicePyramid(spec: KicePyramidSpec, defs = new DefsRegistry
 
   const leftFill = resolveFill(spec.leftFill ?? "solid-mid", defs, theme, 0);
   const rightFill = resolveFill(spec.rightFill ?? "solid-white", defs, theme, 3);
-  const leftLabel = spec.leftLabel ?? "남";
-  const rightLabel = spec.rightLabel ?? "여";
+  const categorical = spec.layout === "categorical";
+  const leftLabel = spec.leftLabel ?? (categorical ? "" : "남");
+  const rightLabel = spec.rightLabel ?? (categorical ? "" : "여");
+  const valueLabel = (v: number) => formatKiceNumber(v) + (spec.valueSuffix ?? "");
+  const gutter = categorical ? Math.max(24, ...panels.flatMap(p => p.rows.map(r => measureText(r.label, theme.fontSize.axisLabel) + 16))) : 0;
+  const tipMargin = categorical ? Math.max(0, ...allSideVals.map(v => measureText(valueLabel(v), theme.fontSize.dataLabel))) + 6 : 0;
+  // In addition to half a band, leave a little whitespace beyond the end rows.
+  const categoryRows = Math.max(1, ...panels.map(p => p.rows.length)) + 0.7;
   const yUnit = spec.yUnit ?? "(세)";
   const xUnit = spec.xUnit ?? "(%)";
 
   const hasPanelTitle = panels.some((p) => Boolean(p.title));
   const panelGap = 24;
   const leftAxisW = 28;
-  const W = spec.width ?? (nPanels === 1 ? 260 : nPanels * 215 + (nPanels - 1) * panelGap + pad * 2);
+  const W = spec.width ?? (categorical ? 360 * nPanels + (nPanels - 1) * panelGap : nPanels === 1 ? 260 : nPanels * 215 + (nPanels - 1) * panelGap + pad * 2);
 
-  const topM = pad + chrome.topTitleH + (hasPanelTitle ? 18 : 0) + 18;
-  const bottomXArea = 38;
+  const topM = pad + chrome.topTitleH + (hasPanelTitle ? 18 : 0) + (categorical ? 2 : 18);
+  const bottomXArea = categorical ? theme.fontSize.axisLabel + 5 : 38;
   const bottomM = pad + bottomXArea + chrome.bottomFooterH;
-  const plotH = Math.max(130, (spec.height ? spec.height - topM - bottomM : 175));
+  const plotH = categorical
+    ? Math.max(1, spec.height ? spec.height - topM - bottomM : 32 * categoryRows)
+    : Math.max(130, spec.height ? spec.height - topM - bottomM : 175);
   const H = spec.height ?? Math.round(topM + plotH + bottomM);
 
   const totalInnerW = W - pad * 2 - panelGap * (nPanels - 1);
@@ -58,6 +66,44 @@ export function renderKicePyramid(spec: KicePyramidSpec, defs = new DefsRegistry
 
   panels.forEach((panel, pi) => {
     const slotX = pad + pi * (slotW + panelGap);
+    if (categorical) {
+      // Two origins face a shared label gutter. Both sides and all panels use
+      // the same magnitude scale; these are category pairs, not age bands.
+      const nodes: SvgElement[] = [];
+      const center = slotX + slotW / 2;
+      const half = Math.max(1, (slotW - gutter) / 2 - tipMargin);
+      const length = scaleLinear([0, maxVal], [0, half]);
+      const band = plotH / categoryRows;
+      const label = (s: string, x: number, y: number, size: number, anchor: "middle" | "start" | "end" = "middle") =>
+        richText(s, { x, y, size, anchor, baseline: "central", theme });
+      if (panel.title) nodes.push(label(panel.title, center, topM - 12, theme.fontSize.title));
+      for (const [ri, row] of panel.rows.entries()) {
+        const y = topM + (ri + 0.85) * band;
+        nodes.push(label(row.label, center, y, theme.fontSize.axisLabel));
+        const pairFill = row.fill ? resolveFill(row.fill, defs, theme) : undefined;
+        for (const side of [-1, 1]) {
+          const origin = center + side * gutter / 2;
+          const v = side < 0 ? row.left : row.right;
+          const w = length(v);
+          const tip = origin + side * w;
+          if (w > 0) nodes.push(el("rect", {
+            x: Math.min(origin, tip), y: y - band / 4, width: w, height: band / 2,
+            fill: pairFill ?? (side < 0 ? leftFill : rightFill), stroke: theme.ink, "stroke-width": theme.stroke.barOutline,
+          }));
+          nodes.push(label(valueLabel(v), tip + side * 4, y, theme.fontSize.dataLabel, side < 0 ? "end" : "start"));
+        }
+      }
+      const bottom = topM + plotH;
+      for (const side of [-1, 1]) {
+        const origin = center + side * gutter / 2;
+        const outer = slotX + (side < 0 ? 0 : slotW);
+        nodes.push(el("path", { d: `M ${origin} ${topM} V ${bottom} H ${outer}`, fill: "none", stroke: theme.ink, "stroke-width": theme.stroke.axis }));
+        const caption = side < 0 ? leftLabel : rightLabel;
+        if (caption) nodes.push(label(caption, (outer + origin) / 2, bottom + theme.fontSize.axisLabel * 0.75 + 2, theme.fontSize.axisLabel));
+      }
+      body.push(el("g", { class: "kc-pyramid-panel kc-categorical" }, nodes));
+      return;
+    }
     const px = slotX + leftAxisW;
     const py = topM;
     const centerX = px + plotW / 2;
@@ -101,6 +147,7 @@ export function renderKicePyramid(spec: KicePyramidSpec, defs = new DefsRegistry
 
     // Bars (bottom-to-top)
     rows.forEach((row, ri) => {
+      const rowFill = row.fill ? resolveFill(row.fill, defs, theme) : undefined;
       const bandLo = row.yValue !== undefined ? row.yValue : ri;
       const bandHi =
         ri < nRows - 1 && rows[ri + 1].yValue !== undefined
@@ -120,7 +167,7 @@ export function renderKicePyramid(spec: KicePyramidSpec, defs = new DefsRegistry
             y: crisp(Math.min(yTop, yBottom)),
             width: Math.max(0.5, centerX - lx),
             height: barH,
-            fill: leftFill,
+            fill: rowFill ?? leftFill,
             stroke: theme.ink,
             "stroke-width": theme.stroke.barOutline * 0.9,
           }),
@@ -134,7 +181,7 @@ export function renderKicePyramid(spec: KicePyramidSpec, defs = new DefsRegistry
             y: crisp(Math.min(yTop, yBottom)),
             width: Math.max(0.5, rx - centerX),
             height: barH,
-            fill: rightFill,
+            fill: rowFill ?? rightFill,
             stroke: theme.ink,
             "stroke-width": theme.stroke.barOutline * 0.9,
           }),

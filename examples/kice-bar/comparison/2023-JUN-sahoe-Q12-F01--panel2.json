@@ -1,0 +1,96 @@
+{
+  "type": "kice-bar",
+  "width": 408,
+  "height": 281,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "상층",
+    "하층"
+  ],
+  "series": [
+    {
+      "label": "1990년",
+      "values": [
+        10,
+        65
+      ],
+      "fill": "#ffffff"
+    },
+    {
+      "label": "2020년",
+      "values": [
+        10,
+        20
+      ],
+      "fill": "#b1b1b1"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "비율",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "domain": [
+      0,
+      80
+    ],
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80
+    ],
+    "tickDir": "in",
+    "labelVoice": "gothic",
+    "arrow": false,
+    "unit": "(%)"
+  },
+  "legend": {
+    "position": "top-right",
+    "origin": [
+      299,
+      160
+    ],
+    "framed": true,
+    "layout": "column",
+    "padX": 4,
+    "padY": 3
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 23,
+      "axisLabel": 22,
+      "unit": 21,
+      "caption": 25,
+      "legend": 21,
+      "dataLabel": 23,
+      "title": 23,
+      "footnote": 17
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      60,
+      155
+    ],
+    "width": 62
+  },
+  "groupGap": 0,
+  "categoryTicks": "none",
+  "title": "을국",
+  "showValues": true,
+  "plotRect": {
+    "x": 78,
+    "y": 53,
+    "w": 208,
+    "h": 194
+  }
+}

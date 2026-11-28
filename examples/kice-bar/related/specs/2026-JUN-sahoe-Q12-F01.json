@@ -1,0 +1,33 @@
+{
+  "type": "kice-pyramid",
+  "layout": "categorical",
+  "width": 405,
+  "theme": {
+    "fontSize": {"title": 21, "axisLabel": 22, "unit": 19, "tick": 20, "dataLabel": 21, "legend": 18, "footnote": 16, "caption": 21}
+  },
+  "height": 187,
+  "leftLabel": "t+50년",
+  "rightLabel": "t+100년",
+  "valueSuffix": "%",
+  "maxValue": 60,
+  "rows": [
+    {
+      "label": "A",
+      "left": 30,
+      "right": 20,
+      "fill": "#b2b2b2"
+    },
+    {
+      "label": "B",
+      "left": 50,
+      "right": 30,
+      "fill": "hatch-45"
+    },
+    {
+      "label": "C",
+      "left": 20,
+      "right": 50,
+      "fill": "solid-white"
+    }
+  ]
+}

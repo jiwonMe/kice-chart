@@ -1,0 +1,77 @@
+{
+  "type": "kice-bar",
+  "width": 210,
+  "height": 165,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "Ⅰ",
+    "Ⅱ",
+    "Ⅲ"
+  ],
+  "series": [
+    {
+      "label": "항균 효과",
+      "values": [
+        4,
+        37,
+        92
+      ],
+      "fill": "#cacaca"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "항균 효과",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "top",
+      "columns": [
+        "항균 효과",
+        "(상댓값)"
+      ]
+    },
+    "domain": [
+      0,
+      96
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 26,
+      "axisLabel": 25,
+      "unit": 24,
+      "caption": 28,
+      "legend": 24,
+      "dataLabel": 26,
+      "title": 26,
+      "footnote": 20
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      30.0,
+      63.5,
+      98.0
+    ],
+    "width": 21
+  },
+  "plotRect": {
+    "x": 74,
+    "y": 24,
+    "w": 126,
+    "h": 96
+  }
+}

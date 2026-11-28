@@ -1,0 +1,81 @@
+{
+  "type": "kice-bar",
+  "width": 215,
+  "height": 427,
+  "padding": 8,
+  "orientation": "vertical",
+  "layout": "stacked",
+  "frame": "box",
+  "plotRect": {
+    "x": 8,
+    "y": 7,
+    "w": 199,
+    "h": 348
+  },
+  "categories": ["A", "B", "C"],
+  "series": [
+    {
+      "label": "부모 계층이 C인 경우",
+      "fill": "solid-white",
+      "values": [5, 20, 40],
+      "labels": ["5", "20", "40"]
+    },
+    {
+      "label": "부모 계층이 B인 경우",
+      "fill": "hatch-45",
+      "values": [5, 10, 5],
+      "labels": ["5", "10", "5"]
+    },
+    {
+      "label": "부모 계층이 A인 경우",
+      "fill": "#b3b3b3",
+      "values": [10, 0, 5],
+      "labels": ["10", "", "5"]
+    }
+  ],
+  "theme": {
+    "fontSize": {
+      "title": 22,
+      "axisLabel": 21,
+      "unit": 19,
+      "tick": 21,
+      "dataLabel": 21,
+      "legend": 18,
+      "footnote": 17,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1,
+      "axis": 1,
+      "zeroLine": 1,
+      "grid": 0.85,
+      "tick": 0.9,
+      "dataLine": 1.6,
+      "barOutline": 1,
+      "leader": 0.8,
+      "dropLine": 0.8,
+      "legendBox": 0.9
+    }
+  },
+  "legend": {
+    "position": "none"
+  },
+  "axisMode": "baseline",
+  "xAxis": {
+    "tickDir": "none",
+    "labelVoice": "serif"
+  },
+  "yAxis": {
+    "domain": [0, 60],
+    "grid": false,
+    "tickDir": "none",
+    "hideLabels": true
+  },
+  "caption": "갑국",
+  "categoryBand": {
+    "width": 39,
+    "centers": [37.5, 99.5, 161.5]
+  },
+  "categoryTicks": "none",
+  "categoryLabelOffset": 19
+}

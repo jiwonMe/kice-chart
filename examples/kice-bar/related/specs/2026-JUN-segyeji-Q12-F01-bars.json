@@ -1,0 +1,87 @@
+{
+  "type": "kice-bar",
+  "width": 334,
+  "height": 265,
+  "title": "〈서울과의 1월·7월 강수량 차이〉",
+  "theme": {
+    "fontSize": {
+      "title": 16,
+      "axisLabel": 17,
+      "unit": 14,
+      "tick": 17,
+      "dataLabel": 17,
+      "legend": 16,
+      "footnote": 11,
+      "caption": 16
+    }
+  },
+  "padding": 4,
+  "categories": [
+    "(가)",
+    "(나)",
+    "(다)"
+  ],
+  "categoryBand": {
+    "centers": [
+      52,
+      141,
+      230
+    ],
+    "width": 52
+  },
+  "groupGap": 6,
+  "categoryTicks": "none",
+  "categoryLabelOffset": 13,
+  "xAxis": {
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "unit": "(mm)",
+    "domain": [
+      -500,
+      500
+    ],
+    "step": 100
+  },
+  "series": [
+    {
+      "label": "1월",
+      "values": [
+        450,
+        27,
+        84
+      ],
+      "fill": "#7f7f7f"
+    },
+    {
+      "label": "7월",
+      "values": [
+        -415,
+        -350,
+        -415
+      ],
+      "fill": "#e4e4e4"
+    }
+  ],
+  "legend": {
+    "position": "top-right",
+    "origin": [
+      259,
+      62
+    ],
+    "swatchSize": [
+      20,
+      13
+    ],
+    "rowHeight": 23,
+    "padX": 4,
+    "padY": 2
+  },
+  "source": "눈금 근삿값",
+  "plotRect": {
+    "x": 43,
+    "y": 62,
+    "w": 281,
+    "h": 168
+  }
+}

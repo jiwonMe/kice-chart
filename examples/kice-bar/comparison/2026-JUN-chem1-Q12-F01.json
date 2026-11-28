@@ -1,0 +1,75 @@
+{
+  "type": "kice-bar",
+  "width": 393,
+  "height": 243,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "A",
+    "B",
+    "C"
+  ],
+  "series": [
+    {
+      "label": "원자 반지름 / 이온 반지름",
+      "values": [
+        2.26,
+        1.91,
+        0.44
+      ],
+      "fill": "#e4e4e4"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top",
+      "math": "\\frac{\\text{원자 반지름}}{\\text{이온 반지름}}"
+    },
+    "domain": [
+      0.0,
+      2.37
+    ],
+    "ticks": [
+      0,
+      1
+    ],
+    "tickDir": "in",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 26,
+      "axisLabel": 25,
+      "unit": 24,
+      "caption": 28,
+      "legend": 24,
+      "dataLabel": 26,
+      "title": 26,
+      "footnote": 20
+    }
+  },
+  "caption": "(가)",
+  "categoryBand": {
+    "centers": [
+      35.5,
+      91.0,
+      147.0
+    ],
+    "width": 29
+  },
+  "plotRect": {
+    "x": 149,
+    "y": 21,
+    "w": 182,
+    "h": 135
+  }
+}

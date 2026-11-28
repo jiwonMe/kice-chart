@@ -1,0 +1,102 @@
+{
+  "type": "kice-bar",
+  "width": 230,
+  "height": 268,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "2010년",
+    "2020년"
+  ],
+  "series": [
+    {
+      "label": "남성",
+      "values": [
+        60,
+        80
+      ],
+      "fill": "#ffffff"
+    },
+    {
+      "label": "여성",
+      "values": [
+        180,
+        160
+      ],
+      "fill": "#b1b1b1"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      250
+    ],
+    "ticks": [
+      {
+        "value": 0,
+        "label": "0"
+      },
+      {
+        "value": 50,
+        "label": "50"
+      },
+      {
+        "value": 100,
+        "label": "100"
+      },
+      {
+        "value": 150,
+        "label": "150"
+      },
+      {
+        "value": 200,
+        "label": "200"
+      },
+      {
+        "value": 250,
+        "label": "250"
+      }
+    ],
+    "tickDir": "in",
+    "labelVoice": "gothic",
+    "arrow": false,
+    "unit": "(단위: 분)"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 20,
+      "axisLabel": 19,
+      "unit": 18,
+      "caption": 22,
+      "legend": 18,
+      "dataLabel": 20,
+      "title": 20,
+      "footnote": 14
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      52,
+      126
+    ],
+    "width": 56
+  },
+  "groupGap": 0,
+  "categoryTicks": "none",
+  "title": "(가)",
+  "showValues": true,
+  "plotRect": {
+    "x": 45,
+    "y": 90,
+    "w": 171,
+    "h": 149
+  }
+}

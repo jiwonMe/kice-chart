@@ -1,0 +1,73 @@
+{
+  "type": "kice-bar",
+  "width": 162,
+  "height": 195,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "R",
+    "S"
+  ],
+  "series": [
+    {
+      "label": "빈도",
+      "values": [
+        102,
+        3
+      ],
+      "fill": "#cacaca"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "빈도",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "top",
+      "columns": [
+        "빈도(상댓값)"
+      ]
+    },
+    "domain": [
+      0,
+      135
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 24,
+      "axisLabel": 23,
+      "unit": 22,
+      "caption": 26,
+      "legend": 22,
+      "dataLabel": 24,
+      "title": 24,
+      "footnote": 18
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      34.5,
+      84.5
+    ],
+    "width": 26.0
+  },
+  "plotRect": {
+    "x": 42,
+    "y": 21,
+    "w": 109,
+    "h": 135
+  }
+}

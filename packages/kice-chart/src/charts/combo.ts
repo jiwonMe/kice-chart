@@ -15,11 +15,13 @@ import {
   type PlotRect,
 } from "../core/frame";
 import { insideLegendCoords, measureLegendBox, renderLegendBox } from "../core/legend";
-import { DEFAULT_BAR_FILLS, DEFAULT_LINE_STYLES, DEFAULT_MARKER_SHAPES, lineDashArray, renderMarker, resolveFill } from "../core/patterns";
+import { DEFAULT_BAR_FILLS, DEFAULT_LINE_STYLES, DEFAULT_MARKER_SHAPES, lineDashArray, registerArrowMarker, renderMarker, resolveFill } from "../core/patterns";
 import { extent, niceDomain, scaleBand, scaleLinear } from "../core/scale";
 import { crisp, DefsRegistry, el, type SvgChild, type SvgElement } from "../core/svg";
+import { richText } from "../core/text";
 import { resolveKiceTheme } from "../core/theme";
 import type { KiceComboSpec, KiceLegendItem } from "../spec/types";
+import { brokenBarScale, renderBarBreak } from "./barBreak";
 
 export interface RenderChartResult {
   node: SvgElement;
@@ -39,13 +41,29 @@ export function renderKiceCombo(spec: KiceComboSpec, defs = new DefsRegistry(), 
     spec.bars.some((b) => b.axis === "y2") ||
     spec.lines.some((l) => l.axis === "y2");
 
+  // Store each segment's start/end once: autoscaling and drawing must agree.
+  const stacked = spec.barLayout === "stacked";
+  const axes = [...new Set(spec.bars.map(b => b.axis ?? "y"))];
+  const slots = spec.bars.map((b, i) => stacked ? axes.indexOf(b.axis ?? "y") : i);
+  const totals = axes.map(() => spec.categories.map(() => ({ positive: 0, negative: 0 })));
+  const segments = spec.bars.map(b => spec.categories.map((_, i) => {
+    const v = b.values[i];
+    if (v == null || !Number.isFinite(v)) return null;
+    if (!stacked) return [0, v] as const;
+    const acc = totals[axes.indexOf(b.axis ?? "y")][i];
+    const sign = v < 0 ? "negative" : "positive";
+    const start = acc[sign];
+    acc[sign] += v;
+    return [start, acc[sign]] as const;
+  }));
+
   // Gather values per axis
   const y1Vals: number[] = [];
   const y2Vals: number[] = [];
-  for (const b of spec.bars) {
-    const target = b.axis === "y2" ? y2Vals : y1Vals;
-    for (const v of b.values) if (v !== null && Number.isFinite(v)) target.push(v);
-  }
+  segments.forEach((series, i) => {
+    const target = spec.bars[i].axis === "y2" ? y2Vals : y1Vals;
+    for (const seg of series) if (seg) target.push(seg[1]);
+  });
   for (const l of spec.lines) {
     const target = l.axis === "y2" ? y2Vals : y1Vals;
     for (const v of l.values) if (v !== null && Number.isFinite(v)) target.push(v);
@@ -85,38 +103,42 @@ export function renderKiceCombo(spec: KiceComboSpec, defs = new DefsRegistry(), 
   const topLegendH = legendPos === "top" && legendMetrics.height > 0 ? legendMetrics.height + 10 : 0;
 
   // Pre-compute ticks to measure margins accurately
-  const dummyY1 = scaleLinear(y1Dom, [100, 0]);
-  const y1Ticks = resolveTicks(dummyY1, spec.yAxis, 6);
-  const y2Ticks = y2Dom ? resolveTicks(scaleLinear(y2Dom, [100, 0]), spec.y2Axis, 6) : [];
+  const cut = spec.valueBreak;
+  // A full-width break has a single physical position; never apply it to
+  // just one scale of a dual-axis plot.
+  const inDomain = (interval: [number, number], dom: [number, number]) =>
+    Math.min(...dom) < interval[0] && interval[0] < interval[1] && interval[1] < Math.max(...dom);
+  if (cut && (!(cut.at > 0 && cut.at < 1) || !inDomain(cut.domain, y1Dom) ||
+    (y2Dom && (!cut.y2Domain || !inDomain(cut.y2Domain, y2Dom) || (y1Dom[1] > y1Dom[0]) !== (y2Dom[1] > y2Dom[0]))))) {
+    throw new RangeError("kice-combo: valueBreak requires an interior cut on each axis and matching axis directions");
+  }
+  const cut2 = cut?.y2Domain ? { ...cut, domain: cut.y2Domain } : undefined;
+  const visibleTick = (v: number, interval?: [number, number]) => !interval || v <= interval[0] || v >= interval[1];
+  const y1Ticks = resolveTicks(scaleLinear(y1Dom, [100, 0]), spec.yAxis, 6).filter(t => visibleTick(t.value, cut?.domain));
+  const y2Ticks = y2Dom ? resolveTicks(scaleLinear(y2Dom, [100, 0]), spec.y2Axis, 6).filter(t => visibleTick(t.value, cut2?.domain)) : [];
 
   const leftM = pad + measureYAxisMargin(y1Ticks, spec.yAxis, theme);
   const rightLegendW = legendPos === "right" && legendMetrics.width > 0 ? legendMetrics.width + 16 : 0;
-  const rightM =
-    pad +
-    Math.max(
-      rightLegendW,
-      y2Dom
-        ? measureYAxisMargin(y2Ticks, spec.y2Axis, theme)
-        : spec.xAxis?.unit
-          ? measureTextWidthSafe(spec.xAxis.unit, theme.fontSize.unit) + 12
-          : 14,
-    );
-  const unitTopH = spec.yAxis?.unit || spec.y2Axis?.unit ? theme.fontSize.unit + 12 : 4;
+  const rightAxisW = y2Dom ? measureYAxisMargin(y2Ticks, spec.y2Axis, theme) : 0;
+  const rightM = pad + rightLegendW + Math.max(rightAxisW, spec.xAxis?.unit ? measureTextWidthSafe(spec.xAxis.unit, theme.fontSize.unit) + 12 : 14);
+  const unitTopH = spec.yAxis?.unit || spec.y2Axis?.unit ? theme.fontSize.unit + 12 : frame === "axes" ? 16 : 4;
   const topM = pad + chrome.topTitleH + topLegendH + unitTopH;
-  const xLabelH = (spec.xAxis?.hideLabels ? 6 : 24) + (spec.xAxis?.label ? 18 : 0);
+  const labelRows = Math.max(1, ...spec.categories.flatMap(cat => cat.split("\t").map(col => col.split("\n").length)));
+  const categoryLabelH = spec.xAxis?.hideLabels ? 0 : 18 + (labelRows - 1) * theme.fontSize.tick * 1.12;
+  const xLabelH = categoryLabelH + 6 + (spec.xAxis?.label ? 18 : 0) + (spec.periods?.length ? theme.fontSize.axisLabel + 14 : 0);
   const bottomM = pad + xLabelH + bottomLegendH + chrome.bottomFooterH;
 
-  const H = spec.height ?? Math.round(topM + 190 + bottomM);
-  const plot: PlotRect = {
+  const H = spec.height ?? Math.ceil((spec.plotRect ? spec.plotRect.y + spec.plotRect.h : topM + 190) + bottomM);
+  const plot: PlotRect = spec.plotRect ?? {
     x: leftM,
     y: topM,
     w: Math.max(80, W - leftM - rightM),
     h: Math.max(80, H - topM - bottomM),
   };
 
-  const xScale = scaleBand(spec.categories, [plot.x, plot.x + plot.w], 0.34, 0.3);
-  const y1Scale = scaleLinear(y1Dom, [plot.y + plot.h, plot.y]);
-  const y2Scale = y2Dom ? scaleLinear(y2Dom, [plot.y + plot.h, plot.y]) : null;
+  const xScale = scaleBand(spec.categories, [plot.x, plot.x + plot.w], 0.34, spec.categoryDividers ? 0.17 : 0.3);
+  const y1Scale = brokenBarScale(scaleLinear(y1Dom, [plot.y + plot.h, plot.y]), cut);
+  const y2Scale = y2Dom ? brokenBarScale(scaleLinear(y2Dom, [plot.y + plot.h, plot.y]), cut2) : null;
 
   const scaleFor = (axis?: "y" | "y2") => (axis === "y2" && y2Scale ? y2Scale : y1Scale);
 
@@ -146,6 +168,14 @@ export function renderKiceCombo(spec: KiceComboSpec, defs = new DefsRegistry(), 
     ? renderNumericYAxis({ scale: y2Scale, ticks: y2Ticks, axis: spec.y2Axis, side: "right", plot, frame, theme, defs })
     : { grid: [], axis: [] };
 
+  if (frame === "axes" && y2Scale) {
+    const arrow = spec.y2Axis?.arrow !== false;
+    y2Rendered.axis.unshift(el("line", {
+      x1: crisp(plot.x + plot.w), x2: crisp(plot.x + plot.w), y1: plot.y + plot.h, y2: plot.y - (arrow ? 10 : 0),
+      stroke: theme.ink, "stroke-width": theme.stroke.axis,
+      "marker-end": arrow ? `url(#${registerArrowMarker(defs, theme)})` : undefined,
+    }));
+  }
   body.push(el("g", { class: "kc-grid" }, [...y1Rendered.grid, ...y2Rendered.grid]));
 
   // Optional vertical category divider lines (e.g. 범주별 점 비교 A | B)
@@ -160,10 +190,12 @@ export function renderKiceCombo(spec: KiceComboSpec, defs = new DefsRegistry(), 
   }
 
   // Bars
-  const barGroupN = Math.max(1, spec.bars.length);
+  const barGroupN = Math.max(1, stacked ? axes.length : spec.bars.length);
   const ratio = spec.barWidthRatio ?? 0.62;
-  const groupW = xScale.bandwidth * (ratio / 0.66);
+  const groupW = xScale.step * ratio;
   const subW = groupW / barGroupN;
+  const barW = Math.max(1, subW - (barGroupN > 1 ? 1 : 0));
+  const barX = (cx: number, si: number) => crisp(cx - groupW / 2 + slots[si] * subW);
   const barNodes: SvgElement[] = [];
 
   spec.bars.forEach((series, si) => {
@@ -171,25 +203,23 @@ export function renderKiceCombo(spec: KiceComboSpec, defs = new DefsRegistry(), 
     const [d0, d1] = yS.domain;
     const lo = Math.min(d0, d1);
     const hi = Math.max(d0, d1);
-    const baseVal = lo <= 0 && hi >= 0 ? 0 : lo;
-    const basePx = yS(baseVal);
+    const clamp = (v: number) => Math.min(hi, Math.max(lo, v));
     const fill = resolveFill(series.fill ?? (spec.bars.length === 1 ? "solid-light" : DEFAULT_BAR_FILLS[si % DEFAULT_BAR_FILLS.length]), defs, theme, si);
 
     spec.categories.forEach((cat, ci) => {
-      const val = series.values[ci];
-      if (val === null || val === undefined || !Number.isFinite(val)) return;
+      const seg = segments[si][ci];
       const cx = xScale.center(cat);
-      if (cx === undefined) return;
-      const bx = cx - groupW / 2 + si * subW;
-      const py = yS(val);
+      if (!seg || cx === undefined) return;
+      const basePx = yS(clamp(seg[0]));
+      const py = yS(clamp(seg[1]));
       const yTop = Math.min(basePx, py);
       const h = Math.abs(py - basePx);
-      if (h < 0.2) return;
+      if (h === 0) return;
       barNodes.push(
         el("rect", {
-          x: crisp(bx),
-          y: crisp(yTop),
-          width: Math.max(1, subW - (barGroupN > 1 ? 1 : 0)),
+          x: barX(cx, si),
+          y: yTop,
+          width: barW,
           height: h,
           fill,
           stroke: theme.ink,
@@ -228,7 +258,9 @@ export function renderKiceCombo(spec: KiceComboSpec, defs = new DefsRegistry(), 
       if (val === null || val === undefined || !Number.isFinite(val)) return;
       const cx = xScale.center(cat);
       if (cx === undefined) return;
-      pts.push({ x: cx, y: yS(val) });
+      const bi = series.alignToBar;
+      const x = bi !== undefined && slots[bi] !== undefined ? barX(cx, bi) + barW / 2 : cx;
+      pts.push({ x, y: yS(val) });
     });
 
     if (!series.pointsOnly && pts.length > 1) {
@@ -259,7 +291,24 @@ export function renderKiceCombo(spec: KiceComboSpec, defs = new DefsRegistry(), 
   // Plot border & axes
   const border = renderPlotBorder(plot, frame, theme);
   if (border) body.push(border);
-  body.push(el("g", { class: "kc-axes" }, [...y1Rendered.axis, ...y2Rendered.axis, ...renderCategoryXAxis({ scale: xScale, axis: spec.xAxis, plot, frame, theme, defs })]));
+  body.push(el("g", { class: "kc-axes" }, [...y1Rendered.axis, ...y2Rendered.axis, ...renderCategoryXAxis({ scale: xScale, axis: spec.xAxis, plot, frame, theme, defs, separators: spec.categorySeparators })]));
+
+  if (spec.periods?.length) {
+    const y = plot.y + plot.h + categoryLabelH + (spec.xAxis?.label ? 18 : 0) + 8;
+    const arrow = registerArrowMarker(defs, theme);
+    const periods = spec.periods.flatMap(({ from, to, label }) => {
+      const x1 = xScale.center(from), x2 = xScale.center(to);
+      if (x1 === undefined || x2 === undefined || x1 === x2) return [];
+      return [
+        el("line", { x1, x2, y1: y, y2: y, stroke: theme.ink, "stroke-width": theme.stroke.axis, "marker-end": `url(#${arrow})` }),
+        richText(label, { x: (x1 + x2) / 2, y: y + theme.fontSize.axisLabel, anchor: "middle", size: theme.fontSize.axisLabel, theme }),
+      ];
+    });
+    body.push(el("g", { class: "kc-periods" }, periods));
+  }
+
+  // Interrupt bars and both spines with the same paper ribbon.
+  if (cut) body.push(renderBarBreak(cut, y1Scale, plot, false, theme));
 
   // Over annotations
   body.push(
@@ -286,7 +335,7 @@ export function renderKiceCombo(spec: KiceComboSpec, defs = new DefsRegistry(), 
       lx = plot.x + (plot.w - legendMetrics.width) / 2;
       ly = pad + chrome.topTitleH + 2;
     } else if (legendPos === "right") {
-      lx = plot.x + plot.w + 10;
+      lx = plot.x + plot.w + rightAxisW + 10;
       ly = plot.y + (plot.h - legendMetrics.height) / 2;
     } else {
       const c = insideLegendCoords(legendPos, plot, legendMetrics, spec.legend?.inset ?? 6);

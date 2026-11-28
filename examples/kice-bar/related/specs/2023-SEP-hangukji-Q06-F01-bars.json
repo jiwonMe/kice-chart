@@ -1,0 +1,64 @@
+{
+  "type": "kice-bar",
+  "width": 364,
+  "height": 329,
+  "categories": [
+    "(가)",
+    "(나)",
+    "(다)"
+  ],
+  "theme": {
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 21,
+      "unit": 16,
+      "tick": 21,
+      "dataLabel": 21,
+      "legend": 16,
+      "footnote": 14,
+      "caption": 20
+    }
+  },
+  "source": "(통계청 · 눈금 판독 근삿값)",
+  "leftNote": "(2021)",
+  "categoryBand": {
+    "centers": [
+      46.5,
+      139.5,
+      232.5
+    ],
+    "width": 27.5
+  },
+  "categoryTicks": "boundary",
+  "categoryLabelOffset": 19,
+  "yAxis": {
+    "unit": "(만 명)",
+    "domain": [
+      0,
+      350
+    ],
+    "step": 50,
+    "grid": true,
+    "tickDir": "none"
+  },
+  "series": [
+    {
+      "label": "도시 인구",
+      "values": [
+        311,
+        66,
+        34
+      ],
+      "fill": "#737373"
+    }
+  ],
+  "legend": {
+    "position": "none"
+  },
+  "plotRect": {
+    "x": 71,
+    "y": 31,
+    "w": 279,
+    "h": 227
+  }
+}

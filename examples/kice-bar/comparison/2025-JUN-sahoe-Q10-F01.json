@@ -1,0 +1,107 @@
+{
+  "type": "kice-bar",
+  "width": 600,
+  "height": 360,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "A",
+    "B",
+    "C"
+  ],
+  "series": [
+    {
+      "label": "갑국",
+      "values": [
+        10,
+        60,
+        30
+      ],
+      "fill": "#8b8b8b"
+    },
+    {
+      "label": "을국",
+      "values": [
+        20,
+        70,
+        10
+      ],
+      "fill": "#e4e4e4"
+    },
+    {
+      "label": "병국",
+      "values": [
+        10,
+        30,
+        60
+      ],
+      "fill": "dots"
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      70
+    ],
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic",
+    "grid": true,
+    "unit": "(%)",
+    "arrow": false
+  },
+  "yAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "top-right",
+    "origin": [
+      503,
+      21
+    ],
+    "framed": false,
+    "layout": "column",
+    "padX": 4,
+    "padY": 3
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 23,
+      "axisLabel": 22,
+      "unit": 21,
+      "caption": 25,
+      "legend": 21,
+      "dataLabel": 23,
+      "title": 23,
+      "footnote": 17
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      50,
+      154,
+      258
+    ],
+    "width": 69
+  },
+  "groupGap": 0,
+  "categoryTicks": "none",
+  "orientation": "horizontal",
+  "plotRect": {
+    "x": 40,
+    "y": 13,
+    "w": 450,
+    "h": 309
+  }
+}

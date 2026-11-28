@@ -90,26 +90,18 @@ export function resolveFill(fillStyle: KiceFillStyle | string | undefined, defs:
       return theme.fills.dark;
     case "solid-black":
       return theme.fills.black;
-    case "hatch-45": {
-      const id = defs.add(
-        "pat-hatch-45",
-        el(
-          "pattern",
-          { width: 5.2, height: 5.2, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" },
-          el("rect", { width: 5.2, height: 5.2, fill: theme.paper }),
-          el("line", { x1: 0, y1: 0, x2: 0, y2: 5.2, stroke: theme.ink, "stroke-width": 1.15 }),
-        ),
-      );
-      return `url(#${id})`;
-    }
+    case "hatch-45":
     case "hatch-135": {
+      const size = Math.max(0.1, theme.hatch?.spacing ?? 5.2);
+      // Center the stroke in the tile: an SVG pattern clips the half outside
+      // its bounds if the rule sits at x=0 (noticeably faint on print).
+      const weight = Math.min(size, Math.max(0, theme.hatch?.strokeWidth ?? 1.15));
+      const suffix = theme.hatch ? `-${size}-${weight}` : "";
       const id = defs.add(
-        "pat-hatch-135",
-        el(
-          "pattern",
-          { width: 5.2, height: 5.2, patternUnits: "userSpaceOnUse", patternTransform: "rotate(-45)" },
-          el("rect", { width: 5.2, height: 5.2, fill: theme.paper }),
-          el("line", { x1: 0, y1: 0, x2: 0, y2: 5.2, stroke: theme.ink, "stroke-width": 1.15 }),
+        `pat-${style}${suffix}`,
+        el("pattern", { width: size, height: size, patternUnits: "userSpaceOnUse", patternTransform: style === "hatch-45" ? "rotate(45)" : "rotate(-45)" },
+          el("rect", { width: size, height: size, fill: theme.paper }),
+          el("line", { x1: size / 2, y1: 0, x2: size / 2, y2: size, stroke: theme.ink, "stroke-width": weight }),
         ),
       );
       return `url(#${id})`;

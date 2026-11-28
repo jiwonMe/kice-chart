@@ -1,0 +1,77 @@
+{
+  "type": "kice-bar",
+  "width": 384,
+  "height": 375,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "C",
+    "D",
+    "E"
+  ],
+  "series": [
+    {
+      "label": "전기 음성도",
+      "values": [
+        238,
+        97,
+        79
+      ],
+      "fill": "#b1b1b1"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "전기 음성도",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "domain": [
+      0,
+      246
+    ],
+    "ticks": [
+      {
+        "value": 0,
+        "label": ""
+      }
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 26,
+      "axisLabel": 25,
+      "unit": 24,
+      "caption": 28,
+      "legend": 24,
+      "dataLabel": 26,
+      "title": 26,
+      "footnote": 20
+    }
+  },
+  "caption": "(나)",
+  "categoryBand": {
+    "centers": [
+      46.0,
+      103.5,
+      161.0
+    ],
+    "width": 31
+  },
+  "plotRect": {
+    "x": 164,
+    "y": 38,
+    "w": 208,
+    "h": 246
+  }
+}

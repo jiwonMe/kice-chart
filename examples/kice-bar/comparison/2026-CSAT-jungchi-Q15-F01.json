@@ -1,0 +1,98 @@
+{
+  "type": "kice-bar",
+  "width": 710,
+  "height": 170,
+  "padding": 5,
+  "frame": "box",
+  "categories": [
+    "A당",
+    "B당",
+    "C당",
+    "D당"
+  ],
+  "series": [
+    {
+      "label": "지역구 의석률(%)",
+      "values": [
+        19,
+        45,
+        26,
+        10
+      ],
+      "fill": "#ffffff"
+    },
+    {
+      "label": "정당 득표율(%)",
+      "values": [
+        15,
+        55,
+        20,
+        10
+      ],
+      "fill": "#b1b1b1"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      70
+    ],
+    "ticks": [
+      0,
+      20,
+      40,
+      60
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic",
+    "grid": true,
+    "minorSubdivisions": 2,
+    "minorGrid": true
+  },
+  "legend": {
+    "position": "top-right",
+    "origin": [
+      533,
+      41
+    ],
+    "framed": false,
+    "layout": "column",
+    "padX": 4,
+    "padY": 3
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 21,
+      "axisLabel": 20,
+      "unit": 19,
+      "caption": 23,
+      "legend": 19,
+      "dataLabel": 21,
+      "title": 21,
+      "footnote": 15
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      72,
+      188,
+      304,
+      420
+    ],
+    "width": 66
+  },
+  "groupGap": 0,
+  "categoryTicks": "none",
+  "showValues": true,
+  "plotRect": {
+    "x": 32,
+    "y": 9,
+    "w": 493,
+    "h": 125
+  }
+}

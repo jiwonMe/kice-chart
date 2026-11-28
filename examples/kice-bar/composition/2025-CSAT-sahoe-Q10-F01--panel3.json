@@ -1,0 +1,83 @@
+{
+  "type": "kice-bar",
+  "width": 242,
+  "height": 105,
+  "padding": 8,
+  "orientation": "horizontal",
+  "layout": "percent",
+  "frame": "box",
+  "plotRect": {
+    "x": 9,
+    "y": 40,
+    "w": 223,
+    "h": 55
+  },
+  "categories": ["2024년"],
+  "series": [
+    {
+      "label": "A",
+      "fill": "solid-white",
+      "values": [50],
+      "labels": ["50"]
+    },
+    {
+      "label": "B",
+      "fill": "#dfdfdf",
+      "values": [20],
+      "labels": ["20"]
+    },
+    {
+      "label": "C",
+      "fill": "#808080",
+      "values": [30],
+      "labels": ["30"]
+    }
+  ],
+  "theme": {
+    "fontSize": {
+      "title": 21,
+      "axisLabel": 21,
+      "unit": 19,
+      "tick": 21,
+      "dataLabel": 21,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1,
+      "axis": 1,
+      "zeroLine": 1,
+      "grid": 0.85,
+      "tick": 0.9,
+      "dataLine": 1.6,
+      "barOutline": 1,
+      "leader": 0.8,
+      "dropLine": 0.8,
+      "legendBox": 0.9
+    }
+  },
+  "legend": {
+    "position": "none"
+  },
+  "axisMode": "none",
+  "showValues": true,
+  "title": "2024년",
+  "xAxis": {
+    "domain": [0, 100],
+    "grid": false,
+    "tickDir": "none",
+    "hideLabels": true
+  },
+  "yAxis": {
+    "tickDir": "none",
+    "labelVoice": "serif",
+    "hideLabels": true
+  },
+  "categoryBand": {
+    "width": 55,
+    "centers": [27.5]
+  },
+  "categoryTicks": "none",
+  "titleVoice": "serif"
+}

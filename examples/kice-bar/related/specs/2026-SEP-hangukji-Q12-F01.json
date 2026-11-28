@@ -1,0 +1,95 @@
+{
+  "type": "kice-combo",
+  "plotRect": { "x": 69, "y": 39, "w": 576, "h": 255 },
+  "width": 733,
+  "theme": {
+    "fontSize": {"title": 21, "axisLabel": 19, "unit": 19, "tick": 20, "dataLabel": 21, "legend": 18, "footnote": 16, "caption": 21}
+  },
+  "height": 388,
+  "categories": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12"
+  ],
+  "barWidthRatio": 0.6,
+  "xAxis": {
+    "unit": "(월)"
+  },
+  "yAxis": {
+    "unit": "(℃)",
+    "domain": [
+      -10,
+      8
+    ],
+    "step": 2,
+    "label": "기온 차이"
+  },
+  "y2Axis": {
+    "unit": "(mm)",
+    "domain": [
+      -250,
+      200
+    ],
+    "step": 50,
+    "label": "강수량 차이"
+  },
+  "bars": [
+    {
+      "label": "강수량",
+      "values": [
+        102,
+        66,
+        40,
+        23,
+        7,
+        -8,
+        -220,
+        -136,
+        32,
+        51,
+        76,
+        110
+      ],
+      "fill": "solid-light",
+      "axis": "y2"
+    }
+  ],
+  "lines": [
+    {
+      "label": "기온",
+      "values": [
+        6.5,
+        4.2,
+        1.4,
+        -0.1,
+        -1.1,
+        -2.5,
+        -1.8,
+        -0.9,
+        0.8,
+        3.4,
+        5.3,
+        6.9
+      ],
+      "marker": "square"
+    }
+  ],
+  "legend": {
+    "position": "bottom-right",
+    "swatchStyle": "wide"
+  },
+  "footnotes": [
+    "* 기후 값 차이 = A 지역의 기후 값 − B 지역의 기후 값",
+    "** 1991~2020년의 평년값임."
+  ],
+  "source": "(기상청)"
+}

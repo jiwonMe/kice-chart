@@ -1,0 +1,131 @@
+{
+  "type": "kice-combo",
+  "plotRect": { "x": 191, "y": 53, "w": 285, "h": 172 },
+  "width": 663,
+  "height": 273,
+  "frame": "axes",
+  "categories": [
+    "시점 1",
+    "시점 2",
+    "시점 3"
+  ],
+  "source": "수치 눈금 없음 · 두 축 각각 높이 0–1로 환산",
+  "theme": {
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 17,
+      "unit": 16,
+      "tick": 17,
+      "dataLabel": 17,
+      "legend": 16,
+      "footnote": 11,
+      "caption": 20
+    }
+  },
+  "padding": 9,
+  "barWidthRatio": 0.22,
+  "bars": [
+    {
+      "label": "균형 거래량",
+      "values": [
+        0.262,
+        0.262,
+        0.413
+      ],
+      "fill": "#b3b3b3",
+      "axis": "y"
+    }
+  ],
+  "lines": [
+    {
+      "label": "균형 환율",
+      "values": [
+        0.538,
+        0.814,
+        0.695
+      ],
+      "axis": "y2",
+      "marker": "circle",
+      "markerRadius": 5.5,
+      "lineStyle": "dotted"
+    }
+  ],
+  "yAxis": {
+    "label": "균형 거래량\n(달러)",
+    "verticalStack": false,
+    "domain": [
+      0,
+      1
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "none"
+  },
+  "y2Axis": {
+    "label": "균형 환율\n(원/달러)",
+    "verticalStack": false,
+    "domain": [
+      0,
+      1
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "none"
+  },
+  "xAxis": {
+    "hideLabels": true,
+    "arrow": false,
+    "tickDir": "none"
+  },
+  "periods": [
+    {
+      "from": "시점 1",
+      "to": "시점 2",
+      "label": "A 기간"
+    },
+    {
+      "from": "시점 2",
+      "to": "시점 3",
+      "label": "B 기간"
+    }
+  ],
+  "legend": {
+    "position": "right"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": "시점 1",
+      "y": 0.538,
+      "axis": "y2"
+    },
+    {
+      "kind": "dropline",
+      "x": "시점 2",
+      "y": 0.814,
+      "axis": "y2"
+    },
+    {
+      "kind": "dropline",
+      "x": "시점 3",
+      "y": 0.695,
+      "axis": "y2"
+    },
+    {
+      "kind": "dropline",
+      "x": "시점 2",
+      "y": 0.262,
+      "toX": false
+    },
+    {
+      "kind": "dropline",
+      "x": "시점 3",
+      "y": 0.413,
+      "toX": false
+    }
+  ],
+  "title": "〈자료 1〉",
+  "titleVoice": "serif"
+}

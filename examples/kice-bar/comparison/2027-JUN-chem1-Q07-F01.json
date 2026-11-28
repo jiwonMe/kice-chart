@@ -1,0 +1,108 @@
+{
+  "type": "kice-bar",
+  "width": 414,
+  "height": 297,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "X_aY",
+    "YZ_b",
+    "X_bZ"
+  ],
+  "series": [
+    {
+      "label": "구성 원소의\n전기 음성도 차",
+      "values": [
+        43,
+        108,
+        151
+      ],
+      "fill": "#e4e4e4"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "구성 원소의\n전기 음성도 차",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "domain": [
+      0,
+      229
+    ],
+    "ticks": [
+      {
+        "value": 43,
+        "label": "*m*"
+      },
+      {
+        "value": 108,
+        "label": "*n*"
+      },
+      {
+        "value": 151,
+        "label": "㉠"
+      },
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 26,
+      "axisLabel": 25,
+      "unit": 24,
+      "caption": 28,
+      "legend": 24,
+      "dataLabel": 26,
+      "title": 26,
+      "footnote": 20
+    }
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": "X_aY",
+      "y": 43,
+      "toX": false,
+      "toY": true
+    },
+    {
+      "kind": "dropline",
+      "x": "YZ_b",
+      "y": 108,
+      "toX": false,
+      "toY": true
+    },
+    {
+      "kind": "dropline",
+      "x": "X_bZ",
+      "y": 151,
+      "toX": false,
+      "toY": true
+    }
+  ],
+  "categoryBand": {
+    "centers": [
+      48.0,
+      120.0,
+      192.0
+    ],
+    "width": 29
+  },
+  "plotRect": {
+    "x": 171,
+    "y": 20,
+    "w": 231,
+    "h": 229
+  }
+}

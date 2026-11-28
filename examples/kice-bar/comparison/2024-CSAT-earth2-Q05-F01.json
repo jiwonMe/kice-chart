@@ -1,0 +1,112 @@
+{
+  "type": "kice-bar",
+  "width": 411,
+  "height": 519,
+  "padding": 5,
+  "frame": "box",
+  "categories": [
+    "화강암",
+    "현무암"
+  ],
+  "series": [
+    {
+      "label": "우라늄",
+      "values": [
+        4.5,
+        0.6
+      ],
+      "fill": "#b1b1b1"
+    },
+    {
+      "label": "칼륨",
+      "values": [
+        32695.5,
+        11999.4
+      ],
+      "fill": "#ffffff"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      35000
+    ],
+    "ticks": [
+      0,
+      5,
+      10000,
+      15000,
+      20000,
+      25000,
+      30000,
+      35000
+    ],
+    "tickDir": "in",
+    "labelVoice": "gothic",
+    "label": "함\n량\n(mg/kg)"
+  },
+  "legend": {
+    "position": "top-right",
+    "origin": [
+      291,
+      29
+    ],
+    "framed": true,
+    "layout": "column",
+    "padX": 4,
+    "padY": 3,
+    "items": [
+      {
+        "label": "칼륨",
+        "fill": "#ffffff"
+      },
+      {
+        "label": "우라늄",
+        "fill": "#b1b1b1"
+      }
+    ]
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 25,
+      "axisLabel": 24,
+      "unit": 23,
+      "caption": 27,
+      "legend": 23,
+      "dataLabel": 25,
+      "title": 25,
+      "footnote": 19
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      68,
+      165
+    ],
+    "width": 43
+  },
+  "groupGap": 0,
+  "categoryTicks": "none",
+  "layout": "stacked",
+  "valueBreak": {
+    "domain": [
+      6.5,
+      8500
+    ],
+    "at": 0.225,
+    "gap": 6,
+    "waveLength": 61,
+    "amplitude": 5
+  },
+  "plotRect": {
+    "x": 178,
+    "y": 24,
+    "w": 219,
+    "h": 441
+  }
+}

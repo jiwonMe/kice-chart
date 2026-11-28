@@ -1,0 +1,113 @@
+{
+  "type": "kice-bar",
+  "width": 359,
+  "height": 295,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "series": [
+    {
+      "label": "최소 요구 금액",
+      "values": [
+        100,
+        300,
+        500,
+        700
+      ],
+      "fill": "hatch-45"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "가격(원)",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "domain": [
+      0,
+      810
+    ],
+    "ticks": [
+      0,
+      100,
+      300,
+      500,
+      700
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 21,
+      "axisLabel": 20,
+      "unit": 19,
+      "caption": 23,
+      "legend": 19,
+      "dataLabel": 21,
+      "title": 21,
+      "footnote": 15
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      39,
+      102,
+      164,
+      227
+    ],
+    "width": 24
+  },
+  "groupGap": 0,
+  "categoryTicks": "none",
+  "title": "＜최소 요구 금액＞",
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": "A",
+      "y": 100,
+      "toX": false,
+      "toY": true
+    },
+    {
+      "kind": "dropline",
+      "x": "B",
+      "y": 300,
+      "toX": false,
+      "toY": true
+    },
+    {
+      "kind": "dropline",
+      "x": "C",
+      "y": 500,
+      "toX": false,
+      "toY": true
+    },
+    {
+      "kind": "dropline",
+      "x": "D",
+      "y": 700,
+      "toX": false,
+      "toY": true
+    }
+  ],
+  "plotRect": {
+    "x": 83,
+    "y": 57,
+    "w": 267,
+    "h": 200
+  }
+}

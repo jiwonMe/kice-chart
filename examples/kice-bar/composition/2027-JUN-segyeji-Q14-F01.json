@@ -1,0 +1,84 @@
+{
+  "type": "kice-bar",
+  "width": 338,
+  "height": 385,
+  "padding": 12,
+  "orientation": "vertical",
+  "layout": "percent",
+  "frame": "box",
+  "plotRect": {
+    "x": 47,
+    "y": 39,
+    "w": 275,
+    "h": 208
+  },
+  "categories": ["(가)", "(나)", "(다)", "(라)"],
+  "series": [
+    {
+      "label": "석유",
+      "fill": "#e4e4e4",
+      "values": [55.5, 100.0, -0.0, -0.0]
+    },
+    {
+      "label": "철광석",
+      "fill": "hatch-45",
+      "values": [39.9, 0.0, 0.0, 0.0]
+    },
+    {
+      "label": "구리",
+      "fill": "#8b8b8b",
+      "values": [4.6, 0.0, 97.4, 10.6]
+    },
+    {
+      "label": "다이아몬드",
+      "fill": "v-stripe",
+      "values": [0.0, 0.0, 2.6, 89.4]
+    }
+  ],
+  "categoryBand": {
+    "centers": [39.5, 105, 171, 237],
+    "width": 32
+  },
+  "categoryTicks": "none",
+  "categoryLabelOffset": 18,
+  "legend": {
+    "position": "bottom",
+    "layout": "row",
+    "origin": [84, 283],
+    "framed": false,
+    "swatchSize": [17, 17],
+    "rowHeight": 24,
+    "padX": 0,
+    "padY": 0,
+    "columns": 2
+  },
+  "theme": {
+    "paper": "#ffffff",
+    "ink": "#171717",
+    "grid": "#343434",
+    "gridDash": "4 2.5",
+    "fontSize": {
+      "title": 21,
+      "axisLabel": 22,
+      "unit": 19,
+      "tick": 22,
+      "dataLabel": 18,
+      "legend": 21,
+      "footnote": 16.4,
+      "caption": 22
+    }
+  },
+  "xAxis": {
+    "tickDir": "none",
+    "labelVoice": "serif"
+  },
+  "yAxis": {
+    "domain": [0, 100],
+    "ticks": [0, 20, 40, 60, 80, 100],
+    "grid": true,
+    "tickDir": "none",
+    "unit": "(%)"
+  },
+  "footnotes": ["* 해당 국가의 네 지하자원 수출액 총합 중", "　각 지하자원 수출액 비율임."],
+  "source": "(2023)"
+}

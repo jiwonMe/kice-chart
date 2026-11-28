@@ -1,0 +1,83 @@
+{
+  "type": "kice-bar",
+  "width": 625,
+  "height": 263,
+  "padding": 8,
+  "orientation": "horizontal",
+  "layout": "percent",
+  "frame": "box",
+  "plotRect": {
+    "x": 75,
+    "y": 40,
+    "w": 492,
+    "h": 154
+  },
+  "categories": ["브라질", "미국", "중국"],
+  "series": [
+    {
+      "label": "A",
+      "fill": "#ccc",
+      "values": [46.3, 38.8, 20.9]
+    },
+    {
+      "label": "B",
+      "fill": "dots",
+      "values": [5.3, 9.4, 56.7]
+    },
+    {
+      "label": "C",
+      "fill": "#666",
+      "values": [12.8, 0.8, 3.1]
+    },
+    {
+      "label": "D",
+      "fill": "hatch-45",
+      "values": [10.8, 35.1, 10.0]
+    },
+    {
+      "label": "기타",
+      "fill": "solid-white",
+      "values": [24.8, 15.9, 9.3]
+    }
+  ],
+  "theme": {
+    "fontSize": {
+      "title": 22,
+      "axisLabel": 21,
+      "unit": 19,
+      "tick": 21,
+      "dataLabel": 21,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 22
+    }
+  },
+  "legend": {
+    "position": "bottom",
+    "layout": "row",
+    "origin": [189, 225],
+    "framed": true,
+    "swatchStyle": "square",
+    "swatchSize": [20, 19],
+    "rowHeight": 23
+  },
+  "title": "〈국가별 1차 에너지 소비 구조〉",
+  "source": "(2025)",
+  "xAxis": {
+    "domain": [0, 100],
+    "ticks": [0, 20, 40, 60, 80, 100],
+    "grid": false,
+    "tickDir": "in",
+    "unit": "(%)",
+    "minorSubdivisions": 2
+  },
+  "yAxis": {
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "categoryBand": {
+    "width": 30,
+    "centers": [29.5, 77.0, 124.5]
+  },
+  "categoryTicks": "none"
+}

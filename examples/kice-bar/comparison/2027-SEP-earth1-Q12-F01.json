@@ -1,0 +1,77 @@
+{
+  "type": "kice-bar",
+  "width": 378,
+  "height": 213,
+  "padding": 5,
+  "frame": "box",
+  "categories": [
+    "A",
+    "B",
+    "C"
+  ],
+  "series": [
+    {
+      "label": "기간",
+      "values": [
+        134,
+        82,
+        63
+      ],
+      "fill": "#b1b1b1"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "기간",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "top",
+      "columns": [
+        "기간",
+        "(상댓값)"
+      ]
+    },
+    "domain": [
+      0,
+      168
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "in",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 26,
+      "axisLabel": 25,
+      "unit": 24,
+      "caption": 28,
+      "legend": 24,
+      "dataLabel": 26,
+      "title": 26,
+      "footnote": 20
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      45.0,
+      134.0,
+      222.5
+    ],
+    "width": 33
+  },
+  "plotRect": {
+    "x": 100,
+    "y": 8,
+    "w": 266,
+    "h": 168
+  }
+}

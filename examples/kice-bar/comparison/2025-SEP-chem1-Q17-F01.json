@@ -1,0 +1,107 @@
+{
+  "type": "kice-bar",
+  "width": 315,
+  "height": 330,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "(가)",
+    "(나)",
+    "(다)"
+  ],
+  "series": [
+    {
+      "label": "pH / pOH",
+      "values": [
+        2,
+        4,
+        9
+      ],
+      "fill": "#e4e4e4"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top",
+      "math": "\\frac{\\mathrm{pH}}{\\mathrm{pOH}}"
+    },
+    "domain": [
+      0,
+      12.45
+    ],
+    "ticks": [
+      {
+        "value": 2,
+        "label": "2*k*"
+      },
+      {
+        "value": 4,
+        "label": "4*k*"
+      },
+      {
+        "value": 9,
+        "label": "9*k*"
+      }
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 26,
+      "axisLabel": 25,
+      "unit": 24,
+      "caption": 28,
+      "legend": 24,
+      "dataLabel": 26,
+      "title": 26,
+      "footnote": 20
+    }
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": "(가)",
+      "y": 2,
+      "toX": false,
+      "toY": true
+    },
+    {
+      "kind": "dropline",
+      "x": "(나)",
+      "y": 4,
+      "toX": false,
+      "toY": true
+    },
+    {
+      "kind": "dropline",
+      "x": "(다)",
+      "y": 9,
+      "toX": false,
+      "toY": true
+    }
+  ],
+  "categoryBand": {
+    "centers": [
+      46.5,
+      116.5,
+      186.5
+    ],
+    "width": 26
+  },
+  "plotRect": {
+    "x": 86,
+    "y": 26,
+    "w": 217,
+    "h": 256
+  }
+}

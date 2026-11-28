@@ -1,0 +1,133 @@
+{
+  "type": "kice-bar",
+  "width": 420,
+  "height": 381,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "C–C",
+    "C–O",
+    "C–H",
+    "O–H"
+  ],
+  "series": [
+    {
+      "label": "결합 에너지",
+      "values": [
+        343,
+        351,
+        414,
+        461
+      ],
+      "fill": "#b1b1b1"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "결합 에너지",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "domain": [
+      0,
+      497
+    ],
+    "ticks": [
+      0,
+      343,
+      351,
+      {
+        "value": 414,
+        "label": "*b*"
+      },
+      {
+        "value": 461,
+        "label": "*a*"
+      }
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic",
+    "unit": "(kJ/mol)"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 26,
+      "axisLabel": 25,
+      "unit": 24,
+      "caption": 28,
+      "legend": 24,
+      "dataLabel": 22,
+      "title": 26,
+      "footnote": 20
+    }
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": "C–C",
+      "y": 343,
+      "toX": false
+    },
+    {
+      "kind": "dropline",
+      "x": "C–O",
+      "y": 351,
+      "toX": false
+    },
+    {
+      "kind": "dropline",
+      "x": "C–H",
+      "y": 414,
+      "toX": false
+    },
+    {
+      "kind": "dropline",
+      "x": "O–H",
+      "y": 461,
+      "toX": false
+    },
+    {
+      "kind": "callout",
+      "x": "C–C",
+      "y": 0,
+      "text": "결합",
+      "dx": 92.0,
+      "dy": 45,
+      "anchor": "middle",
+      "voice": "gothic"
+    }
+  ],
+  "valueBreak": {
+    "domain": [
+      7,
+      331
+    ],
+    "at": 0.074,
+    "gap": 7,
+    "waveLength": 43,
+    "amplitude": 4
+  },
+  "categoryBand": {
+    "centers": [
+      35.0,
+      100.0,
+      164.0,
+      229.0
+    ],
+    "width": 27.0
+  },
+  "plotRect": {
+    "x": 138,
+    "y": 22,
+    "w": 271,
+    "h": 290
+  }
+}

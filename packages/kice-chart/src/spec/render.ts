@@ -4,8 +4,10 @@
 
 import { renderKicePanel, renderLeafChart } from "../charts/panel";
 import { renderDocumentToString } from "../core/frame";
+import type { KiceMathRenderer } from "../core/math";
 import { DefsRegistry, type SvgElement } from "../core/svg";
-import type { KiceChartSpec } from "./types";
+import { resolveKiceTheme, type KiceTheme } from "../core/theme";
+import type { KiceAxisTitleRenderer, KiceBaseSpec, KiceChartSpec } from "./types";
 import { validateKiceSpec } from "./validate";
 
 export interface RenderKiceResult {
@@ -20,6 +22,27 @@ export interface RenderKiceOptions {
   idPrefix?: string;
   /** Skip runtime spec validation (default false) */
   skipValidation?: boolean;
+  /** Optional pluggable TeX/LaTeX math renderer (e.g. `createMathJaxRenderer`, `createKatexRenderer`, or custom). */
+  mathRenderer?: KiceMathRenderer;
+  /** Optional custom axis title renderer override. */
+  axisTitleRenderer?: KiceAxisTitleRenderer;
+}
+
+function withRenderHooks<T extends KiceChartSpec>(spec: T, opts: RenderKiceOptions): T {
+  if (!opts.mathRenderer && !opts.axisTitleRenderer) return spec;
+  const mergeTheme = (t: KiceBaseSpec["theme"]): Partial<KiceTheme> => ({
+    ...resolveKiceTheme(t),
+    ...(opts.mathRenderer ? { mathRenderer: opts.mathRenderer } : {}),
+    ...(opts.axisTitleRenderer ? { axisTitleRenderer: opts.axisTitleRenderer } : {}),
+  });
+  if (spec.type === "kice-panel") {
+    return {
+      ...spec,
+      theme: mergeTheme(spec.theme),
+      panels: spec.panels.map((p) => ({ ...p, theme: mergeTheme(p.theme ?? spec.theme) })),
+    };
+  }
+  return { ...spec, theme: mergeTheme(spec.theme) };
 }
 
 export function renderKiceChart(spec: KiceChartSpec, opts: RenderKiceOptions = {}): RenderKiceResult {
@@ -30,7 +53,8 @@ export function renderKiceChart(spec: KiceChartSpec, opts: RenderKiceOptions = {
     }
   }
   const defs = new DefsRegistry(opts.idPrefix ?? "kc");
-  const result = spec.type === "kice-panel" ? renderKicePanel(spec, defs) : renderLeafChart(spec, defs, false);
+  const effective = withRenderHooks(spec, opts);
+  const result = effective.type === "kice-panel" ? renderKicePanel(effective, defs) : renderLeafChart(effective, defs, false);
   return {
     svg: renderDocumentToString(result.node),
     width: result.width,

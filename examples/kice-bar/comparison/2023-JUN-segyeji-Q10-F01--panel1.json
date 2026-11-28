@@ -1,0 +1,80 @@
+{
+  "type": "kice-bar",
+  "width": 325,
+  "height": 353,
+  "padding": 5,
+  "frame": "box",
+  "categories": [
+    "(가)",
+    "(나)",
+    "(다)",
+    "(라)"
+  ],
+  "series": [
+    {
+      "label": "역내 총생산액",
+      "values": [
+        15.2,
+        23.7,
+        3,
+        1.9
+      ],
+      "fill": "#4b4b4b"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      25
+    ],
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25
+    ],
+    "tickDir": "in",
+    "labelVoice": "gothic",
+    "unit": "(조 달러)"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 20,
+      "axisLabel": 19,
+      "unit": 18,
+      "caption": 22,
+      "legend": 18,
+      "dataLabel": 20,
+      "title": 20,
+      "footnote": 14
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      32,
+      93,
+      155,
+      216
+    ],
+    "width": 30
+  },
+  "groupGap": 0,
+  "categoryTicks": "none",
+  "title": "〈역내 총생산액〉",
+  "plotRect": {
+    "x": 59,
+    "y": 65,
+    "w": 245,
+    "h": 218
+  }
+}

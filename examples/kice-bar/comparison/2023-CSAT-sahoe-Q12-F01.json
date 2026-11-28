@@ -1,0 +1,82 @@
+{
+  "type": "kice-bar",
+  "width": 332,
+  "height": 188,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "A",
+    "B",
+    "C"
+  ],
+  "series": [
+    {
+      "label": "비율",
+      "values": [
+        10,
+        40,
+        50
+      ],
+      "fill": "#e4e4e4",
+      "fills": [
+        "#a5a5a5",
+        "dots",
+        "#e4e4e4"
+      ],
+      "labels": [
+        "10%",
+        "40%",
+        "50%"
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      50
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 22,
+      "axisLabel": 21,
+      "unit": 20,
+      "caption": 24,
+      "legend": 20,
+      "dataLabel": 22,
+      "title": 22,
+      "footnote": 16
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      31,
+      86,
+      141
+    ],
+    "width": 35
+  },
+  "groupGap": 0,
+  "categoryTicks": "none",
+  "orientation": "horizontal",
+  "axisMode": "baseline",
+  "plotRect": {
+    "x": 70,
+    "y": 8,
+    "w": 207,
+    "h": 170
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "type": "kice-bar",
+  "width": 150,
+  "height": 159,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "㉠",
+    "㉡"
+  ],
+  "series": [
+    {
+      "label": "ⓐ",
+      "values": [
+        43,
+        88
+      ],
+      "fill": "#cacaca"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "ⓐ",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "domain": [
+      0,
+      90
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 24,
+      "axisLabel": 23,
+      "unit": 22,
+      "caption": 26,
+      "legend": 22,
+      "dataLabel": 24,
+      "title": 24,
+      "footnote": 18
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      27.5,
+      65.5
+    ],
+    "width": 24.0
+  },
+  "plotRect": {
+    "x": 45,
+    "y": 19,
+    "w": 92,
+    "h": 90
+  }
+}

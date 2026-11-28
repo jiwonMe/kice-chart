@@ -1,0 +1,73 @@
+{
+  "type": "kice-bar",
+  "width": 162,
+  "height": 195,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "ⓐ",
+    "ⓑ",
+    "ⓒ"
+  ],
+  "series": [
+    {
+      "label": "곤충 개체 수",
+      "values": [
+        38,
+        72,
+        107
+      ],
+      "fill": "#cacaca"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "곤충 개체 수",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "top"
+    },
+    "domain": [
+      0,
+      140
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 24,
+      "axisLabel": 23,
+      "unit": 22,
+      "caption": 26,
+      "legend": 22,
+      "dataLabel": 24,
+      "title": 24,
+      "footnote": 18
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      23.5,
+      57.0,
+      89.5
+    ],
+    "width": 20
+  },
+  "plotRect": {
+    "x": 39,
+    "y": 17,
+    "w": 113,
+    "h": 140
+  }
+}

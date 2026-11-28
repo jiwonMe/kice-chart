@@ -1,0 +1,113 @@
+{
+  "type": "kice-bar",
+  "width": 359,
+  "height": 295,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "갑",
+    "을",
+    "병",
+    "정"
+  ],
+  "series": [
+    {
+      "label": "최대 지불 용의 금액",
+      "values": [
+        700,
+        500,
+        300,
+        200
+      ],
+      "fill": "dots"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "가격(원)",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "domain": [
+      0,
+      810
+    ],
+    "ticks": [
+      0,
+      200,
+      300,
+      500,
+      700
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 21,
+      "axisLabel": 20,
+      "unit": 19,
+      "caption": 23,
+      "legend": 19,
+      "dataLabel": 21,
+      "title": 21,
+      "footnote": 15
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      39,
+      102,
+      164,
+      227
+    ],
+    "width": 24
+  },
+  "groupGap": 0,
+  "categoryTicks": "none",
+  "title": "＜최대 지불 용의 금액＞",
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": "갑",
+      "y": 700,
+      "toX": false,
+      "toY": true
+    },
+    {
+      "kind": "dropline",
+      "x": "을",
+      "y": 500,
+      "toX": false,
+      "toY": true
+    },
+    {
+      "kind": "dropline",
+      "x": "병",
+      "y": 300,
+      "toX": false,
+      "toY": true
+    },
+    {
+      "kind": "dropline",
+      "x": "정",
+      "y": 200,
+      "toX": false,
+      "toY": true
+    }
+  ],
+  "plotRect": {
+    "x": 83,
+    "y": 57,
+    "w": 267,
+    "h": 200
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "type": "kice-bar",
+  "width": 695,
+  "height": 332,
+  "padding": 8,
+  "orientation": "horizontal",
+  "layout": "stacked",
+  "frame": "box",
+  "plotRect": {
+    "x": 56,
+    "y": 42,
+    "w": 559,
+    "h": 197
+  },
+  "categories": ["경북", "전남", "경기"],
+  "series": [
+    {
+      "label": "벼",
+      "fill": "#b3b3b3",
+      "values": [97.0, 156.1, 75.6]
+    },
+    {
+      "label": "A",
+      "fill": "#494949",
+      "values": [1.8, 17.9, 0.0]
+    },
+    {
+      "label": "B",
+      "fill": "hatch-45",
+      "values": [54.2, 17.0, 7.6]
+    },
+    {
+      "label": "C",
+      "fill": "solid-white",
+      "values": [38.0, 45.1, 25.0]
+    }
+  ],
+  "theme": {
+    "hatch": { "spacing": 6.7, "strokeWidth": 1.35 },
+    "fontSize": {
+      "title": 22,
+      "axisLabel": 21,
+      "unit": 19,
+      "tick": 21,
+      "dataLabel": 21,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 22
+    }
+  },
+  "legend": {
+    "position": "bottom",
+    "layout": "row",
+    "origin": [238, 267],
+    "framed": true,
+    "swatchStyle": "wide",
+    "swatchSize": [20, 20],
+    "rowHeight": 30
+  },
+  "title": "〈작물별 재배 면적〉",
+  "leftNote": "(2020)",
+  "source": "(통계청)",
+  "xAxis": {
+    "domain": [0, 250],
+    "ticks": [0, 50, 100, 150, 200, 250],
+    "grid": true,
+    "tickDir": "in",
+    "unit": "(천 ha)"
+  },
+  "yAxis": {
+    "tickDir": "in",
+    "labelVoice": "gothic"
+  },
+  "categoryBand": {
+    "width": 29,
+    "centers": [42.5, 98.5, 154.5]
+  },
+  "categoryTicks": "boundary"
+}

@@ -12,9 +12,71 @@ export interface KiceTickSpec {
   label: string;
 }
 
+export interface KiceAxisTitleBox {
+  /** Total horizontal width in px (used for axis margin reservation). */
+  width: number;
+  /** Total vertical height in px. */
+  height: number;
+  /** Collision boxes relative to (centerX = 0, topY = 0) for per-tick displacement. */
+  boxes: readonly { x: number; y: number; w: number; h: number }[];
+  /** Render the axis title centered horizontally at `cx` with its top edge at `top`. */
+  render: (cx: number, top: number) => import("../core/svg").SvgElement;
+}
+
+export interface KiceAxisTitleRenderContext {
+  axis: KiceAxisSpec;
+  side: "left" | "right" | "bottom" | "top";
+  fontSize: number;
+  unitFontSize: number;
+  voice?: KiceFontVoice;
+  theme: KiceTheme;
+}
+
+/** Custom axis title renderer hook. Return null/undefined to fall back to default layout. */
+export type KiceAxisTitleRenderer = (ctx: KiceAxisTitleRenderContext) => KiceAxisTitleBox | null | undefined;
+
+/**
+ * Composable, customizable layout options for axis titles.
+ * Supports upright multi-column vertical stacks, horizontal lines, and TeX math (`$...$` or `math`)
+ * rendered via MathJax, KaTeX, custom renderers, or the built-in zero-dependency fallback.
+ */
+export interface KiceAxisLabelLayout {
+  /** Text flow: "vertical" (stacked upright glyphs/columns) or "horizontal" (lines or TeX math). */
+  orientation?: "vertical" | "horizontal";
+  /** Position along the axis: "top" (upper end / arrow), "center" (plot midpoint), or "bottom". */
+  align?: "top" | "center" | "bottom";
+  /** Reference for "top" alignment: "arrow" (arrow tip, default) or "plot" (top of plot box). */
+  anchorTo?: "arrow" | "plot";
+  /** Explicit columns for vertical orientation (e.g. ["심장 박동 수", "(상댓값)"] or ["세포 1개당", "DNA 상대량"]).
+   *  When omitted, `axis.label` splits vertical columns on `\t` and horizontal lines on `\n`. */
+  columns?: string[];
+  /** Explicit TeX/LaTeX math string (alternative to `$...$` delimiters inside `axis.label`). */
+  math?: string;
+  /** Horizontal gap between the title and the axis/ticks in px (default: `0.28 * fontSize`). */
+  gap?: number;
+  /** Center-to-center spacing between vertical columns in px (default: `1.2 * fontSize`). */
+  columnGap?: number;
+  /** Row/line advance in px (default: `fontSize` for vertical glyphs, `1.15 * fontSize` for horizontal lines). */
+  lineHeight?: number;
+  /** Extra vertical space at word boundaries in vertical columns in px (default: `0.38 * fontSize`). */
+  wordGap?: number;
+  /** Vertical gap between title and `unit` in px (default: `0.15 * fontSize`). */
+  unitGap?: number;
+  /** How `(...)` segments render in vertical columns: "arc" (vertical rotated caps, default) or "inline" (single horizontal row). */
+  parenStyle?: "arc" | "inline";
+  /** Font size override in px (defaults to `theme.fontSize.axisLabel`). */
+  fontSize?: number;
+  /** Manual `[dx, dy]` offset in px for fine-tuning placement. */
+  offset?: [number, number];
+  /** Per-axis custom title renderer override (runtime only; not JSON-serializable). */
+  render?: KiceAxisTitleRenderer;
+}
+
 export interface KiceAxisSpec {
-  /** Axis title (e.g., "기온 차이", "반응 시간", "깊이 (m)") */
+  /** Axis title (e.g., "기온 차이", "심장 박동 수\t(상댓값)", "$\\frac{E_3}{E_1}$") */
   label?: string;
+  /** Composable layout & typography options for the axis title (opt-in; preserves legacy defaults when omitted). */
+  labelLayout?: KiceAxisLabelLayout;
   /** Render Korean axis title vertically stacked character-by-character (default true for Y axes) */
   verticalStack?: boolean;
   /** Unit shown at top of Y-axis or right end of X-axis, e.g. "(℃)", "(mm)", "(%)" */
@@ -230,11 +292,15 @@ export interface KiceComboLineSeries {
   lineStyle?: KiceLineStyle;
   marker?: KiceMarkerShape;
   markerRadius?: number;
+  /** Center this series over a particular bar series (zero-based); default: category center. */
+  alignToBar?: number;
   /** If true, draw markers only without connecting line (막대·점 복합 그래프) */
   pointsOnly?: boolean;
 }
 
 export interface KiceComboSpec extends KiceBaseSpec {
+  /** Fixed bounds of the shared plot; both numeric axes use this rectangle. */
+  plotRect?: { x: number; y: number; w: number; h: number };
   type: "kice-combo";
   categories: string[];
   bars: KiceComboBarSeries[];
@@ -242,7 +308,17 @@ export interface KiceComboSpec extends KiceBaseSpec {
   xAxis?: KiceAxisSpec;
   yAxis?: KiceAxisSpec;
   y2Axis?: KiceAxisSpec;
-  /** Bar width ratio within category band (default 0.56) */
+  /** Group by series (default), or stack supplied amounts separately by axis and sign.
+   * For composition charts supply percentage shares; no implicit normalization. */
+  barLayout?: "grouped" | "stacked";
+  /** Labeled arrows below the axis between category centers (e.g. A 기간, B 기간). */
+  periods?: { from: string; to: string; label: string }[];
+  /** Short boundary ticks rather than full-height categoryDividers. */
+  categorySeparators?: boolean;
+  /** One horizontal break across the plot. domain is in y units; for a second
+   * scale supply y2Domain in its units (both axes must run the same direction). */
+  valueBreak?: KiceBarValueBreak & { y2Domain?: [number, number] };
+  /** Bar group width as a fraction of the category step (default 0.62). */
   barWidthRatio?: number;
   /** Draw emphasized horizontal zero baseline across plot (default true when negative values exist) */
   zeroLine?: boolean;
@@ -253,23 +329,77 @@ export interface KiceComboSpec extends KiceBaseSpec {
 // ---------------------------------------------------------------------------
 // 2. kice-bar: 범주 비교 막대 + 누적 막대·구성비 띠
 // ---------------------------------------------------------------------------
+/** Omit a numeric interval with a double-wave paper break across the bars. */
+export interface KiceBarValueBreak {
+  domain: [number, number];
+  /** Break center as a fraction of plot length measured from the numeric minimum. */
+  at: number;
+  gap?: number;
+  waveLength?: number;
+  amplitude?: number;
+}
+
 export interface KiceBarSeries {
   label: string;
-  values: number[];
+  /** One measurement per category; null leaves a gap, distinct from a measured zero. */
+  values: (number | null)[];
   fill?: KiceFillStyle | string;
+  /** Category-indexed fill overrides; null/missing uses the series fill. Does not change the legend. */
+  fills?: (KiceFillStyle | string | null)[];
+  /** Category-indexed rich text (\n for a line break), even without showValues. Empty hides; null/missing uses showValues. */
+  labels?: (string | null)[];
 }
 
 export interface KiceBarSpec extends KiceBaseSpec {
+  /** Exact plot in SVG pixels, before stroke snapping. Set width/height for an exact canvas. */
+  plotRect?: { x: number; y: number; w: number; h: number };
+  /** Keep only the bar baseline, value ruler(s), or no axis lines. Category labels remain. */
+  axisMode?: "baseline" | "value" | "none";
+  /** Band centers measured from the plot's left/top edge, and band width before barWidthRatio (px). */
+  categoryBand?: { centers?: number[]; width?: number };
+  /** Printed names in category order, e.g. repeated years for distinct category keys. */
+  categoryLabels?: string[];
+  /** Distance in px from the bottom axis to the first label center, or from the left axis to the label edge. */
+  categoryLabelOffset?: number;
+  /** Category tick placement. Boundary ticks fall halfway between adjacent category centers. */
+  categoryTicks?: "center" | "boundary" | "none";
+  /** Short bracket under each vertical bar group. */
+  categoryBrackets?: boolean;
+  /** Full plot-length separator between adjacent categories. */
+  categoryDividers?: boolean;
+  /** Label spanning inclusive category indices, above vertical bars or to the left of horizontal bars. */
+  categoryGroups?: { first: number; last: number; label: string; divider?: boolean }[];
+  /** Independent upper scale for horizontal bars; domain defaults to [0, 100]. */
+  x2Axis?: KiceAxisSpec;
   type: "kice-bar";
   categories: string[];
   series: KiceBarSeries[];
   orientation?: "vertical" | "horizontal";
   layout?: "grouped" | "stacked" | "percent";
+  valueBreak?: KiceBarValueBreak & {
+    /** Mark only the value spine and crossing bars instead of the full plot. */
+    local?: boolean;
+  };
+  legend?: KiceLegendSpec & {
+    /** Maximum items per row (row-major reading order). */
+    columns?: number;
+    /** Exact swatch width/height and legend row pitch in native SVG pixels. */
+    swatchSize?: [number, number];
+    rowHeight?: number;
+    /** Exact upper-left corner in SVG pixels; overrides position-based placement. */
+    origin?: [number, number];
+  };
   xAxis?: KiceAxisSpec;
   yAxis?: KiceAxisSpec;
   /** Show value labels on/inside bars */
   showValues?: boolean;
-  /** Bar width ratio within category band (default 0.52) */
+  /** Defaults to outside the tip for grouped bars, centered inside for stacks. */
+  labelPosition?: "inside" | "outside";
+  /** Space in SVG pixels between series within a group (default 2; 0 makes bars touch). */
+  groupGap?: number;
+  /** Dashed lines between matching internal boundaries of adjacent stacks; ignored for grouped bars. */
+  stackConnectors?: boolean;
+  /** Bar width ratio within category band (default 1) */
   barWidthRatio?: number;
   /** Draw vertical category ticks along bottom / horizontal separators */
   categorySeparators?: boolean;
@@ -378,6 +508,8 @@ export interface KicePyramidRow {
   label: string;
   /** Numeric tick value for axis positioning (optional, defaults to index) */
   yValue?: number;
+  /** Shared fill for this row's mirrored pair (overrides the side fills). */
+  fill?: KiceFillStyle | string;
   left: number;
   right: number;
 }
@@ -389,6 +521,11 @@ export interface KicePyramidPanel {
 
 export interface KicePyramidSpec extends KiceBaseSpec {
   type: "kice-pyramid";
+  /** Default: bottom-up, touching age bands. Categorical pairs are spaced top-down,
+   * with a central label gutter and values printed at the outer tips. */
+  layout?: "population" | "categorical";
+  /** Suffix printed on categorical values, e.g. "%". */
+  valueSuffix?: string;
   /** Single pyramid rows OR multiple side-by-side panels */
   rows?: KicePyramidRow[];
   panels?: KicePyramidPanel[];

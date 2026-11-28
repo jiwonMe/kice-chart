@@ -7,6 +7,7 @@
     "node": ">=20.19"
   },
   "scripts": {
+    "dev": "vite --config dev/vite.config.ts",
     "build": "pnpm --filter ztd-charts build && pnpm --filter kice-chart build && pnpm --filter ztd-charts-cli build && pnpm --filter ztd-charts-mcp build",
     "test": "vitest run",
     "test:watch": "vitest",

@@ -1,0 +1,102 @@
+{
+  "type": "kice-bar",
+  "width": 336,
+  "height": 264,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "W",
+    "X",
+    "Y",
+    "Z"
+  ],
+  "series": [
+    {
+      "label": "㉡ / ㉠",
+      "values": [
+        1.66,
+        2,
+        4,
+        7
+      ],
+      "fill": "#e4e4e4"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top",
+      "math": "\\frac{㉡}{㉠}"
+    },
+    "domain": [
+      0.0,
+      7.75
+    ],
+    "ticks": [
+      0,
+      2,
+      4,
+      7
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 26,
+      "axisLabel": 25,
+      "unit": 24,
+      "caption": 28,
+      "legend": 24,
+      "dataLabel": 26,
+      "title": 26,
+      "footnote": 20
+    }
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": "X",
+      "y": 2,
+      "toX": false,
+      "toY": true
+    },
+    {
+      "kind": "dropline",
+      "x": "Y",
+      "y": 4,
+      "toX": false,
+      "toY": true
+    },
+    {
+      "kind": "dropline",
+      "x": "Z",
+      "y": 7,
+      "toX": false,
+      "toY": true
+    }
+  ],
+  "categoryBand": {
+    "centers": [
+      38.0,
+      96.5,
+      155.0,
+      213.0
+    ],
+    "width": 31.0
+  },
+  "plotRect": {
+    "x": 77,
+    "y": 22,
+    "w": 251,
+    "h": 196
+  }
+}

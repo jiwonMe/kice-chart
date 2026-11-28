@@ -1,0 +1,613 @@
+{
+  "category": "누적 막대·구성비 띠",
+  "references": [
+    {
+      "id": "2025-CSAT-sahoe-Q10-F01",
+      "source": "대표_사회·문화_2025-CSAT-sahoe-Q10-F01.png",
+      "pixels": [
+        735,
+        160
+      ],
+      "specs": [
+        "2025-CSAT-sahoe-Q10-F01--panel1.json",
+        "2025-CSAT-sahoe-Q10-F01--panel2.json",
+        "2025-CSAT-sahoe-Q10-F01--panel3.json"
+      ]
+    },
+    {
+      "id": "2027-CSAT-sahoe-Q10-F01",
+      "source": "대표_사회·문화_2027-CSAT-sahoe-Q10-F01.png",
+      "pixels": [
+        735,
+        317
+      ],
+      "specs": [
+        "2027-CSAT-sahoe-Q10-F01--panel1.json",
+        "2027-CSAT-sahoe-Q10-F01--panel2.json",
+        "2027-CSAT-sahoe-Q10-F01--panel3.json"
+      ]
+    },
+    {
+      "id": "2027-SEP-sahoe-Q10-F01",
+      "source": "대표_사회·문화_2027-SEP-sahoe-Q10-F01.png",
+      "pixels": [
+        705,
+        427
+      ],
+      "specs": [
+        "2027-SEP-sahoe-Q10-F01--panel1.json",
+        "2027-SEP-sahoe-Q10-F01--panel2.json"
+      ]
+    },
+    {
+      "id": "2023-CSAT-segyeji-Q10-F01",
+      "source": "대표_세계지리_2023-CSAT-segyeji-Q10-F01.png",
+      "pixels": [
+        510,
+        412
+      ],
+      "specs": [
+        "2023-CSAT-segyeji-Q10-F01.json"
+      ]
+    },
+    {
+      "id": "2023-CSAT-segyeji-Q17-F01",
+      "source": "대표_세계지리_2023-CSAT-segyeji-Q17-F01.png",
+      "pixels": [
+        230,
+        470
+      ],
+      "specs": [
+        "2023-CSAT-segyeji-Q17-F01.json"
+      ]
+    },
+    {
+      "id": "2023-JUN-segyeji-Q05-F01",
+      "source": "대표_세계지리_2023-JUN-segyeji-Q05-F01.png",
+      "pixels": [
+        755,
+        325
+      ],
+      "specs": [
+        "2023-JUN-segyeji-Q05-F01.json"
+      ]
+    },
+    {
+      "id": "2023-JUN-segyeji-Q13-F01",
+      "source": "대표_세계지리_2023-JUN-segyeji-Q13-F01.png",
+      "pixels": [
+        733,
+        330
+      ],
+      "specs": [
+        "2023-JUN-segyeji-Q13-F01.json"
+      ]
+    },
+    {
+      "id": "2023-SEP-segyeji-Q07-F01",
+      "source": "대표_세계지리_2023-SEP-segyeji-Q07-F01.png",
+      "pixels": [
+        713,
+        310
+      ],
+      "specs": [
+        "2023-SEP-segyeji-Q07-F01.json"
+      ]
+    },
+    {
+      "id": "2023-SEP-segyeji-Q11-F01",
+      "source": "대표_세계지리_2023-SEP-segyeji-Q11-F01.png",
+      "pixels": [
+        710,
+        408
+      ],
+      "specs": [
+        "2023-SEP-segyeji-Q11-F01--panel1.json",
+        "2023-SEP-segyeji-Q11-F01--panel2.json"
+      ]
+    },
+    {
+      "id": "2024-JUN-segyeji-Q10-F01",
+      "source": "대표_세계지리_2024-JUN-segyeji-Q10-F01.png",
+      "pixels": [
+        665,
+        355
+      ],
+      "specs": [
+        "2024-JUN-segyeji-Q10-F01.json"
+      ]
+    },
+    {
+      "id": "2024-SEP-segyeji-Q07-F01",
+      "source": "대표_세계지리_2024-SEP-segyeji-Q07-F01.png",
+      "pixels": [
+        705,
+        300
+      ],
+      "specs": [
+        "2024-SEP-segyeji-Q07-F01.json"
+      ]
+    },
+    {
+      "id": "2025-SEP-segyeji-Q17-F01",
+      "source": "대표_세계지리_2025-SEP-segyeji-Q17-F01.png",
+      "pixels": [
+        667,
+        305
+      ],
+      "specs": [
+        "2025-SEP-segyeji-Q17-F01.json"
+      ]
+    },
+    {
+      "id": "2026-CSAT-segyeji-Q05-F01",
+      "source": "대표_세계지리_2026-CSAT-segyeji-Q05-F01.png",
+      "pixels": [
+        705,
+        285
+      ],
+      "specs": [
+        "2026-CSAT-segyeji-Q05-F01.json"
+      ]
+    },
+    {
+      "id": "2026-CSAT-segyeji-Q09-F01",
+      "source": "대표_세계지리_2026-CSAT-segyeji-Q09-F01.png",
+      "pixels": [
+        665,
+        328
+      ],
+      "specs": [
+        "2026-CSAT-segyeji-Q09-F01.json"
+      ]
+    },
+    {
+      "id": "2026-JUN-segyeji-Q16-F01",
+      "source": "대표_세계지리_2026-JUN-segyeji-Q16-F01.png",
+      "pixels": [
+        657,
+        373
+      ],
+      "specs": [
+        "2026-JUN-segyeji-Q16-F01.json"
+      ]
+    },
+    {
+      "id": "2026-SEP-segyeji-Q08-F01",
+      "source": "대표_세계지리_2026-SEP-segyeji-Q08-F01.png",
+      "pixels": [
+        775,
+        362
+      ],
+      "specs": [
+        "2026-SEP-segyeji-Q08-F01.json"
+      ]
+    },
+    {
+      "id": "2026-SEP-segyeji-Q11-F01",
+      "source": "대표_세계지리_2026-SEP-segyeji-Q11-F01.png",
+      "pixels": [
+        692,
+        437
+      ],
+      "specs": [
+        "2026-SEP-segyeji-Q11-F01.json"
+      ]
+    },
+    {
+      "id": "2027-CSAT-segyeji-Q03-F01",
+      "source": "대표_세계지리_2027-CSAT-segyeji-Q03-F01.png",
+      "pixels": [
+        610,
+        245
+      ],
+      "specs": [
+        "2027-CSAT-segyeji-Q03-F01.json"
+      ]
+    },
+    {
+      "id": "2027-JUN-segyeji-Q05-F01",
+      "source": "대표_세계지리_2027-JUN-segyeji-Q05-F01.png",
+      "pixels": [
+        675,
+        337
+      ],
+      "specs": [
+        "2027-JUN-segyeji-Q05-F01.json"
+      ]
+    },
+    {
+      "id": "2027-JUN-segyeji-Q07-F01",
+      "source": "대표_세계지리_2027-JUN-segyeji-Q07-F01.png",
+      "pixels": [
+        670,
+        280
+      ],
+      "specs": [
+        "2027-JUN-segyeji-Q07-F01.json"
+      ]
+    },
+    {
+      "id": "2027-JUN-segyeji-Q15-F01",
+      "source": "대표_세계지리_2027-JUN-segyeji-Q15-F01.png",
+      "pixels": [
+        770,
+        315
+      ],
+      "specs": [
+        "2027-JUN-segyeji-Q15-F01--panel1.json",
+        "2027-JUN-segyeji-Q15-F01--panel2.json"
+      ]
+    },
+    {
+      "id": "2027-SEP-segyeji-Q10-F01",
+      "source": "대표_세계지리_2027-SEP-segyeji-Q10-F01.png",
+      "pixels": [
+        625,
+        263
+      ],
+      "specs": [
+        "2027-SEP-segyeji-Q10-F01.json"
+      ]
+    },
+    {
+      "id": "2027-SEP-segyeji-Q17-F01",
+      "source": "대표_세계지리_2027-SEP-segyeji-Q17-F01.png",
+      "pixels": [
+        777,
+        675
+      ],
+      "specs": [
+        "2027-SEP-segyeji-Q17-F01--panel1.json",
+        "2027-SEP-segyeji-Q17-F01--panel2.json"
+      ]
+    },
+    {
+      "id": "2025-SEP-earth1-Q16-F01",
+      "source": "대표_지구과학Ⅰ_2025-SEP-earth1-Q16-F01.png",
+      "pixels": [
+        870,
+        321
+      ],
+      "specs": [
+        "2025-SEP-earth1-Q16-F01--panel1.json",
+        "2025-SEP-earth1-Q16-F01--panel2.json"
+      ]
+    },
+    {
+      "id": "2023-CSAT-hangukji-Q10-F01",
+      "source": "대표_한국지리_2023-CSAT-hangukji-Q10-F01.png",
+      "pixels": [
+        505,
+        380
+      ],
+      "specs": [
+        "2023-CSAT-hangukji-Q10-F01.json"
+      ]
+    },
+    {
+      "id": "2023-CSAT-hangukji-Q13-F01",
+      "source": "대표_한국지리_2023-CSAT-hangukji-Q13-F01.png",
+      "pixels": [
+        757,
+        333
+      ],
+      "specs": [
+        "2023-CSAT-hangukji-Q13-F01.json"
+      ]
+    },
+    {
+      "id": "2023-CSAT-hangukji-Q18-F01",
+      "source": "대표_한국지리_2023-CSAT-hangukji-Q18-F01.png",
+      "pixels": [
+        780,
+        413
+      ],
+      "specs": [
+        "2023-CSAT-hangukji-Q18-F01--panel1.json",
+        "2023-CSAT-hangukji-Q18-F01--panel2.json"
+      ]
+    },
+    {
+      "id": "2023-JUN-hangukji-Q07-F01",
+      "source": "대표_한국지리_2023-JUN-hangukji-Q07-F01.png",
+      "pixels": [
+        690,
+        397
+      ],
+      "specs": [
+        "2023-JUN-hangukji-Q07-F01.json"
+      ]
+    },
+    {
+      "id": "2023-JUN-hangukji-Q13-F01",
+      "source": "대표_한국지리_2023-JUN-hangukji-Q13-F01.png",
+      "pixels": [
+        695,
+        332
+      ],
+      "specs": [
+        "2023-JUN-hangukji-Q13-F01.json"
+      ]
+    },
+    {
+      "id": "2023-JUN-hangukji-Q20-F01",
+      "source": "대표_한국지리_2023-JUN-hangukji-Q20-F01.png",
+      "pixels": [
+        775,
+        417
+      ],
+      "specs": [
+        "2023-JUN-hangukji-Q20-F01--panel1.json",
+        "2023-JUN-hangukji-Q20-F01--panel2.json"
+      ]
+    },
+    {
+      "id": "2024-SEP-hangukji-Q12-T01",
+      "source": "대표_한국지리_2024-SEP-hangukji-Q12-T01.png",
+      "pixels": [
+        727,
+        563
+      ],
+      "specs": [
+        "2024-SEP-hangukji-Q12-T01.json"
+      ]
+    },
+    {
+      "id": "2025-JUN-hangukji-Q16-F01",
+      "source": "대표_한국지리_2025-JUN-hangukji-Q16-F01.png",
+      "pixels": [
+        775,
+        425
+      ],
+      "specs": [
+        "2025-JUN-hangukji-Q16-F01.json"
+      ]
+    },
+    {
+      "id": "2026-SEP-hangukji-Q16-F01",
+      "source": "대표_한국지리_2026-SEP-hangukji-Q16-F01.png",
+      "pixels": [
+        373,
+        435
+      ],
+      "specs": [
+        "2026-SEP-hangukji-Q16-F01.json"
+      ]
+    },
+    {
+      "id": "2027-JUN-hangukji-Q10-F01",
+      "source": "대표_한국지리_2027-JUN-hangukji-Q10-F01.png",
+      "pixels": [
+        760,
+        368
+      ],
+      "specs": [
+        "2027-JUN-hangukji-Q10-F01.json"
+      ]
+    },
+    {
+      "id": "2027-SEP-hangukji-Q07-F01",
+      "source": "대표_한국지리_2027-SEP-hangukji-Q07-F01.png",
+      "pixels": [
+        737,
+        323
+      ],
+      "specs": [
+        "2027-SEP-hangukji-Q07-F01--panel1.json",
+        "2027-SEP-hangukji-Q07-F01--panel2.json",
+        "2027-SEP-hangukji-Q07-F01--panel3.json"
+      ]
+    },
+    {
+      "id": "2025-SEP-chem1-Q12-F01",
+      "source": "대표_화학Ⅰ_2025-SEP-chem1-Q12-F01.png",
+      "pixels": [
+        612,
+        153
+      ],
+      "specs": [
+        "2025-SEP-chem1-Q12-F01.json"
+      ]
+    },
+    {
+      "id": "2025-JUN-segyeji-Q12-F01",
+      "source": "부도구_세계지리_2025-JUN-segyeji-Q12-F01.png",
+      "pixels": [
+        775,
+        375
+      ],
+      "specs": [
+        "2025-JUN-segyeji-Q12-F01.json"
+      ]
+    },
+    {
+      "id": "2027-JUN-segyeji-Q14-F01",
+      "source": "부도구_세계지리_2027-JUN-segyeji-Q14-F01.png",
+      "pixels": [
+        775,
+        385
+      ],
+      "specs": [
+        "2027-JUN-segyeji-Q14-F01.json"
+      ]
+    },
+    {
+      "id": "2023-CSAT-hangukji-Q19-F01",
+      "source": "부도구_한국지리_2023-CSAT-hangukji-Q19-F01.png",
+      "pixels": [
+        715,
+        435
+      ],
+      "specs": [
+        "2023-CSAT-hangukji-Q19-F01.json"
+      ]
+    },
+    {
+      "id": "2023-SEP-hangukji-Q08-F01",
+      "source": "부도구_한국지리_2023-SEP-hangukji-Q08-F01.png",
+      "pixels": [
+        707,
+        407
+      ],
+      "specs": [
+        "2023-SEP-hangukji-Q08-F01.json"
+      ]
+    },
+    {
+      "id": "2024-JUN-hangukji-Q09-F01",
+      "source": "부도구_한국지리_2024-JUN-hangukji-Q09-F01.png",
+      "pixels": [
+        775,
+        385
+      ],
+      "specs": [
+        "2024-JUN-hangukji-Q09-F01.json"
+      ]
+    },
+    {
+      "id": "2024-JUN-hangukji-Q18-F01",
+      "source": "부도구_한국지리_2024-JUN-hangukji-Q18-F01.png",
+      "pixels": [
+        533,
+        320
+      ],
+      "specs": [
+        "2024-JUN-hangukji-Q18-F01.json"
+      ]
+    },
+    {
+      "id": "2024-JUN-hangukji-Q19-F01",
+      "source": "부도구_한국지리_2024-JUN-hangukji-Q19-F01.png",
+      "pixels": [
+        743,
+        747
+      ],
+      "specs": [
+        "2024-JUN-hangukji-Q19-F01.json"
+      ]
+    },
+    {
+      "id": "2024-SEP-hangukji-Q13-F01",
+      "source": "부도구_한국지리_2024-SEP-hangukji-Q13-F01.png",
+      "pixels": [
+        715,
+        315
+      ],
+      "specs": [
+        "2024-SEP-hangukji-Q13-F01.json"
+      ]
+    },
+    {
+      "id": "2025-CSAT-hangukji-Q09-F01",
+      "source": "부도구_한국지리_2025-CSAT-hangukji-Q09-F01.png",
+      "pixels": [
+        760,
+        537
+      ],
+      "specs": [
+        "2025-CSAT-hangukji-Q09-F01.json"
+      ]
+    },
+    {
+      "id": "2025-CSAT-hangukji-Q16-F01",
+      "source": "부도구_한국지리_2025-CSAT-hangukji-Q16-F01.png",
+      "pixels": [
+        753,
+        365
+      ],
+      "specs": [
+        "2025-CSAT-hangukji-Q16-F01.json"
+      ]
+    },
+    {
+      "id": "2025-SEP-hangukji-Q13-F01",
+      "source": "부도구_한국지리_2025-SEP-hangukji-Q13-F01.png",
+      "pixels": [
+        770,
+        390
+      ],
+      "specs": [
+        "2025-SEP-hangukji-Q13-F01.json"
+      ]
+    },
+    {
+      "id": "2026-CSAT-hangukji-Q11-F01",
+      "source": "부도구_한국지리_2026-CSAT-hangukji-Q11-F01.png",
+      "pixels": [
+        717,
+        417
+      ],
+      "specs": [
+        "2026-CSAT-hangukji-Q11-F01.json"
+      ]
+    },
+    {
+      "id": "2026-JUN-hangukji-Q16-F01",
+      "source": "부도구_한국지리_2026-JUN-hangukji-Q16-F01.png",
+      "pixels": [
+        775,
+        347
+      ],
+      "specs": [
+        "2026-JUN-hangukji-Q16-F01.json"
+      ]
+    },
+    {
+      "id": "2026-JUN-hangukji-Q19-F01",
+      "source": "부도구_한국지리_2026-JUN-hangukji-Q19-F01.png",
+      "pixels": [
+        775,
+        392
+      ],
+      "specs": [
+        "2026-JUN-hangukji-Q19-F01.json"
+      ]
+    },
+    {
+      "id": "2026-SEP-hangukji-Q14-F01",
+      "source": "부도구_한국지리_2026-SEP-hangukji-Q14-F01.png",
+      "pixels": [
+        778,
+        630
+      ],
+      "specs": [
+        "2026-SEP-hangukji-Q14-F01--panel1.json",
+        "2026-SEP-hangukji-Q14-F01--panel2.json"
+      ]
+    },
+    {
+      "id": "2027-JUN-hangukji-Q05-F01",
+      "source": "부도구_한국지리_2027-JUN-hangukji-Q05-F01.png",
+      "pixels": [
+        747,
+        402
+      ],
+      "specs": [
+        "2027-JUN-hangukji-Q05-F01.json"
+      ]
+    },
+    {
+      "id": "2027-JUN-hangukji-Q09-F01",
+      "source": "부도구_한국지리_2027-JUN-hangukji-Q09-F01.png",
+      "pixels": [
+        760,
+        383
+      ],
+      "specs": [
+        "2027-JUN-hangukji-Q09-F01.json"
+      ]
+    },
+    {
+      "id": "2027-SEP-hangukji-Q14-F01",
+      "source": "부도구_한국지리_2027-SEP-hangukji-Q14-F01.png",
+      "pixels": [
+        675,
+        443
+      ],
+      "specs": [
+        "2027-SEP-hangukji-Q14-F01.json"
+      ]
+    }
+  ]
+}

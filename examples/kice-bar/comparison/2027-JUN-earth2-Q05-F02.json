@@ -1,0 +1,85 @@
+{
+  "type": "kice-bar",
+  "width": 453,
+  "height": 393,
+  "padding": 11,
+  "plotRect": {
+    "x": 93,
+    "y": 22,
+    "w": 347,
+    "h": 290
+  },
+  "categoryBand": {
+    "centers": [
+      54,
+      134,
+      214,
+      295
+    ],
+    "width": 50
+  },
+  "categories": [
+    "㉡",
+    "규석",
+    "장석",
+    "기타"
+  ],
+  "series": [
+    {
+      "label": "매장량 비율",
+      "values": [
+        79.8,
+        16.9,
+        1.4,
+        1.9
+      ],
+      "fills": [
+        "#484848",
+        "#808080",
+        "#aeaeae",
+        "#e6e6e6"
+      ]
+    }
+  ],
+  "yAxis": {
+    "domain": [
+      0,
+      90
+    ],
+    "ticks": [
+      0,
+      10,
+      20,
+      80,
+      90
+    ],
+    "label": "매장량 비율(%)",
+    "labelVoice": "gothic"
+  },
+  "theme": {
+    "fontSize": {
+      "title": 22,
+      "axisLabel": 25,
+      "unit": 23,
+      "tick": 26,
+      "dataLabel": 25,
+      "legend": 21,
+      "footnote": 19,
+      "caption": 24
+    }
+  },
+  "showValues": true,
+  "categoryTicks": "none",
+  "xAxis": { "labelVoice": "gothic" },
+  "valueBreak": {
+    "domain": [
+      22,
+      72.5
+    ],
+    "at": 0.56,
+    "gap": 5,
+    "waveLength": 50,
+    "amplitude": 3
+  },
+  "caption": "(총매장량: 173억 5백만 톤)"
+}

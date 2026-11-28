@@ -1,0 +1,68 @@
+{
+  "type": "kice-bar",
+  "width": 280,
+  "height": 350,
+  "title": "〈(나) 시기 강수량〉",
+  "theme": {
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 21,
+      "unit": 16,
+      "tick": 21,
+      "dataLabel": 21,
+      "legend": 16,
+      "footnote": 11,
+      "caption": 20
+    }
+  },
+  "padding": 2,
+  "categories": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "categoryBand": {
+    "centers": [
+      27,
+      80,
+      134,
+      188
+    ],
+    "width": 21.5
+  },
+  "categoryTicks": "boundary",
+  "categoryLabelOffset": 16,
+  "yAxis": {
+    "unit": "(mm)",
+    "domain": [
+      0,
+      250
+    ],
+    "step": 50,
+    "grid": true,
+    "tickDir": "none"
+  },
+  "series": [
+    {
+      "label": "강수량",
+      "values": [
+        68,
+        0,
+        217,
+        137
+      ],
+      "fill": "#b1b1b1"
+    }
+  ],
+  "source": "눈금 판독 근삿값 · B는 식별 높이 0",
+  "legend": {
+    "position": "none"
+  },
+  "plotRect": {
+    "x": 48,
+    "y": 63,
+    "w": 215,
+    "h": 247
+  }
+}

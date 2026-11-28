@@ -1,0 +1,184 @@
+{
+  "type": "kice-bar",
+  "width": 705,
+  "height": 445,
+  "padding": 12,
+  "frame": "box",
+  "plotRect": {
+    "x": 71,
+    "y": 44,
+    "w": 605,
+    "h": 288
+  },
+  "categories": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12"
+  ],
+  "categoryBand": {
+    "centers": [
+      25.3,
+      75.75,
+      126.2,
+      176.65,
+      227.1,
+      277.55,
+      328.0,
+      378.45,
+      428.9,
+      479.35,
+      529.8,
+      580.25
+    ],
+    "width": 43
+  },
+  "categoryTicks": "boundary",
+  "groupGap": 0,
+  "series": [
+    {
+      "label": "A (도판 판독 추정값)",
+      "values": [
+        0.26,
+        0.22,
+        1.8,
+        2.2,
+        1.1,
+        null,
+        null,
+        null,
+        null,
+        0.05,
+        0.4,
+        0.3
+      ],
+      "fill": "#ffffff"
+    },
+    {
+      "label": "B (도판 판독 추정값)",
+      "values": [
+        null,
+        null,
+        null,
+        null,
+        0.17,
+        0.9,
+        4.8,
+        6.44,
+        0.3,
+        null,
+        null,
+        null
+      ],
+      "fill": "#b2b2b2"
+    },
+    {
+      "label": "C (도판 판독 추정값)",
+      "values": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        0.26,
+        1,
+        1.2,
+        0.8,
+        0.08,
+        null,
+        null
+      ],
+      "fill": "#494949"
+    }
+  ],
+  "legend": {
+    "position": "top-left",
+    "origin": [
+      500,
+      57
+    ],
+    "layout": "row",
+    "swatchSize": [
+      14,
+      14
+    ],
+    "rowHeight": 25,
+    "padX": 7,
+    "padY": 2,
+    "items": [
+      {
+        "label": "A",
+        "fill": "#ffffff"
+      },
+      {
+        "label": "B",
+        "fill": "#b2b2b2"
+      },
+      {
+        "label": "C",
+        "fill": "#494949"
+      }
+    ]
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      7
+    ],
+    "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "grid": false,
+    "tickDir": "in",
+    "label": "발생 빈도"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 20,
+      "axisLabel": 20,
+      "unit": 19,
+      "legend": 25,
+      "footnote": 16,
+      "title": 22,
+      "dataLabel": 19,
+      "caption": 22
+    },
+    "gridDash": "4 2.5"
+  },
+  "categoryLabelOffset": 16,
+  "xAxis": {
+    "unit": "(월)"
+  },
+  "footnotes": [
+    "　* 태풍의 발생 빈도는 우리나라에 영향을 준 태풍의 개수이고, 폭염(일 최고 기온 33℃ 이상)과",
+    "　　황사의 발생 빈도는 7개 관측 지점(강릉, 광주, 대구, 대전, 부산, 서울, 제주)의 평균 발생 일수임.",
+    "** 1991~2020년의 평년값임."
+  ],
+  "source": "(기상청)",
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": "1",
+      "y": 7,
+      "dx": -54.3,
+      "dy": -23,
+      "text": "(개·일)",
+      "anchor": "middle"
+    }
+  ]
+}

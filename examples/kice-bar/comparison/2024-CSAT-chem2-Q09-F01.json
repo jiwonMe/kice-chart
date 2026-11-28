@@ -1,0 +1,140 @@
+{
+  "type": "kice-bar",
+  "width": 441,
+  "height": 348,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "CH_4(*g*)",
+    "H(*g*)",
+    "C(*g*)"
+  ],
+  "series": [
+    {
+      "label": "생성 엔탈피",
+      "values": [
+        -22,
+        66,
+        220
+      ],
+      "fill": "#b1b1b1"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic",
+    "hideLabels": true
+  },
+  "yAxis": {
+    "label": "생성 엔탈피",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "domain": [
+      -41,
+      276
+    ],
+    "ticks": [
+      {
+        "value": -22,
+        "label": "*a*"
+      },
+      {
+        "value": 66,
+        "label": "*b*"
+      },
+      {
+        "value": 220,
+        "label": "*c*"
+      },
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic",
+    "unit": "(kJ/mol)"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 26,
+      "axisLabel": 25,
+      "unit": 24,
+      "caption": 28,
+      "legend": 24,
+      "dataLabel": 26,
+      "title": 26,
+      "footnote": 20
+    }
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": "CH_4(*g*)",
+      "y": -22,
+      "toX": false,
+      "toY": true
+    },
+    {
+      "kind": "dropline",
+      "x": "H(*g*)",
+      "y": 66,
+      "toX": false,
+      "toY": true
+    },
+    {
+      "kind": "dropline",
+      "x": "C(*g*)",
+      "y": 220,
+      "toX": false,
+      "toY": true
+    },
+    {
+      "kind": "hline",
+      "value": 0,
+      "lineStyle": "solid"
+    },
+    {
+      "kind": "callout",
+      "x": "CH_4(*g*)",
+      "y": 0,
+      "text": "CH_4(*g*)",
+      "dy": -18,
+      "anchor": "middle"
+    },
+    {
+      "kind": "callout",
+      "x": "H(*g*)",
+      "y": 0,
+      "text": "H(*g*)",
+      "dy": 20,
+      "anchor": "middle"
+    },
+    {
+      "kind": "callout",
+      "x": "C(*g*)",
+      "y": 0,
+      "text": "C(*g*)",
+      "dy": 20,
+      "anchor": "middle"
+    }
+  ],
+  "categoryBand": {
+    "centers": [
+      68.5,
+      159.0,
+      249.5
+    ],
+    "width": 30
+  },
+  "plotRect": {
+    "x": 142,
+    "y": 22,
+    "w": 291,
+    "h": 317
+  },
+  "axisMode": "value"
+}

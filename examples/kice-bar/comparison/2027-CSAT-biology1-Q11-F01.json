@@ -1,0 +1,77 @@
+{
+  "type": "kice-bar",
+  "width": 231,
+  "height": 183,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "Ⅰ",
+    "Ⅱ",
+    "Ⅲ"
+  ],
+  "series": [
+    {
+      "label": "TSH 농도",
+      "values": [
+        30,
+        11,
+        90
+      ],
+      "fill": "#cacaca"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "TSH 농도",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "top",
+      "columns": [
+        "TSH 농도",
+        "(상댓값)"
+      ]
+    },
+    "domain": [
+      0,
+      118
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 26,
+      "axisLabel": 25,
+      "unit": 24,
+      "caption": 28,
+      "legend": 24,
+      "dataLabel": 26,
+      "title": 26,
+      "footnote": 20
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      35.0,
+      76.0,
+      117.0
+    ],
+    "width": 25
+  },
+  "plotRect": {
+    "x": 68,
+    "y": 18,
+    "w": 151,
+    "h": 118
+  }
+}

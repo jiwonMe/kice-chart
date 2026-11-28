@@ -66,6 +66,19 @@ const svg = renderKiceSvg({
 });
 ```
 
+## 막대 도표를 원본 크기로 조판하기
+
+[문항별 JSON 예제와 원본 비교 갤러리](../../examples/kice-bar/README.md)를 참고하세요. 기존 스펙은 그대로 쓸 수 있고, 정밀 배치가 필요할 때 아래 옵션을 추가합니다.
+
+| 재현하려는 요소 | `kice-bar` 옵션 |
+| --- | --- |
+| 정확한 축 위치·막대 폭 | 원본 크기의 `width`, `height`, `plotRect: { x, y, w, h }`. `categoryBand.centers`는 플롯 시작점에서의 거리(px), `width`는 묶음 전체 폭입니다. `groupGap: 0`이면 계열끼리 붙습니다. |
+| 일부 막대에만 수치·문구·무늬 | `series[].fills`와 `series[].labels`는 범주 순서입니다. 빈 문자열 라벨은 숨기고, `null` 값은 결측으로 처리합니다. `stackConnectors`로 인접 누적 막대의 내부 경계를 연결합니다. |
+| 생략된 수치 범위 | `valueBreak: { domain: [22, 72.5], at: 0.56, gap: 5 }`. 작은 값 쪽에서 56% 위치에 끊어진 축을 배치합니다. 막대뿐 아니라 눈금·주석에도 같은 변환을 씁니다. |
+| 범주 눈금·상단 눈금자 | `categoryTicks`, `categoryGroups`, `categoryBrackets`. 가로 막대의 `x2Axis`는 아래 절대량 축과 별도로 위 비율 축을 그립니다. |
+| 과학 과목의 축 제목 | `yAxis.labelLayout: { orientation: "vertical", columns: ["빈도", "(상댓값)"] }` 또는 `labelLayout: { math: "\\frac{E_2}{E_1}" }`. |
+| 여러 줄 범례 | `legend.columns`는 한 줄의 항목 수, `legend.origin`은 왼쪽 위 좌표입니다. 원본의 견본 크기와 줄 간격은 `swatchSize`, `rowHeight`로 지정합니다. |
+
 ## Upstream PR 워크플로우 (`Junhan2/ztd-charts`)
 
 - `packages/kice-chart`: 평가원·수능 전용 레이어 (`origin/main`)

@@ -22,14 +22,34 @@ export function formatKiceNumber(v: number, decimals?: number): string {
   return raw.replace(/^-/, "−");
 }
 
+function isCircledSymbolChar(cp: number): boolean {
+  return (
+    (cp >= 0x3260 && cp <= 0x327f) || // Enclosed CJK Hangul: ㉠ ㉡ ㉢ ㉣ ... ㉮ ㉯
+    (cp >= 0x2460 && cp <= 0x24ff) // Enclosed Alphanumerics: ① ② ③ ... ⓐ ⓑ ⓒ ... Ⓐ Ⓑ Ⓒ
+  );
+}
+
+function isRomanNumeralChar(cp: number): boolean {
+  return cp >= 0x2160 && cp <= 0x217f; // Roman numerals Ⅰ Ⅱ Ⅲ Ⅳ ...
+}
+
 function isHangulOrCjkChar(cp: number): boolean {
   return (
     (cp >= 0xac00 && cp <= 0xd7af) || // Hangul syllables
     (cp >= 0x3130 && cp <= 0x318f) || // Hangul Jamo
     (cp >= 0x3000 && cp <= 0x303f) || // CJK punctuation (〈〉)
     (cp >= 0x4e00 && cp <= 0x9fff) || // CJK ideographs
-    (cp >= 0x2160 && cp <= 0x217f) // Roman numerals Ⅰ Ⅱ Ⅲ
+    isRomanNumeralChar(cp) ||
+    isCircledSymbolChar(cp)
   );
+}
+
+/** True when `s` is a single circled Unicode glyph (e.g. ㉠, ㉡, ⓐ, ①). */
+export function isCircledSymbol(s: string): boolean {
+  const trimmed = s.trim();
+  const chars = [...trimmed];
+  if (chars.length !== 1) return false;
+  return isCircledSymbolChar(chars[0].codePointAt(0) ?? 0);
 }
 
 function containsHangulOrCjk(s: string): boolean {
@@ -40,27 +60,64 @@ function containsHangulOrCjk(s: string): boolean {
   return false;
 }
 
-/** Estimate rendered text width in px for Hangul, Latin, numerals, and math symbols */
-export function measureText(text: string, fontSize: number, weight = 400): number {
-  const plain = stripMarkup(text);
+function containsHangulSyllable(s: string): boolean {
+  for (const ch of s) {
+    const cp = ch.codePointAt(0) ?? 0;
+    if ((cp >= 0xac00 && cp <= 0xd7af) || (cp >= 0x3130 && cp <= 0x318f)) return true;
+  }
+  return false;
+}
+
+function measurePlainChars(plain: string, fontSize: number): number {
   let w = 0;
   for (const ch of plain) {
     const cp = ch.codePointAt(0) ?? 0;
-    if (isHangulOrCjkChar(cp)) {
+    if (isCircledSymbolChar(cp)) {
+      w += fontSize * 0.96;
+    } else if (isRomanNumeralChar(cp)) {
+      w += fontSize * 0.72;
+    } else if (isHangulOrCjkChar(cp)) {
       w += fontSize * 0.92;
     } else if (ch === " ") {
       w += fontSize * 0.26;
-    } else if ("ilIj.,:;|!()[]'".includes(ch)) {
+    } else if ("ilIj.,:;|∣!()[]'".includes(ch)) {
       w += fontSize * 0.34;
     } else if ("mwMW%℃".includes(ch)) {
       w += fontSize * 0.84;
+    } else if (cp >= 0x41 && cp <= 0x5a) {
+      w += fontSize * 0.68;
     } else if (ch === "−" || ch === "-" || ch === "+") {
       w += fontSize * 0.56;
     } else if (cp >= 0x30 && cp <= 0x39) {
-      w += fontSize * 0.47;
+      w += fontSize * 0.48;
     } else {
       w += fontSize * 0.52;
     }
+  }
+  return w;
+}
+
+/** Estimate rendered text width in px for Hangul, Latin, numerals, subscripts/superscripts, and math symbols */
+export function measureText(text: string, fontSize: number, weight = 400): number {
+  const tokenRe = /(\*[^*]+\*|[_^](?:\{[^}]+\}|[A-Za-z0-9+-]))/g;
+  let w = 0;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = tokenRe.exec(text)) !== null) {
+    if (m.index > last) {
+      w += measurePlainChars(text.slice(last, m.index), fontSize);
+    }
+    const tok = m[0];
+    if (tok.startsWith("*") && tok.endsWith("*")) {
+      w += measurePlainChars(tok.slice(1, -1), fontSize);
+    } else {
+      const inner = tok.startsWith("_{") || tok.startsWith("^{") ? tok.slice(2, -1) : tok.slice(1);
+      w += measurePlainChars(inner, fontSize * 0.72);
+    }
+    last = m.index + tok.length;
+  }
+  if (last < text.length) {
+    w += measurePlainChars(text.slice(last), fontSize);
   }
   return weight >= 600 ? w * 1.04 : w;
 }
@@ -84,73 +141,84 @@ function isMathCoreChar(ch: string): boolean {
     ch === "−" ||
     ch === "+" ||
     ch === "=" ||
-    ch === "%"
+    ch === "%" ||
+    ch === "∣" ||
+    ch === "|" ||
+    ch === "±" ||
+    ch === "×" ||
+    ch === "·" ||
+    ch === "∗" ||
+    ch === "≤" ||
+    ch === "≥" ||
+    ch === "≠" ||
+    ch === "≈"
   );
 }
 
+type ScriptRunKind = "math" | "hangul" | "serifSymbol";
+
 /**
- * Split a plain text run into Hangul vs Latin/numeral/math runs.
- * Key typographic rule: punctuation like `()`, `[]`, `:`, `.`, `,`, `~`, `*`, `℃`
- * stays in the Hangul font whenever the string contains Hangul/℃, eliminating the
- * wide kerning gaps that happen when mixing CMU Serif parentheses with Korean fonts.
+ * Split a plain text run into script-appropriate font spans:
+ * - ASCII Latin/numerals/math symbols -> `mathFont` (Latin Modern Math)
+ * - Circled symbols (`㉠㉡㉢`, `ⓐⓑⓒ`, `①②③`) and Roman numerals (`ⅠⅡⅢⅣ`) -> `serifFont` (SM중명조),
+ *   matching official CSAT print where these glyphs stay in Myeongjo even alongside gothic Korean labels.
+ * - Hangul and adjacent punctuation (`()`, `[]`, `:`, `,`, `℃`) -> `hangulFont` for tight Korean kerning.
  */
 function splitByScript(
   text: string,
   hangulFont: string,
+  serifFont: string,
   mathFont: string,
   mathLetterSpacing?: string,
   mathBaselineShift?: string,
   hangulBaselineShift?: string,
 ): SvgChild[] {
-  const mathAttrs: Record<string, string | undefined> = {
-    "font-family": mathFont,
-    "letter-spacing": mathLetterSpacing,
-    "baseline-shift": mathBaselineShift,
-  };
-  const hangulAttrs: Record<string, string | undefined> = {
-    "font-family": hangulFont,
-    "baseline-shift": hangulBaselineShift,
+  const attrsByKind: Record<ScriptRunKind, Record<string, string | undefined>> = {
+    math: {
+      "font-family": mathFont,
+      "letter-spacing": mathLetterSpacing,
+      "baseline-shift": mathBaselineShift,
+    },
+    hangul: {
+      "font-family": hangulFont,
+      "baseline-shift": hangulBaselineShift,
+    },
+    serifSymbol: {
+      "font-family": serifFont,
+    },
   };
 
-  const hasKr = containsHangulOrCjk(text);
-  if (!hasKr) {
-    return [el("tspan", mathAttrs, text)];
-  }
-
-  // If string has Hangul and NO ASCII alphanumeric math characters at all (e.g. "(가)", "(월)", "(℃)", "(기상청)", "〈작물별 재배 면적〉"),
-  // keep the entire string in a single Korean font run for flawless native kerning!
-  let hasMathCore = false;
-  for (const ch of text) {
-    if (isMathCoreChar(ch)) {
-      hasMathCore = true;
-      break;
-    }
-  }
-  if (!hasMathCore) {
-    return [el("tspan", hangulAttrs, text)];
+  if (!containsHangulOrCjk(text)) {
+    return [el("tspan", attrsByKind.math, text)];
   }
 
   const out: SvgChild[] = [];
   let buf = "";
-  let bufIsMath: boolean | null = null;
+  let bufKind: ScriptRunKind | null = null;
 
   const flush = () => {
-    if (!buf) return;
-    out.push(el("tspan", bufIsMath ? mathAttrs : hangulAttrs, buf));
+    if (!buf || !bufKind) return;
+    out.push(el("tspan", attrsByKind[bufKind], buf));
     buf = "";
   };
 
   for (const ch of text) {
-    const isMath = isMathCoreChar(ch);
-    // Keep decimal points inside numeric runs (e.g. "34.8")
-    if (ch === "." && bufIsMath === true) {
-      buf += ch;
-      continue;
+    const cp = ch.codePointAt(0) ?? 0;
+    let kind: ScriptRunKind;
+    if (isCircledSymbolChar(cp) || isRomanNumeralChar(cp)) {
+      kind = "serifSymbol";
+    } else if (isMathCoreChar(ch)) {
+      kind = "math";
+    } else if (ch === "." && bufKind === "math") {
+      // Keep decimal points inside numeric runs (e.g. "34.8")
+      kind = "math";
+    } else {
+      kind = "hangul";
     }
-    if (bufIsMath !== null && isMath !== bufIsMath) {
+    if (bufKind !== null && kind !== bufKind) {
       flush();
     }
-    bufIsMath = isMath;
+    bufKind = kind;
     buf += ch;
   }
   flush();
@@ -185,20 +253,26 @@ function toMathItalic(s: string): string {
  * - `10^3` or `10^{-2}` -> superscript
  * - Automatic Hangul vs Latin/Numeral font routing
  */
+const ITALIC_SERIF_FONT = "STIX Two Text, CMU Serif, Times New Roman, Georgia, serif";
+
 export function renderRichTextChildren(text: string, theme: KiceTheme, fontSize: number, voice?: KiceFontVoice): SvgChild[] {
   const isGothic = (voice ?? theme.defaultVoice) === "gothic";
   const hangulFont = isGothic ? theme.hangulGothicFont : theme.hangulSerifFont;
+  const serifFont = theme.hangulSerifFont;
   const hangulBs = isGothic ? theme.gothicBaselineShift || undefined : undefined;
   const mathFont = theme.mathFontFamily;
   const mathLs = theme.mathLetterSpacing || undefined;
   const mathBs = theme.mathBaselineShift || undefined;
+  // When Hangul and math italics share a single <text>, keep ASCII italics in a true
+  // italic serif face instead of non-BMP U+1D4xx glyphs so SVG rasterizers (resvg) never drop Hangul runs.
+  const hasHangul = containsHangulSyllable(text);
   const tokenRe = /(\*[^*]+\*|[_^](?:\{[^}]+\}|[A-Za-z0-9+-]))/g;
   const out: SvgChild[] = [];
   let last = 0;
   let m: RegExpExecArray | null;
   while ((m = tokenRe.exec(text)) !== null) {
     if (m.index > last) {
-      out.push(...splitByScript(text.slice(last, m.index), hangulFont, mathFont, mathLs, mathBs, hangulBs));
+      out.push(...splitByScript(text.slice(last, m.index), hangulFont, serifFont, mathFont, mathLs, mathBs, hangulBs));
     }
     const tok = m[0];
     if (tok.startsWith("*") && tok.endsWith("*")) {
@@ -207,12 +281,12 @@ export function renderRichTextChildren(text: string, theme: KiceTheme, fontSize:
         el(
           "tspan",
           {
-            "font-family": mathFont,
+            "font-family": hasHangul ? ITALIC_SERIF_FONT : mathFont,
             "font-style": "italic",
             "letter-spacing": mathLs,
             "baseline-shift": mathBs,
           },
-          toMathItalic(inner),
+          hasHangul ? inner : toMathItalic(inner),
         ),
       );
     } else if (tok.startsWith("_")) {
@@ -224,12 +298,12 @@ export function renderRichTextChildren(text: string, theme: KiceTheme, fontSize:
           {
             "font-size": fontSize * 0.72,
             dy: fontSize * 0.24,
-            "font-family": mathFont,
+            "font-family": isAlpha && hasHangul ? ITALIC_SERIF_FONT : mathFont,
             "font-style": isAlpha ? "italic" : undefined,
             "letter-spacing": mathLs,
             "baseline-shift": mathBs,
           },
-          isAlpha ? toMathItalic(inner) : inner,
+          isAlpha && !hasHangul ? toMathItalic(inner) : inner,
         ),
       );
       out.push(el("tspan", { dy: -fontSize * 0.24 }, "\u200B"));
@@ -253,7 +327,7 @@ export function renderRichTextChildren(text: string, theme: KiceTheme, fontSize:
     last = m.index + tok.length;
   }
   if (last < text.length) {
-    out.push(...splitByScript(text.slice(last), hangulFont, mathFont, mathLs, mathBs, hangulBs));
+    out.push(...splitByScript(text.slice(last), hangulFont, serifFont, mathFont, mathLs, mathBs, hangulBs));
   }
   return out.length > 0 ? out : [text];
 }
@@ -300,50 +374,34 @@ export function richText(text: string, opts: RichTextOpts): SvgElement {
   return el("text", attrs, children);
 }
 
-/** Map Unicode circled Korean Jamo / letters / numbers to base glyphs for crisp vector badge rendering */
-const CIRCLED_GLYPH: Record<string, { ch: string; italic?: boolean }> = {
-  "㉠": { ch: "ㄱ" },
-  "㉡": { ch: "ㄴ" },
-  "㉢": { ch: "ㄷ" },
-  "㉣": { ch: "ㄹ" },
-  "㉤": { ch: "ㅁ" },
-  "ⓐ": { ch: "a" },
-  "ⓑ": { ch: "b" },
-  "ⓒ": { ch: "c" },
-  "①": { ch: "1" },
-  "②": { ch: "2" },
-  "③": { ch: "3" },
-  "④": { ch: "4" },
-  "⑤": { ch: "5" },
-};
-
-/** Render a crisp KICE vector circled badge (e.g. ㉠, ㉡, ㉢, ⓐ, ①) centered at (cx, cy) */
+/**
+ * Render a native KICE circled Unicode glyph (e.g. ㉠, ㉡, ㉢, ⓐ, ①) centered at `(cx, cy)`
+ * using the authentic serif glyph from `theme.hangulSerifFont` (never a synthetic `<circle>`).
+ */
 export function renderCircledJamo(symbol: string, cx: number, cy: number, size: number, theme: KiceTheme, halo = false): SvgElement | null {
-  const entry = CIRCLED_GLYPH[symbol.trim()];
-  if (!entry) return null;
-  const r = size * 0.64;
-  const isLatinOrNum = /^[a-z0-9]$/i.test(entry.ch);
-  const children: SvgElement[] = [];
+  const glyph = symbol.trim();
+  if (!isCircledSymbol(glyph)) return null;
+  const attrs: Record<string, string | number | undefined> = {
+    class: "kc-circled-jamo",
+    x: cx,
+    y: cy,
+    "text-anchor": "middle",
+    "dominant-baseline": "central",
+    "font-size": size,
+    "font-family": theme.hangulSerifFont,
+    fill: theme.ink,
+  };
   if (halo) {
-    children.push(el("circle", { cx, cy, r: r + 1.8, fill: theme.paper, stroke: "none" }));
+    attrs.stroke = theme.paper;
+    attrs["stroke-width"] = 3.2;
+    attrs["paint-order"] = "stroke";
+    attrs["stroke-linejoin"] = "round";
   }
-  children.push(
-    el("circle", { cx, cy, r, fill: theme.paper, stroke: theme.ink, "stroke-width": 0.85 }),
-    el(
-      "text",
-      {
-        x: cx,
-        y: cy + 0.35,
-        "text-anchor": "middle",
-        "dominant-baseline": "central",
-        "font-size": size * 0.8,
-        "font-family": isLatinOrNum ? theme.mathFontFamily : theme.hangulSerifFont,
-        fill: theme.ink,
-      },
-      entry.ch,
-    ),
-  );
-  return el("g", { class: "kc-circled-jamo" }, children);
+  return el("text", attrs, glyph);
+}
+
+function fractionRuleWidth(num: string, den: string, termSize: number): number {
+  return Math.max(measureText(num, termSize), measureText(den, termSize)) + 4;
 }
 
 /**
@@ -355,6 +413,9 @@ export function renderMathFraction(opts: {
   num: string;
   den: string;
   suffix?: string;
+  /** Defaults to compact script-sized terms in inline fractions. */
+  termSize?: number;
+  voice?: KiceFontVoice;
   x: number;
   y: number;
   anchor?: "end" | "start" | "middle";
@@ -362,10 +423,8 @@ export function renderMathFraction(opts: {
   theme: KiceTheme;
 }): SvgElement {
   const size = opts.size ?? opts.theme.fontSize.tick;
-  const fracFs = size * 0.88;
-  const numW = measureText(opts.num, fracFs);
-  const denW = measureText(opts.den, fracFs);
-  const barW = Math.max(numW, denW) + 5;
+  const fracFs = opts.termSize ?? size * 0.88;
+  const barW = fractionRuleWidth(opts.num, opts.den, fracFs);
   const signW = opts.sign ? measureText(opts.sign, size) + 2 : 0;
   const suffixW = opts.suffix ? measureText(opts.suffix, size) + 3 : 0;
   const totalW = signW + barW + suffixW;
@@ -386,11 +445,13 @@ export function renderMathFraction(opts: {
       }),
     );
   }
+  const ruleStroke = Math.max(0.85, fracFs * 0.044);
   children.push(
     richText(opts.num, {
       x: barCx,
-      y: opts.y - fracFs * 0.62,
+      y: opts.y - fracFs * 0.64,
       anchor: "middle",
+      voice: opts.voice,
       size: fracFs,
       theme: opts.theme,
     }),
@@ -400,12 +461,13 @@ export function renderMathFraction(opts: {
       x2: barX + barW,
       y2: opts.y,
       stroke: opts.theme.ink,
-      "stroke-width": 0.85,
+      "stroke-width": ruleStroke,
     }),
     richText(opts.den, {
       x: barCx,
       y: opts.y + fracFs * 0.66,
       anchor: "middle",
+      voice: opts.voice,
       size: fracFs,
       theme: opts.theme,
     }),

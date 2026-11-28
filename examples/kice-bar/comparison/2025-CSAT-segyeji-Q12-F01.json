@@ -1,0 +1,108 @@
+{
+  "type": "kice-bar",
+  "width": 389,
+  "height": 612,
+  "padding": 5,
+  "frame": "box",
+  "categories": [
+    "(가)",
+    "(나)",
+    "(다)",
+    "(라)",
+    "(마)"
+  ],
+  "series": [
+    {
+      "label": "수출량",
+      "values": [
+        8,
+        40,
+        69,
+        166,
+        223
+      ],
+      "fill": "#ffffff"
+    },
+    {
+      "label": "수입량",
+      "values": [
+        84,
+        2,
+        231,
+        103,
+        79
+      ],
+      "fill": "#d8d8d8"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      250
+    ],
+    "ticks": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      250
+    ],
+    "tickDir": "in",
+    "labelVoice": "gothic",
+    "grid": true,
+    "unit": "(백만 톤)"
+  },
+  "legend": {
+    "position": "top-right",
+    "origin": [
+      129,
+      505
+    ],
+    "framed": false,
+    "layout": "row",
+    "padX": 4,
+    "padY": 3
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 23,
+      "axisLabel": 22,
+      "unit": 21,
+      "caption": 25,
+      "legend": 21,
+      "dataLabel": 23,
+      "title": 23,
+      "footnote": 17
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      32,
+      90,
+      148,
+      205,
+      263
+    ],
+    "width": 34
+  },
+  "groupGap": 0,
+  "categoryTicks": "none",
+  "title": "〈지역(대륙)별 곡물 수출·수입량〉",
+  "source": "(2022년)",
+  "footnotes": [
+    "* 수출량 및 수입량에는 지역(대륙) 내 국가 간",
+    "  수출량 및 수입량도 포함됨."
+  ],
+  "plotRect": {
+    "x": 77,
+    "y": 72,
+    "w": 296,
+    "h": 396
+  }
+}

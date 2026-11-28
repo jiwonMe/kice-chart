@@ -36,9 +36,27 @@ export {
   type KiceMarkerShape,
 } from "./core/patterns";
 
-export { el, crisp, n, escXml, serializeSvg, DefsRegistry, type SvgElement, type SvgChild, type SvgAttrValue } from "./core/svg";
+export { el, rawSvg, isSvgElement, crisp, n, escXml, serializeSvg, DefsRegistry, type SvgElement, type SvgRaw, type SvgChild, type SvgAttrValue } from "./core/svg";
 export { scaleLinear, scaleLog, scaleBand, niceStep, niceDomain, ticksFor, minorTicksBetween, extent, type LinearScale, type BandScale } from "./core/scale";
-export { formatKiceNumber, measureText, stripMarkup, richText, renderCircledJamo, renderMathFraction, verticalStackText, splitVerticalStackLines } from "./core/text";
+export { formatKiceNumber, measureText, stripMarkup, isCircledSymbol, richText, renderCircledJamo, renderMathFraction, verticalStackText, splitVerticalStackLines } from "./core/text";
+export {
+  extractTex,
+  texToKiceInline,
+  estimateTexSize,
+  renderBuiltinTex,
+  renderMath,
+  createMathJaxRenderer,
+  createKatexRenderer,
+  type KiceMathRenderContext,
+  type KiceMathBox,
+  type KiceResolvedMath,
+  type KiceMathRenderer,
+  type MathJaxTex2Svg,
+  type MathJaxRendererOptions,
+  type KatexLike,
+  type KatexRendererOptions,
+} from "./core/math";
+export { layoutVerticalColumn, hasCustomAxisTitle, resolveAxisTitle, type VerticalColumnMetrics, type VerticalColumnOptions } from "./core/axisTitle";
 
 export { renderKiceCombo, type RenderChartResult } from "./charts/combo";
 export { renderKiceBar } from "./charts/bar";
@@ -73,6 +91,10 @@ export type {
   KiceFrameStyle,
   KiceTickSpec,
   KiceAxisSpec,
+  KiceAxisLabelLayout,
+  KiceAxisTitleBox,
+  KiceAxisTitleRenderContext,
+  KiceAxisTitleRenderer,
   KiceLegendPosition,
   KiceLegendItem,
   KiceLegendSpec,
@@ -86,6 +108,7 @@ export type {
   KiceComboLineSeries,
   KiceBarSpec,
   KiceBarSeries,
+  KiceBarValueBreak,
   KiceLineSpec,
   KiceLineSeries,
   KiceXYPoint,

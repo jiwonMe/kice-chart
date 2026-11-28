@@ -1,0 +1,144 @@
+{
+  "type": "kice-combo",
+  "plotRect": { "x": 31, "y": 39, "w": 284, "h": 181 },
+  "width": 352,
+  "height": 312,
+  "title": "(다)",
+  "titleVoice": "serif",
+  "categories": [
+    "0\n~\n4",
+    "5\n~\n9",
+    "10\n~\n14",
+    "15\n~\n19",
+    "20\n~\n24",
+    "25\n~\n29",
+    "30\n~\n34",
+    "35\n~\n39",
+    "40\n~\n44",
+    "45\n~\n49",
+    "50\n~\n54",
+    "55\n~\n59",
+    "60\n~\n64",
+    "65\n~\n69",
+    "70\n~\n74",
+    "75\n~\n79",
+    "80\n~\n84",
+    "85\n~\n89",
+    "90\n~\n94",
+    "95\n~\n99",
+    "100\n세\n이\n상"
+  ],
+  "theme": {
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 11,
+      "unit": 13,
+      "tick": 10.5,
+      "dataLabel": 11,
+      "legend": 12,
+      "footnote": 11,
+      "caption": 20
+    }
+  },
+  "padding": 4,
+  "barWidthRatio": 0.45,
+  "bars": [
+    {
+      "label": "인구",
+      "values": [
+        5.9,
+        7.3,
+        6.6,
+        5.4,
+        6.1,
+        6,
+        7.4,
+        9.9,
+        9.9,
+        8.9,
+        6.8,
+        5.7,
+        4.9,
+        3.3,
+        2.2,
+        1.7,
+        1.2,
+        0.7,
+        0.2,
+        null,
+        null
+      ],
+      "fill": "#7f7f7f",
+      "axis": "y"
+    }
+  ],
+  "lines": [
+    {
+      "label": "성비",
+      "values": [
+        105,
+        106,
+        102,
+        100,
+        115,
+        108,
+        100,
+        96,
+        100,
+        111,
+        110,
+        106,
+        100,
+        97,
+        93,
+        77,
+        61,
+        42,
+        32,
+        23,
+        16
+      ],
+      "axis": "y2",
+      "marker": "none"
+    }
+  ],
+  "legend": {
+    "position": "top-right",
+    "inset": 8,
+    "padX": 4,
+    "padY": 3,
+    "swatchStyle": "square",
+    "items": [
+      {
+        "label": "인구",
+        "kind": "bar",
+        "fill": "#7f7f7f"
+      },
+      {
+        "label": "성비",
+        "kind": "line",
+        "marker": "none"
+      }
+    ]
+  },
+  "xAxis": {
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "unit": "(%)",
+    "domain": [
+      0,
+      12
+    ],
+    "step": 2
+  },
+  "y2Axis": {
+    "domain": [
+      0,
+      300
+    ],
+    "step": 50
+  },
+  "leftNote": "(2020)",
+  "source": "통계청 · 눈금 근사 (미식별 막대 제외)"
+}

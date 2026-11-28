@@ -1,0 +1,72 @@
+{
+  "type": "kice-bar",
+  "width": 420,
+  "height": 363,
+  "padding": 5,
+  "frame": "box",
+  "categories": [
+    "화강암",
+    "현무암"
+  ],
+  "series": [
+    {
+      "label": "값",
+      "values": [
+        100.82,
+        17.96
+      ],
+      "fill": "#e4e4e4"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "domain": [
+      0.0,
+      120
+    ],
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120
+    ],
+    "tickDir": "in",
+    "labelVoice": "gothic",
+    "label": "단\n위\n질\n량\n당\n방\n출\n열\n량\n(10^{-11} W/kg)"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 26,
+      "axisLabel": 22,
+      "unit": 24,
+      "caption": 28,
+      "legend": 24,
+      "dataLabel": 26,
+      "title": 26,
+      "footnote": 20
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      60.5,
+      145.5
+    ],
+    "width": 36.0
+  },
+  "plotRect": {
+    "x": 206,
+    "y": 25,
+    "w": 205,
+    "h": 294
+  }
+}

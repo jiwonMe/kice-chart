@@ -1,0 +1,84 @@
+{
+  "type": "kice-bar",
+  "width": 775,
+  "height": 362,
+  "padding": 8,
+  "orientation": "horizontal",
+  "layout": "percent",
+  "frame": "box",
+  "plotRect": {
+    "x": 133,
+    "y": 8,
+    "w": 584,
+    "h": 225
+  },
+  "categories": ["(가)", "(나)", "라틴 아메리카", "아시아", "아프리카", "유럽"],
+  "series": [
+    {
+      "label": "A",
+      "fill": "#494949",
+      "values": [3.1, 68.0, 12.2, 36.6, 49.8, 28.9]
+    },
+    {
+      "label": "B",
+      "fill": "#e5e5e5",
+      "values": [45.9, 3.9, 16.2, 33.4, 5.5, 43.7]
+    },
+    {
+      "label": "C",
+      "fill": "#b3b3b3",
+      "values": [51.0, 28.1, 71.6, 30.0, 44.7, 27.4]
+    }
+  ],
+  "theme": {
+    "fontSize": {
+      "title": 22,
+      "axisLabel": 17.8,
+      "unit": 19,
+      "tick": 21,
+      "dataLabel": 21,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 22
+    }
+  },
+  "legend": {
+    "position": "bottom",
+    "layout": "row",
+    "origin": [332, 264],
+    "framed": true,
+    "swatchStyle": "wide",
+    "swatchSize": [35, 20],
+    "rowHeight": 23
+  },
+  "xAxis": {
+    "domain": [0, 100],
+    "ticks": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
+    "grid": true,
+    "tickDir": "in",
+    "unit": "(%)"
+  },
+  "yAxis": {
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "footnotes": ["* (가), (나)는 각각 오세아니아, 앵글로아메리카 중 하나임.", "** A~C는 각각 돼지, 소, 양 중 하나임."],
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": 95.7192,
+      "y": 0,
+      "text": "(2023)",
+      "dx": 0,
+      "dy": 249.75,
+      "leader": false,
+      "anchor": "middle",
+      "voice": "serif"
+    }
+  ],
+  "categoryBand": {
+    "width": 21,
+    "centers": [24.25, 59.55, 94.85, 130.15, 165.45, 200.75]
+  },
+  "categoryTicks": "none"
+}

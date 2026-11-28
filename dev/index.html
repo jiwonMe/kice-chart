@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KICE Chart — Reference Proofing Workbench</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-row topbar-primary">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">K</span>
+          <div>
+            <h1>KICE Chart Proofing Table</h1>
+            <p class="subtitle">원본 평가원 도판 PNG ↔ 실시간 <code>kice-chart</code> SVG 대조</p>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="search-input"
+            placeholder="문항 ID, 과목, 차트 타입 검색 (단축키 /)"
+            autocomplete="off"
+          />
+          <span class="count-pill" id="count-pill">불러오는 중…</span>
+        </div>
+
+        <div class="segmented" role="group" aria-label="비교 모드">
+          <button type="button" class="seg-btn active" data-mode="side">나란히 <kbd>1</kbd></button>
+          <button type="button" class="seg-btn" data-mode="overlay">겹치기 <kbd>2</kbd></button>
+          <button type="button" class="seg-btn" data-mode="split">슬라이더 <kbd>3</kbd></button>
+        </div>
+      </div>
+
+      <div class="topbar-row topbar-secondary">
+        <nav class="group-tabs" id="group-tabs" aria-label="도판 분류">
+          <button type="button" class="tab active" data-group="all">전체</button>
+          <button type="button" class="tab" data-group="comparison">범주 비교 막대</button>
+          <button type="button" class="tab" data-group="composition">누적·구성비</button>
+          <button type="button" class="tab" data-group="related">복합·피라미드</button>
+          <button type="button" class="tab" data-group="fixtures">전체 22종 픽스처</button>
+        </nav>
+
+        <div class="filters">
+          <label class="ctrl">
+            <span>과목</span>
+            <select id="subject-filter">
+              <option value="all">전체</option>
+            </select>
+          </label>
+          <label class="ctrl">
+            <span>차트</span>
+            <select id="type-filter">
+              <option value="all">전체</option>
+            </select>
+          </label>
+          <label class="ctrl">
+            <span>수식</span>
+            <select id="math-engine">
+              <option value="builtin">내장 (Zero-dep)</option>
+              <option value="mathjax">MathJax SVG</option>
+              <option value="katex">KaTeX</option>
+            </select>
+          </label>
+          <label class="ctrl">
+            <span>배열</span>
+            <select id="grid-cols">
+              <option value="1">1열</option>
+              <option value="2" selected>2열</option>
+              <option value="3">3열</option>
+            </select>
+          </label>
+          <label class="ctrl overlay-only" id="opacity-ctrl" hidden>
+            <span>SVG 투명도</span>
+            <input type="range" id="overlay-opacity" min="0" max="100" value="55" />
+            <output id="overlay-opacity-val">55%</output>
+          </label>
+          <label class="ctrl checkbox-ctrl overlay-only" id="diff-ctrl" hidden>
+            <input type="checkbox" id="overlay-diff" />
+            <span>차분(Diff)</span>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <div class="status-banner" id="status-banner" hidden></div>
+      <section class="grid cols-2" id="card-grid" aria-live="polite"></section>
+    </main>
+
+    <!-- Focused Inspector Modal -->
+    <div class="inspector-backdrop" id="inspector" hidden>
+      <div class="inspector-dialog" role="dialog" aria-modal="true" aria-labelledby="inspector-title">
+        <header class="inspector-header">
+          <div class="inspector-meta">
+            <h2 id="inspector-title"></h2>
+            <span class="meta-line" id="inspector-sub"></span>
+          </div>
+          <div class="inspector-nav">
+            <button type="button" class="btn" id="insp-prev" title="이전 도판 (←)">← 이전</button>
+            <button type="button" class="btn" id="insp-next" title="다음 도판 (→)">다음 →</button>
+            <button type="button" class="btn btn-ghost" id="insp-close" title="닫기 (Esc)">✕</button>
+          </div>
+        </header>
+
+        <div class="inspector-body">
+          <div class="inspector-stage-col">
+            <div class="inspector-toolbar">
+              <div class="segmented" role="group" aria-label="인스펙터 비교 모드">
+                <button type="button" class="seg-btn" data-insp-mode="side">나란히</button>
+                <button type="button" class="seg-btn" data-insp-mode="overlay">겹치기</button>
+                <button type="button" class="seg-btn" data-insp-mode="split">슬라이더</button>
+              </div>
+              <label class="ctrl insp-overlay-only" id="insp-opacity-wrap" hidden>
+                <span>투명도</span>
+                <input type="range" id="insp-opacity" min="0" max="100" value="55" />
+                <output id="insp-opacity-val">55%</output>
+              </label>
+              <label class="ctrl checkbox-ctrl insp-overlay-only" id="insp-diff-wrap" hidden>
+                <input type="checkbox" id="insp-diff" />
+                <span>차분</span>
+              </label>
+              <label class="ctrl insp-overlay-only" id="insp-nudge-wrap" hidden>
+                <span>오프셋</span>
+                <input type="number" id="insp-dx" value="0" step="1" class="nudge-input" title="X 오프셋 (px)" />
+                <input type="number" id="insp-dy" value="0" step="1" class="nudge-input" title="Y 오프셋 (px)" />
+              </label>
+              <label class="ctrl">
+                <span>확대</span>
+                <input type="range" id="insp-zoom" min="50" max="250" value="100" step="10" />
+                <output id="insp-zoom-val">100%</output>
+              </label>
+              <label class="ctrl checkbox-ctrl" title="원본 PNG와 렌더링 SVG를 정확히 1:1 네이티브 픽셀 크기로 대조">
+                <input type="checkbox" id="insp-native" />
+                <span>1:1 원본 픽셀</span>
+              </label>
+            </div>
+            <div class="inspector-stage" id="insp-stage"></div>
+          </div>
+
+          <aside class="inspector-editor-col">
+            <div class="editor-header">
+              <span>JSON 스펙 실시간 편집</span>
+              <div class="editor-actions">
+                <button type="button" class="btn" id="btn-copy-svg">SVG 복사</button>
+                <button type="button" class="btn" id="btn-dl-svg">SVG 저장</button>
+                <button type="button" class="btn" id="btn-reset-spec">초기화</button>
+                <button type="button" class="btn btn-primary" id="btn-save-spec" hidden>파일에 저장</button>
+              </div>
+            </div>
+            <div class="editor-error" id="editor-error" hidden></div>
+            <textarea id="spec-editor" spellcheck="false" aria-label="차트 JSON 스펙"></textarea>
+            <footer class="editor-footer" id="editor-footer"></footer>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

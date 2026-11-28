@@ -1,0 +1,105 @@
+{
+  "type": "kice-bar",
+  "width": 457,
+  "height": 315,
+  "padding": 5,
+  "frame": "box",
+  "categories": [
+    "1955~1960년",
+    "2015~2020년"
+  ],
+  "series": [
+    {
+      "label": "(가)",
+      "values": [
+        6.33,
+        5.21
+      ],
+      "fill": "#989898",
+      "labels": [
+        "(가)",
+        "(가)"
+      ]
+    },
+    {
+      "label": "(나)",
+      "values": [
+        4.61,
+        1.74
+      ],
+      "fill": "#4b4b4b",
+      "labels": [
+        "(나)",
+        "(나)"
+      ]
+    },
+    {
+      "label": "(다)",
+      "values": [
+        0.46,
+        0.9
+      ],
+      "fill": "#ffffff",
+      "labels": [
+        "(다)",
+        "(다)"
+      ]
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "연\n평\n균\n도\n시\n인\n구\n증\n가\n율",
+    "domain": [
+      0,
+      7
+    ],
+    "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "tickDir": "in",
+    "labelVoice": "gothic",
+    "grid": true,
+    "unit": "(%)"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 21,
+      "axisLabel": 17,
+      "unit": 19,
+      "caption": 23,
+      "legend": 19,
+      "dataLabel": 21,
+      "title": 21,
+      "footnote": 15
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      99,
+      299
+    ],
+    "width": 142
+  },
+  "groupGap": 7,
+  "categoryTicks": "none",
+  "plotRect": {
+    "x": 51,
+    "y": 39,
+    "w": 398,
+    "h": 241
+  }
+}

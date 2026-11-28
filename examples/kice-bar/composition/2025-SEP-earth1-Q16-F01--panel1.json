@@ -1,0 +1,115 @@
+{
+  "type": "kice-bar",
+  "width": 505,
+  "height": 155,
+  "padding": 8,
+  "orientation": "horizontal",
+  "layout": "stacked",
+  "frame": "none",
+  "plotRect": {
+    "x": 16,
+    "y": 45,
+    "w": 462,
+    "h": 65
+  },
+  "categories": ["별"],
+  "series": [
+    {
+      "label": "㉠",
+      "fill": "#ccc",
+      "values": [0.2]
+    },
+    {
+      "label": "㉡",
+      "fill": "solid-white",
+      "values": [0.8]
+    }
+  ],
+  "theme": {
+    "fontSize": {
+      "title": 22,
+      "axisLabel": 21,
+      "unit": 19,
+      "tick": 25,
+      "dataLabel": 24,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 22
+    }
+  },
+  "legend": {
+    "position": "none"
+  },
+  "xAxis": {
+    "domain": [0, 1],
+    "ticks": [
+      {
+        "value": 0,
+        "label": "0"
+      },
+      {
+        "value": 0.2,
+        "label": "0.25"
+      },
+      {
+        "value": 1,
+        "label": "1.0"
+      }
+    ],
+    "grid": false,
+    "tickDir": "in",
+    "axisBreak": true
+  },
+  "yAxis": {
+    "tickDir": "none",
+    "labelVoice": "serif",
+    "hideLabels": true
+  },
+  "x2Axis": {
+    "domain": [0, 1],
+    "ticks": [
+      {
+        "value": 0,
+        "label": "0"
+      },
+      {
+        "value": 0.2,
+        "label": "0.2"
+      },
+      {
+        "value": 1,
+        "label": "1.0"
+      }
+    ],
+    "tickDir": "in"
+  },
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": 0.5,
+      "y": 0,
+      "text": "R",
+      "dx": 0,
+      "dy": -50.5,
+      "leader": false,
+      "anchor": "middle",
+      "voice": "serif"
+    },
+    {
+      "kind": "callout",
+      "x": 0.5,
+      "y": 0,
+      "text": "M",
+      "dx": 0,
+      "dy": 52.5,
+      "leader": false,
+      "anchor": "middle",
+      "voice": "serif"
+    }
+  ],
+  "categoryBand": {
+    "width": 32,
+    "centers": [32.5]
+  },
+  "categoryTicks": "none"
+}

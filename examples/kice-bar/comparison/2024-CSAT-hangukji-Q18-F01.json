@@ -1,0 +1,146 @@
+{
+  "type": "kice-bar",
+  "width": 418,
+  "height": 252,
+  "padding": 9,
+  "frame": "box",
+  "plotRect": {
+    "x": 55.5,
+    "y": 43,
+    "w": 349.5,
+    "h": 130.5
+  },
+  "categories": [
+    "1990~1999",
+    "2000~2009",
+    "2010~2019"
+  ],
+  "categoryBand": {
+    "centers": [
+      58.5,
+      174.5,
+      291.0
+    ],
+    "width": 75
+  },
+  "categoryTicks": "boundary",
+  "groupGap": 0,
+  "series": [
+    {
+      "label": "(가) (도판 판독 추정값)",
+      "values": [
+        18,
+        57,
+        62
+      ],
+      "fill": "#ffffff"
+    },
+    {
+      "label": "(나) (도판 판독 추정값)",
+      "values": [
+        63,
+        167,
+        104
+      ],
+      "fill": "hatch-135"
+    },
+    {
+      "label": "(다) (도판 판독 추정값)",
+      "values": [
+        6,
+        6,
+        9
+      ],
+      "fill": "#636363"
+    },
+    {
+      "label": "(라) (도판 판독 추정값)",
+      "values": [
+        134,
+        55,
+        46
+      ],
+      "fill": "#b2b2b2"
+    }
+  ],
+  "legend": {
+    "position": "top-left",
+    "origin": [
+      76,
+      198
+    ],
+    "layout": "row",
+    "swatchSize": [
+      21,
+      21
+    ],
+    "rowHeight": 26,
+    "padX": 0,
+    "padY": 0,
+    "items": [
+      {
+        "label": "(가)",
+        "fill": "#ffffff"
+      },
+      {
+        "label": "(나)",
+        "fill": "hatch-135"
+      },
+      {
+        "label": "(다)",
+        "fill": "#636363"
+      },
+      {
+        "label": "(라)",
+        "fill": "#b2b2b2"
+      }
+    ],
+    "framed": false
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      200
+    ],
+    "ticks": [
+      0,
+      50,
+      100,
+      150,
+      200
+    ],
+    "grid": true,
+    "tickDir": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 17,
+      "axisLabel": 17,
+      "unit": 17,
+      "legend": 22,
+      "footnote": 16,
+      "title": 22,
+      "dataLabel": 17,
+      "caption": 22
+    },
+    "gridDash": "4 2.5"
+  },
+  "title": "〈건축 연도별 주택 수〉",
+  "xAxis": {
+    "unit": "(년)"
+  },
+  "leftNote": "(2020)",
+  "source": "(통계청)",
+  "categoryLabelOffset": 12,
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": "1990~1999",
+      "y": 200,
+      "dx": -81.0,
+      "dy": -20,
+      "text": "(천 호)",
+      "anchor": "middle"
+    }
+  ]
+}

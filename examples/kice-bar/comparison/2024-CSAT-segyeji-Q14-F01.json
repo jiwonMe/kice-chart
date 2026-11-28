@@ -1,0 +1,122 @@
+{
+  "type": "kice-bar",
+  "width": 494,
+  "height": 380,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "(가)",
+    "앵글로\n아메리카",
+    "오세\n아니아",
+    "(나)",
+    "(다)",
+    "(라)"
+  ],
+  "series": [
+    {
+      "label": "1960년",
+      "values": [
+        2.6,
+        3.6,
+        4.1,
+        5.9,
+        6.7,
+        5.2
+      ],
+      "fill": "#d8d8d8"
+    },
+    {
+      "label": "1990년",
+      "values": [
+        1.7,
+        2.05,
+        2.55,
+        3.25,
+        5.95,
+        3.3
+      ],
+      "fill": "#ffffff"
+    },
+    {
+      "label": "2020년",
+      "values": [
+        1.45,
+        1.65,
+        2.15,
+        1.9,
+        4.4,
+        2
+      ],
+      "fill": "hatch-135"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      8
+    ],
+    "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic",
+    "grid": true,
+    "unit": "(명)",
+    "arrow": false
+  },
+  "legend": {
+    "position": "top-right",
+    "origin": [
+      51,
+      44
+    ],
+    "framed": true,
+    "layout": "row",
+    "padX": 4,
+    "padY": 3
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 21,
+      "axisLabel": 20,
+      "unit": 19,
+      "caption": 23,
+      "legend": 19,
+      "dataLabel": 21,
+      "title": 21,
+      "footnote": 15
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      40,
+      114,
+      189,
+      263,
+      337,
+      411
+    ],
+    "width": 50
+  },
+  "groupGap": 0,
+  "categoryTicks": "none",
+  "title": "〈지역(대륙)별 합계 출산율 변화〉",
+  "plotRect": {
+    "x": 37,
+    "y": 44,
+    "w": 450,
+    "h": 279
+  }
+}

@@ -9,7 +9,9 @@
 
 import { minorTicksBetween, type BandScale, type LinearScale } from "./scale";
 import { registerArrowMarker } from "./patterns";
-import { crisp, DefsRegistry, el, serializeSvg, type SvgChild, type SvgElement } from "./svg";
+import { resolveAxisTitle } from "./axisTitle";
+import { extractTex, renderMath } from "./math";
+import { crisp, DefsRegistry, el, n, serializeSvg, type SvgChild, type SvgElement } from "./svg";
 import { formatKiceNumber, measureText, richText, verticalStackText, verticalStackWidth } from "./text";
 import type { KiceTheme } from "./theme";
 import type { KiceAxisSpec, KiceBaseSpec, KiceFrameStyle, KiceTickSpec } from "../spec/types";
@@ -78,14 +80,44 @@ export function measureChrome(spec: KiceBaseSpec, theme: KiceTheme): ChromeMetri
   return { topTitleH, bottomFooterH, footnoteLines };
 }
 
+function measureTickWidth(label: string, theme: KiceTheme): number {
+  const tex = extractTex(label);
+  if (tex) {
+    return renderMath(tex.tex, { fontSize: theme.fontSize.tick, color: theme.ink, display: tex.display, theme }).width;
+  }
+  return measureText(label, theme.fontSize.tick);
+}
+
+function renderTickLabel(
+  label: string,
+  x: number,
+  y: number,
+  anchor: "start" | "middle" | "end",
+  theme: KiceTheme,
+): SvgElement {
+  const tex = extractTex(label);
+  if (tex) {
+    const m = renderMath(tex.tex, { fontSize: theme.fontSize.tick, color: theme.ink, display: tex.display, theme });
+    const dx = anchor === "end" ? x - m.width : anchor === "middle" ? x - m.width / 2 : x;
+    return el("g", { class: "kc-tick-math", transform: `translate(${n(dx)}, ${n(y - m.baseline)})` }, m.node);
+  }
+  return richText(label, { x, y, anchor, baseline: "central", size: theme.fontSize.tick, theme });
+}
+
 /** Measure margin needed for a vertical Y-axis (ticks + optional vertical-stacked label) */
 export function measureYAxisMargin(ticks: readonly ResolvedTick[], axis: KiceAxisSpec | undefined, theme: KiceTheme): number {
-  const fs = theme.fontSize.tick;
   let maxTickW = 0;
   if (!axis?.hideLabels) {
     for (const t of ticks) {
-      maxTickW = Math.max(maxTickW, measureText(t.label, fs));
+      maxTickW = Math.max(maxTickW, measureTickWidth(t.label, theme));
     }
+  }
+  const title = resolveAxisTitle(axis, "left", theme);
+  if (title) {
+    const fontSize = axis?.labelLayout?.fontSize ?? theme.fontSize.axisLabel;
+    const gap = axis?.labelLayout?.gap ?? fontSize * 0.28;
+    const ticksWidth = maxTickW ? maxTickW + (axis?.tickDir === "out" ? 8.5 : 6) : 0;
+    return Math.ceil(Math.max(18, title.width + gap + ticksWidth));
   }
   const tickGap = maxTickW > 0 ? maxTickW + 10 : 6;
   const labelW = axis?.label
@@ -155,14 +187,13 @@ export function renderNumericYAxis(opts: {
 
     if (!axis?.hideLabels && !(axis?.hideZero && t.value === 0)) {
       axisNodes.push(
-        richText(t.label, {
-          x: isRight ? axisX + (tickDir === "out" ? tickLen + 5 : 6) : axisX - (tickDir === "out" ? tickLen + 5 : 6),
-          y: py,
-          anchor: isRight ? "start" : "end",
-          baseline: "central",
-          size: theme.fontSize.tick,
+        renderTickLabel(
+          t.label,
+          isRight ? axisX + (tickDir === "out" ? tickLen + 5 : 6) : axisX - (tickDir === "out" ? tickLen + 5 : 6),
+          py,
+          isRight ? "start" : "end",
           theme,
-        }),
+        ),
       );
     }
   }
@@ -205,14 +236,16 @@ export function renderNumericYAxis(opts: {
   }
 
   // Axis arrow for open "axes" frame
-  if (frame === "axes" && !isRight && axis?.arrow !== false) {
+  const hasArrow = frame === "axes" && !isRight && axis?.arrow !== false;
+  const axisTop = hasArrow ? plot.y - 10 : plot.y;
+  if (hasArrow) {
     const arrowId = registerArrowMarker(defs, theme);
     axisNodes.push(
       el("line", {
         x1: crisp(axisX),
         y1: crisp(plot.y + plot.h),
         x2: crisp(axisX),
-        y2: crisp(plot.y - 10),
+        y2: crisp(axisTop),
         stroke: theme.ink,
         "stroke-width": theme.stroke.axis,
         "marker-end": `url(#${arrowId})`,
@@ -233,6 +266,39 @@ export function renderNumericYAxis(opts: {
         "stroke-width": 0.9,
       }),
     );
+  }
+
+  const title = resolveAxisTitle(axis, side, theme);
+  if (title && axis) {
+    const layout = axis.labelLayout;
+    const align = layout?.align ?? (layout ? "top" : "center");
+    const anchorTop = layout?.anchorTo === "plot" ? plot.y : axisTop;
+    const [dx, dy] = layout?.offset ?? [0, 0];
+    const top =
+      (align === "center"
+        ? plot.y + (plot.h - title.height) / 2
+        : align === "bottom"
+          ? plot.y + plot.h - title.height
+          : anchorTop) + dy;
+    // Only ticks vertically overlapping a title box displace it, so a lone origin
+    // does not push a short upper title away from the axis arrow.
+    const fontSize = layout?.fontSize ?? theme.fontSize.axisLabel;
+    const gap = layout?.gap ?? fontSize * 0.28;
+    let offset = title.width / 2 + gap;
+    if (!axis.hideLabels) {
+      for (const tick of ticks) {
+        const y = scale(tick.value);
+        if ((axis.hideZero && tick.value === 0) || y < plot.y - 1 || y > plot.y + plot.h + 1) continue;
+        for (const box of title.boxes) {
+          if (y + theme.fontSize.tick / 2 < top + box.y || y - theme.fontSize.tick / 2 > top + box.y + box.h) continue;
+          const nearEdge = isRight ? -box.x : box.x + box.w;
+          const tickWidth = measureTickWidth(tick.label, theme) + (tickDir === "out" ? tickLen + 5 : 6);
+          offset = Math.max(offset, nearEdge + gap + tickWidth);
+        }
+      }
+    }
+    axisNodes.push(title.render(axisX + (isRight ? offset : -offset) + dx, top));
+    return { grid: gridNodes, axis: axisNodes };
   }
 
   // Top-of-axis unit label (e.g. "(℃)", "(mm)", "(%)") centered cleanly over tick column
@@ -348,14 +414,13 @@ export function renderNumericXAxis(opts: {
 
     if (!axis?.hideLabels && !(axis?.hideZero && t.value === 0)) {
       axisNodes.push(
-        richText(t.label, {
-          x: px,
-          y: isTop ? axisY - (tickDir === "out" ? tickLen + 8 : 11) : axisY + (tickDir === "out" ? tickLen + 10 : tickDir === "cross" ? 15 : 13),
-          anchor: "middle",
-          baseline: "central",
-          size: theme.fontSize.tick,
+        renderTickLabel(
+          t.label,
+          px,
+          isTop ? axisY - (tickDir === "out" ? tickLen + 8 : 11) : axisY + (tickDir === "out" ? tickLen + 10 : tickDir === "cross" ? 15 : 13),
+          "middle",
           theme,
-        }),
+        ),
       );
     }
   }
@@ -444,7 +509,14 @@ export function renderNumericXAxis(opts: {
   }
 
   // Axis label centered below bottom axis, above top axis, or inline at right tip for short open-axis symbols (e.g. *t*, *I*)
-  if (axis?.label) {
+  const xTitle = resolveAxisTitle(axis ? { ...axis, unit: undefined } : undefined, isTop ? "top" : "bottom", theme);
+  if (xTitle && axis) {
+    const [dx, dy] = axis.labelLayout?.offset ?? [0, 0];
+    const ly = isTop
+      ? axisY - (axis.hideLabels ? 16 : 33) - xTitle.height / 2
+      : axisY + (axis.hideLabels ? 18 : 35) - xTitle.height / 2;
+    axisNodes.push(xTitle.render(plot.x + plot.w / 2 + dx, ly + dy));
+  } else if (axis?.label) {
     const isShortSymbol = frame === "axes" && measureText(axis.label, theme.fontSize.axisLabel) <= 36;
     const ly = isTop
       ? axisY - (axis.hideLabels ? 16 : 33)
@@ -475,6 +547,9 @@ export function renderCategoryXAxis(opts: {
   theme: KiceTheme;
   defs: DefsRegistry;
   separators?: boolean;
+  /** Optional display text per category, independent of the scale key. */
+  labels?: readonly string[];
+  labelOffset?: number;
 }): SvgElement[] {
   const { scale, axis, plot, frame, theme, defs, separators } = opts;
   const axisY = plot.y + plot.h;
@@ -510,8 +585,10 @@ export function renderCategoryXAxis(opts: {
   const tickDir = axis?.tickDir ?? (frame === "box" ? "in" : "none");
   const tickLen = tickDir === "none" ? 0 : 3.2;
 
-  scale.domain.forEach((cat, i) => {
-    const cx = scale.center(cat);
+  const labelY = axisY + (opts.labelOffset ?? 0);
+  scale.domain.forEach((key, i) => {
+    const cat = opts.labels?.[i] ?? key;
+    const cx = scale.center(key);
     if (cx === undefined) return;
     if (tickLen > 0) {
       out.push(
@@ -537,7 +614,7 @@ export function renderCategoryXAxis(opts: {
             out.push(
               richText(line, {
                 x: x0 + ci * colW,
-                y: axisY + 12.5 + li * (theme.fontSize.tick * 1.08),
+                y: labelY + 12.5 + li * (theme.fontSize.tick * 1.08),
                 anchor: "middle",
                 baseline: "central",
                 size: theme.fontSize.tick - 0.5,
@@ -553,7 +630,7 @@ export function renderCategoryXAxis(opts: {
           out.push(
             richText(line, {
               x: cx,
-              y: axisY + 13 + li * (theme.fontSize.tick * 1.12),
+              y: labelY + 13 + li * (theme.fontSize.tick * 1.12),
               anchor: "middle",
               baseline: "central",
               size: theme.fontSize.tick,
@@ -565,7 +642,7 @@ export function renderCategoryXAxis(opts: {
       }
     }
     if (separators && i < scale.domain.length - 1) {
-      const sepX = (scale(cat) ?? 0) + scale.bandwidth + (scale.step - scale.bandwidth) / 2;
+      const sepX = (cx + (scale.center(scale.domain[i + 1]) ?? cx)) / 2;
       out.push(
         el("line", {
           x1: crisp(sepX),
@@ -583,11 +660,12 @@ export function renderCategoryXAxis(opts: {
     // Place unit flush beside the last category tick (e.g. "12(월)") so it never collides with a right Y-axis
     const lastCat = scale.domain[scale.domain.length - 1];
     const lastCx = lastCat ? (scale.center(lastCat) ?? plot.x + plot.w) : plot.x + plot.w;
-    const lastW = lastCat ? measureText(lastCat.split("\n")[0], theme.fontSize.tick) : 0;
+    const lastLabel = opts.labels?.[scale.domain.length - 1] ?? lastCat;
+    const lastW = lastLabel ? measureText(lastLabel.split("\n")[0], theme.fontSize.tick) : 0;
     out.push(
       richText(axis.unit, {
         x: lastCx + lastW / 2 + 0.5,
-        y: axisY + 13,
+        y: labelY + 13,
         anchor: "start",
         baseline: "central",
         size: theme.fontSize.unit,
@@ -596,7 +674,11 @@ export function renderCategoryXAxis(opts: {
     );
   }
 
-  if (axis?.label) {
+  const catTitle = resolveAxisTitle(axis ? { ...axis, unit: undefined } : undefined, "bottom", theme);
+  if (catTitle && axis) {
+    const [dx, dy] = axis.labelLayout?.offset ?? [0, 0];
+    out.push(catTitle.render(plot.x + plot.w / 2 + dx, axisY + 31 - catTitle.height / 2 + dy));
+  } else if (axis?.label) {
     out.push(
       richText(axis.label, {
         x: plot.x + plot.w / 2,

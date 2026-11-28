@@ -1,0 +1,290 @@
+[
+  {
+    "folder": "막대·선 복합 그래프",
+    "source": "대표_경제_2023-CSAT-kyungje-Q19-F01.png",
+    "size": [
+      663,
+      273
+    ],
+    "scope": "full",
+    "renderer": "kice-combo",
+    "description": "Dotted exchange-rate path, volume bars, A/B period arrows. Unlabeled levels encode relative drawing heights, not exchange rates or trade volumes.",
+    "specs": [
+      "specs/2023-CSAT-kyungje-Q19-F01.json"
+    ]
+  },
+  {
+    "folder": "막대·선 복합 그래프",
+    "source": "대표_세계지리_2023-JUN-segyeji-Q12-F01.png",
+    "size": [
+      607,
+      348
+    ],
+    "scope": "full",
+    "renderer": "kice-combo",
+    "description": "Population line (left, 억 명); regional shares stacked to 100% (right).",
+    "specs": [
+      "specs/2023-JUN-segyeji-Q12-F01.json"
+    ]
+  },
+  {
+    "folder": "막대·선 복합 그래프",
+    "source": "대표_한국지리_2026-SEP-hangukji-Q12-F01.png",
+    "size": [
+      733,
+      388
+    ],
+    "scope": "full",
+    "renderer": "kice-combo",
+    "description": "Monthly signed temperature line and precipitation bars on aligned dual zero axes.",
+    "specs": [
+      "specs/2026-SEP-hangukji-Q12-F01.json"
+    ]
+  },
+  {
+    "folder": "막대·선 복합 그래프",
+    "source": "부도구_세계지리_2026-JUN-segyeji-Q12-F01.png",
+    "size": [
+      733,
+      608
+    ],
+    "scope": "crop",
+    "renderer": "kice-bar",
+    "description": "Upper right: grouped positive January and negative July precipitation differences. Upper-left temperature line and lower map are separate.",
+    "specs": [
+      "specs/2026-JUN-segyeji-Q12-F01-bars.json"
+    ]
+  },
+  {
+    "folder": "막대·선 복합 그래프",
+    "source": "부도구_한국지리_2023-CSAT-hangukji-Q17-F01.png",
+    "size": [
+      732,
+      947
+    ],
+    "scope": "crop",
+    "renderer": "kice-combo",
+    "description": "Left column (가), (나), (다): age-band population share bars with sex-ratio lines. Exclude map and answer choices.",
+    "specs": [
+      "specs/2023-CSAT-hangukji-Q17-F01--panel1.json",
+      "specs/2023-CSAT-hangukji-Q17-F01--panel2.json",
+      "specs/2023-CSAT-hangukji-Q17-F01--panel3.json"
+    ]
+  },
+  {
+    "folder": "막대·선 복합 그래프",
+    "source": "부도구_한국지리_2023-JUN-hangukji-Q19-F01.png",
+    "size": [
+      775,
+      735
+    ],
+    "scope": "crop",
+    "renderer": "kice-combo",
+    "description": "Upper (가), (나): age-band population (천 명) and sex ratio. Different population scales. Exclude lower map.",
+    "specs": [
+      "specs/2023-JUN-hangukji-Q19-F01--panel1.json",
+      "specs/2023-JUN-hangukji-Q19-F01--panel2.json"
+    ]
+  },
+  {
+    "folder": "막대·점 복합 그래프",
+    "source": "대표_한국지리_2023-SEP-hangukji-Q06-F01.png",
+    "size": [
+      597,
+      363
+    ],
+    "scope": "crop",
+    "renderer": "kice-bar",
+    "description": "Population bars at left; longitude values at right are a table, not plotted points.",
+    "specs": [
+      "specs/2023-SEP-hangukji-Q06-F01-bars.json"
+    ]
+  },
+  {
+    "folder": "막대·점 복합 그래프",
+    "source": "부도구_세계지리_2023-JUN-segyeji-Q16-F01.png",
+    "size": [
+      762,
+      493
+    ],
+    "scope": "crop",
+    "renderer": "kice-combo",
+    "description": "Left: January/July precipitation differences with month-matched open/filled temperature dots. Map and shared footnotes outside crop.",
+    "specs": [
+      "specs/2023-JUN-segyeji-Q16-F01-chart.json"
+    ]
+  },
+  {
+    "folder": "막대·점 복합 그래프",
+    "source": "부도구_세계지리_2024-CSAT-segyeji-Q19-F01.png",
+    "size": [
+      775,
+      735
+    ],
+    "scope": "crop",
+    "renderer": "kice-bar",
+    "description": "Upper right (나) precipitation bars. Upper left (가) temperature dots use their own frame; exclude them and the map.",
+    "specs": [
+      "specs/2024-CSAT-segyeji-Q19-F01-bars.json"
+    ]
+  },
+  {
+    "folder": "막대·점 복합 그래프",
+    "source": "부도구_세계지리_2024-JUN-segyeji-Q20-F01.png",
+    "size": [
+      760,
+      478
+    ],
+    "scope": "crop",
+    "renderer": "kice-combo",
+    "description": "Left 2 × 2 panels (가)–(라), January and July precipitation bars with open temperature dots. Shared legend; map excluded.",
+    "specs": [
+      "specs/2024-JUN-segyeji-Q20-F01--panel1.json",
+      "specs/2024-JUN-segyeji-Q20-F01--panel2.json",
+      "specs/2024-JUN-segyeji-Q20-F01--panel3.json",
+      "specs/2024-JUN-segyeji-Q20-F01--panel4.json"
+    ]
+  },
+  {
+    "folder": "막대·점 복합 그래프",
+    "source": "부도구_세계지리_2025-CSAT-segyeji-Q19-F01.png",
+    "size": [
+      725,
+      678
+    ],
+    "scope": "crop",
+    "renderer": "kice-bar",
+    "description": "Upper right (나): signed precipitation differences. Temperature dots in the independent left plot, shared notes and map excluded.",
+    "specs": [
+      "specs/2025-CSAT-segyeji-Q19-F01-bars.json"
+    ]
+  },
+  {
+    "folder": "막대·점 복합 그래프",
+    "source": "부도구_세계지리_2027-CSAT-segyeji-Q15-F01.png",
+    "size": [
+      768,
+      810
+    ],
+    "scope": "crop",
+    "renderer": "kice-combo",
+    "description": "Three upper panels: signed precipitation bars with unconnected temperature-difference dots; exclude map and answer choices.",
+    "specs": [
+      "specs/2027-CSAT-segyeji-Q15-F01--panel1.json",
+      "specs/2027-CSAT-segyeji-Q15-F01--panel2.json",
+      "specs/2027-CSAT-segyeji-Q15-F01--panel3.json"
+    ]
+  },
+  {
+    "folder": "막대·점 복합 그래프",
+    "source": "부도구_한국지리_2023-CSAT-hangukji-Q16-F01.png",
+    "size": [
+      763,
+      402
+    ],
+    "scope": "crop",
+    "renderer": "kice-combo",
+    "description": "Left: farmland area bars (천 ha, right) and Seoul commuting share dots (%, left); map excluded.",
+    "specs": [
+      "specs/2023-CSAT-hangukji-Q16-F01-chart.json"
+    ]
+  },
+  {
+    "folder": "막대·점 복합 그래프",
+    "source": "부도구_한국지리_2023-JUN-hangukji-Q15-F01.png",
+    "size": [
+      735,
+      370
+    ],
+    "scope": "crop",
+    "renderer": "kice-combo",
+    "description": "Left: annual precipitation bars and annual temperature-range dots; map excluded.",
+    "specs": [
+      "specs/2023-JUN-hangukji-Q15-F01-chart.json"
+    ]
+  },
+  {
+    "folder": "막대·점 복합 그래프",
+    "source": "부도구_한국지리_2023-SEP-hangukji-Q12-F01.png",
+    "size": [
+      633,
+      440
+    ],
+    "scope": "crop",
+    "renderer": "kice-combo",
+    "description": "Left: three age shares stacked to 100%, apartment share as an independent dot on the same axis. Map excluded.",
+    "specs": [
+      "specs/2023-SEP-hangukji-Q12-F01-chart.json"
+    ]
+  },
+  {
+    "folder": "막대·점 복합 그래프",
+    "source": "부도구_한국지리_2024-JUN-hangukji-Q11-F01.png",
+    "size": [
+      747,
+      400
+    ],
+    "scope": "crop",
+    "renderer": "kice-combo",
+    "description": "Left: annual precipitation bars and temperature-range dots; one full-width break on both scales. Map excluded.",
+    "specs": [
+      "specs/2024-JUN-hangukji-Q11-F01-chart.json"
+    ]
+  },
+  {
+    "folder": "막대·점 복합 그래프",
+    "source": "부도구_한국지리_2024-SEP-hangukji-Q08-F01.png",
+    "size": [
+      660,
+      327
+    ],
+    "scope": "crop",
+    "renderer": "kice-combo",
+    "description": "Left: one precipitation bar, filled temperature-range dot and open hottest-month temperature dot per category. Map excluded.",
+    "specs": [
+      "specs/2024-SEP-hangukji-Q08-F01-chart.json"
+    ]
+  },
+  {
+    "folder": "막대·점 복합 그래프",
+    "source": "부도구_한국지리_2027-CSAT-hangukji-Q05-F01.png",
+    "size": [
+      743,
+      367
+    ],
+    "scope": "crop",
+    "renderer": "kice-combo",
+    "description": "Left: 2020 commuting population bars (만 명, left), 2005–2025 growth dots (%, right); map and inset excluded.",
+    "specs": [
+      "specs/2027-CSAT-hangukji-Q05-F01-chart.json"
+    ]
+  },
+  {
+    "folder": "좌우 대칭 막대·인구 피라미드",
+    "source": "대표_사회·문화_2026-JUN-sahoe-Q12-F01.png",
+    "size": [
+      405,
+      187
+    ],
+    "scope": "full",
+    "renderer": "kice-pyramid",
+    "description": "Categorical mirrored A/B/C pairs with direct percent labels; sides are times, not sexes.",
+    "specs": [
+      "specs/2026-JUN-sahoe-Q12-F01.json"
+    ]
+  },
+  {
+    "folder": "좌우 대칭 막대·인구 피라미드",
+    "source": "대표_세계지리_2026-SEP-segyeji-Q10-F01.png",
+    "size": [
+      775,
+      305
+    ],
+    "scope": "full",
+    "renderer": "kice-pyramid",
+    "description": "Three five-year age pyramids through 85–90, with a shared 0–12% scale. Shares are graphical estimates.",
+    "specs": [
+      "specs/2026-SEP-segyeji-Q10-F01.json"
+    ]
+  }
+]

@@ -1,0 +1,89 @@
+{
+  "type": "kice-bar",
+  "width": 755,
+  "height": 325,
+  "padding": 8,
+  "orientation": "horizontal",
+  "layout": "percent",
+  "frame": "none",
+  "plotRect": {
+    "x": 31,
+    "y": 0,
+    "w": 664,
+    "h": 187
+  },
+  "categories": ["A", "B", "C"],
+  "series": [
+    {
+      "label": "아시아·태평양",
+      "fill": "#e5e5e5",
+      "values": [98.6, 61.6, 13.3]
+    },
+    {
+      "label": "앵글로아메리카",
+      "fill": "hatch-45",
+      "values": [0.8, 0.3, 12.3]
+    },
+    {
+      "label": "서남아시아·북부 아프리카",
+      "fill": "#494949",
+      "values": [0.3, 19.9, 0.6]
+    },
+    {
+      "label": "사하라 이남 아프리카",
+      "fill": "solid-white",
+      "values": [0.1, 15.5, 23.8]
+    },
+    {
+      "label": "유럽",
+      "fill": "h-stripe",
+      "values": [0.2, 2.7, 25.6]
+    },
+    {
+      "label": "라틴 아메리카",
+      "fill": "dots",
+      "values": [0.0, 0.0, 24.4]
+    }
+  ],
+  "theme": {
+    "fontSize": {
+      "title": 22,
+      "axisLabel": 21,
+      "unit": 19,
+      "tick": 21,
+      "dataLabel": 21,
+      "legend": 17,
+      "footnote": 18,
+      "caption": 22
+    }
+  },
+  "legend": {
+    "position": "bottom",
+    "layout": "row",
+    "origin": [38, 224],
+    "framed": true,
+    "swatchStyle": "wide",
+    "columns": 3,
+    "swatchSize": [24, 15],
+    "rowHeight": 31
+  },
+  "xAxis": {
+    "domain": [0, 100],
+    "ticks": [0, 20, 40, 60, 80, 100],
+    "grid": true,
+    "tickDir": "in",
+    "unit": "(%)",
+    "minorSubdivisions": 2
+  },
+  "yAxis": {
+    "tickDir": "none",
+    "labelVoice": "serif"
+  },
+  "footnotes": ["* 해당 종교의 전 세계 신자 수에서 각 지역의 신자 수가 차지하는 비율임."],
+  "categoryBand": {
+    "width": 31,
+    "centers": [24.5, 90.5, 153.5]
+  },
+  "categoryTicks": "none",
+  "axisMode": "value"
+}

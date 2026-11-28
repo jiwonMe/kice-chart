@@ -1,0 +1,94 @@
+{
+  "type": "kice-bar",
+  "width": 244,
+  "height": 347,
+  "padding": 8,
+  "orientation": "vertical",
+  "layout": "percent",
+  "frame": "none",
+  "plotRect": {
+    "x": 42,
+    "y": 40,
+    "w": 147,
+    "h": 262
+  },
+  "categories": ["종교별 신자 수 구성"],
+  "series": [
+    {
+      "label": "A",
+      "fill": "#a6a6a6",
+      "values": [28.6],
+      "labels": ["A"]
+    },
+    {
+      "label": "B",
+      "fill": "hatch-45",
+      "values": [25.2],
+      "labels": ["B"]
+    },
+    {
+      "label": "C",
+      "fill": "#d8d8d8",
+      "values": [10.7],
+      "labels": ["C"]
+    },
+    {
+      "label": "D",
+      "fill": "dots",
+      "values": [6.1],
+      "labels": [""]
+    },
+    {
+      "label": "기타",
+      "fill": "solid-white",
+      "values": [29.4],
+      "labels": ["기타"]
+    }
+  ],
+  "theme": {
+    "fontSize": {
+      "title": 22,
+      "axisLabel": 21,
+      "unit": 19,
+      "tick": 21,
+      "dataLabel": 21,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 20
+    }
+  },
+  "legend": {
+    "position": "none"
+  },
+  "caption": "〈종교별 신자 수 구성〉",
+  "xAxis": {
+    "tickDir": "none",
+    "labelVoice": "serif",
+    "hideLabels": true
+  },
+  "yAxis": {
+    "domain": [0, 100],
+    "ticks": [0, 20, 40, 60, 80, 100],
+    "grid": true,
+    "tickDir": "in",
+    "unit": "(%)"
+  },
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": 0,
+      "y": 67,
+      "text": "D",
+      "dx": 71,
+      "dy": 0,
+      "leader": true,
+      "anchor": "start",
+      "voice": "serif"
+    }
+  ],
+  "categoryBand": {
+    "width": 102,
+    "centers": [96]
+  },
+  "categoryTicks": "none"
+}

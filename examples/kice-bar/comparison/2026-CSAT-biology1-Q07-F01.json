@@ -1,0 +1,74 @@
+{
+  "type": "kice-bar",
+  "width": 174,
+  "height": 174,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "Ⅰ",
+    "Ⅱ"
+  ],
+  "series": [
+    {
+      "label": "티록신 농도",
+      "values": [
+        87,
+        18
+      ],
+      "fill": "#cacaca"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "티록신 농도",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "top",
+      "columns": [
+        "티록신 농도",
+        "(상댓값)"
+      ]
+    },
+    "domain": [
+      0,
+      109
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 24,
+      "axisLabel": 23,
+      "unit": 22,
+      "caption": 26,
+      "legend": 22,
+      "dataLabel": 24,
+      "title": 24,
+      "footnote": 18
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      29.0,
+      64.0
+    ],
+    "width": 21.0
+  },
+  "plotRect": {
+    "x": 72,
+    "y": 19,
+    "w": 92,
+    "h": 109
+  }
+}

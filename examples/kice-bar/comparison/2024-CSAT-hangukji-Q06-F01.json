@@ -1,0 +1,178 @@
+{
+  "type": "kice-bar",
+  "width": 690,
+  "height": 385,
+  "padding": 9,
+  "frame": "box",
+  "plotRect": {
+    "x": 41,
+    "y": 63,
+    "w": 638,
+    "h": 242
+  },
+  "categories": [
+    "1월",
+    "2월",
+    "3월",
+    "4월",
+    "5월",
+    "6월",
+    "7월",
+    "8월",
+    "9월",
+    "10월",
+    "11월",
+    "12월"
+  ],
+  "categoryBand": {
+    "centers": [
+      27.0,
+      80.15,
+      133.3,
+      186.45,
+      239.6,
+      292.75,
+      345.9,
+      399.05,
+      452.2,
+      505.35,
+      558.5,
+      611.65
+    ],
+    "width": 35
+  },
+  "categoryTicks": "boundary",
+  "groupGap": 3,
+  "series": [
+    {
+      "label": "(가) (도판 판독 추정값)",
+      "values": [
+        33.5,
+        16.7,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        50
+      ],
+      "fill": "#b2b2b2"
+    },
+    {
+      "label": "(나) (도판 판독 추정값)",
+      "values": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        83.5,
+        16.5,
+        null,
+        null,
+        null,
+        null
+      ],
+      "fill": "#000000"
+    },
+    {
+      "label": "(다) (도판 판독 추정값)",
+      "values": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        37.5,
+        37.5,
+        25,
+        null,
+        null
+      ],
+      "fill": "#ffffff"
+    }
+  ],
+  "legend": {
+    "position": "top-left",
+    "origin": [
+      47,
+      69
+    ],
+    "layout": "row",
+    "swatchSize": [
+      17,
+      16
+    ],
+    "rowHeight": 32,
+    "padX": 6,
+    "padY": 3,
+    "items": [
+      {
+        "label": "(가)",
+        "fill": "#b2b2b2"
+      },
+      {
+        "label": "(나)",
+        "fill": "#000000"
+      },
+      {
+        "label": "(다)",
+        "fill": "#ffffff"
+      }
+    ]
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      100
+    ],
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+    ],
+    "grid": true,
+    "tickDir": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 20,
+      "axisLabel": 20,
+      "unit": 20,
+      "legend": 19,
+      "footnote": 16.5,
+      "title": 22,
+      "dataLabel": 20,
+      "caption": 22
+    },
+    "gridDash": "4 2.5"
+  },
+  "title": "〈자연재해의 월별 피해 발생률〉",
+  "categoryLabelOffset": 15,
+  "footnotes": [
+    "　* 2012~2021년의 누적치임.",
+    "** 각 자연재해별 전체 피해 건수 중 해당 월의 비율을 나타냄."
+  ],
+  "source": "(행정안전부)",
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": "1월",
+      "y": 100,
+      "dx": -44.0,
+      "dy": -19,
+      "text": "(%)",
+      "anchor": "middle"
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "type": "kice-bar",
+  "width": 713,
+  "height": 310,
+  "padding": 8,
+  "orientation": "horizontal",
+  "layout": "percent",
+  "frame": "box",
+  "plotRect": {
+    "x": 62,
+    "y": 12,
+    "w": 587,
+    "h": 231
+  },
+  "categories": ["(가)", "(나)", "(다)"],
+  "series": [
+    {
+      "label": "1번째 구간",
+      "fill": "#bfbfbf",
+      "values": [20, 28.8, 30.2],
+      "labels": ["A", "B", "B"],
+      "fills": ["#bfbfbf", "#e5e5e5", "#e5e5e5"]
+    },
+    {
+      "label": "2번째 구간",
+      "fill": "solid-white",
+      "values": [15.3, 21.1, 9.2],
+      "labels": ["인도네시아", "A", "C"],
+      "fills": ["solid-white", "#bfbfbf", "#969696"]
+    },
+    {
+      "label": "3번째 구간",
+      "fill": "solid-white",
+      "values": [11.6, 8.9, 8.7],
+      "labels": ["필리핀", "독일", "캐나다"],
+      "fills": ["solid-white", "solid-white", "solid-white"]
+    },
+    {
+      "label": "4번째 구간",
+      "fill": "solid-white",
+      "values": [9.7, 4.6, 7.2],
+      "labels": ["", "", "A"],
+      "fills": ["solid-white", "solid-white", "#bfbfbf"]
+    },
+    {
+      "label": "5번째 구간",
+      "fill": "solid-white",
+      "values": [8.7, 4.5, 4.6],
+      "labels": ["", "", ""],
+      "fills": ["solid-white", "solid-white", "solid-white"]
+    },
+    {
+      "label": "6번째 구간",
+      "fill": "solid-white",
+      "values": [34.7, 32.1, 40.1],
+      "labels": ["기타", "기타", "기타"],
+      "fills": ["solid-white", "solid-white", "solid-white"]
+    }
+  ],
+  "theme": {
+    "fontSize": {
+      "title": 22,
+      "axisLabel": 21,
+      "unit": 19,
+      "tick": 21,
+      "dataLabel": 18,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 22
+    },
+    "defaultVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "xAxis": {
+    "domain": [0, 100],
+    "ticks": [0, 20, 40, 60, 80, 100],
+    "grid": false,
+    "tickDir": "in",
+    "unit": "(%)",
+    "minorSubdivisions": 2
+  },
+  "yAxis": {
+    "tickDir": "in",
+    "labelVoice": "serif"
+  },
+  "source": "(2019)",
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": 51.75,
+      "y": 0,
+      "text": "튀르키예(터키)",
+      "dx": -22,
+      "dy": -30,
+      "leader": true,
+      "anchor": "end",
+      "voice": "gothic"
+    },
+    {
+      "kind": "callout",
+      "x": 60.95,
+      "y": 0,
+      "text": "뉴질랜드",
+      "dx": 22,
+      "dy": -30,
+      "leader": true,
+      "anchor": "start",
+      "voice": "gothic"
+    },
+    {
+      "kind": "callout",
+      "x": 61.1,
+      "y": 1,
+      "text": "영국",
+      "dx": -22,
+      "dy": -30,
+      "leader": true,
+      "anchor": "end",
+      "voice": "gothic"
+    },
+    {
+      "kind": "callout",
+      "x": 65.65,
+      "y": 1,
+      "text": "인도",
+      "dx": 21,
+      "dy": -30,
+      "leader": true,
+      "anchor": "start",
+      "voice": "gothic"
+    },
+    {
+      "kind": "callout",
+      "x": 57.6,
+      "y": 2,
+      "text": "러시아",
+      "dx": 18,
+      "dy": -30,
+      "leader": true,
+      "anchor": "start",
+      "voice": "gothic"
+    }
+  ],
+  "categoryBand": {
+    "width": 44,
+    "centers": [43.5, 115.5, 187.5]
+  },
+  "categoryTicks": "boundary"
+}

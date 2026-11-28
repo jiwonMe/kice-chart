@@ -1,0 +1,110 @@
+{
+  "type": "kice-bar",
+  "width": 607,
+  "height": 320,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11"
+  ],
+  "series": [
+    {
+      "label": "회원 수",
+      "values": [
+        6,
+        8,
+        10,
+        12,
+        10,
+        16,
+        12,
+        10,
+        8,
+        6,
+        3
+      ],
+      "fill": "#cacaca"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "회\n원\n수\n(명)",
+    "domain": [
+      0.0,
+      17.47
+    ],
+    "ticks": [
+      0,
+      5,
+      10,
+      15
+    ],
+    "tickDir": "in",
+    "labelVoice": "gothic",
+    "arrow": false
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 20,
+      "axisLabel": 19,
+      "unit": 24,
+      "caption": 28,
+      "legend": 24,
+      "dataLabel": 21,
+      "title": 26,
+      "footnote": 20
+    }
+  },
+  "showValues": true,
+  "categoryBand": {
+    "centers": [
+      43.0,
+      86.0,
+      128.5,
+      171.0,
+      214.0,
+      257.0,
+      299.5,
+      342.0,
+      385.0,
+      428.0,
+      471.0
+    ],
+    "width": 25
+  },
+  "plotRect": {
+    "x": 78,
+    "y": 18,
+    "w": 521,
+    "h": 235
+  },
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": "1",
+      "y": 0,
+      "text": "선호도 점수",
+      "dx": 434.0,
+      "dy": 40,
+      "anchor": "middle",
+      "voice": "gothic"
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "type": "kice-bar",
+  "width": 441,
+  "height": 408,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "H_2O(*g*)",
+    "H(*g*)",
+    "O(*g*)"
+  ],
+  "series": [
+    {
+      "label": "생성 엔탈피",
+      "values": [
+        -112,
+        155,
+        182
+      ],
+      "fill": "#b1b1b1"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic",
+    "hideLabels": true
+  },
+  "yAxis": {
+    "arrow": true,
+    "label": "생성 엔탈피",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "domain": [
+      -129,
+      246
+    ],
+    "ticks": [
+      {
+        "value": -112,
+        "label": "*a*"
+      },
+      {
+        "value": 155,
+        "label": "*b*"
+      },
+      {
+        "value": 182,
+        "label": "*c*"
+      },
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic",
+    "unit": "(kJ/mol)"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 26,
+      "axisLabel": 24,
+      "unit": 30,
+      "caption": 28,
+      "legend": 24,
+      "dataLabel": 26,
+      "title": 26,
+      "footnote": 20
+    }
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": "H_2O(*g*)",
+      "y": -112,
+      "toX": false,
+      "toY": true
+    },
+    {
+      "kind": "dropline",
+      "x": "H(*g*)",
+      "y": 155,
+      "toX": false,
+      "toY": true
+    },
+    {
+      "kind": "dropline",
+      "x": "O(*g*)",
+      "y": 182,
+      "toX": false,
+      "toY": true
+    },
+    {
+      "kind": "hline",
+      "value": 0,
+      "lineStyle": "solid"
+    },
+    {
+      "kind": "callout",
+      "x": "H_2O(*g*)",
+      "y": 0,
+      "text": "H_2O(*g*)",
+      "dy": -18,
+      "anchor": "middle"
+    },
+    {
+      "kind": "callout",
+      "x": "H(*g*)",
+      "y": 0,
+      "text": "H(*g*)",
+      "dy": 20,
+      "anchor": "middle"
+    },
+    {
+      "kind": "callout",
+      "x": "O(*g*)",
+      "y": 0,
+      "text": "O(*g*)",
+      "dy": 20,
+      "anchor": "middle"
+    }
+  ],
+  "valueBreak": {
+    "local": true,
+    "domain": [
+      -60,
+      -53
+    ],
+    "at": 0.192,
+    "gap": 7,
+    "waveLength": 36,
+    "amplitude": 3
+  },
+  "categoryBand": {
+    "centers": [
+      72.5,
+      159.0,
+      245.0
+    ],
+    "width": 29
+  },
+  "plotRect": {
+    "x": 141,
+    "y": 22,
+    "w": 291,
+    "h": 375
+  },
+  "axisMode": "value"
+}

@@ -1,0 +1,90 @@
+{
+  "type": "kice-bar",
+  "width": 463,
+  "height": 407,
+  "padding": 12,
+  "orientation": "vertical",
+  "layout": "percent",
+  "frame": "box",
+  "plotRect": {
+    "x": 87,
+    "y": 69,
+    "w": 325.5,
+    "h": 193.5
+  },
+  "categories": ["(가)", "(나)", "(다)"],
+  "series": [
+    {
+      "label": "100만 명 이상 시 지역",
+      "fill": "#000000",
+      "values": [31.0, -0.0, -0.0]
+    },
+    {
+      "label": "50만~100만 명 미만 시 지역",
+      "fill": "hatch-45",
+      "values": [16.5, 31.5, 0.0]
+    },
+    {
+      "label": "20만~50만 명 미만 시 지역",
+      "fill": "#7e7e7e",
+      "values": [28.2, 15.5, 42.9]
+    },
+    {
+      "label": "20만 명 미만 시 지역",
+      "fill": "#d8d8d8",
+      "values": [10.3, 32.3, 14.5]
+    },
+    {
+      "label": "군(郡) 지역",
+      "fill": "solid-white",
+      "values": [14.0, 20.7, 42.6]
+    }
+  ],
+  "categoryBand": {
+    "centers": [54, 162.5, 271],
+    "width": 44
+  },
+  "categoryTicks": "boundary",
+  "categoryLabelOffset": 18,
+  "legend": {
+    "position": "bottom",
+    "layout": "row",
+    "origin": [13.5, 295.5],
+    "framed": true,
+    "swatchSize": [14, 14],
+    "rowHeight": 23.5,
+    "padX": 8,
+    "padY": 3,
+    "columns": 2
+  },
+  "theme": {
+    "paper": "#ffffff",
+    "ink": "#171717",
+    "grid": "#343434",
+    "gridDash": "4 2.5",
+    "fontSize": {
+      "title": 21.3,
+      "axisLabel": 22,
+      "unit": 19,
+      "tick": 22,
+      "dataLabel": 18,
+      "legend": 16.1,
+      "footnote": 17,
+      "caption": 22
+    }
+  },
+  "xAxis": {
+    "tickDir": "in",
+    "labelVoice": "serif"
+  },
+  "yAxis": {
+    "domain": [0, 100],
+    "ticks": [0, 20, 40, 60, 80, 100],
+    "grid": true,
+    "tickDir": "none",
+    "unit": "(%)"
+  },
+  "title": "〈인구 규모에 따른 시·군 지역 인구 비율〉",
+  "leftNote": "(2020)",
+  "source": "(통계청)"
+}

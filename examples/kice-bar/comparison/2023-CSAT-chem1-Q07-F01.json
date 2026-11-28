@@ -1,0 +1,104 @@
+{
+  "type": "kice-bar",
+  "width": 729,
+  "height": 237,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "*t*_1",
+    "*t*_2",
+    "*t*_3"
+  ],
+  "series": [
+    {
+      "label": "(가)",
+      "values": [
+        116,
+        75,
+        75
+      ],
+      "fill": "#ffffff"
+    },
+    {
+      "label": "(나)",
+      "values": [
+        130,
+        113,
+        95
+      ],
+      "fill": "#7e7e7e"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top",
+      "math": "\\frac{\\mathrm{H}_2\\mathrm{O}(l)\\text{의 양(mol)}}{\\mathrm{H}_2\\mathrm{O}(g)\\text{의 양(mol)}}"
+    },
+    "domain": [
+      0,
+      145
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "top-right",
+    "origin": [
+      599,
+      47
+    ],
+    "framed": true,
+    "layout": "column",
+    "padX": 4,
+    "padY": 3
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 25,
+      "axisLabel": 24,
+      "unit": 23,
+      "caption": 27,
+      "legend": 23,
+      "dataLabel": 25,
+      "title": 25,
+      "footnote": 19
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      69,
+      176,
+      283
+    ],
+    "width": 71
+  },
+  "groupGap": 8,
+  "categoryTicks": "none",
+  "plotRect": {
+    "x": 225,
+    "y": 20,
+    "w": 350,
+    "h": 145
+  },
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": "*t*_1",
+      "y": 0,
+      "text": "시간",
+      "dx": 106,
+      "dy": 49,
+      "anchor": "middle",
+      "voice": "gothic"
+    }
+  ]
+}

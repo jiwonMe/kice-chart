@@ -11,7 +11,21 @@ export interface SvgElement {
   children: SvgChild[];
 }
 
-export type SvgChild = SvgElement | string | null | undefined | false;
+export interface SvgRaw {
+  readonly raw: string;
+}
+
+export type SvgChild = SvgElement | SvgRaw | string | null | undefined | false;
+
+/** Embed pre-rendered SVG/XML markup (e.g. MathJax SVG or KaTeX foreignObject). */
+export function rawSvg(raw: string): SvgRaw {
+  return { raw };
+}
+
+/** Narrow an `SvgChild` to an `SvgElement` (excludes strings, `SvgRaw`, and falsy values). */
+export function isSvgElement(child: SvgChild): child is SvgElement {
+  return typeof child === "object" && child !== null && "tag" in child;
+}
 
 /** Round coordinates cleanly to 2 decimal places so SVG stays compact and deterministic */
 export function n(v: number): number {
@@ -70,6 +84,8 @@ export function serializeSvg(node: SvgElement): string {
   for (const ch of node.children) {
     if (typeof ch === "string") {
       parts.push(escXml(ch));
+    } else if (ch && "raw" in ch) {
+      parts.push(ch.raw);
     } else if (ch) {
       parts.push(serializeSvg(ch));
     }

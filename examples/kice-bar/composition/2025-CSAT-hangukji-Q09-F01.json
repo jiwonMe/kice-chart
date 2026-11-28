@@ -1,0 +1,193 @@
+{
+  "type": "kice-bar",
+  "width": 459,
+  "height": 537,
+  "padding": 8,
+  "orientation": "horizontal",
+  "layout": "percent",
+  "frame": "none",
+  "plotRect": {
+    "x": 49,
+    "y": 0,
+    "w": 355.5,
+    "h": 432.5
+  },
+  "categories": ["(가)", "(나)", "(다)", "(라)"],
+  "series": [
+    {
+      "label": "A",
+      "fill": "#e5e5e5",
+      "values": [48.1, 0, 52.3, 0],
+      "labels": ["A", "", "A", ""]
+    },
+    {
+      "label": "B",
+      "fill": "#585858",
+      "values": [16.7, 0, 0, 0],
+      "labels": ["B", "", "", ""]
+    },
+    {
+      "label": "C",
+      "fill": "#a6a6a6",
+      "values": [0, 48.2, 0, 0],
+      "labels": ["", "C", "", ""]
+    },
+    {
+      "label": "D",
+      "fill": "hatch-45",
+      "values": [0, 0, 0, 21.0],
+      "labels": ["", "", "", "D"]
+    },
+    {
+      "label": "식료품",
+      "fill": "solid-white",
+      "values": [0, 3.0, 0, 0]
+    },
+    {
+      "label": "산업용 기계 및 장비 수리업",
+      "fill": "solid-white",
+      "values": [0, 1.4, 0, 0]
+    },
+    {
+      "label": "전기 장비",
+      "fill": "solid-white",
+      "values": [0, 0, 8.0, 20.4],
+      "labels": ["", "", "", "전기 장비"]
+    },
+    {
+      "label": "화학 물질 및 화학 제품(의약품 제외)",
+      "fill": "solid-white",
+      "values": [0, 0, 7.9, 0]
+    },
+    {
+      "label": "기타 기계 및 장비",
+      "fill": "solid-white",
+      "values": [8.3, 0, 0, 16.7]
+    },
+    {
+      "label": "기타",
+      "fill": "solid-white",
+      "values": [26.9, 47.4, 31.8, 41.9],
+      "labels": ["기타", "기타", "기타", "기타"]
+    }
+  ],
+  "categoryBand": {
+    "centers": [53.5, 159, 264, 369.5],
+    "width": 46.5
+  },
+  "categoryTicks": "none",
+  "categoryLabelOffset": 6,
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "paper": "#ffffff",
+    "ink": "#171717",
+    "grid": "#343434",
+    "gridDash": "4 2.5",
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 22,
+      "unit": 19,
+      "tick": 20,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 16,
+      "caption": 22
+    },
+    "defaultVoice": "gothic"
+  },
+  "yAxis": {
+    "tickDir": "none",
+    "labelVoice": "serif"
+  },
+  "xAxis": {
+    "domain": [0, 100],
+    "ticks": [0, 20, 40, 60, 80, 100],
+    "grid": false,
+    "tickDir": "in",
+    "unit": "(%)"
+  },
+  "axisMode": "value",
+  "source": "(통계청)",
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": 68.95,
+      "y": 0,
+      "dx": -19,
+      "dy": -39,
+      "text": "기타 기계 및 장비",
+      "anchor": "end",
+      "voice": "gothic",
+      "leader": true
+    },
+    {
+      "kind": "callout",
+      "x": 49.7,
+      "y": 1,
+      "dx": 18,
+      "dy": 39,
+      "text": "식료품",
+      "anchor": "start",
+      "voice": "gothic",
+      "leader": true
+    },
+    {
+      "kind": "callout",
+      "x": 51.9,
+      "y": 1,
+      "dx": 0,
+      "dy": -39,
+      "text": "산업용 기계 및 장비 수리업",
+      "anchor": "middle",
+      "voice": "gothic",
+      "leader": true
+    },
+    {
+      "kind": "callout",
+      "x": 56.3,
+      "y": 2,
+      "dx": -18,
+      "dy": -39,
+      "text": "전기 장비",
+      "anchor": "end",
+      "voice": "gothic",
+      "leader": true
+    },
+    {
+      "kind": "callout",
+      "x": 64.25,
+      "y": 2,
+      "dx": -19,
+      "dy": 40,
+      "text": "화학 물질 및 화학 제품(의약품 제외)",
+      "anchor": "middle",
+      "voice": "gothic",
+      "leader": true
+    },
+    {
+      "kind": "callout",
+      "x": 49.75,
+      "y": 3,
+      "dx": -18,
+      "dy": 40,
+      "text": "기타 기계 및 장비",
+      "anchor": "end",
+      "voice": "gothic",
+      "leader": true
+    },
+    {
+      "kind": "callout",
+      "x": -8.1575,
+      "y": 0,
+      "dx": 0,
+      "dy": 464.5,
+      "text": "(2022)",
+      "anchor": "start",
+      "voice": "serif",
+      "leader": false
+    }
+  ],
+  "footnotes": ["　　* 종사자 수 10인 이상 사업체를 대상으로 함.", "　** 각 지역군별 출하액 기준 상위 3개 제조업만 표현함.", ""]
+}

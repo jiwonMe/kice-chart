@@ -1,0 +1,11 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "paths": {
+      "kice-chart": ["../packages/kice-chart/src/index.ts"]
+    }
+  },
+  "include": ["./**/*.ts", "./**/*.d.ts"]
+}

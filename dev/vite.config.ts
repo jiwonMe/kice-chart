@@ -1,0 +1,280 @@
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import type { IncomingMessage, ServerResponse } from "node:http";
+import { basename, dirname, extname, join, relative, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const devDir = dirname(fileURLToPath(import.meta.url));
+const repoRoot = resolve(devDir, "..");
+const referencesDir = join(repoRoot, "references");
+const examplesDir = join(repoRoot, "examples", "kice-bar");
+
+const GROUP_FOLDERS: Record<string, string[]> = {
+  comparison: ["범주 비교 막대"],
+  composition: ["누적 막대·구성비 띠"],
+  related: ["막대·선 복합 그래프", "막대·점 복합 그래프", "좌우 대칭 막대·인구 피라미드"],
+};
+
+const SUBJECT_NAMES: Record<string, string> = {
+  biology1: "생명과학Ⅰ",
+  biology2: "생명과학Ⅱ",
+  chem1: "화학Ⅰ",
+  chem2: "화학Ⅱ",
+  physics1: "물리학Ⅰ",
+  physics2: "물리학Ⅱ",
+  earth1: "지구과학Ⅰ",
+  earth2: "지구과학Ⅱ",
+  hangukji: "한국지리",
+  segyeji: "세계지리",
+  sahoe: "사회·문화",
+  kyungje: "경제",
+  jungchi: "정치와 법",
+};
+
+interface RefPngMeta {
+  absPath: string;
+  relPath: string;
+  folder: string;
+  fileName: string;
+  width: number;
+  height: number;
+}
+
+function walkFiles(dir: string, ext: string): string[] {
+  if (!existsSync(dir)) return [];
+  const out: string[] = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...walkFiles(full, ext));
+    else if (extname(entry.name) === ext) out.push(full);
+  }
+  return out;
+}
+
+function readPngSize(filePath: string): [number, number] {
+  const buf = readFileSync(filePath);
+  if (buf.length < 24) return [0, 0];
+  return [buf.readUInt32BE(16), buf.readUInt32BE(20)];
+}
+
+function scanReferences(): RefPngMeta[] {
+  return walkFiles(referencesDir, ".png").map((absPath) => {
+    const [width, height] = readPngSize(absPath);
+    return {
+      absPath,
+      relPath: relative(referencesDir, absPath).split(sep).join("/"),
+      folder: basename(dirname(absPath)).normalize("NFC"),
+      fileName: basename(absPath).normalize("NFC"),
+      width,
+      height,
+    };
+  });
+}
+
+function parseMetaFromId(id: string) {
+  const m = /(\d{4})-(JUN|SEP|CSAT)-([a-z0-9]+)-Q(\d+)-([FT]\d+)/i.exec(id);
+  if (!m) {
+    return { sourceId: null, year: null, exam: null, subjectKey: null, subject: "기타" };
+  }
+  const subjectKey = m[3].toLowerCase();
+  return {
+    sourceId: m[0],
+    year: m[1],
+    exam: m[2].toUpperCase(),
+    subjectKey,
+    subject: SUBJECT_NAMES[subjectKey] ?? subjectKey,
+  };
+}
+
+function buildCatalog() {
+  const allRefs = scanReferences();
+  const refBySourceId = new Map<string, RefPngMeta[]>();
+  for (const ref of allRefs) {
+    const m = /\d{4}-(?:JUN|SEP|CSAT)-[a-z0-9]+-Q\d+-[FT]\d+/i.exec(ref.fileName);
+    if (m) {
+      const key = m[0].toLowerCase();
+      const list = refBySourceId.get(key) ?? [];
+      list.push(ref);
+      refBySourceId.set(key, list);
+    }
+  }
+
+  const refIndex: Record<string, { url: string; width: number; height: number; folder: string; fileName: string }> = {};
+  for (const [key, list] of refBySourceId) {
+    const r = list[0];
+    refIndex[key] = {
+      url: `/@kice-dev/ref/${r.relPath.split("/").map(encodeURIComponent).join("/")}`,
+      width: r.width,
+      height: r.height,
+      folder: r.folder,
+      fileName: r.fileName,
+    };
+  }
+
+  const items: Record<string, unknown>[] = [];
+  for (const [group, folders] of Object.entries(GROUP_FOLDERS)) {
+    const groupDir = join(examplesDir, group);
+    const jsonFiles = walkFiles(groupDir, ".json");
+    const crops: Record<string, [number, number, number, number]> = Object.assign(
+      {},
+      ...jsonFiles
+        .filter((f) => basename(f).startsWith("crops"))
+        .map((f) => JSON.parse(readFileSync(f, "utf8")) as Record<string, [number, number, number, number]>),
+    );
+
+    for (const file of jsonFiles.sort()) {
+      let spec: Record<string, unknown>;
+      try {
+        spec = JSON.parse(readFileSync(file, "utf8")) as Record<string, unknown>;
+      } catch {
+        continue;
+      }
+      if (typeof spec.type !== "string" || !spec.type.startsWith("kice-")) continue;
+
+      const id = basename(file, ".json");
+      const meta = parseMetaFromId(id);
+      const candidates = meta.sourceId ? refBySourceId.get(meta.sourceId.toLowerCase()) ?? [] : [];
+      const matched = candidates.find((r) => folders.includes(r.folder)) ?? candidates[0] ?? null;
+
+      items.push({
+        id,
+        key: `${group}/${id}`,
+        group,
+        chartType: spec.type,
+        year: meta.year,
+        exam: meta.exam,
+        subject: meta.subject,
+        categoryFolder: matched?.folder ?? folders[0],
+        specPath: relative(repoRoot, file).split(sep).join("/"),
+        editable: true,
+        spec,
+        reference: matched
+          ? {
+              url: `/@kice-dev/ref/${matched.relPath.split("/").map(encodeURIComponent).join("/")}`,
+              width: matched.width,
+              height: matched.height,
+              crop: crops[id] ?? null,
+              fileName: matched.fileName,
+            }
+          : null,
+      });
+    }
+  }
+
+  return {
+    items,
+    refIndex,
+    counts: {
+      examples: items.length,
+      references: allRefs.length,
+    },
+  };
+}
+
+interface ViteDevServerLike {
+  watcher: {
+    add(path: string): void;
+    on(event: "change", cb: (file: string) => void): void;
+  };
+  ws: {
+    send(payload: { type: "custom"; event: string; data?: unknown }): void;
+  };
+  middlewares: {
+    use(fn: (req: IncomingMessage, res: ServerResponse, next: () => void) => void | Promise<void>): void;
+  };
+}
+
+function kiceDevCatalogPlugin() {
+  return {
+    name: "kice-dev-catalog",
+    configureServer(server: ViteDevServerLike) {
+      server.watcher.add(examplesDir);
+      server.watcher.on("change", (file) => {
+        if (file.startsWith(examplesDir) && file.endsWith(".json")) {
+          server.ws.send({ type: "custom", event: "kice-catalog-updated", data: { file } });
+        }
+      });
+
+      server.middlewares.use(async (req, res, next) => {
+        const reqUrl = req.url ?? "";
+        const [pathname] = reqUrl.split("?");
+
+        if (pathname === "/@kice-dev/catalog.json" && req.method === "GET") {
+          try {
+            const payload = JSON.stringify(buildCatalog());
+            res.setHeader("Content-Type", "application/json; charset=utf-8");
+            res.setHeader("Cache-Control", "no-store");
+            res.end(payload);
+          } catch (err) {
+            res.statusCode = 500;
+            res.end(JSON.stringify({ error: String(err) }));
+          }
+          return;
+        }
+
+        if (pathname.startsWith("/@kice-dev/ref/") && req.method === "GET") {
+          const encoded = pathname.slice("/@kice-dev/ref/".length);
+          const relParts = encoded.split("/").map((p) => decodeURIComponent(p));
+          const target = resolve(referencesDir, ...relParts);
+          if (!target.startsWith(referencesDir + sep) || !existsSync(target)) {
+            res.statusCode = 404;
+            res.end("Not found");
+            return;
+          }
+          res.setHeader("Content-Type", "image/png");
+          res.setHeader("Cache-Control", "public, max-age=3600");
+          res.end(readFileSync(target));
+          return;
+        }
+
+        if (pathname === "/@kice-dev/save" && req.method === "POST") {
+          const chunks: Buffer[] = [];
+          for await (const chunk of req) chunks.push(Buffer.from(chunk));
+          try {
+            const body = JSON.parse(Buffer.concat(chunks).toString("utf8")) as {
+              specPath?: string;
+              spec?: unknown;
+            };
+            if (!body.specPath || !body.spec || typeof body.spec !== "object") {
+              res.statusCode = 400;
+              res.end(JSON.stringify({ error: "specPath and spec object required" }));
+              return;
+            }
+            const target = resolve(repoRoot, body.specPath);
+            if (!target.startsWith(examplesDir + sep) || !target.endsWith(".json")) {
+              res.statusCode = 403;
+              res.end(JSON.stringify({ error: "Only JSON files inside examples/kice-bar/ can be saved" }));
+              return;
+            }
+            writeFileSync(target, JSON.stringify(body.spec, null, 2) + "\n", "utf8");
+            res.setHeader("Content-Type", "application/json; charset=utf-8");
+            res.end(JSON.stringify({ ok: true, specPath: body.specPath }));
+          } catch (err) {
+            res.statusCode = 400;
+            res.end(JSON.stringify({ error: String(err) }));
+          }
+          return;
+        }
+
+        next();
+      });
+    },
+  };
+}
+
+export default {
+  root: devDir,
+  resolve: {
+    alias: [
+      { find: /^kice-chart$/, replacement: resolve(repoRoot, "packages/kice-chart/src/index.ts") },
+      { find: "kice-chart/react", replacement: resolve(repoRoot, "packages/kice-chart/src/react.tsx") },
+      { find: "kice-chart/ztd", replacement: resolve(repoRoot, "packages/kice-chart/src/ztd.ts") },
+    ],
+  },
+  server: {
+    port: 4173,
+    fs: {
+      allow: [repoRoot],
+    },
+  },
+  plugins: [kiceDevCatalogPlugin()],
+};

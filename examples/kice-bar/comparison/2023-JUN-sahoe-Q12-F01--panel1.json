@@ -1,0 +1,88 @@
+{
+  "type": "kice-bar",
+  "width": 320,
+  "height": 281,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "상층",
+    "하층"
+  ],
+  "series": [
+    {
+      "label": "1990년",
+      "values": [
+        5,
+        50
+      ],
+      "fill": "#ffffff"
+    },
+    {
+      "label": "2020년",
+      "values": [
+        15,
+        60
+      ],
+      "fill": "#b1b1b1"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "비율",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "domain": [
+      0,
+      80
+    ],
+    "ticks": [
+      0,
+      20,
+      40,
+      60,
+      80
+    ],
+    "tickDir": "in",
+    "labelVoice": "gothic",
+    "arrow": false,
+    "unit": "(%)"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 23,
+      "axisLabel": 22,
+      "unit": 21,
+      "caption": 25,
+      "legend": 21,
+      "dataLabel": 23,
+      "title": 23,
+      "footnote": 17
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      60,
+      155
+    ],
+    "width": 62
+  },
+  "groupGap": 0,
+  "categoryTicks": "none",
+  "title": "갑국",
+  "showValues": true,
+  "plotRect": {
+    "x": 78,
+    "y": 53,
+    "w": 208,
+    "h": 194
+  }
+}

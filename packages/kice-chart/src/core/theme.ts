@@ -3,6 +3,9 @@
  * Calibrated directly against official CSAT / KICE mock exam print figures.
  */
 
+import type { KiceAxisTitleRenderer } from "../spec/types";
+import type { KiceMathRenderer } from "./math";
+
 export type KiceFontVoice = "serif" | "gothic";
 
 export interface KiceTheme {
@@ -17,6 +20,8 @@ export interface KiceTheme {
   grid: string;
   /** Default gridline dasharray ("2.5 2" or "none") */
   gridDash: string;
+  /** Diagonal hatch pitch and line weight in native SVG pixels. */
+  hatch?: { spacing: number; strokeWidth: number };
   /** Grayscale fill ramp for bars, pie slices, areas (light -> dark) */
   fills: {
     white: string;
@@ -68,6 +73,10 @@ export interface KiceTheme {
   /** Corner radii — strictly 0 for authentic KICE print */
   radius: number;
   radiusMark: number;
+  /** Optional pluggable TeX/LaTeX math renderer (e.g. MathJax, KaTeX, or custom). */
+  mathRenderer?: KiceMathRenderer;
+  /** Optional custom axis title renderer override. */
+  axisTitleRenderer?: KiceAxisTitleRenderer;
 }
 
 // Unquoted CSS font-family lists work identically in browsers AND resvg/usvg (which skips quoted fallback lists)

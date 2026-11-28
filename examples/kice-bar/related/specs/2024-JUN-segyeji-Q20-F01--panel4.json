@@ -1,0 +1,74 @@
+{
+  "type": "kice-combo",
+  "plotRect": { "x": 37, "y": 42, "w": 136, "h": 156 },
+  "width": 218,
+  "height": 224,
+  "title": "(라)",
+  "titleVoice": "serif",
+  "categories": [
+    "1",
+    "7"
+  ],
+  "xAxis": {
+    "unit": "(월)",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "unit": "(℃)",
+    "domain": [
+      0,
+      40
+    ],
+    "step": 10
+  },
+  "y2Axis": {
+    "unit": "(mm)",
+    "domain": [
+      0,
+      500
+    ],
+    "step": 100
+  },
+  "bars": [
+    {
+      "label": "강수량",
+      "values": [
+        0,
+        16
+      ],
+      "fill": "#b2b2b2",
+      "axis": "y2"
+    }
+  ],
+  "lines": [
+    {
+      "label": "평균 기온",
+      "values": [
+        17.3,
+        10.8
+      ],
+      "axis": "y",
+      "marker": "circle-open",
+      "markerRadius": 4.6,
+      "pointsOnly": true
+    }
+  ],
+  "barWidthRatio": 0.32,
+  "legend": {
+    "position": "none"
+  },
+  "padding": 2,
+  "theme": {
+    "fontSize": {
+      "title": 19,
+      "axisLabel": 15,
+      "unit": 14,
+      "tick": 15,
+      "dataLabel": 15,
+      "legend": 14,
+      "footnote": 9,
+      "caption": 19
+    }
+  },
+  "source": "기온·강수량 눈금 판독 근삿값"
+}

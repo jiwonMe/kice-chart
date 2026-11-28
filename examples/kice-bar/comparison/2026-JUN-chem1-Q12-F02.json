@@ -1,0 +1,85 @@
+{
+  "type": "kice-bar",
+  "width": 408,
+  "height": 243,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "B",
+    "C",
+    "D"
+  ],
+  "series": [
+    {
+      "label": "원자 반지름 / *Z*^{∗}",
+      "values": [
+        131,
+        48,
+        56
+      ],
+      "fill": "#e4e4e4"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top",
+      "math": "\\frac{\\text{원자 반지름}}{Z^{∗}}"
+    },
+    "domain": [
+      0,
+      135
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 26,
+      "axisLabel": 25,
+      "unit": 24,
+      "caption": 28,
+      "legend": 24,
+      "dataLabel": 26,
+      "title": 26,
+      "footnote": 20
+    }
+  },
+  "caption": "(나)",
+  "categoryBand": {
+    "centers": [
+      36.0,
+      91.0,
+      147.0
+    ],
+    "width": 29
+  },
+  "plotRect": {
+    "x": 214,
+    "y": 21,
+    "w": 182,
+    "h": 135
+  },
+  "valueBreak": {
+    "local": true,
+    "domain": [
+      96,
+      106
+    ],
+    "at": 0.74,
+    "gap": 6,
+    "waveLength": 37,
+    "amplitude": 2
+  }
+}

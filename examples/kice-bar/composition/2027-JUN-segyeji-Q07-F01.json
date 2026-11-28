@@ -1,0 +1,93 @@
+{
+  "type": "kice-bar",
+  "width": 670,
+  "height": 280,
+  "padding": 8,
+  "orientation": "horizontal",
+  "layout": "percent",
+  "frame": "box",
+  "plotRect": {
+    "x": 57,
+    "y": 8,
+    "w": 554,
+    "h": 174
+  },
+  "categories": ["(가)", "(나)", "(다)"],
+  "series": [
+    {
+      "label": "광물 및 에너지 자원",
+      "fill": "#494949",
+      "values": [69.9, 5.1, 31.4]
+    },
+    {
+      "label": "농림축수산물",
+      "fill": "#a6a6a6",
+      "values": [13.3, 1.8, 22.9]
+    },
+    {
+      "label": "기계·운송 장비",
+      "fill": "hatch-45",
+      "values": [3.3, 55.7, 12.7]
+    },
+    {
+      "label": "화학 제품",
+      "fill": "#e5e5e5",
+      "values": [2.1, 10.7, 4.7]
+    },
+    {
+      "label": "철강",
+      "fill": "dots",
+      "values": [0.4, 4.5, 10.6]
+    },
+    {
+      "label": "섬유·의류",
+      "fill": "solid-white",
+      "values": [0.2, 0.9, 4.2]
+    },
+    {
+      "label": "기타",
+      "fill": "h-stripe",
+      "values": [10.8, 21.3, 13.5]
+    }
+  ],
+  "theme": {
+    "fontSize": {
+      "title": 22,
+      "axisLabel": 21,
+      "unit": 19,
+      "tick": 21,
+      "dataLabel": 21,
+      "legend": 17,
+      "footnote": 17,
+      "caption": 22
+    }
+  },
+  "legend": {
+    "position": "bottom",
+    "layout": "row",
+    "origin": [50, 213],
+    "framed": false,
+    "swatchStyle": "square",
+    "columns": 4,
+    "swatchSize": [19, 18],
+    "rowHeight": 30
+  },
+  "source": "(2023)",
+  "xAxis": {
+    "domain": [0, 100],
+    "ticks": [0, 20, 40, 60, 80, 100],
+    "grid": false,
+    "tickDir": "in",
+    "unit": "(%)",
+    "minorSubdivisions": 2
+  },
+  "yAxis": {
+    "tickDir": "none",
+    "labelVoice": "serif"
+  },
+  "categoryBand": {
+    "width": 34,
+    "centers": [32.5, 87.0, 141.5]
+  },
+  "categoryTicks": "none"
+}

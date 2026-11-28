@@ -1,0 +1,110 @@
+{
+  "type": "kice-bar",
+  "width": 328,
+  "height": 306,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "X",
+    "Y",
+    "Z"
+  ],
+  "series": [
+    {
+      "label": "질량",
+      "values": [
+        20,
+        54,
+        114
+      ],
+      "fill": "#e4e4e4"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "label": "질량(g)",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "domain": [
+      0,
+      195
+    ],
+    "ticks": [
+      {
+        "value": 20,
+        "label": "*w*_1"
+      },
+      {
+        "value": 54,
+        "label": "80"
+      },
+      {
+        "value": 114,
+        "label": "150"
+      }
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 25,
+      "axisLabel": 24,
+      "unit": 23,
+      "caption": 27,
+      "legend": 23,
+      "dataLabel": 25,
+      "title": 25,
+      "footnote": 19
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      37,
+      102,
+      167
+    ],
+    "width": 31
+  },
+  "groupGap": 0,
+  "categoryTicks": "none",
+  "caption": "(가)",
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": "X",
+      "y": 20,
+      "toX": false,
+      "toY": true
+    },
+    {
+      "kind": "dropline",
+      "x": "Y",
+      "y": 54,
+      "toX": false,
+      "toY": true
+    },
+    {
+      "kind": "dropline",
+      "x": "Z",
+      "y": 114,
+      "toX": false,
+      "toY": true
+    }
+  ],
+  "plotRect": {
+    "x": 99,
+    "y": 23,
+    "w": 206,
+    "h": 195
+  }
+}

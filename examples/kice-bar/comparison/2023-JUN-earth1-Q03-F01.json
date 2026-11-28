@@ -1,0 +1,140 @@
+{
+  "type": "kice-bar",
+  "orientation": "horizontal",
+  "layout": "stacked",
+  "width": 654,
+  "height": 258,
+  "frame": "box",
+  "plotRect": {
+    "x": 257,
+    "y": 10,
+    "w": 384,
+    "h": 173
+  },
+  "categoryBand": {
+    "centers": [
+      66,
+      103,
+      141
+    ],
+    "width": 30
+  },
+  "categories": [
+    "온실 기체",
+    "㉡",
+    "자연적 요인"
+  ],
+  "series": [
+    {
+      "label": "㉠",
+      "values": [
+        0.9,
+        0,
+        0
+      ],
+      "fill": "hatch-45"
+    },
+    {
+      "label": "메테인",
+      "values": [
+        0.23,
+        0,
+        0
+      ],
+      "fill": "dots"
+    },
+    {
+      "label": "기타",
+      "values": [
+        0.26,
+        0,
+        0
+      ],
+      "fill": "#ffffff"
+    },
+    {
+      "label": "㉡",
+      "values": [
+        0,
+        -0.27,
+        0
+      ],
+      "fill": "#cacaca"
+    },
+    {
+      "label": "자연적 요인",
+      "values": [
+        0,
+        0,
+        0.02
+      ],
+      "fill": "#7e7e7e"
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      -0.74,
+      1.75
+    ],
+    "ticks": [
+      -0.5,
+      0,
+      0.5,
+      {
+        "value": 1,
+        "label": "1.0"
+      },
+      1.5
+    ],
+    "label": "기온 변화(℃)"
+  },
+  "yAxis": {
+    "tickDir": "in"
+  },
+  "categoryTicks": "center",
+  "categoryGroups": [
+    {
+      "first": 0,
+      "last": 1,
+      "label": "인위적 요인"
+    }
+  ],
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": 0.45,
+      "y": 0,
+      "dy": -42,
+      "text": "㉠"
+    },
+    {
+      "kind": "callout",
+      "x": 1.0,
+      "y": 0,
+      "dy": -42,
+      "text": "메테인"
+    },
+    {
+      "kind": "callout",
+      "x": 1.42,
+      "y": 0,
+      "dy": -42,
+      "text": "기타"
+    }
+  ],
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "title": 24,
+      "axisLabel": 23,
+      "tick": 23,
+      "dataLabel": 23,
+      "unit": 22,
+      "legend": 20,
+      "footnote": 18,
+      "caption": 25
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "type": "kice-bar",
+  "width": 612,
+  "height": 153,
+  "padding": 8,
+  "orientation": "horizontal",
+  "layout": "percent",
+  "frame": "box",
+  "plotRect": {
+    "x": 43,
+    "y": 4,
+    "w": 422,
+    "h": 148
+  },
+  "categories": ["X", "Y", "Z"],
+  "series": [
+    {
+      "label": "(가)",
+      "fill": "#e5e5e5",
+      "values": [50, 60, 60],
+      "labels": ["50", "60", "60"]
+    },
+    {
+      "label": "(나)",
+      "fill": "solid-white",
+      "values": [50, 40, 40],
+      "labels": ["50", "40", "40"]
+    }
+  ],
+  "theme": {
+    "fontSize": {
+      "title": 22,
+      "axisLabel": 26,
+      "unit": 19,
+      "tick": 21,
+      "dataLabel": 27,
+      "legend": 26,
+      "footnote": 17,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1,
+      "axis": 1,
+      "zeroLine": 1,
+      "grid": 0.85,
+      "tick": 0.9,
+      "dataLine": 1.6,
+      "barOutline": 1,
+      "leader": 0.8,
+      "dropLine": 0.8,
+      "legendBox": 0.9
+    }
+  },
+  "legend": {
+    "position": "right",
+    "layout": "column",
+    "origin": [507, 43],
+    "framed": false,
+    "swatchStyle": "wide",
+    "swatchSize": [25, 18],
+    "rowHeight": 37
+  },
+  "axisMode": "none",
+  "xAxis": {
+    "domain": [0, 100],
+    "grid": false,
+    "tickDir": "none",
+    "hideLabels": true
+  },
+  "yAxis": {
+    "tickDir": "none",
+    "labelVoice": "serif"
+  },
+  "categoryBand": {
+    "width": 34,
+    "centers": [23.5, 73.5, 123.5]
+  },
+  "categoryTicks": "none"
+}

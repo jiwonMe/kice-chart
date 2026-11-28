@@ -1,0 +1,96 @@
+{
+  "type": "kice-bar",
+  "width": 478,
+  "height": 362,
+  "padding": 8,
+  "orientation": "vertical",
+  "layout": "percent",
+  "frame": "box",
+  "plotRect": {
+    "x": 45,
+    "y": 42.5,
+    "w": 420,
+    "h": 185.0
+  },
+  "categories": ["충북", "(가)", "(나)", "(다)"],
+  "series": [
+    {
+      "label": "A",
+      "fill": "#e5e5e5",
+      "values": [67.6, 57.8, 90.8, 65.4]
+    },
+    {
+      "label": "B",
+      "fill": "#999999",
+      "values": [0.0, 42.2, 8.1, 0.0]
+    },
+    {
+      "label": "C",
+      "fill": "hatch-45",
+      "values": [32.4, 0.0, 1.1, 21.6]
+    },
+    {
+      "label": "D",
+      "fill": "solid-white",
+      "values": [0.0, 0.0, 0.0, 13.0]
+    }
+  ],
+  "xAxis": {
+    "tickDir": "none",
+    "labelVoice": "serif"
+  },
+  "yAxis": {
+    "domain": [0, 100],
+    "ticks": [0, 20, 40, 60, 80, 100],
+    "unit": "(%)",
+    "grid": true,
+    "tickDir": "none",
+    "labelVoice": "gothic",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "gap": 0,
+      "offset": [-2.28, -35.5]
+    }
+  },
+  "categoryBand": {
+    "width": 42,
+    "centers": [52.5, 157.5, 262, 366.75]
+  },
+  "categoryTicks": "none",
+  "legend": {
+    "position": "bottom",
+    "layout": "row",
+    "origin": [107, 269.5],
+    "framed": true,
+    "swatchSize": [32, 17],
+    "rowHeight": 25,
+    "padX": 34,
+    "padY": 3.5
+  },
+  "theme": {
+    "fontSize": {
+      "title": 20,
+      "tick": 21,
+      "axisLabel": 23,
+      "unit": 22,
+      "dataLabel": 21,
+      "legend": 23,
+      "footnote": 15.2,
+      "caption": 21
+    },
+    "stroke": {
+      "frame": 1,
+      "axis": 1,
+      "grid": 0.85,
+      "tick": 0.9,
+      "barOutline": 1,
+      "leader": 0.8,
+      "legendBox": 1
+    },
+    "gridDash": "4 2",
+    "grid": "#999999"
+  },
+  "categoryLabelOffset": 18,
+  "footnotes": ["* 수력(양수식 제외), 조력, 태양광, 풍력 발전량의 합을 100%로 함.", "(2022)"],
+  "source": "(한국에너지공단)"
+}

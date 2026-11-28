@@ -1,0 +1,28 @@
+{
+  "type": "kice-table",
+  "width": 198,
+  "height": 232,
+  "headers": ["구분", "갑국", "을국"],
+  "rows": [
+    ["상층", "20", "20"],
+    ["중층", "30", "50"],
+    ["하층", "50", "30"]
+  ],
+  "colWidths": [1, 1, 1],
+  "padding": 6,
+  "rowHeight": 46,
+  "theme": {
+    "fontSize": {
+      "title": 18,
+      "axisLabel": 21,
+      "unit": 19,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 22
+    }
+  },
+  "title": "(단위: %)",
+  "cellVoice": "gothic"
+}

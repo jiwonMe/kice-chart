@@ -1,0 +1,86 @@
+{
+  "type": "kice-bar",
+  "width": 453,
+  "height": 393,
+  "padding": 5,
+  "frame": "box",
+  "categories": [
+    "㉠",
+    "텅스텐",
+    "희토류",
+    "기타"
+  ],
+  "series": [
+    {
+      "label": "매장량 비율",
+      "values": [
+        34.8,
+        12.3,
+        20.7,
+        32.2
+      ],
+      "fill": "#4b4b4b",
+      "fills": [
+        "#4b4b4b",
+        "#7e7e7e",
+        "#b3b3b3",
+        "#e4e4e4"
+      ]
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      40
+    ],
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40
+    ],
+    "tickDir": "in",
+    "labelVoice": "gothic",
+    "label": "매\n장\n량\n비\n율\n(%)"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 26,
+      "axisLabel": 25,
+      "unit": 24,
+      "caption": 28,
+      "legend": 24,
+      "dataLabel": 26,
+      "title": 26,
+      "footnote": 20
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      55,
+      135,
+      215,
+      295
+    ],
+    "width": 50
+  },
+  "groupGap": 0,
+  "categoryTicks": "none",
+  "showValues": true,
+  "caption": "(총매장량: 1억 2천5백만 톤)",
+  "plotRect": {
+    "x": 95,
+    "y": 23,
+    "w": 349,
+    "h": 289
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "type": "kice-bar",
+  "width": 275,
+  "height": 195,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "병이 속한 국가"
+  ],
+  "series": [
+    {
+      "label": "A",
+      "values": [
+        2
+      ],
+      "fill": "dots"
+    },
+    {
+      "label": "B",
+      "values": [
+        5
+      ],
+      "fill": "#ffffff"
+    },
+    {
+      "label": "C",
+      "values": [
+        3
+      ],
+      "fill": "#bebebe"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      6
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "top-right",
+    "origin": [
+      217,
+      63
+    ],
+    "framed": true,
+    "layout": "column",
+    "padX": 4,
+    "padY": 3
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 20,
+      "axisLabel": 19,
+      "unit": 18,
+      "caption": 22,
+      "legend": 18,
+      "dataLabel": 20,
+      "title": 20,
+      "footnote": 14
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      76
+    ],
+    "width": 109
+  },
+  "groupGap": 16,
+  "categoryTicks": "none",
+  "axisMode": "baseline",
+  "plotRect": {
+    "x": 12,
+    "y": 8,
+    "w": 151,
+    "h": 138
+  }
+}

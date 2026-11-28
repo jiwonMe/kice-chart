@@ -1,0 +1,78 @@
+{
+  "type": "kice-bar",
+  "width": 274,
+  "height": 263,
+  "padding": 5,
+  "frame": "axes",
+  "categories": [
+    "(가)",
+    "(나)"
+  ],
+  "series": [
+    {
+      "label": "t년",
+      "values": [
+        15,
+        60
+      ],
+      "fill": "#e4e4e4"
+    },
+    {
+      "label": "t＋30년",
+      "values": [
+        30,
+        80
+      ],
+      "fill": "dots"
+    }
+  ],
+  "xAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      90
+    ],
+    "ticks": [
+      0
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 20,
+      "axisLabel": 19,
+      "unit": 18,
+      "caption": 22,
+      "legend": 18,
+      "dataLabel": 20,
+      "title": 20,
+      "footnote": 14
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      68,
+      181
+    ],
+    "width": 65
+  },
+  "groupGap": 8,
+  "categoryTicks": "none",
+  "axisMode": "baseline",
+  "showValues": true,
+  "title": "〈남성〉",
+  "plotRect": {
+    "x": 10,
+    "y": 62,
+    "w": 250,
+    "h": 126
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "type": "kice-bar",
+  "width": 593,
+  "height": 457,
+  "padding": 12,
+  "frame": "box",
+  "plotRect": {
+    "x": 51.5,
+    "y": 39,
+    "w": 311.5,
+    "h": 332.5
+  },
+  "categories": [
+    "(가)",
+    "(나)",
+    "(다)"
+  ],
+  "categoryBand": {
+    "centers": [
+      52.0,
+      156.0,
+      259.7
+    ],
+    "width": 49.5
+  },
+  "categoryTicks": "none",
+  "groupGap": 0,
+  "series": [
+    {
+      "label": "㉠ 시기 강수량 차이 (도판 판독 추정값)",
+      "values": [
+        -18.6,
+        -12,
+        30.4
+      ],
+      "fill": "#e4e4e4"
+    },
+    {
+      "label": "㉡ 시기 강수량 차이 (도판 판독 추정값)",
+      "values": [
+        49.7,
+        -35.8,
+        -14.1
+      ],
+      "fill": "#7f7f7f"
+    }
+  ],
+  "legend": {
+    "position": "top-left",
+    "origin": [
+      377,
+      167
+    ],
+    "layout": "column",
+    "swatchSize": [
+      25,
+      18
+    ],
+    "rowHeight": 39,
+    "padX": 0,
+    "padY": 0,
+    "items": [
+      {
+        "label": "㉠ 시기 강수량 차이",
+        "fill": "#e4e4e4"
+      },
+      {
+        "label": "㉡ 시기 강수량 차이",
+        "fill": "#7f7f7f"
+      }
+    ],
+    "framed": false
+  },
+  "yAxis": {
+    "domain": [
+      -60,
+      60
+    ],
+    "ticks": [
+      -60,
+      -40,
+      -20,
+      0,
+      20,
+      40,
+      60
+    ],
+    "grid": true,
+    "tickDir": "none"
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 23,
+      "axisLabel": 23,
+      "unit": 21,
+      "legend": 21,
+      "footnote": 19,
+      "title": 23,
+      "dataLabel": 21,
+      "caption": 23
+    },
+    "gridDash": "4 2.5"
+  },
+  "categoryDividers": true,
+  "categoryLabelOffset": 19,
+  "footnotes": [
+    "* 강수량 차이 = 각 지역 강수량 − (세 지역 강수량의 합 ÷ 3)"
+  ],
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": "(가)",
+      "y": 60,
+      "dx": -69.5,
+      "dy": -19,
+      "text": "(mm)",
+      "anchor": "middle"
+    }
+  ]
+}

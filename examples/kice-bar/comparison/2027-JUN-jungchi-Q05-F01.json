@@ -1,0 +1,140 @@
+{
+  "type": "kice-bar",
+  "width": 715,
+  "height": 218,
+  "padding": 5,
+  "frame": "box",
+  "categories": [
+    "A의 조사 결과",
+    "B의 조사 결과"
+  ],
+  "series": [
+    {
+      "label": "1지역 희망",
+      "values": [
+        71,
+        14
+      ],
+      "fill": "#ffffff",
+      "labels": [
+        "71%",
+        "14%"
+      ]
+    },
+    {
+      "label": "2지역 희망",
+      "values": [
+        18,
+        73
+      ],
+      "fill": "#b1b1b1",
+      "labels": [
+        "18%",
+        "73%"
+      ]
+    },
+    {
+      "label": "무응답",
+      "values": [
+        11,
+        13
+      ],
+      "fill": "#656565",
+      "labels": [
+        "11%",
+        "13%"
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      80
+    ],
+    "ticks": [
+      {
+        "value": 0,
+        "label": "0"
+      },
+      {
+        "value": 10,
+        "label": ""
+      },
+      {
+        "value": 20,
+        "label": ""
+      },
+      {
+        "value": 30,
+        "label": ""
+      },
+      {
+        "value": 40,
+        "label": ""
+      },
+      {
+        "value": 50,
+        "label": ""
+      },
+      {
+        "value": 60,
+        "label": ""
+      },
+      {
+        "value": 70,
+        "label": ""
+      },
+      {
+        "value": 80,
+        "label": ""
+      }
+    ],
+    "tickDir": "none",
+    "labelVoice": "gothic",
+    "grid": true
+  },
+  "yAxis": {
+    "arrow": false,
+    "tickDir": "none",
+    "labelVoice": "gothic"
+  },
+  "legend": {
+    "position": "top-right",
+    "origin": [
+      284,
+      181
+    ],
+    "framed": false,
+    "layout": "row",
+    "padX": 4,
+    "padY": 3
+  },
+  "theme": {
+    "fontSize": {
+      "tick": 20,
+      "axisLabel": 19,
+      "unit": 18,
+      "caption": 22,
+      "legend": 18,
+      "dataLabel": 20,
+      "title": 20,
+      "footnote": 14
+    }
+  },
+  "categoryBand": {
+    "centers": [
+      36,
+      117
+    ],
+    "width": 57
+  },
+  "groupGap": 0,
+  "categoryTicks": "none",
+  "orientation": "horizontal",
+  "plotRect": {
+    "x": 142,
+    "y": 10,
+    "w": 563,
+    "h": 152
+  }
+}

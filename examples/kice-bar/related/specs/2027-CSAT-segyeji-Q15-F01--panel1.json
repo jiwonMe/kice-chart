@@ -1,0 +1,78 @@
+{
+  "type": "kice-combo",
+  "plotRect": { "x": 54, "y": 77, "w": 148, "h": 260 },
+  "width": 254,
+  "height": 383,
+  "title": "(가)",
+  "titleVoice": "serif",
+  "categories": [
+    "㉠",
+    "㉡"
+  ],
+  "xAxis": {
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "unit": "(℃)",
+    "domain": [
+      -12,
+      12
+    ],
+    "step": 4,
+    "grid": true,
+    "minorSubdivisions": 2,
+    "minorGrid": true,
+    "tickDir": "none"
+  },
+  "y2Axis": {
+    "unit": "(mm)",
+    "domain": [
+      -120,
+      120
+    ],
+    "step": 40,
+    "tickDir": "none"
+  },
+  "bars": [
+    {
+      "label": "월 강수량 차이",
+      "values": [
+        12,
+        -91
+      ],
+      "fill": "#b2b2b2",
+      "axis": "y2"
+    }
+  ],
+  "lines": [
+    {
+      "label": "월평균 기온 차이",
+      "values": [
+        -1.7,
+        4.8
+      ],
+      "axis": "y",
+      "marker": "circle",
+      "markerRadius": 4,
+      "pointsOnly": true
+    }
+  ],
+  "barWidthRatio": 0.38,
+  "legend": {
+    "position": "none"
+  },
+  "padding": 4,
+  "theme": {
+    "fontSize": {
+      "title": 22,
+      "axisLabel": 20,
+      "unit": 17,
+      "tick": 20,
+      "dataLabel": 20,
+      "legend": 16,
+      "footnote": 10,
+      "caption": 22
+    }
+  },
+  "source": "기온·강수량 차이 눈금 판독 근삿값"
+}

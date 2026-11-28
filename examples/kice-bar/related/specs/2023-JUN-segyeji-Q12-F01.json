@@ -1,0 +1,149 @@
+{
+  "type": "kice-combo",
+  "plotRect": { "x": 60, "y": 43, "w": 316, "h": 268 },
+  "width": 607,
+  "theme": {
+    "fontSize": {"title": 21, "axisLabel": 19, "unit": 19, "tick": 21, "dataLabel": 21, "legend": 19, "footnote": 16, "caption": 21}
+  },
+  "height": 348,
+  "categories": [
+    "1965",
+    "1990",
+    "2015"
+  ],
+  "barLayout": "stacked",
+  "barWidthRatio": 0.43,
+  "xAxis": {
+    "unit": "(년)",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "unit": "(억 명)",
+    "domain": [
+      0,
+      100
+    ],
+    "step": 20
+  },
+  "y2Axis": {
+    "unit": "(%)",
+    "domain": [
+      0,
+      100
+    ],
+    "step": 20
+  },
+  "bars": [
+    {
+      "label": "(다)",
+      "values": [
+        56.5,
+        60.5,
+        59.6
+      ],
+      "fill": "#d9d9d9",
+      "axis": "y2"
+    },
+    {
+      "label": "(나)",
+      "values": [
+        19,
+        13.6,
+        10.1
+      ],
+      "fill": "hatch-45",
+      "axis": "y2"
+    },
+    {
+      "label": "(가)",
+      "values": [
+        9.6,
+        11.7,
+        16.1
+      ],
+      "fill": "#a6a6a6",
+      "axis": "y2"
+    },
+    {
+      "label": "라틴 아메리카",
+      "values": [
+        7.7,
+        8.4,
+        8.6
+      ],
+      "fill": "solid-white",
+      "axis": "y2"
+    },
+    {
+      "label": "앵글로아메리카",
+      "values": [
+        6.8,
+        5.4,
+        5.2
+      ],
+      "fill": "v-stripe",
+      "axis": "y2"
+    },
+    {
+      "label": "오세아니아",
+      "values": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "fill": "#303030",
+      "axis": "y2"
+    }
+  ],
+  "lines": [
+    {
+      "label": "총인구",
+      "values": [
+        33,
+        53,
+        73
+      ],
+      "marker": "circle"
+    }
+  ],
+  "legend": {
+    "position": "right",
+    "items": [
+      {
+        "label": "총인구",
+        "kind": "line",
+        "marker": "circle"
+      },
+      {
+        "label": "오세아니아",
+        "fill": "#303030",
+        "kind": "bar"
+      },
+      {
+        "label": "앵글로아메리카",
+        "fill": "v-stripe",
+        "kind": "bar"
+      },
+      {
+        "label": "라틴 아메리카",
+        "fill": "solid-white",
+        "kind": "bar"
+      },
+      {
+        "label": "(가)",
+        "fill": "#a6a6a6",
+        "kind": "bar"
+      },
+      {
+        "label": "(나)",
+        "fill": "hatch-45",
+        "kind": "bar"
+      },
+      {
+        "label": "(다)",
+        "fill": "#d9d9d9",
+        "kind": "bar"
+      }
+    ]
+  }
+}
