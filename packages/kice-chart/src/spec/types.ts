@@ -1,0 +1,855 @@
+/**
+ * Strongly-typed JSON-serializable chart specs for KICE (수능·평가원) print charts.
+ */
+
+import type { KiceFillStyle, KiceLineStyle, KiceMarkerShape } from "../core/patterns";
+import type { KiceFontVoice, KiceTheme, KiceThemePreset } from "../core/theme";
+
+export type KiceFrameStyle = "box" | "axes" | "none";
+
+export interface KiceTickSpec {
+  value: number;
+  label: string;
+}
+
+export interface KiceAxisSpec {
+  /** Axis title (e.g., "기온 차이", "반응 시간", "깊이 (m)") */
+  label?: string;
+  /** Render Korean axis title vertically stacked character-by-character (default true for Y axes) */
+  verticalStack?: boolean;
+  /** Unit shown at top of Y-axis or right end of X-axis, e.g. "(℃)", "(mm)", "(%)" */
+  unit?: string;
+  /** Fixed [min, max] numeric domain */
+  domain?: [number, number];
+  /** Invert axis direction (e.g. ocean depth 0 -> 200m downward, apparent magnitude 14 -> 19) */
+  reverse?: boolean;
+  /** Logarithmic scale */
+  scale?: "linear" | "log";
+  /** Explicit major tick values (or symbolic { value, label } ticks like { value: 4, label: "4*a*" }) */
+  ticks?: (number | KiceTickSpec)[];
+  /** Explicit tick step */
+  step?: number;
+  /** Number of minor subdivisions per major tick interval (e.g. 2 or 4) */
+  minorSubdivisions?: number;
+  /** Tick mark direction: "in" (default for box frame), "out", "cross" (straddling axis), "none" */
+  tickDir?: "in" | "out" | "cross" | "none";
+  /** Show dashed gridlines at major ticks */
+  grid?: boolean;
+  /** Also show dashed gridlines at minor tick subdivisions */
+  minorGrid?: boolean;
+  /** Draw KICE wavy axis break symbol (≈) near the low end of the axis */
+  axisBreak?: boolean;
+  /** Draw X-axis across y=0 inside the plot (for signed Y domains like waves or magnetic fields) */
+  crossZero?: boolean;
+  /** Show origin "0" label at bottom-left / zero-axis intersection */
+  showOrigin?: boolean;
+  /** Decimal digits for numeric tick formatting */
+  decimals?: number;
+  /** Whether to force-include 0 in auto domain (default true for bar/combo, false for scatter) */
+  zero?: boolean;
+  /** Axis placement override: "bottom" | "top" for X, "left" | "right" for Y */
+  position?: "bottom" | "top" | "left" | "right";
+  /** Draw arrowhead at positive axis end (default true when frameStyle === "axes") */
+  arrow?: boolean;
+  /** Hide tick labels while keeping ticks/grid */
+  hideLabels?: boolean;
+  /** Hide the 0 tick label (useful when X=0 and Y=0 share one corner label) */
+  hideZero?: boolean;
+  /** Optional Korean font voice override for this axis label */
+  labelVoice?: KiceFontVoice;
+}
+
+export type KiceLegendPosition =
+  | "top-left"
+  | "top-right"
+  | "bottom-left"
+  | "bottom-right"
+  | "bottom"
+  | "top"
+  | "right"
+  | "none";
+
+export interface KiceLegendItem {
+  label: string;
+  kind?: "bar" | "line" | "marker";
+  fill?: KiceFillStyle | string;
+  lineStyle?: KiceLineStyle;
+  marker?: KiceMarkerShape;
+  strokeWidth?: number;
+}
+
+export interface KiceLegendSpec {
+  position?: KiceLegendPosition;
+  /** Show 1px black border box around legend (default true in KICE charts) */
+  framed?: boolean;
+  /** Horizontal row vs vertical stack (default: horizontal for bottom/top, vertical for corners) */
+  layout?: "row" | "column";
+  /** Inset (px) from plot border for inside-corner legends (0 = flush against plot frame) */
+  inset?: number;
+  /** Optional horizontal/vertical internal padding overrides (px) */
+  padX?: number;
+  padY?: number;
+  /** Bar swatch proportion: "square" (default for bar charts) or "wide" (matches combo line width) */
+  swatchStyle?: "square" | "wide";
+  /** Korean font voice for legend labels */
+  voice?: KiceFontVoice;
+  /** Explicit legend items override */
+  items?: KiceLegendItem[];
+}
+
+export interface KiceDropLineAnnotation {
+  kind: "dropline";
+  /** Data x value (numeric or category string) */
+  x: number | string;
+  /** Data y value */
+  y: number;
+  /** Which axis to use if dual-axis ("y" | "y2") */
+  axis?: "y" | "y2";
+  /** Drop to X axis (default true) */
+  toX?: boolean;
+  /** Drop to Y axis (default true) */
+  toY?: boolean;
+  /** Optional symbolic tick label placed on X axis at this drop-line */
+  xLabel?: string;
+  /** Optional symbolic tick label placed on Y axis at this drop-line */
+  yLabel?: string;
+  /** Highlight point dot at (x, y) */
+  dot?: boolean;
+  /** Optional point callout label */
+  label?: string;
+  /** Offset [dx, dy] for callout label */
+  labelOffset?: [number, number];
+  /** Draw thin straight leader line from point to label */
+  leader?: boolean;
+}
+
+export interface KiceReferenceLineAnnotation {
+  kind: "hline" | "vline";
+  value: number | string;
+  axis?: "y" | "y2";
+  label?: string;
+  lineStyle?: KiceLineStyle;
+}
+
+export interface KiceBandAnnotation {
+  kind: "xband" | "yband";
+  from: number;
+  to: number;
+  label?: string;
+  fill?: KiceFillStyle | string;
+  opacity?: number;
+}
+
+export interface KiceTextAnnotation {
+  kind: "callout";
+  x: number | string;
+  y: number;
+  text: string;
+  dx?: number;
+  dy?: number;
+  leader?: boolean;
+  anchor?: "start" | "middle" | "end";
+  /** Optional text rotation in degrees (e.g. diagonal "주계열" label) */
+  rotate?: number;
+  voice?: KiceFontVoice;
+}
+
+export interface KiceArrowAnnotation {
+  kind: "arrow";
+  x1: number | string;
+  y1: number;
+  x2: number | string;
+  y2: number;
+  label?: string;
+  labelOffset?: [number, number];
+  startDot?: boolean;
+  endDot?: boolean;
+  startLabel?: string;
+  startLabelOffset?: [number, number];
+  endLabel?: string;
+  endLabelOffset?: [number, number];
+  strokeWidth?: number;
+  color?: string;
+  voice?: KiceFontVoice;
+}
+
+export type KiceAnnotation =
+  | KiceDropLineAnnotation
+  | KiceReferenceLineAnnotation
+  | KiceBandAnnotation
+  | KiceTextAnnotation
+  | KiceArrowAnnotation;
+
+export interface KiceBaseSpec {
+  /** Chart width in CSS/SVG px (default 440) */
+  width?: number;
+  /** Chart height in CSS/SVG px (auto-sized from content/margins if omitted) */
+  height?: number;
+  /** Theme preset or partial token override */
+  theme?: KiceThemePreset | Partial<KiceTheme>;
+  /** Title shown centered above chart (e.g. "〈작물별 재배 면적〉") */
+  title?: string;
+  /** Font voice for title (default "gothic" for KICE 〈...〉 headers) */
+  titleVoice?: KiceFontVoice;
+  /** Sub-figure caption centered below chart (e.g. "(가)", "(나)") */
+  caption?: string;
+  /** Boxed unit badge placed at bottom-right / corner (e.g. "단위: %") */
+  unitBox?: string;
+  /** Left-aligned footnotes at bottom (e.g. ["* 기후 값 차이 = A지역 - B지역"]) */
+  footnotes?: string[];
+  /** Font voice for footnotes (default "gothic") */
+  footnoteVoice?: KiceFontVoice;
+  /** Left-aligned bottom metadata note (e.g. "(2020)") */
+  leftNote?: string;
+  /** Right-aligned source attribution (e.g. "(기상청)", "(통계청)") */
+  source?: string;
+  /** Frame style: "box" (4-sided closed), "axes" (L-shaped with arrows), "none" */
+  frame?: KiceFrameStyle;
+  /** Legend configuration */
+  legend?: KiceLegendSpec;
+  /** Additional annotations (drop-lines, reference lines, shaded bands, callouts) */
+  annotations?: KiceAnnotation[];
+  /** Outer SVG padding (default 14) */
+  padding?: number;
+}
+
+// ---------------------------------------------------------------------------
+// 1. kice-combo: Dual-axis Bar + Line / Bar + Point (기후 그래프, 막대·선/점 복합)
+// ---------------------------------------------------------------------------
+export interface KiceComboBarSeries {
+  label: string;
+  values: (number | null)[];
+  axis?: "y" | "y2";
+  fill?: KiceFillStyle | string;
+}
+
+export interface KiceComboLineSeries {
+  label: string;
+  values: (number | null)[];
+  axis?: "y" | "y2";
+  lineStyle?: KiceLineStyle;
+  marker?: KiceMarkerShape;
+  markerRadius?: number;
+  /** If true, draw markers only without connecting line (막대·점 복합 그래프) */
+  pointsOnly?: boolean;
+}
+
+export interface KiceComboSpec extends KiceBaseSpec {
+  type: "kice-combo";
+  categories: string[];
+  bars: KiceComboBarSeries[];
+  lines: KiceComboLineSeries[];
+  xAxis?: KiceAxisSpec;
+  yAxis?: KiceAxisSpec;
+  y2Axis?: KiceAxisSpec;
+  /** Bar width ratio within category band (default 0.56) */
+  barWidthRatio?: number;
+  /** Draw emphasized horizontal zero baseline across plot (default true when negative values exist) */
+  zeroLine?: boolean;
+  /** Draw vertical full-height divider lines between categories (e.g. 범주별 점 비교 A | B) */
+  categoryDividers?: boolean;
+}
+
+// ---------------------------------------------------------------------------
+// 2. kice-bar: 범주 비교 막대 + 누적 막대·구성비 띠
+// ---------------------------------------------------------------------------
+export interface KiceBarSeries {
+  label: string;
+  values: number[];
+  fill?: KiceFillStyle | string;
+}
+
+export interface KiceBarSpec extends KiceBaseSpec {
+  type: "kice-bar";
+  categories: string[];
+  series: KiceBarSeries[];
+  orientation?: "vertical" | "horizontal";
+  layout?: "grouped" | "stacked" | "percent";
+  xAxis?: KiceAxisSpec;
+  yAxis?: KiceAxisSpec;
+  /** Show value labels on/inside bars */
+  showValues?: boolean;
+  /** Bar width ratio within category band (default 0.52) */
+  barWidthRatio?: number;
+  /** Draw vertical category ticks along bottom / horizontal separators */
+  categorySeparators?: boolean;
+}
+
+// ---------------------------------------------------------------------------
+// 3. kice-line: 시계열·계열 비교선 / 함수·관계 곡선 / 구간별 직선 / 계단형 / 연직 분포선
+// ---------------------------------------------------------------------------
+export interface KiceXYPoint {
+  x: number;
+  y: number;
+  label?: string;
+}
+
+export interface KiceLineSeries {
+  label: string;
+  /** Either numeric [x, y] points or { x, y } objects */
+  points: ([number, number] | KiceXYPoint)[];
+  lineStyle?: KiceLineStyle;
+  strokeWidth?: number;
+  /** Optional stroke color override (e.g. "#666666" for secondary melting curves) */
+  strokeColor?: string;
+  marker?: KiceMarkerShape;
+  markerRadius?: number;
+  /** Curve interpolation: "linear" (default), "smooth", "step-after", "step-before", "step-open" (dashed vertical jumps) */
+  curve?: "linear" | "smooth" | "step-after" | "step-before" | "step-open";
+  /** Draw arrowhead at the final point of the curve (e.g. stellar evolutionary track) */
+  arrowEnd?: boolean;
+  /** Place direct label at the end (or start) of the curve, e.g. "Ⅰ", "Ⅱ" */
+  directLabel?: "end" | "start" | false;
+  /** Optional highlighted milestone dots along the curve (e.g. A_0, A_1, A_2) */
+  milestones?: KiceScatterPoint[];
+  /** Optional area fill under curve (to baseline) */
+  areaFill?: KiceFillStyle | string;
+  areaOpacity?: number;
+}
+
+export interface KiceLineSpec extends KiceBaseSpec {
+  type: "kice-line";
+  series: KiceLineSeries[];
+  /** Optional categorical X-axis labels (maps index 0..n-1) */
+  categories?: string[];
+  xAxis?: KiceAxisSpec;
+  yAxis?: KiceAxisSpec;
+  y2Axis?: KiceAxisSpec;
+}
+
+// ---------------------------------------------------------------------------
+// 4. kice-scatter: 산점도·좌표 표지 + 크기 기호 산점도 + 변화 경로
+// ---------------------------------------------------------------------------
+export interface KiceScatterPoint {
+  x: number;
+  y: number;
+  /** Optional third numeric variable mapped to circle radius (크기 기호 산점도) */
+  size?: number;
+  label?: string;
+  /** Optional manual label offset [dx, dy] */
+  labelOffset?: [number, number];
+  /** Draw thin leader line from point to label */
+  leader?: boolean;
+  /** Optional Korean font voice for this point's label */
+  voice?: KiceFontVoice;
+  /** Quadratic curve sag (px perpendicular to outgoing segment) for P–V isotherms/cycles */
+  curveBulge?: number;
+  marker?: KiceMarkerShape;
+  fill?: KiceFillStyle | string;
+}
+
+export interface KiceScatterSeries {
+  label?: string;
+  points: KiceScatterPoint[];
+  marker?: KiceMarkerShape;
+  markerRadius?: number;
+  fill?: KiceFillStyle | string;
+  /** Connect points sequentially (두 변수 좌표의 변화 경로 / 상태 경로·순환선) */
+  connect?: boolean;
+  /** Draw direction arrowheads on connected segments */
+  connectArrows?: boolean;
+  /** Close loop from last point back to first (상태 경로·순환선) */
+  closed?: boolean;
+  lineStyle?: KiceLineStyle;
+}
+
+export interface KiceSizeLegendSpec {
+  title: string;
+  values: number[];
+  position?: "right" | "top-right" | "bottom-right";
+}
+
+export interface KiceScatterSpec extends KiceBaseSpec {
+  type: "kice-scatter";
+  series: KiceScatterSeries[];
+  xAxis?: KiceAxisSpec;
+  yAxis?: KiceAxisSpec;
+  /** Min/max bubble radius [rMin, rMax] when `size` is used (default [6, 18]) */
+  sizeRange?: [number, number];
+  /** Optional nested concentric circle size legend box (크기 기호 산점도) */
+  sizeLegend?: KiceSizeLegendSpec;
+}
+
+// ---------------------------------------------------------------------------
+// 5. kice-pyramid: 좌우 대칭 막대·인구 피라미드
+// ---------------------------------------------------------------------------
+export interface KicePyramidRow {
+  /** Age band or category label (e.g. "0", "20", "40" or numeric age floor) */
+  label: string;
+  /** Numeric tick value for axis positioning (optional, defaults to index) */
+  yValue?: number;
+  left: number;
+  right: number;
+}
+
+export interface KicePyramidPanel {
+  title?: string;
+  rows: KicePyramidRow[];
+}
+
+export interface KicePyramidSpec extends KiceBaseSpec {
+  type: "kice-pyramid";
+  /** Single pyramid rows OR multiple side-by-side panels */
+  rows?: KicePyramidRow[];
+  panels?: KicePyramidPanel[];
+  leftLabel?: string;
+  rightLabel?: string;
+  leftFill?: KiceFillStyle | string;
+  rightFill?: KiceFillStyle | string;
+  yUnit?: string;
+  xUnit?: string;
+  /** Max x extent on each side (default auto-rounded nicely) */
+  maxValue?: number;
+  /** X-axis tick step on each side (e.g. 4 -> 12, 8, 4, 0, 4, 8, 12) */
+  xStep?: number;
+  /** Y-axis major tick labels (e.g. [0, 20, 40, 60, 80]) */
+  yTicks?: number[];
+  /** Y-axis max value (e.g. 90 for 85~90세) */
+  yMax?: number;
+}
+
+// ---------------------------------------------------------------------------
+// 6. kice-pie: 구성비 원·도넛 그래프 + 이중 원그래프
+// ---------------------------------------------------------------------------
+export interface KicePieSlice {
+  label: string;
+  value: number;
+  /** Optional inner text (e.g. "34.8" or "ㄱ\n34.8") */
+  displayValue?: string;
+  fill?: KiceFillStyle | string;
+  /** Force leader line outside slice */
+  outside?: boolean;
+}
+
+export interface KicePieSpec extends KiceBaseSpec {
+  type: "kice-pie";
+  /** Primary pie or inner pie slices (clockwise from 12 o'clock) */
+  slices: KicePieSlice[];
+  /** Optional outer ring slices for concentric dual-ring pie (이중 원그래프) */
+  outerSlices?: KicePieSlice[];
+  /** Inner hole ratio 0..0.7 (0 = pie, >0 = donut) */
+  innerRadiusRatio?: number;
+  /** Center label inside donut hole */
+  centerLabel?: string;
+  /** Start angle in degrees clockwise from 12 o'clock (default 0) */
+  startAngle?: number;
+  /** Show percentage/value labels on slices (default true) */
+  showValues?: boolean;
+}
+
+// ---------------------------------------------------------------------------
+// 7. kice-phase: 상평형·상 경계 (Phase diagram: T vs P)
+// ---------------------------------------------------------------------------
+export interface KicePhaseCurve {
+  points: [number, number][];
+  lineStyle?: KiceLineStyle;
+  strokeWidth?: number;
+}
+
+export interface KicePhaseRegionLabel {
+  text: string;
+  x: number;
+  y: number;
+  voice?: KiceFontVoice;
+}
+
+export interface KicePhaseSpec extends KiceBaseSpec {
+  type: "kice-phase";
+  xAxis?: KiceAxisSpec;
+  yAxis?: KiceAxisSpec;
+  /** Phase boundary curves (sublimation, fusion, vaporization, etc.) */
+  curves: KicePhaseCurve[];
+  /** Phase region names placed in data coordinates (e.g. 고체, 액체, 기체) */
+  regions?: KicePhaseRegionLabel[];
+  /** Highlighted points (triple point, critical point, state points A/B/C) */
+  points?: KiceScatterPoint[];
+}
+
+// ---------------------------------------------------------------------------
+// 8. kice-energy-level: 에너지 준위·전이 (Bohr atom / quantum levels)
+// ---------------------------------------------------------------------------
+export interface KiceEnergyLevelItem {
+  /** Unique level id (e.g. "1", "2", "3", "4") */
+  id: string;
+  /** Numeric energy value (e.g. -1, -0.25, -0.111, -0.0625) */
+  energy: number;
+  /** Right-side label (e.g. "*n*=1", "*n*=2") */
+  rightLabel?: string;
+  /** Left-side label — plain text OR structured fraction { sign, num, den, suffix } */
+  leftLabel?: string | { sign?: string; num: string; den: string; suffix?: string };
+}
+
+export interface KiceEnergyTransition {
+  from: string;
+  to: string;
+  label?: string;
+  /** Relative horizontal position along the level bar (0..1) */
+  xPos?: number;
+  /** Label side relative to arrow (default "right") */
+  labelSide?: "left" | "right";
+}
+
+export interface KiceEnergyLevelSpec extends KiceBaseSpec {
+  type: "kice-energy-level";
+  axisLabel?: string;
+  levels: KiceEnergyLevelItem[];
+  transitions: KiceEnergyTransition[];
+  /** Vertical spacing mode: "proportional" (exact energy) or "compressed" (gentle power compression for tight n=3,4) */
+  spacing?: "proportional" | "compressed";
+}
+
+// ---------------------------------------------------------------------------
+// 9. kice-polar: 방사축·극좌표 그래프 (Radar polygon & radial concentric circles)
+// ---------------------------------------------------------------------------
+export interface KicePolarSeries {
+  label: string;
+  /** Values per axis (0..maxValue) — equal values draw a clean concentric circle when `shape: "circle"` */
+  values: number[];
+  lineStyle?: KiceLineStyle;
+  shape?: "polygon" | "circle";
+  fill?: KiceFillStyle | string;
+  fillOpacity?: number;
+  marker?: KiceMarkerShape;
+}
+
+export interface KicePolarPanel {
+  badge?: string;
+  series: KicePolarSeries[];
+}
+
+export interface KicePolarSpec extends KiceBaseSpec {
+  type: "kice-polar";
+  axes: string[];
+  /** Single chart series OR multiple choice panels (①②③④⑤) */
+  series?: KicePolarSeries[];
+  panels?: KicePolarPanel[];
+  columns?: number;
+  maxValue?: number;
+  centerLabel?: string;
+  outerEndLabel?: string;
+  /** Draw radial axes as outward arrows (default true) */
+  axisArrows?: boolean;
+  /** Number of concentric reference rings (0 for clean KICE 3-axis diagram) */
+  rings?: number;
+}
+
+// ---------------------------------------------------------------------------
+// 10. kice-contour: 변수 평면의 등치선 (2D scalar grid Marching Squares or explicit isolines)
+// ---------------------------------------------------------------------------
+export interface KiceContourLine {
+  level: number;
+  /** Polylines in data coordinates [[x, y], ...] */
+  paths: [number, number][][];
+  lineStyle?: KiceLineStyle;
+  strokeWidth?: number;
+  label?: string;
+}
+
+export interface KiceContourSpec extends KiceBaseSpec {
+  type: "kice-contour";
+  xAxis?: KiceAxisSpec;
+  yAxis?: KiceAxisSpec;
+  /** Either explicit contour polylines OR a 2D regular grid for zero-dep Marching Squares extraction */
+  contours?: KiceContourLine[];
+  grid?: {
+    xValues: number[];
+    yValues: number[];
+    /** z[yi][xi] */
+    z: number[][];
+    levels: number[];
+  };
+  /** Optional right-margin labels (e.g. "A", "B" aligned to bands) */
+  rightLabels?: { y: number; text: string }[];
+}
+
+// ---------------------------------------------------------------------------
+// 11. kice-ts-diagram: 수온·염분도 (T-S diagram with seawater isopycnals)
+// ---------------------------------------------------------------------------
+export interface KiceTSDiagramSpec extends KiceBaseSpec {
+  type: "kice-ts-diagram";
+  xAxis?: KiceAxisSpec;
+  yAxis?: KiceAxisSpec;
+  /** Seawater sigma-t isopycnal levels (kg/m³ - 1000, e.g. [20, 21, ..., 28]). Auto-generated if omitted */
+  isopycnals?: number[];
+  /** Optional label for an isopycnal curve (e.g. "등밀도선") */
+  isopycnalLabel?: { text: string; x: number; y: number; dx?: number; dy?: number };
+  series: KiceScatterSeries[];
+}
+
+// ---------------------------------------------------------------------------
+// 12. kice-wind-barb: 풍향·풍속 관측 시계열 (WMO/KMA wind barb cards or timeline)
+// ---------------------------------------------------------------------------
+export interface KiceWindObservation {
+  time: string;
+  /** Meteorological wind direction in degrees (0 = N, 90 = E, 180 = S, 270 = W — direction wind blows FROM) */
+  directionDeg: number;
+  /** Wind speed in m/s (default) or knots */
+  speed: number;
+  /** Cloud cover fraction 0..1 (default 1 = filled black circle) */
+  cloudCover?: number;
+  /** Optional corner compass/station mark (default true) */
+  compass?: boolean;
+}
+
+export interface KiceWindBarbSpec extends KiceBaseSpec {
+  type: "kice-wind-barb";
+  observations: KiceWindObservation[];
+  /** Unit of speed values: "m/s" (KMA: short=2.5, long=5, flag=25) or "kt" (WMO: 5, 10, 50) */
+  speedUnit?: "m/s" | "kt";
+}
+
+// ---------------------------------------------------------------------------
+// 13. kice-spectrum: 스펙트럼선 위치 (Emission & Absorption line strips)
+// ---------------------------------------------------------------------------
+export interface KiceSpectrumStrip {
+  label?: string;
+  kind: "emission" | "absorption";
+  /** Wavelength positions of spectral lines */
+  lines: { value: number; width?: number; badge?: string; label?: string }[];
+}
+
+export interface KiceSpectrumSpec extends KiceBaseSpec {
+  type: "kice-spectrum";
+  domain: [number, number];
+  ticks?: number[];
+  axisLabel?: string;
+  strips: KiceSpectrumStrip[];
+  /** Dashed vertical connectors aligning matching wavelengths across strips */
+  connectors?: { value: number; fromStrip?: number; toStrip?: number }[];
+}
+
+// ---------------------------------------------------------------------------
+// 14. kice-number-line: 단일 수치축·구간 표지 (1D linear/log axis + interval bands)
+// ---------------------------------------------------------------------------
+export interface KiceNumberLineBand {
+  label: string;
+  from: number;
+  to: number;
+  /** Stacking tier above axis: 0 = lower tier, 1 = upper tier */
+  row?: number;
+  /** Optional dashed zoom/bracket connectors down to [zoomFrom, zoomTo] on axis */
+  zoomRange?: [number, number];
+}
+
+export interface KiceNumberLineSpec extends KiceBaseSpec {
+  type: "kice-number-line";
+  domain: [number, number];
+  scale?: "linear" | "log";
+  ticks: (number | KiceTickSpec)[];
+  minorTicks?: number[];
+  axisLabel?: string;
+  bands: KiceNumberLineBand[];
+}
+
+// ---------------------------------------------------------------------------
+// 15. kice-reaction-path: 반응 경로·에너지 장벽 (Enthalpy / Activation energy)
+// ---------------------------------------------------------------------------
+export interface KiceReactionCurve {
+  reactantEnergy: number;
+  peakEnergy: number;
+  productEnergy: number;
+  lineStyle?: KiceLineStyle;
+  label?: string;
+}
+
+export interface KiceReactionPathSpec extends KiceBaseSpec {
+  type: "kice-reaction-path";
+  yLabel?: string;
+  xLabel?: string;
+  reactantLabel: string;
+  productLabel: string;
+  curves: KiceReactionCurve[];
+  /** Optional vertical dimension arrows (e.g. E_a, ΔH) */
+  dimensions?: {
+    fromEnergy: number;
+    toEnergy: number;
+    label: string;
+    xPos?: number;
+  }[];
+}
+
+// ---------------------------------------------------------------------------
+// 16. kice-ternary: 입체 좌표·세 지표 비교 (3D oblique cube OR equilateral ternary triangle)
+// ---------------------------------------------------------------------------
+export interface KiceTernaryPoint {
+  label: string;
+  /** Normalized 0..1 coordinates [x, y, z] for cube, OR [a, b, c] proportions for triangle */
+  coords: [number, number, number];
+  labelOffset?: [number, number];
+}
+
+export interface KiceTernarySpec extends KiceBaseSpec {
+  type: "kice-ternary";
+  mode?: "cube" | "triangle";
+  /** [rightAxis, upAxis, frontAxis] for cube OR [topVertex, bottomLeftVertex, bottomRightVertex] for triangle */
+  axes: [string, string, string];
+  originLabel?: string;
+  highLabel?: string;
+  points: KiceTernaryPoint[];
+  /** Draw wireframe projection cube/edges for cube mode (default true) */
+  showGuideBox?: boolean;
+}
+
+// ---------------------------------------------------------------------------
+// 17. kice-area: 누적 면적 그래프 (Stacked / 100% composition area)
+// ---------------------------------------------------------------------------
+export interface KiceAreaSeries {
+  label: string;
+  points: ([number, number] | KiceXYPoint)[];
+  fill?: KiceFillStyle | string;
+  lineStyle?: KiceLineStyle;
+  strokeWidth?: number;
+  /** Optional highlighted point dots with labels (e.g. A, B, C) */
+  markers?: { x: number; y: number; label?: string; labelOffset?: [number, number] }[];
+}
+
+export interface KiceAreaSpec extends KiceBaseSpec {
+  type: "kice-area";
+  stacked?: boolean;
+  percent?: boolean;
+  series: KiceAreaSeries[];
+  xAxis?: KiceAxisSpec;
+  yAxis?: KiceAxisSpec;
+}
+
+// ---------------------------------------------------------------------------
+// 18. kice-energy-band: 에너지띠·띠 간격 (Conduction & Valence bands)
+// ---------------------------------------------------------------------------
+export interface KiceEnergyBandColumn {
+  label: string;
+  valence: [number, number];
+  conduction: [number, number];
+  electrons?: number;
+  holes?: number;
+  /** Recombination transition arrow + optional wavy photon label */
+  transition?: { direction: "down" | "up"; photonLabel?: string };
+}
+
+export interface KiceEnergyBandSpec extends KiceBaseSpec {
+  type: "kice-energy-band";
+  axisLabel?: string;
+  domain?: [number, number];
+  levels?: KiceTickSpec[];
+  columns: KiceEnergyBandColumn[];
+  conductionLabel?: string;
+  valenceLabel?: string;
+  electronLabel?: string;
+  holeLabel?: string;
+}
+
+// ---------------------------------------------------------------------------
+// 19. kice-elevation-zone: 단면 위 고도별 분포대 (Mountain cross-section altitude zones)
+// ---------------------------------------------------------------------------
+export interface KiceElevationZoneBand {
+  label: string;
+  /** Altitude top on left (north) slope and right (south) slope (0..100) */
+  leftTop: number;
+  rightTop: number;
+  fill?: KiceFillStyle | string;
+  outside?: boolean;
+}
+
+export interface KiceElevationZoneSpec extends KiceBaseSpec {
+  type: "kice-elevation-zone";
+  yLabel?: string;
+  leftEndLabel?: string;
+  rightEndLabel?: string;
+  zones: KiceElevationZoneBand[];
+}
+
+// ---------------------------------------------------------------------------
+// 20. kice-treemap: 비례 면적 분할도 (Squarified proportional area chart)
+// ---------------------------------------------------------------------------
+export interface KiceTreemapItem {
+  label: string;
+  value: number;
+  fill?: KiceFillStyle | string;
+}
+
+export interface KiceTreemapPanel {
+  title?: string;
+  items: KiceTreemapItem[];
+}
+
+export interface KiceTreemapSpec extends KiceBaseSpec {
+  type: "kice-treemap";
+  items?: KiceTreemapItem[];
+  panels?: KiceTreemapPanel[];
+  gap?: number;
+}
+
+// ---------------------------------------------------------------------------
+// 21. kice-polarity-strip: 연령축 줄무늬 구간 (Geomagnetic polarity strip + age-distance plot)
+// ---------------------------------------------------------------------------
+export interface KicePolarityInterval {
+  from: number;
+  to: number;
+  normal: boolean;
+}
+
+export interface KicePolarityStripSpec extends KiceBaseSpec {
+  type: "kice-polarity-strip";
+  xAxis?: KiceAxisSpec;
+  yAxis?: KiceAxisSpec;
+  series: KiceLineSeries[];
+  /** Synchronized vertical geomagnetic polarity intervals along Y age axis */
+  polarity: KicePolarityInterval[];
+  stripLabel?: string;
+  /** Vertical highlight bands with top circled badges (e.g. ㉠, ㉡) */
+  highlights?: { x: number; width?: number; badge?: string }[];
+  /** Horizontal dashed age span with double-headed arrow (e.g. ⓐ) */
+  ageSpan?: { fromAge: number; toAge: number; x: number; label?: string };
+}
+
+// ---------------------------------------------------------------------------
+// 22. kice-table: 평가원 자료 표 (Composable inside kice-panel alongside charts)
+// ---------------------------------------------------------------------------
+export interface KiceTableSpec extends KiceBaseSpec {
+  type: "kice-table";
+  headers: string[];
+  rows: string[][];
+  /** Relative column width weights (default equal / auto-measured) */
+  colWidths?: number[];
+  /** Row height in px (default 30) */
+  rowHeight?: number;
+  headerVoice?: KiceFontVoice;
+  cellVoice?: KiceFontVoice;
+}
+
+// ---------------------------------------------------------------------------
+// Unified Leaf & Panel Spec Unions
+// ---------------------------------------------------------------------------
+export type KiceLeafSpec =
+  | KiceComboSpec
+  | KiceBarSpec
+  | KiceLineSpec
+  | KiceScatterSpec
+  | KicePyramidSpec
+  | KicePieSpec
+  | KicePhaseSpec
+  | KiceEnergyLevelSpec
+  | KicePolarSpec
+  | KiceContourSpec
+  | KiceTSDiagramSpec
+  | KiceWindBarbSpec
+  | KiceSpectrumSpec
+  | KiceNumberLineSpec
+  | KiceReactionPathSpec
+  | KiceTernarySpec
+  | KiceAreaSpec
+  | KiceEnergyBandSpec
+  | KiceElevationZoneSpec
+  | KiceTreemapSpec
+  | KicePolarityStripSpec
+  | KiceTableSpec;
+
+export interface KicePanelSpec extends KiceBaseSpec {
+  type: "kice-panel";
+  panels: KiceLeafSpec[];
+  /** Number of columns (default: panels.length) */
+  columns?: number;
+  /** Horizontal & vertical gap between panels (default 24) */
+  gap?: number;
+}
+
+export type KiceChartSpec = KiceLeafSpec | KicePanelSpec;

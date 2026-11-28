@@ -1,0 +1,340 @@
+/**
+ * KICE Exam Annotations:
+ * - Drop-lines (수선 점선) from (x, y) to axes with optional symbolic tick labels
+ * - Horizontal / vertical reference lines
+ * - Shaded coordinate range bands
+ * - Direct callout labels with optional straight leader lines
+ */
+
+import { resolveFill, lineDashArray, registerArrowMarker } from "./patterns";
+import { crisp, el, type DefsRegistry, type SvgElement } from "./svg";
+import { renderCircledJamo, richText } from "./text";
+import type { KiceTheme } from "./theme";
+import type { KiceAnnotation } from "../spec/types";
+
+export interface AnnotationContext {
+  plotX: number;
+  plotY: number;
+  plotW: number;
+  plotH: number;
+  xToPx: (x: number | string) => number | undefined;
+  yToPx: (y: number, axis?: "y" | "y2") => number | undefined;
+  theme: KiceTheme;
+  defs: DefsRegistry;
+}
+
+export function renderAnnotationsUnder(annotations: readonly KiceAnnotation[] | undefined, ctx: AnnotationContext): SvgElement[] {
+  if (!annotations?.length) return [];
+  const out: SvgElement[] = [];
+  const { plotX, plotY, plotW, plotH, xToPx, yToPx, theme, defs } = ctx;
+
+  for (const ann of annotations) {
+    if (ann.kind === "xband") {
+      const a = xToPx(ann.from);
+      const b = xToPx(ann.to);
+      if (a === undefined || b === undefined) continue;
+      const x0 = Math.min(a, b);
+      const w = Math.abs(b - a);
+      out.push(
+        el("rect", {
+          x: x0,
+          y: plotY,
+          width: w,
+          height: plotH,
+          fill: resolveFill(ann.fill ?? "solid-light", defs, theme),
+          opacity: ann.opacity ?? 0.55,
+        }),
+      );
+      if (ann.label) {
+        out.push(
+          richText(ann.label, {
+            x: x0 + w / 2,
+            y: plotY + 12,
+            anchor: "middle",
+            size: theme.fontSize.dataLabel - 1,
+            theme,
+          }),
+        );
+      }
+    } else if (ann.kind === "yband") {
+      const a = yToPx(ann.from);
+      const b = yToPx(ann.to);
+      if (a === undefined || b === undefined) continue;
+      const y0 = Math.min(a, b);
+      const h = Math.abs(b - a);
+      out.push(
+        el("rect", {
+          x: plotX,
+          y: y0,
+          width: plotW,
+          height: h,
+          fill: resolveFill(ann.fill ?? "solid-light", defs, theme),
+          opacity: ann.opacity ?? 0.55,
+        }),
+      );
+      if (ann.label) {
+        out.push(
+          richText(ann.label, {
+            x: plotX + plotW - 6,
+            y: y0 + h / 2,
+            anchor: "end",
+            size: theme.fontSize.dataLabel - 1,
+            theme,
+          }),
+        );
+      }
+    } else if (ann.kind === "dropline") {
+      // Draw drop-line dashed guidelines UNDER data marks so bar outlines & curves remain crisp
+      const px = xToPx(ann.x);
+      const py = yToPx(ann.y, ann.axis);
+      if (px === undefined || py === undefined) continue;
+      const cx = crisp(px);
+      const cy = crisp(py);
+      const toX = ann.toX !== false;
+      const toY = ann.toY !== false;
+      const yAxisX = ann.axis === "y2" ? plotX + plotW : plotX;
+      if (toY) {
+        out.push(
+          el("line", {
+            x1: yAxisX,
+            y1: cy,
+            x2: cx,
+            y2: cy,
+            stroke: theme.ink,
+            "stroke-width": theme.stroke.dropLine,
+            "stroke-dasharray": theme.gridDash,
+          }),
+        );
+      }
+      if (toX) {
+        out.push(
+          el("line", {
+            x1: cx,
+            y1: cy,
+            x2: cx,
+            y2: plotY + plotH,
+            stroke: theme.ink,
+            "stroke-width": theme.stroke.dropLine,
+            "stroke-dasharray": theme.gridDash,
+          }),
+        );
+      }
+    }
+  }
+  return out;
+}
+
+export function renderAnnotationsOver(annotations: readonly KiceAnnotation[] | undefined, ctx: AnnotationContext): SvgElement[] {
+  if (!annotations?.length) return [];
+  const out: SvgElement[] = [];
+  const { plotX, plotY, plotW, plotH, xToPx, yToPx, theme } = ctx;
+  const plotBottom = plotY + plotH;
+  const plotRight = plotX + plotW;
+
+  for (const ann of annotations) {
+    if (ann.kind === "hline") {
+      const py = yToPx(Number(ann.value), ann.axis);
+      if (py === undefined) continue;
+      const cy = crisp(py);
+      out.push(
+        el("line", {
+          x1: plotX,
+          y1: cy,
+          x2: plotRight,
+          y2: cy,
+          stroke: theme.ink,
+          "stroke-width": theme.stroke.dropLine,
+          "stroke-dasharray": lineDashArray(ann.lineStyle ?? "dashed"),
+        }),
+      );
+      if (ann.label) {
+        out.push(
+          richText(ann.label, {
+            x: plotRight - 4,
+            y: cy - 7,
+            anchor: "end",
+            size: theme.fontSize.dataLabel - 1,
+            theme,
+            halo: true,
+          }),
+        );
+      }
+    } else if (ann.kind === "vline") {
+      const px = xToPx(ann.value);
+      if (px === undefined) continue;
+      const cx = crisp(px);
+      out.push(
+        el("line", {
+          x1: cx,
+          y1: plotY,
+          x2: cx,
+          y2: plotBottom,
+          stroke: theme.ink,
+          "stroke-width": theme.stroke.dropLine,
+          "stroke-dasharray": lineDashArray(ann.lineStyle ?? "dashed"),
+        }),
+      );
+      if (ann.label) {
+        out.push(
+          richText(ann.label, {
+            x: cx + 4,
+            y: plotY + 10,
+            anchor: "start",
+            size: theme.fontSize.dataLabel - 1,
+            theme,
+            halo: true,
+          }),
+        );
+      }
+    } else if (ann.kind === "dropline") {
+      const px = xToPx(ann.x);
+      const py = yToPx(ann.y, ann.axis);
+      if (px === undefined || py === undefined) continue;
+      const toX = ann.toX !== false;
+      const toY = ann.toY !== false;
+
+      if (toY && ann.yLabel) {
+        out.push(
+          richText(ann.yLabel, {
+            x: ann.axis === "y2" ? plotRight + 6 : plotX - 6,
+            y: py,
+            anchor: ann.axis === "y2" ? "start" : "end",
+            size: theme.fontSize.tick,
+            theme,
+          }),
+        );
+      }
+      if (toX && ann.xLabel) {
+        out.push(
+          richText(ann.xLabel, {
+            x: px,
+            y: plotBottom + 13,
+            anchor: "middle",
+            size: theme.fontSize.tick,
+            theme,
+          }),
+        );
+      }
+      if (ann.dot) {
+        out.push(el("circle", { cx: px, cy: py, r: 3.2, fill: theme.ink }));
+      }
+      if (ann.label) {
+        const [dx, dy] = ann.labelOffset ?? [14, -18];
+        const lx = px + dx;
+        const ly = py + dy;
+        if (ann.leader) {
+          // Stop leader line cleanly just outside the dot and label
+          const dist = Math.hypot(dx, dy) || 1;
+          const startPad = ann.dot ? 4.5 : 2;
+          const endPad = 8;
+          if (dist > startPad + endPad) {
+            out.push(
+              el("line", {
+                x1: px + (dx / dist) * startPad,
+                y1: py + (dy / dist) * startPad,
+                x2: lx - (dx / dist) * endPad,
+                y2: ly - (dy / dist) * endPad,
+                stroke: theme.ink,
+                "stroke-width": theme.stroke.leader,
+              }),
+            );
+          }
+        }
+        out.push(
+          richText(ann.label, {
+            x: lx,
+            y: ly,
+            anchor: dx > 4 ? "start" : dx < -4 ? "end" : "middle",
+            size: theme.fontSize.dataLabel,
+            theme,
+            halo: true,
+          }),
+        );
+      }
+    } else if (ann.kind === "callout") {
+      const px = xToPx(ann.x);
+      const py = yToPx(ann.y);
+      if (px === undefined || py === undefined) continue;
+      const dx = ann.dx ?? 0;
+      const dy = ann.dy ?? -12;
+      const lx = px + dx;
+      const ly = py + dy;
+      if (ann.leader && (dx !== 0 || dy !== 0)) {
+        const dist = Math.hypot(dx, dy) || 1;
+        out.push(
+          el("line", {
+            x1: px + (dx / dist) * 2,
+            y1: py + (dy / dist) * 2,
+            x2: lx - (dx / dist) * 8,
+            y2: ly - (dy / dist) * 8,
+            stroke: theme.ink,
+            "stroke-width": theme.stroke.leader,
+          }),
+        );
+      }
+      const badge = renderCircledJamo(ann.text, lx, ly, theme.fontSize.dataLabel, theme, true);
+      if (badge) {
+        out.push(badge);
+      } else {
+        const lines = ann.text.split("\n");
+        const lh = theme.fontSize.dataLabel * 1.18;
+        const y0 = ly - ((lines.length - 1) * lh) / 2;
+        const txtNodes = lines.map((line, li) =>
+          richText(line, {
+            x: lx,
+            y: y0 + li * lh,
+            anchor: ann.anchor ?? (dx > 4 ? "start" : dx < -4 ? "end" : "middle"),
+            size: theme.fontSize.dataLabel,
+            voice: ann.voice,
+            theme,
+            halo: true,
+          }),
+        );
+        if (ann.rotate) {
+          out.push(el("g", { transform: `rotate(${ann.rotate}, ${lx}, ${ly})` }, txtNodes));
+        } else {
+          out.push(...txtNodes);
+        }
+      }
+    } else if (ann.kind === "arrow") {
+      const x1 = xToPx(ann.x1);
+      const y1 = yToPx(ann.y1);
+      const x2 = xToPx(ann.x2);
+      const y2 = yToPx(ann.y2);
+      if (x1 === undefined || y1 === undefined || x2 === undefined || y2 === undefined) continue;
+      const strokeColor = ann.color ?? theme.ink;
+      const arrowId = registerArrowMarker(ctx.defs, { ...theme, ink: strokeColor }, strokeColor === theme.ink ? "arrow" : `arrow-${strokeColor.replace(/[^a-zA-Z0-9]/g, "")}`);
+      const dist = Math.hypot(x2 - x1, y2 - y1) || 1;
+      const padStart = ann.startDot ? 4 : 0;
+      const padEnd = ann.endDot ? 4.5 : 0;
+      const ux = (x2 - x1) / dist;
+      const uy = (y2 - y1) / dist;
+      out.push(
+        el("line", {
+          x1: x1 + ux * padStart,
+          y1: y1 + uy * padStart,
+          x2: x2 - ux * padEnd,
+          y2: y2 - uy * padEnd,
+          stroke: strokeColor,
+          "stroke-width": ann.strokeWidth ?? 1.4,
+          "marker-end": `url(#${arrowId})`,
+        }),
+      );
+      if (ann.startDot) out.push(el("circle", { cx: x1, cy: y1, r: 3.1, fill: theme.ink }));
+      if (ann.endDot) out.push(el("circle", { cx: x2, cy: y2, r: 3.1, fill: theme.ink }));
+      if (ann.startLabel) {
+        const [sdx, sdy] = ann.startLabelOffset ?? [-10, 0];
+        out.push(richText(ann.startLabel, { x: x1 + sdx, y: y1 + sdy, anchor: sdx < -3 ? "end" : sdx > 3 ? "start" : "middle", size: theme.fontSize.dataLabel, voice: ann.voice, theme, halo: true }));
+      }
+      if (ann.endLabel) {
+        const [edx, edy] = ann.endLabelOffset ?? [10, 0];
+        out.push(richText(ann.endLabel, { x: x2 + edx, y: y2 + edy, anchor: edx < -3 ? "end" : edx > 3 ? "start" : "middle", size: theme.fontSize.dataLabel, voice: ann.voice, theme, halo: true }));
+      }
+      if (ann.label) {
+        const [ldx, ldy] = ann.labelOffset ?? [0, -12];
+        out.push(richText(ann.label, { x: (x1 + x2) / 2 + ldx, y: (y1 + y2) / 2 + ldy, anchor: "middle", size: theme.fontSize.dataLabel - 0.5, voice: ann.voice ?? "gothic", theme, halo: true }));
+      }
+    }
+  }
+  return out;
+}

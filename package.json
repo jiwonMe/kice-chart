@@ -7,7 +7,7 @@
     "node": ">=20.19"
   },
   "scripts": {
-    "build": "pnpm --filter ztd-charts build && pnpm --filter ztd-charts-cli build && pnpm --filter ztd-charts-mcp build",
+    "build": "pnpm --filter ztd-charts build && pnpm --filter kice-chart build && pnpm --filter ztd-charts-cli build && pnpm --filter ztd-charts-mcp build",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "pnpm -r --parallel run typecheck",

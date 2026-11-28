@@ -1,0 +1,47 @@
+{
+  "name": "kice-chart",
+  "version": "0.1.0",
+  "description": "Zero-dependency print-first TypeScript chart library for Korean CSAT (수능) & KICE mock exam statistical and scientific figures, built as a fork extension of ztd-charts",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    },
+    "./react": {
+      "import": { "types": "./dist/react.d.ts", "default": "./dist/react.js" },
+      "require": { "types": "./dist/react.d.cts", "default": "./dist/react.cjs" }
+    },
+    "./ztd": {
+      "import": { "types": "./dist/ztd.d.ts", "default": "./dist/ztd.js" },
+      "require": { "types": "./dist/ztd.d.cts", "default": "./dist/ztd.cjs" }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "rm -rf dist && tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "ztd-charts": ">=0.13.0"
+  },
+  "peerDependenciesMeta": {
+    "react": { "optional": true },
+    "ztd-charts": { "optional": true }
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "react": "^19.3.1",
+    "tsup": "^9.0.0",
+    "typescript": "5.9.3",
+    "ztd-charts": "workspace:*"
+  }
+}

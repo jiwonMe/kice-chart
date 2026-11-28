@@ -1,0 +1,137 @@
+/**
+ * kice-chart — Zero-dependency print-first TypeScript chart library
+ * covering all 35 Korean CSAT (수능) & KICE mock exam statistical and scientific chart categories.
+ */
+
+export { renderKiceChart, renderKiceSvg, type RenderKiceOptions, type RenderKiceResult } from "./spec/render";
+export { validateKiceSpec, KICE_CHART_TYPES, type KiceValidationIssue, type KiceValidationResult } from "./spec/validate";
+
+export {
+  kicePrintTheme,
+  kiceGothicTheme,
+  kiceThemes,
+  resolveKiceTheme,
+  KICE_SERIF_FONT,
+  KICE_MATH_FONT,
+  KICE_GOTHIC_FONT,
+  KICE_HANGUL_SERIF_FONT,
+  KICE_HANGUL_GOTHIC_FONT,
+  type KiceFontVoice,
+  type KiceTheme,
+  type KiceThemePreset,
+} from "./core/theme";
+
+export {
+  DEFAULT_BAR_FILLS,
+  DEFAULT_LINE_STYLES,
+  DEFAULT_MARKER_SHAPES,
+  lineDashArray,
+  resolveFill,
+  renderMarker,
+  registerArrowMarker,
+  registerStartArrowMarker,
+  renderWavyArrow,
+  type KiceFillStyle,
+  type KiceLineStyle,
+  type KiceMarkerShape,
+} from "./core/patterns";
+
+export { el, crisp, n, escXml, serializeSvg, DefsRegistry, type SvgElement, type SvgChild, type SvgAttrValue } from "./core/svg";
+export { scaleLinear, scaleLog, scaleBand, niceStep, niceDomain, ticksFor, minorTicksBetween, extent, type LinearScale, type BandScale } from "./core/scale";
+export { formatKiceNumber, measureText, stripMarkup, richText, renderCircledJamo, renderMathFraction, verticalStackText, splitVerticalStackLines } from "./core/text";
+
+export { renderKiceCombo, type RenderChartResult } from "./charts/combo";
+export { renderKiceBar } from "./charts/bar";
+export { renderKiceLine } from "./charts/line";
+export { renderKiceScatter } from "./charts/scatter";
+export { renderKicePyramid } from "./charts/pyramid";
+export { renderKicePie } from "./charts/pie";
+export { renderKicePhase } from "./charts/phase";
+export { renderKiceEnergyLevel } from "./charts/energyLevel";
+export { renderKicePolar } from "./charts/polar";
+export { renderKiceContour } from "./charts/contour";
+export { renderKiceTSDiagram, seawaterSigmaT } from "./charts/tsDiagram";
+export { renderKiceWindBarb, renderWindBarbGlyph } from "./charts/windBarb";
+export { renderKiceSpectrum } from "./charts/spectrum";
+export { renderKiceNumberLine } from "./charts/numberLine";
+export { renderKiceReactionPath } from "./charts/reactionPath";
+export { renderKiceTernary } from "./charts/ternary";
+export { renderKiceArea } from "./charts/area";
+export { renderKiceEnergyBand } from "./charts/energyBand";
+export { renderKiceElevationZone } from "./charts/elevationZone";
+export { renderKiceTreemap } from "./charts/treemap";
+export { renderKicePolarityStrip } from "./charts/polarityStrip";
+export { renderKiceTable } from "./charts/table";
+export { renderKicePanel, renderLeafChart } from "./charts/panel";
+
+export { KICE_TAXONOMY, type KiceCategoryMapping } from "./catalog/taxonomy";
+
+export type {
+  KiceChartSpec,
+  KiceLeafSpec,
+  KiceBaseSpec,
+  KiceFrameStyle,
+  KiceTickSpec,
+  KiceAxisSpec,
+  KiceLegendPosition,
+  KiceLegendItem,
+  KiceLegendSpec,
+  KiceAnnotation,
+  KiceDropLineAnnotation,
+  KiceReferenceLineAnnotation,
+  KiceBandAnnotation,
+  KiceTextAnnotation,
+  KiceComboSpec,
+  KiceComboBarSeries,
+  KiceComboLineSeries,
+  KiceBarSpec,
+  KiceBarSeries,
+  KiceLineSpec,
+  KiceLineSeries,
+  KiceXYPoint,
+  KiceScatterSpec,
+  KiceScatterSeries,
+  KiceScatterPoint,
+  KiceSizeLegendSpec,
+  KicePyramidSpec,
+  KicePyramidRow,
+  KicePyramidPanel,
+  KicePieSpec,
+  KicePieSlice,
+  KicePhaseSpec,
+  KicePhaseCurve,
+  KicePhaseRegionLabel,
+  KiceEnergyLevelSpec,
+  KiceEnergyLevelItem,
+  KiceEnergyTransition,
+  KicePolarSpec,
+  KicePolarSeries,
+  KicePolarPanel,
+  KiceContourSpec,
+  KiceContourLine,
+  KiceTSDiagramSpec,
+  KiceWindBarbSpec,
+  KiceWindObservation,
+  KiceSpectrumSpec,
+  KiceSpectrumStrip,
+  KiceNumberLineSpec,
+  KiceNumberLineBand,
+  KiceReactionPathSpec,
+  KiceReactionCurve,
+  KiceTernarySpec,
+  KiceTernaryPoint,
+  KiceAreaSpec,
+  KiceAreaSeries,
+  KiceEnergyBandSpec,
+  KiceEnergyBandColumn,
+  KiceElevationZoneSpec,
+  KiceElevationZoneBand,
+  KiceTreemapSpec,
+  KiceTreemapItem,
+  KiceTreemapPanel,
+  KicePolarityStripSpec,
+  KicePolarityInterval,
+  KiceTableSpec,
+  KicePanelSpec,
+  KiceArrowAnnotation,
+} from "./spec/types";
