@@ -273,6 +273,10 @@ export default {
       { find: /^kice-chart$/, replacement: resolve(repoRoot, "packages/kice-chart/src/index.ts") },
       { find: "kice-chart/react", replacement: resolve(repoRoot, "packages/kice-chart/src/react.tsx") },
       { find: "kice-chart/ztd", replacement: resolve(repoRoot, "packages/kice-chart/src/ztd.ts") },
+      { find: /^react$/, replacement: resolve(repoRoot, "packages/kice-chart/node_modules/react") },
+      { find: /^react\/(.+)$/, replacement: resolve(repoRoot, "packages/kice-chart/node_modules/react/$1") },
+      { find: /^react-dom$/, replacement: resolve(repoRoot, "packages/kice-chart/node_modules/react-dom") },
+      { find: /^react-dom\/(.+)$/, replacement: resolve(repoRoot, "packages/kice-chart/node_modules/react-dom/$1") },
     ],
   },
   server: {

@@ -82,6 +82,11 @@
             <input type="checkbox" id="overlay-diff" />
             <span>차분(Diff)</span>
           </label>
+          <label class="ctrl checkbox-ctrl" title="막대·피라미드·복합 차트에 스프링 애니메이션·툴팁·키보드 인터랙션 적용">
+            <input type="checkbox" id="interactive-mode" checked />
+            <span>인터랙티브</span>
+          </label>
+          <button type="button" class="btn" id="btn-replay-all" title="애니메이션 다시 재생 (R)">↻ 재생</button>
         </div>
       </div>
     </header>
@@ -137,6 +142,7 @@
                 <input type="checkbox" id="insp-native" />
                 <span>1:1 원본 픽셀</span>
               </label>
+              <button type="button" class="btn" id="insp-replay" title="애니메이션 다시 재생">↻ 재생</button>
             </div>
             <div class="inspector-stage" id="insp-stage"></div>
           </div>

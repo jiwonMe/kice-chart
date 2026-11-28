@@ -4,7 +4,10 @@
     "noEmit": true,
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "paths": {
-      "kice-chart": ["../packages/kice-chart/src/index.ts"]
+      "kice-chart": ["../packages/kice-chart/src/index.ts"],
+      "kice-chart/react": ["../packages/kice-chart/src/react.tsx"],
+      "react": ["../packages/kice-chart/node_modules/@types/react/index.d.ts"],
+      "react-dom/client": ["../packages/kice-chart/node_modules/@types/react-dom/client.d.ts"]
     }
   },
   "include": ["./**/*.ts", "./**/*.d.ts"]

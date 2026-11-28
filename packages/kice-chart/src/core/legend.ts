@@ -113,6 +113,143 @@ export function measureLegendBox(
   };
 }
 
+export interface LegendItemLayout {
+  index: number;
+  label: string;
+  nodes: SvgElement[];
+  hitBox: { x: number; y: number; width: number; height: number };
+}
+
+export interface LegendBoxLayout {
+  frameNode: SvgElement | null;
+  items: LegendItemLayout[];
+  metrics: LegendBoxMetrics;
+}
+
+export function computeLegendBoxLayout(opts: {
+  items: readonly KiceLegendItem[];
+  x: number;
+  y: number;
+  layout: "row" | "column";
+  framed?: boolean;
+  columns?: number;
+  swatchSize?: [number, number];
+  rowHeight?: number;
+  swatchStyle?: "square" | "wide";
+  voice?: KiceFontVoice;
+  padX?: number;
+  padY?: number;
+  theme: KiceTheme;
+  defs: DefsRegistry;
+}): LegendBoxLayout | null {
+  const { items, x, y, layout, theme, defs, swatchStyle, voice } = opts;
+  if (items.length === 0) return null;
+  const framed = opts.framed !== false;
+  const fs = theme.fontSize.legend - 0.8;
+  const [defaultPadX, defaultPadY] = defaultPadFor(fs);
+  const padX = opts.padX ?? defaultPadX;
+  const padY = opts.padY ?? defaultPadY;
+  const [defaultSw, defaultSh] = swatchSizeFor(items, fs, swatchStyle);
+  const sw = opts.swatchSize?.[0] ?? defaultSw;
+  const sh = opts.swatchSize?.[1] ?? defaultSh;
+  const swGap = swatchGapFor(fs);
+  const itemGap = Math.round(ITEM_GAP * legendScale(fs));
+  const rowH = opts.rowHeight ?? Math.max(Math.ceil(fs * 1.32), sh + 4);
+  const metrics = measureLegendBox(items, layout, theme, swatchStyle, opts);
+
+  const frameNode = framed
+    ? el("rect", {
+        x: crisp(x),
+        y: crisp(y),
+        width: metrics.width,
+        height: metrics.height,
+        fill: theme.paper,
+        stroke: theme.ink,
+        "stroke-width": theme.stroke.legendBox,
+      })
+    : null;
+
+  const cols = opts.columns === undefined ? undefined : legendColumns(items, opts.columns, sw, swGap, fs, theme);
+  let curX = x + padX;
+  let curY = y + padY + rowH / 2;
+  const itemLayouts: LegendItemLayout[] = [];
+
+  items.forEach((item, i) => {
+    const itemNodes: SvgElement[] = [];
+    const kind = item.kind ?? "bar";
+    if (kind === "bar") {
+      const bw = sw;
+      const bh = sh;
+      itemNodes.push(
+        el("rect", {
+          x: crisp(curX),
+          y: crisp(curY - bh / 2),
+          width: bw,
+          height: bh,
+          fill: resolveFill(item.fill, defs, theme, i),
+          stroke: theme.ink,
+          "stroke-width": theme.stroke.barOutline,
+        }),
+      );
+    } else if (kind === "line") {
+      itemNodes.push(
+        el("line", {
+          x1: curX,
+          y1: curY,
+          x2: curX + sw,
+          y2: curY,
+          stroke: theme.ink,
+          "stroke-width": item.strokeWidth ?? theme.stroke.dataLine,
+          "stroke-dasharray": lineDashArray(item.lineStyle),
+        }),
+      );
+      if (item.marker && item.marker !== "none") {
+        const mk = renderMarker(item.marker, curX + sw / 2, curY, 2.4, theme);
+        if (mk) itemNodes.push(mk);
+      }
+    } else {
+      const mk = renderMarker(item.marker ?? "circle", curX + sw / 2, curY, 3, theme, {
+        fill: item.fill ? resolveFill(item.fill, defs, theme, i) : undefined,
+      });
+      if (mk) itemNodes.push(mk);
+    }
+
+    itemNodes.push(
+      richText(item.label, {
+        x: curX + sw + swGap,
+        y: curY,
+        anchor: "start",
+        baseline: "central",
+        size: fs,
+        voice: voice ?? "gothic",
+        theme,
+      }),
+    );
+
+    const itemW = sw + swGap + measureLegendLabel(item.label, fs, theme);
+    itemLayouts.push({
+      index: i,
+      label: item.label,
+      nodes: itemNodes,
+      hitBox: { x: curX - 2, y: curY - rowH / 2, width: itemW + 4, height: rowH },
+    });
+
+    if (cols) {
+      const col = i % cols.length;
+      if (col === cols.length - 1) {
+        curX = x + padX;
+        curY += rowH;
+      } else curX += cols[col] + itemGap;
+    } else if (layout === "row") {
+      curX += itemW + itemGap;
+    } else {
+      curY += rowH;
+    }
+  });
+
+  return { frameNode, items: itemLayouts, metrics };
+}
+
 export function renderLegendBox(opts: {
   items: readonly KiceLegendItem[];
   x: number;
@@ -129,104 +266,11 @@ export function renderLegendBox(opts: {
   theme: KiceTheme;
   defs: DefsRegistry;
 }): SvgElement | null {
-  const { items, x, y, layout, theme, defs, swatchStyle, voice } = opts;
-  if (items.length === 0) return null;
-  const framed = opts.framed !== false;
-  const fs = theme.fontSize.legend - 0.8;
-  const [defaultPadX, defaultPadY] = defaultPadFor(fs);
-  const padX = opts.padX ?? defaultPadX;
-  const padY = opts.padY ?? defaultPadY;
-  const [defaultSw, defaultSh] = swatchSizeFor(items, fs, swatchStyle);
-  const sw = opts.swatchSize?.[0] ?? defaultSw;
-  const sh = opts.swatchSize?.[1] ?? defaultSh;
-  const swGap = swatchGapFor(fs);
-  const itemGap = Math.round(ITEM_GAP * legendScale(fs));
-  const rowH = opts.rowHeight ?? Math.max(Math.ceil(fs * 1.32), sh + 4);
-  const metrics = measureLegendBox(items, layout, theme, swatchStyle, opts);
+  const layout = computeLegendBoxLayout(opts);
+  if (!layout) return null;
   const children: SvgElement[] = [];
-
-  if (framed) {
-    children.push(
-      el("rect", {
-        x: crisp(x),
-        y: crisp(y),
-        width: metrics.width,
-        height: metrics.height,
-        fill: theme.paper,
-        stroke: theme.ink,
-        "stroke-width": theme.stroke.legendBox,
-      }),
-    );
-  }
-
-  const cols = opts.columns === undefined ? undefined : legendColumns(items, opts.columns, sw, swGap, fs, theme);
-  let curX = x + padX;
-  let curY = y + padY + rowH / 2;
-
-  items.forEach((item, i) => {
-    const kind = item.kind ?? "bar";
-    if (kind === "bar") {
-      const bw = sw;
-      const bh = sh;
-      children.push(
-        el("rect", {
-          x: crisp(curX),
-          y: crisp(curY - bh / 2),
-          width: bw,
-          height: bh,
-          fill: resolveFill(item.fill, defs, theme, i),
-          stroke: theme.ink,
-          "stroke-width": theme.stroke.barOutline,
-        }),
-      );
-    } else if (kind === "line") {
-      children.push(
-        el("line", {
-          x1: curX,
-          y1: curY,
-          x2: curX + sw,
-          y2: curY,
-          stroke: theme.ink,
-          "stroke-width": item.strokeWidth ?? theme.stroke.dataLine,
-          "stroke-dasharray": lineDashArray(item.lineStyle),
-        }),
-      );
-      if (item.marker && item.marker !== "none") {
-        const mk = renderMarker(item.marker, curX + sw / 2, curY, 2.4, theme);
-        if (mk) children.push(mk);
-      }
-    } else {
-      const mk = renderMarker(item.marker ?? "circle", curX + sw / 2, curY, 3, theme, {
-        fill: item.fill ? resolveFill(item.fill, defs, theme, i) : undefined,
-      });
-      if (mk) children.push(mk);
-    }
-
-    children.push(
-      richText(item.label, {
-        x: curX + sw + swGap,
-        y: curY,
-        anchor: "start",
-        baseline: "central",
-        size: fs,
-        voice: voice ?? "gothic",
-        theme,
-      }),
-    );
-
-    if (cols) {
-      const col = i % cols.length;
-      if (col === cols.length - 1) {
-        curX = x + padX;
-        curY += rowH;
-      } else curX += cols[col] + itemGap;
-    } else if (layout === "row") {
-      curX += sw + swGap + measureLegendLabel(item.label, fs, theme) + itemGap;
-    } else {
-      curY += rowH;
-    }
-  });
-
+  if (layout.frameNode) children.push(layout.frameNode);
+  for (const item of layout.items) children.push(...item.nodes);
   return el("g", { class: "kc-legend" }, children);
 }
 

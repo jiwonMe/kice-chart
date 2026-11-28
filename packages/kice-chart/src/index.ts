@@ -59,11 +59,31 @@ export {
 } from "./core/math";
 export { layoutVerticalColumn, hasCustomAxisTitle, resolveAxisTitle, type VerticalColumnMetrics, type VerticalColumnOptions } from "./core/axisTitle";
 
-export { renderKiceCombo, type RenderChartResult } from "./charts/combo";
-export { renderKiceBar } from "./charts/bar";
+export {
+  renderKiceCombo,
+  computeKiceComboLayout,
+  type RenderChartResult,
+  type KiceComboLayout,
+  type KiceComboBarSeg,
+  type KiceComboLinePoint,
+  type KiceComboLineSeriesLayout,
+} from "./charts/combo";
+export {
+  renderKiceBar,
+  computeKiceBarLayout,
+  type KiceBarLayout,
+  type KiceBarSegment,
+  type KiceBarConnector,
+} from "./charts/bar";
 export { renderKiceLine } from "./charts/line";
 export { renderKiceScatter } from "./charts/scatter";
-export { renderKicePyramid } from "./charts/pyramid";
+export {
+  renderKicePyramid,
+  computeKicePyramidLayout,
+  type KicePyramidLayout,
+  type KicePyramidPanelLayout,
+  type KicePyramidBar,
+} from "./charts/pyramid";
 export { renderKicePie } from "./charts/pie";
 export { renderKicePhase } from "./charts/phase";
 export { renderKiceEnergyLevel } from "./charts/energyLevel";

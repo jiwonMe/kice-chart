@@ -790,31 +790,28 @@ export function renderUnitBox(text: string, x: number, y: number, theme: KiceThe
   );
 }
 
-/** Wrap chart content in a complete standalone KICE SVG document with title, footnotes, source, and caption */
-export function buildKiceDocument(opts: {
+/** Build KICE document chrome (paper background, top title, and bottom caption/footnotes/source) without wrapping in <svg>. */
+export function buildKiceChromeNodes(opts: {
   width: number;
   height: number;
   spec: KiceBaseSpec;
   theme: KiceTheme;
-  defs: DefsRegistry;
-  body: SvgChild[];
-  /** Optional horizontal center for top title (defaults to `width / 2`; pass plot center for asymmetric layouts) */
   titleCenterX?: number;
-  /** Optional raw inner mode for panel embedding (no outer <svg>, returns <g>) */
   embedded?: boolean;
-}): SvgElement {
-  const { width, height, spec, theme, defs, body, titleCenterX, embedded } = opts;
+}): { header: SvgChild[]; footer: SvgChild[] } {
+  const { width, height, spec, theme, titleCenterX, embedded } = opts;
   const pad = spec.padding ?? 8;
-  const nodes: SvgChild[] = [];
+  const header: SvgChild[] = [];
+  const footer: SvgChild[] = [];
 
   if (!embedded) {
-    nodes.push(el("rect", { x: 0, y: 0, width, height, fill: theme.paper }));
+    header.push(el("rect", { x: 0, y: 0, width, height, fill: theme.paper }));
   }
 
   // Title centered at top: 〈...〉 / region headings use gothic; parenthesized panel labels (가)/(나)/(다) default to serif
   if (spec.title) {
     const isPanelTag = /^\([가-힣A-Za-z0-9]+\)$/.test(spec.title.trim());
-    nodes.push(
+    header.push(
       richText(spec.title, {
         x: titleCenterX ?? width / 2,
         y: pad + theme.fontSize.title * 0.55,
@@ -827,8 +824,6 @@ export function buildKiceDocument(opts: {
     );
   }
 
-  nodes.push(...body);
-
   // Bottom chrome: caption, footnotes, leftNote, source
   let footY = height - pad;
   const hasFootnotes = (spec.footnotes?.length ?? 0) > 0;
@@ -838,7 +833,7 @@ export function buildKiceDocument(opts: {
     const lines = spec.footnotes!;
     const lh = theme.fontSize.footnote + 4.5;
     for (let i = lines.length - 1; i >= 0; i--) {
-      nodes.push(
+      footer.push(
         richText(lines[i], {
           x: pad,
           y: footY - theme.fontSize.footnote * 0.45,
@@ -850,7 +845,7 @@ export function buildKiceDocument(opts: {
         }),
       );
       if (i === lines.length - 1 && spec.source) {
-        nodes.push(
+        footer.push(
           richText(spec.source, {
             x: width - pad,
             y: footY - theme.fontSize.footnote * 0.45,
@@ -866,7 +861,7 @@ export function buildKiceDocument(opts: {
     }
   } else if (hasBottomMeta) {
     if (spec.leftNote) {
-      nodes.push(
+      footer.push(
         richText(spec.leftNote, {
           x: pad,
           y: footY - theme.fontSize.footnote * 0.45,
@@ -879,7 +874,7 @@ export function buildKiceDocument(opts: {
       );
     }
     if (spec.source) {
-      nodes.push(
+      footer.push(
         richText(spec.source, {
           x: width - pad,
           y: footY - theme.fontSize.footnote * 0.45,
@@ -895,7 +890,7 @@ export function buildKiceDocument(opts: {
   }
 
   if (spec.caption) {
-    nodes.push(
+    footer.push(
       richText(spec.caption, {
         x: width / 2,
         y: footY - theme.fontSize.caption * 0.5,
@@ -907,6 +902,26 @@ export function buildKiceDocument(opts: {
       }),
     );
   }
+
+  return { header, footer };
+}
+
+/** Wrap chart content in a complete standalone KICE SVG document with title, footnotes, source, and caption */
+export function buildKiceDocument(opts: {
+  width: number;
+  height: number;
+  spec: KiceBaseSpec;
+  theme: KiceTheme;
+  defs: DefsRegistry;
+  body: SvgChild[];
+  /** Optional horizontal center for top title (defaults to `width / 2`; pass plot center for asymmetric layouts) */
+  titleCenterX?: number;
+  /** Optional raw inner mode for panel embedding (no outer <svg>, returns <g>) */
+  embedded?: boolean;
+}): SvgElement {
+  const { width, height, spec, theme, defs, body, titleCenterX, embedded } = opts;
+  const { header, footer } = buildKiceChromeNodes({ width, height, spec, theme, titleCenterX, embedded });
+  const nodes: SvgChild[] = [...header, ...body, ...footer];
 
   if (embedded) {
     return el("g", { class: "kc-panel-item" }, nodes);

@@ -1,3 +1,5 @@
+import { createElement } from "react";
+import { createRoot, type Root } from "react-dom/client";
 import {
   createKatexRenderer,
   createMathJaxRenderer,
@@ -7,6 +9,7 @@ import {
   type KiceMathRenderer,
   type MathJaxTex2Svg,
 } from "kice-chart";
+import { KiceChart } from "kice-chart/react";
 import { ALL_TYPE_FIXTURES } from "./fixtures";
 
 type CompareMode = "side" | "overlay" | "split";
@@ -52,6 +55,8 @@ interface State {
   mode: CompareMode;
   opacity: number;
   diff: boolean;
+  interactive: boolean;
+  replayKey: number;
   cols: number;
   mathEngine: MathEngine;
   mathRenderer: KiceMathRenderer | undefined;
@@ -77,6 +82,8 @@ const state: State = {
   mode: "side",
   opacity: 55,
   diff: false,
+  interactive: true,
+  replayKey: 0,
   cols: 2,
   mathEngine: "builtin",
   mathRenderer: undefined,
@@ -114,6 +121,8 @@ const opacityInput = $<HTMLInputElement>("#overlay-opacity");
 const opacityOut = $<HTMLOutputElement>("#overlay-opacity-val");
 const diffCtrl = $<HTMLElement>("#diff-ctrl");
 const diffInput = $<HTMLInputElement>("#overlay-diff");
+const interactiveInput = $<HTMLInputElement>("#interactive-mode");
+const btnReplayAll = $<HTMLButtonElement>("#btn-replay-all");
 const statusBanner = $<HTMLElement>("#status-banner");
 const cardGrid = $<HTMLElement>("#card-grid");
 
@@ -133,6 +142,7 @@ const inspDyInput = $<HTMLInputElement>("#insp-dy");
 const inspZoomInput = $<HTMLInputElement>("#insp-zoom");
 const inspZoomVal = $<HTMLOutputElement>("#insp-zoom-val");
 const inspNativeInput = $<HTMLInputElement>("#insp-native");
+const btnInspReplay = $<HTMLButtonElement>("#insp-replay");
 const specEditor = $<HTMLTextAreaElement>("#spec-editor");
 const editorError = $<HTMLElement>("#editor-error");
 const editorFooter = $<HTMLElement>("#editor-footer");
@@ -259,9 +269,52 @@ function attachSplitPointer(splitEl: HTMLElement) {
   splitEl.addEventListener("click", (e) => e.stopPropagation());
 }
 
+const gridRoots = new Map<HTMLElement, { root: Root; spec: KiceChartSpec; idPrefix: string }>();
+let inspRoot: Root | null = null;
+let inspRootHost: HTMLElement | null = null;
+
+function unmountGridRoots() {
+  for (const entry of gridRoots.values()) entry.root.unmount();
+  gridRoots.clear();
+}
+
+function unmountInspectorRoot() {
+  if (inspRoot) {
+    inspRoot.unmount();
+    inspRoot = null;
+    inspRootHost = null;
+  }
+}
+
+function rerenderGridInteractive() {
+  for (const { root, spec, idPrefix } of gridRoots.values()) {
+    root.render(
+      createElement(KiceChart, {
+        spec,
+        idPrefix,
+        mathRenderer: state.mathRenderer,
+        replayKey: state.replayKey,
+        animateOnView: true,
+      }),
+    );
+  }
+}
+
+function isInteractiveSpec(spec: KiceChartSpec): boolean {
+  if (spec.type === "kice-bar" || spec.type === "kice-pyramid" || spec.type === "kice-combo") return true;
+  if (spec.type === "kice-panel") {
+    return spec.panels.some((p) => p.type === "kice-bar" || p.type === "kice-pyramid" || p.type === "kice-combo");
+  }
+  return false;
+}
+
 function buildCompareNode(opts: {
   ref: ReferenceInfo | null;
   svg: string;
+  spec: KiceChartSpec;
+  idPrefix: string;
+  interactive: boolean;
+  isInspector?: boolean;
   width: number;
   height: number;
   mode: CompareMode;
@@ -270,7 +323,7 @@ function buildCompareNode(opts: {
   dx?: number;
   dy?: number;
 }): HTMLElement {
-  const { ref, svg, width, height, mode, opacity, diff, dx = 0, dy = 0 } = opts;
+  const { ref, svg, spec, idPrefix, interactive, isInspector, width, height, mode, opacity, diff, dx = 0, dy = 0 } = opts;
 
   if (mode === "side" || !ref) {
     const wrap = document.createElement("div");
@@ -292,11 +345,31 @@ function buildCompareNode(opts: {
 
     const svgFig = document.createElement("figure");
     svgFig.className = "plate";
+    const useReact = interactive && isInteractiveSpec(spec);
     const svgBox = document.createElement("div");
-    svgBox.className = "plate-frame";
-    svgBox.innerHTML = svg;
+    svgBox.className = `plate-frame${useReact ? " is-interactive" : ""}`;
+    if (useReact) {
+      const root = createRoot(svgBox);
+      root.render(
+        createElement(KiceChart, {
+          spec,
+          idPrefix,
+          mathRenderer: state.mathRenderer,
+          replayKey: state.replayKey,
+          animateOnView: !isInspector,
+        }),
+      );
+      if (isInspector) {
+        inspRoot = root;
+        inspRootHost = svgBox;
+      } else {
+        gridRoots.set(svgBox, { root, spec, idPrefix });
+      }
+    } else {
+      svgBox.innerHTML = svg;
+    }
     const svgCap = document.createElement("figcaption");
-    svgCap.innerHTML = `<span>렌더링 SVG</span><span>${Math.round(width)}×${Math.round(height)}</span>`;
+    svgCap.innerHTML = `<span>${useReact ? "인터랙티브 SVG" : "렌더링 SVG"}</span><span>${Math.round(width)}×${Math.round(height)}</span>`;
     svgFig.append(svgBox, svgCap);
 
     wrap.append(refFig, svgFig);
@@ -373,6 +446,9 @@ function hydrateCard(card: HTMLElement, item: CatalogItem, idx: number) {
     buildCompareNode({
       ref: item.reference,
       svg: res.svg,
+      spec: item.spec,
+      idPrefix: safePrefix,
+      interactive: state.interactive,
       width: res.width,
       height: res.height,
       mode: state.mode,
@@ -384,6 +460,7 @@ function hydrateCard(card: HTMLElement, item: CatalogItem, idx: number) {
 
 function renderGrid() {
   cardObserver?.disconnect();
+  unmountGridRoots();
   cardGrid.innerHTML = "";
   cardGrid.className = `grid cols-${state.cols}`;
 
@@ -414,7 +491,7 @@ function renderGrid() {
   const frag = document.createDocumentFragment();
   state.filtered.forEach((item, idx) => {
     const card = document.createElement("article");
-    card.className = "card";
+    card.className = `card${state.interactive && state.mode === "side" && isInteractiveSpec(item.spec) ? " is-interactive" : ""}`;
 
     const header = document.createElement("header");
     header.className = "card-header";
@@ -449,7 +526,10 @@ function renderGrid() {
     const body = document.createElement("div");
     body.className = "card-body";
     body.innerHTML = `<div class="card-placeholder">렌더링 대기…</div>`;
-    body.addEventListener("click", () => openInspector(idx));
+    body.addEventListener("click", (e) => {
+      if (state.interactive && (e.target as HTMLElement | null)?.closest(".kc-root")) return;
+      openInspector(idx);
+    });
 
     card.append(header, body);
     itemByEl.set(card, { item, idx });
@@ -506,19 +586,38 @@ function syncInspectorControls() {
   inspNativeInput.checked = state.inspNativePx;
 }
 
-function renderInspectorStage() {
+function renderInspectorStage(reuseInteractiveRoot = false) {
   if (state.inspectorIdx === null) return;
   const item = state.filtered[state.inspectorIdx];
   const spec = state.inspDraftSpec ?? item.spec;
   const res = renderSpecSafe(spec, "insp");
-  inspStage.innerHTML = "";
   if (!res.ok) {
+    unmountInspectorRoot();
+    inspStage.innerHTML = "";
     editorError.hidden = false;
     editorError.textContent = res.error;
     return;
   }
   editorError.hidden = true;
   state.inspLastSvg = res.svg;
+
+  const useReact = state.interactive && state.inspMode === "side" && isInteractiveSpec(spec);
+  if (reuseInteractiveRoot && useReact && inspRoot && inspRootHost && inspStage.contains(inspRootHost)) {
+    inspRoot.render(
+      createElement(KiceChart, {
+        spec,
+        idPrefix: "insp",
+        mathRenderer: state.mathRenderer,
+        replayKey: state.replayKey,
+        animateOnView: false,
+      }),
+    );
+    editorFooter.innerHTML = `<span>${escAttr(item.specPath ?? "내장 TypeScript 픽스처")}</span><span>SVG ${Math.round(res.width)}×${Math.round(res.height)} · ${state.mathEngine}</span>`;
+    return;
+  }
+
+  unmountInspectorRoot();
+  inspStage.innerHTML = "";
 
   const zoomWrap = document.createElement("div");
   zoomWrap.className = `inspector-zoom-wrap${state.inspNativePx ? " native-px" : ""}`;
@@ -527,6 +626,10 @@ function renderInspectorStage() {
     buildCompareNode({
       ref: item.reference,
       svg: res.svg,
+      spec,
+      idPrefix: "insp",
+      interactive: state.interactive,
+      isInspector: true,
       width: res.width,
       height: res.height,
       mode: state.inspMode,
@@ -567,6 +670,7 @@ function openInspector(idx: number) {
 }
 
 function closeInspector() {
+  unmountInspectorRoot();
   state.inspectorIdx = null;
   inspectorEl.hidden = true;
   document.body.style.overflow = "";
@@ -579,7 +683,7 @@ specEditor.addEventListener("input", () => {
     try {
       const parsed = JSON.parse(specEditor.value) as KiceChartSpec;
       state.inspDraftSpec = parsed;
-      renderInspectorStage();
+      renderInspectorStage(true);
     } catch (err) {
       editorError.hidden = false;
       editorError.textContent = `JSON 구문 오류: ${err instanceof Error ? err.message : String(err)}`;
@@ -759,6 +863,22 @@ diffInput.addEventListener("change", () => {
   });
 });
 
+interactiveInput.addEventListener("change", () => {
+  state.interactive = interactiveInput.checked;
+  btnReplayAll.hidden = !state.interactive;
+  renderGrid();
+  if (state.inspectorIdx !== null) renderInspectorStage();
+});
+
+const triggerReplay = () => {
+  state.replayKey += 1;
+  rerenderGridInteractive();
+  if (state.inspectorIdx !== null) renderInspectorStage(true);
+};
+
+btnReplayAll.addEventListener("click", triggerReplay);
+btnInspReplay.addEventListener("click", triggerReplay);
+
 mathSelect.addEventListener("change", async () => {
   const engine = mathSelect.value as MathEngine;
   showBanner(engine === "builtin" ? null : `${engine.toUpperCase()} 수식 엔진 불러오는 중…`);
@@ -790,6 +910,8 @@ document.addEventListener("keydown", (e) => {
   } else if (state.inspectorIdx !== null) {
     if (e.key === "ArrowLeft" && state.inspectorIdx > 0) openInspector(state.inspectorIdx - 1);
     else if (e.key === "ArrowRight" && state.inspectorIdx + 1 < state.filtered.length) openInspector(state.inspectorIdx + 1);
+  } else if (e.key === "r" || e.key === "R") {
+    if (state.interactive) triggerReplay();
   } else if (e.key === "1" || e.key === "2" || e.key === "3") {
     state.mode = e.key === "1" ? "side" : e.key === "2" ? "overlay" : "split";
     updateModeUI();

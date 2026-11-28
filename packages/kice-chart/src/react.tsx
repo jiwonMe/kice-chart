@@ -1,23 +1,48 @@
 /**
- * Optional React wrapper for kice-chart (`kice-chart/react`).
- * Renders the exact same deterministic zero-dep SVG produced by `renderKiceSvg`.
+ * Animated & interactive React components for kice-chart (`kice-chart/react`).
+ *
+ * Bar-family charts (`kice-bar`, `kice-pyramid`, `kice-combo`) render with
+ * critically damped spring entrance/update animations, hover dimming,
+ * gliding KICE-swatch tooltips, interactive legends, touch support,
+ * keyboard navigation, and screen-reader tables — matching ztd-charts's ergonomics
+ * while preserving 100% print-faithful KICE layout geometry.
  */
 
-import { useMemo, type CSSProperties } from "react";
-import type { KiceMathRenderer } from "./core/math";
+import { useMemo } from "react";
 import { renderKiceChart } from "./spec/render";
-import type { KiceAxisTitleRenderer, KiceChartSpec } from "./spec/types";
+import type { KiceChartSpec } from "./spec/types";
+import { KiceBarChart, type KiceBarChartProps } from "./react/KiceBarChart";
+import { KiceComboChart, type KiceComboChartProps } from "./react/KiceComboChart";
+import { hasInteractivePanelChild, KicePanelChart, type KicePanelChartProps } from "./react/KicePanelChart";
+import { KicePyramidChart, type KicePyramidChartProps } from "./react/KicePyramidChart";
+import type { KiceBaseReactProps } from "./react/types";
 
-export interface KiceChartProps {
+export { KiceBarChart, type KiceBarChartProps } from "./react/KiceBarChart";
+export { KicePyramidChart, type KicePyramidChartProps } from "./react/KicePyramidChart";
+export { KiceComboChart, type KiceComboChartProps } from "./react/KiceComboChart";
+export { KicePanelChart, type KicePanelChartProps } from "./react/KicePanelChart";
+export { KiceChartFrame, SR_ONLY, type KiceChartFrameProps } from "./react/KiceChartFrame";
+export { useKiceChart, type KiceChartCtx, type KiceActiveVia, type KiceChartSetupDefaults } from "./react/useKiceChart";
+export { useMotion, type UseMotionOptions, type MotionState } from "./react/useMotion";
+export { MotionEngine, subscribeTick, resample, easeOutCubic, easeInOutCubic, type EasingName, type Mark, type MotionItem } from "./react/motion";
+export { useReplay, useReducedMotion, useViewport, KiceReplayContext, useKiceReplayKey } from "./react/hooks";
+export { kiceBaseCss, ensureKiceStyles } from "./react/css";
+export { KiceRichText, type KiceRichTextProps } from "./react/KiceRichText";
+export { renderSvgChild, SvgAstList } from "./react/svgAst";
+export type {
+  KiceChartEvent,
+  KiceTooltipRow,
+  KiceTooltipData,
+  KiceAnimationProps,
+  KiceInteractionProps,
+  KiceBaseReactProps,
+} from "./react/types";
+
+export interface KiceChartProps extends KiceBaseReactProps {
   spec: KiceChartSpec;
-  idPrefix?: string;
-  mathRenderer?: KiceMathRenderer;
-  axisTitleRenderer?: KiceAxisTitleRenderer;
-  className?: string;
-  style?: CSSProperties;
 }
 
-export function KiceChart({ spec, idPrefix, mathRenderer, axisTitleRenderer, className, style }: KiceChartProps) {
+function StaticKiceChart({ spec, idPrefix, mathRenderer, axisTitleRenderer, className, style }: KiceChartProps) {
   const rendered = useMemo(
     () => renderKiceChart(spec, { idPrefix, mathRenderer, axisTitleRenderer }),
     [spec, idPrefix, mathRenderer, axisTitleRenderer],
@@ -29,4 +54,26 @@ export function KiceChart({ spec, idPrefix, mathRenderer, axisTitleRenderer, cla
       dangerouslySetInnerHTML={{ __html: rendered.svg }}
     />
   );
+}
+
+/**
+ * Top-level React component for any `KiceChartSpec`.
+ * Dispatches bar-family specs (`kice-bar`, `kice-pyramid`, `kice-combo`) to their
+ * animated & interactive React components, and falls back to static SVG for other types.
+ */
+export function KiceChart(props: KiceChartProps) {
+  const { spec, ...rest } = props;
+  if (spec.type === "kice-bar") {
+    return <KiceBarChart spec={spec} {...(rest as Omit<KiceBarChartProps, "spec">)} />;
+  }
+  if (spec.type === "kice-pyramid") {
+    return <KicePyramidChart spec={spec} {...(rest as Omit<KicePyramidChartProps, "spec">)} />;
+  }
+  if (spec.type === "kice-combo") {
+    return <KiceComboChart spec={spec} {...(rest as Omit<KiceComboChartProps, "spec">)} />;
+  }
+  if (spec.type === "kice-panel" && hasInteractivePanelChild(spec)) {
+    return <KicePanelChart spec={spec} {...(rest as Omit<KicePanelChartProps, "spec">)} />;
+  }
+  return <StaticKiceChart {...props} />;
 }

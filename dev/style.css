@@ -410,6 +410,10 @@ kbd {
   min-width: 0;
 }
 
+.card.is-interactive {
+  overflow: visible;
+}
+
 .plate-frame {
   background: #ffffff;
   border: 1px solid #e7e4dc;
@@ -420,6 +424,14 @@ kbd {
   justify-content: center;
   min-height: 120px;
   overflow: hidden;
+}
+
+.plate-frame.is-interactive {
+  overflow: visible;
+}
+
+.plate-frame .kc-root {
+  max-width: 100%;
 }
 
 .plate-frame svg,
