@@ -1,0 +1,163 @@
+{
+  "type": "kice-polarity-strip",
+  "width": 477,
+  "height": 327,
+  "frame": "box",
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.6,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  },
+  "stripLabel": "고지자기 줄무늬 분포",
+  "xAxis": {
+    "domain": [
+      0,
+      160
+    ],
+    "ticks": [
+      0,
+      50,
+      100,
+      150
+    ],
+    "label": "거리(km)"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      3.4
+    ],
+    "ticks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "label": "연령\n(백만 년)",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "center"
+    }
+  },
+  "highlights": [
+    {
+      "x": 16,
+      "badge": "㉠"
+    },
+    {
+      "x": 138,
+      "badge": "㉡"
+    }
+  ],
+  "ageSpan": {
+    "x": 108,
+    "fromAge": 1,
+    "toAge": 1.9,
+    "label": "ⓐ"
+  },
+  "polarity": [
+    {
+      "from": 0,
+      "to": 0.78,
+      "normal": true
+    },
+    {
+      "from": 0.78,
+      "to": 0.99,
+      "normal": false
+    },
+    {
+      "from": 0.99,
+      "to": 1.07,
+      "normal": true
+    },
+    {
+      "from": 1.07,
+      "to": 1.77,
+      "normal": false
+    },
+    {
+      "from": 1.77,
+      "to": 1.95,
+      "normal": true
+    },
+    {
+      "from": 1.95,
+      "to": 2.58,
+      "normal": false
+    },
+    {
+      "from": 2.58,
+      "to": 3.4,
+      "normal": true
+    }
+  ],
+  "series": [
+    {
+      "label": "A",
+      "directLabel": "end",
+      "strokeWidth": 2.4,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          18,
+          1.8
+        ],
+        [
+          32,
+          3.4
+        ]
+      ]
+    },
+    {
+      "label": "B",
+      "directLabel": "end",
+      "strokeWidth": 2.4,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          45,
+          0.9
+        ],
+        [
+          78,
+          1.9
+        ],
+        [
+          116,
+          2.6
+        ],
+        [
+          156,
+          3.4
+        ]
+      ]
+    }
+  ]
+}

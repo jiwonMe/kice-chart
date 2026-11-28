@@ -1,0 +1,287 @@
+{
+  "type": "kice-line",
+  "width": 465,
+  "height": 315,
+  "frame": "box",
+  "hoverAxis": "y",
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.6,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  },
+  "series": [
+    {
+      "label": "지하 온도 분포",
+      "curve": "smooth",
+      "lineStyle": "solid",
+      "strokeWidth": 2.7,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          450,
+          26
+        ],
+        [
+          850,
+          56
+        ],
+        [
+          1150,
+          88
+        ],
+        [
+          1360,
+          128
+        ]
+      ],
+      "milestones": [
+        {
+          "x": 450,
+          "y": 26,
+          "label": "a",
+          "labelOffset": [
+            -14,
+            2
+          ]
+        },
+        {
+          "x": 840,
+          "y": 26,
+          "label": "a'",
+          "labelOffset": [
+            14,
+            2
+          ]
+        },
+        {
+          "x": 1240,
+          "y": 112,
+          "label": "b",
+          "labelOffset": [
+            12,
+            2
+          ]
+        },
+        {
+          "x": 1240,
+          "y": 26,
+          "label": "b'",
+          "labelOffset": [
+            14,
+            2
+          ]
+        },
+        {
+          "x": 1490,
+          "y": 116,
+          "label": "c",
+          "labelOffset": [
+            12,
+            2
+          ]
+        },
+        {
+          "x": 1080,
+          "y": 116,
+          "label": "c'",
+          "labelOffset": [
+            -16,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "label": "㉠",
+      "curve": "smooth",
+      "lineStyle": "dashed",
+      "strokeWidth": 2.1,
+      "points": [
+        [
+          880,
+          0
+        ],
+        [
+          660,
+          25
+        ],
+        [
+          610,
+          56
+        ],
+        [
+          660,
+          88
+        ],
+        [
+          760,
+          128
+        ]
+      ]
+    },
+    {
+      "label": "㉡",
+      "curve": "smooth",
+      "lineStyle": "dashed",
+      "strokeWidth": 2.1,
+      "points": [
+        [
+          1160,
+          0
+        ],
+        [
+          1030,
+          32
+        ],
+        [
+          990,
+          62
+        ],
+        [
+          1070,
+          96
+        ],
+        [
+          1170,
+          128
+        ]
+      ]
+    },
+    {
+      "label": "㉢",
+      "curve": "smooth",
+      "lineStyle": "solid",
+      "strokeWidth": 1.8,
+      "points": [
+        [
+          1160,
+          0
+        ],
+        [
+          1340,
+          48
+        ],
+        [
+          1500,
+          96
+        ],
+        [
+          1630,
+          128
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      1780
+    ],
+    "ticks": [
+      500,
+      1000,
+      1500
+    ],
+    "position": "top",
+    "label": "온도(℃)",
+    "tickDir": "in"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      130
+    ],
+    "reverse": true,
+    "ticks": [
+      0,
+      50,
+      100
+    ],
+    "label": "깊이",
+    "unit": "(km)",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "center"
+    },
+    "tickDir": "in"
+  },
+  "annotations": [
+    {
+      "kind": "arrow",
+      "x1": 450,
+      "y1": 26,
+      "x2": 840,
+      "y2": 26,
+      "startDot": true,
+      "endDot": true
+    },
+    {
+      "kind": "arrow",
+      "x1": 1240,
+      "y1": 112,
+      "x2": 1240,
+      "y2": 26,
+      "startDot": true,
+      "endDot": true
+    },
+    {
+      "kind": "arrow",
+      "x1": 1490,
+      "y1": 116,
+      "x2": 1080,
+      "y2": 116,
+      "startDot": true,
+      "endDot": true
+    },
+    {
+      "kind": "callout",
+      "x": 520,
+      "y": 98,
+      "text": "지하\n온도 분포"
+    },
+    {
+      "kind": "callout",
+      "x": 480,
+      "y": 58,
+      "text": "㉠"
+    },
+    {
+      "kind": "callout",
+      "x": 1140,
+      "y": 58,
+      "text": "㉡"
+    },
+    {
+      "kind": "callout",
+      "x": 1490,
+      "y": 58,
+      "text": "㉢"
+    }
+  ],
+  "legend": {
+    "position": "none"
+  }
+}

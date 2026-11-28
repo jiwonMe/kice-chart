@@ -1,0 +1,85 @@
+{
+  "type": "kice-energy-band",
+  "width": 490,
+  "height": 260,
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.6,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  },
+  "axisLabel": "에너지",
+  "conductionLabel": "전도띠",
+  "valenceLabel": "원자가 띠",
+  "electronLabel": "전자",
+  "holeLabel": "양공",
+  "levels": [
+    {
+      "value": 10,
+      "label": "*E*_1"
+    },
+    {
+      "value": 28,
+      "label": "*E*_2"
+    },
+    {
+      "value": 52,
+      "label": "*E*_3"
+    }
+  ],
+  "columns": [
+    {
+      "label": "A",
+      "valence": [
+        0,
+        10
+      ],
+      "conduction": [
+        28,
+        52
+      ],
+      "electrons": 3,
+      "holes": 3,
+      "transition": {
+        "direction": "down",
+        "photonLabel": "빛"
+      }
+    },
+    {
+      "label": "B",
+      "valence": [
+        0,
+        10
+      ],
+      "conduction": [
+        52,
+        74
+      ],
+      "electrons": 2,
+      "holes": 2,
+      "transition": {
+        "direction": "down",
+        "photonLabel": "빛"
+      }
+    }
+  ]
+}

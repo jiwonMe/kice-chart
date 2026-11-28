@@ -1,0 +1,103 @@
+{
+  "type": "kice-ternary",
+  "width": 520,
+  "height": 380,
+  "mode": "cube",
+  "theme": {
+    "gridDash": "3.5 2.5",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 19,
+      "unit": 17.5,
+      "tick": 19,
+      "dataLabel": 18.5,
+      "legend": 17,
+      "footnote": 15,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1.25,
+      "axis": 1.35,
+      "zeroLine": 1.2,
+      "grid": 0.95,
+      "tick": 1.05,
+      "dataLine": 2.2,
+      "leader": 1,
+      "dropLine": 1,
+      "legendBox": 1.05
+    }
+  },
+  "axes": [
+    "자본 투입 규모",
+    "건물 평균 층수",
+    "기존 건물 활용도"
+  ],
+  "originLabel": "(저)",
+  "highLabel": "(고)",
+  "footnotes": [
+    "* (고)는 큼, 높음, 많음을, (저)는 작음, 낮음, 적음을 의미함."
+  ],
+  "points": [
+    {
+      "label": "A",
+      "coords": [
+        0,
+        1,
+        1
+      ],
+      "labelOffset": [
+        -14,
+        -10
+      ]
+    },
+    {
+      "label": "B",
+      "coords": [
+        1,
+        1,
+        1
+      ],
+      "labelOffset": [
+        12,
+        -12
+      ]
+    },
+    {
+      "label": "C",
+      "coords": [
+        1,
+        1,
+        0
+      ],
+      "labelOffset": [
+        12,
+        -12
+      ]
+    },
+    {
+      "label": "D",
+      "coords": [
+        0,
+        0,
+        1
+      ],
+      "labelOffset": [
+        -16,
+        4
+      ]
+    },
+    {
+      "label": "E",
+      "coords": [
+        1,
+        0,
+        1
+      ],
+      "labelOffset": [
+        10,
+        14
+      ]
+    }
+  ]
+}

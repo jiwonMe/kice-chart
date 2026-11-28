@@ -3,8 +3,18 @@ import { extname, join, resolve } from "node:path";
 import { act, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { kicePrintTheme, renderKiceSvg, validateKiceSpec, type KiceChartSpec, type KiceEnergyLevelSpec, type KiceTSDiagramSpec } from "../src/index";
-import { KiceChart, KiceEnergyLevelChart, KiceTSDiagramChart } from "../src/react";
+import {
+  kicePrintTheme,
+  renderKiceSvg,
+  validateKiceSpec,
+  type KiceChartSpec,
+  type KiceEnergyLevelSpec,
+  type KiceReactionPathSpec,
+  type KiceTreemapSpec,
+  type KiceTSDiagramSpec,
+  type KiceWindBarbSpec,
+} from "../src/index";
+import { KiceChart, KiceEnergyLevelChart, KiceReactionPathChart, KiceTreemapChart, KiceTSDiagramChart, KiceWindBarbChart } from "../src/react";
 
 const HTML = "http://www.w3.org/1999/xhtml";
 const examplesRoot = resolve(__dirname, "../../../examples");
@@ -185,7 +195,7 @@ describe("kice-scatter extended (cycle + trajectory + bubble) & kice-science (ph
     const scatterFiles = walkJson(join(examplesRoot, "kice-scatter"));
     const scienceFiles = walkJson(join(examplesRoot, "kice-science"));
     expect(scatterFiles.length).toBeGreaterThanOrEqual(25);
-    expect(scienceFiles.length).toBeGreaterThanOrEqual(11);
+    expect(scienceFiles.length).toBeGreaterThanOrEqual(25);
 
     for (const file of [...scatterFiles, ...scienceFiles]) {
       const spec = JSON.parse(readFileSync(file, "utf8")) as KiceChartSpec;
@@ -204,6 +214,9 @@ describe("scientific charts browser animation & interaction", () => {
   let createRoot: typeof import("react-dom/client").createRoot;
   let DynEnergy: typeof KiceEnergyLevelChart;
   let DynTS: typeof KiceTSDiagramChart;
+  let DynWind: typeof KiceWindBarbChart;
+  let DynRxn: typeof KiceReactionPathChart;
+  let DynTreemap: typeof KiceTreemapChart;
 
   beforeAll(async () => {
     doc = installDom();
@@ -212,6 +225,9 @@ describe("scientific charts browser animation & interaction", () => {
     createRoot = client.createRoot;
     DynEnergy = reactMod.KiceEnergyLevelChart;
     DynTS = reactMod.KiceTSDiagramChart;
+    DynWind = reactMod.KiceWindBarbChart;
+    DynRxn = reactMod.KiceReactionPathChart;
+    DynTreemap = reactMod.KiceTreemapChart;
   });
 
   afterAll(() => {
@@ -274,5 +290,42 @@ describe("scientific charts browser animation & interaction", () => {
     expect(tip.textContent).toContain("kg/m");
     expect(findAll(m.container, (n) => n.attrs.get("class") === "kc-ts-crosshair")).toHaveLength(1);
     await m.unmount();
+  });
+
+  it("interacts cleanly with wind-barb cards, reaction path ΔH/Ea curves, and multi-panel treemap tiles", async () => {
+    // Wind barb card hover
+    const windSpec = JSON.parse(readFileSync(join(examplesRoot, "kice-science/wind/2023-JUN-earth1-Q08-F02.json"), "utf8")) as KiceWindBarbSpec;
+    const wm = await mount(<DynWind spec={windSpec} animate={false} />);
+    const wMarks = findAll(wm.container, (n) => n.tagName === "G" && n.attrs.get("class") === "kc-mark");
+    await act(async () => {
+      (getReactProps(wMarks[0]).onPointerEnter as ((e: { pointerType: string }) => void))({ pointerType: "mouse" });
+    });
+    expect(findAll(wm.container, (n) => n.attrs.get("class") === "kc-tip")[0].textContent).toContain("12.5");
+    await wm.unmount();
+
+    // Reaction path hover shows Ea and ΔH
+    const rxnSpec = JSON.parse(readFileSync(join(examplesRoot, "kice-science/rxn/2023-CSAT-chem2-Q03-F01.json"), "utf8")) as KiceReactionPathSpec;
+    const rm = await mount(<DynRxn spec={rxnSpec} animate={false} />);
+    const rMarks = findAll(rm.container, (n) => n.tagName === "G" && n.attrs.get("class") === "kc-mark");
+    await act(async () => {
+      (getReactProps(rMarks[0]).onPointerEnter as ((e: { pointerType: string }) => void))({ pointerType: "mouse" });
+    });
+    const rTip = findAll(rm.container, (n) => n.attrs.get("class") === "kc-tip")[0];
+    expect(rTip.textContent).toContain("흡열 반응");
+    expect(rTip.textContent).toContain("65");
+    await rm.unmount();
+
+    // Treemap hover highlights tile and shows share %
+    const tmSpec = JSON.parse(readFileSync(join(examplesRoot, "kice-science/treemap/2024-CSAT-segyeji-Q18-F01.json"), "utf8")) as KiceTreemapSpec;
+    const tm = await mount(<DynTreemap spec={tmSpec} animate={false} />);
+    const tRects = findAll(tm.container, (n) => n.tagName === "RECT" && n.attrs.get("class") === "kc-mark");
+    expect(tRects.length).toBe(18);
+    await act(async () => {
+      (getReactProps(tRects[0]).onPointerEnter as ((e: { pointerType: string }) => void))({ pointerType: "mouse" });
+    });
+    const tmTip = findAll(tm.container, (n) => n.attrs.get("class") === "kc-tip")[0];
+    expect(tmTip.textContent).toContain("중국");
+    expect(tmTip.textContent).toContain("49.0%");
+    await tm.unmount();
   });
 });

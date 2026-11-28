@@ -14,7 +14,7 @@ import {
 } from "../src/react";
 import { kicePrintTheme, type KiceBarSpec, type KiceChartSpec, type KiceComboSpec, type KicePanelSpec, type KicePyramidSpec } from "../src/index";
 import { chemPhBarFixture, climateDiffFixture, cropStackedBarFixture, populationPyramidFixture } from "./fixtures";
-import { windBarbFixture } from "./fixtures-phase2";
+
 
 const chemBar = chemPhBarFixture as KiceBarSpec;
 const cropBar = cropStackedBarFixture as KiceBarSpec;
@@ -278,8 +278,10 @@ describe("kice-chart/react SSR rendering", () => {
     expect(panelHtml).toContain("ssr-panel-p1");
   });
 
-  it("falls back to static SVG for non-interactive chart types", () => {
-    const html = renderToStaticMarkup(<KiceChart spec={windBarbFixture} idPrefix="ssr-wind" />);
+  it("falls back to static SVG only for kice-table", () => {
+    const html = renderToStaticMarkup(
+      <KiceChart spec={{ type: "kice-table", headers: ["구분", "값"], rows: [["A", "10"]] }} idPrefix="ssr-tbl" />,
+    );
     expect(html).toContain("<svg");
     expect(html).not.toContain('class="kc-root"');
   });

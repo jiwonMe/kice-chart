@@ -1,0 +1,138 @@
+{
+  "type": "kice-treemap",
+  "width": 680,
+  "height": 300,
+  "source": "(2022)",
+  "theme": {
+    "gridDash": "3.5 2.5",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 19,
+      "axisLabel": 19,
+      "unit": 17.5,
+      "tick": 19,
+      "dataLabel": 15,
+      "legend": 17,
+      "footnote": 15,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1.25,
+      "axis": 1.35,
+      "zeroLine": 1.2,
+      "grid": 0.95,
+      "tick": 1.05,
+      "dataLine": 2.2,
+      "leader": 1,
+      "dropLine": 1,
+      "legendBox": 1.05
+    }
+  },
+  "panels": [
+    {
+      "title": "(가)",
+      "items": [
+        {
+          "label": "중국",
+          "value": 49,
+          "fill": "solid-light"
+        },
+        {
+          "label": "인도",
+          "value": 11,
+          "fill": "solid-light"
+        },
+        {
+          "label": "인도네시아",
+          "value": 8,
+          "fill": "solid-light"
+        },
+        {
+          "label": "오스트레일리아",
+          "value": 6,
+          "fill": "solid-light"
+        },
+        {
+          "label": "미국",
+          "value": 7,
+          "fill": "solid-light"
+        },
+        {
+          "label": "기타",
+          "value": 19,
+          "fill": "solid-white"
+        }
+      ]
+    },
+    {
+      "title": "(나)",
+      "items": [
+        {
+          "label": "미국",
+          "value": 18,
+          "fill": "solid-light"
+        },
+        {
+          "label": "사우디아라비아",
+          "value": 13,
+          "fill": "solid-light"
+        },
+        {
+          "label": "러시아",
+          "value": 12,
+          "fill": "solid-light"
+        },
+        {
+          "label": "캐나다",
+          "value": 6,
+          "fill": "solid-light"
+        },
+        {
+          "label": "이라크",
+          "value": 5,
+          "fill": "solid-light"
+        },
+        {
+          "label": "기타",
+          "value": 46,
+          "fill": "solid-white"
+        }
+      ]
+    },
+    {
+      "title": "(다)",
+      "items": [
+        {
+          "label": "미국",
+          "value": 24,
+          "fill": "solid-light"
+        },
+        {
+          "label": "러시아",
+          "value": 15,
+          "fill": "solid-light"
+        },
+        {
+          "label": "이란",
+          "value": 6,
+          "fill": "solid-light"
+        },
+        {
+          "label": "중국",
+          "value": 5,
+          "fill": "solid-light"
+        },
+        {
+          "label": "캐나다",
+          "value": 5,
+          "fill": "solid-light"
+        },
+        {
+          "label": "기타",
+          "value": 45,
+          "fill": "solid-white"
+        }
+      ]
+    }
+  ]
+}

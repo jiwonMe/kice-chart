@@ -95,26 +95,12 @@ const GROUP_TABS: { key: GroupKey; label: string }[] = [
   { key: "fixtures", label: "픽스처" },
 ];
 
-const INTERACTIVE_TYPES = new Set([
-  "kice-bar",
-  "kice-pyramid",
-  "kice-combo",
-  "kice-pie",
-  "kice-line",
-  "kice-scatter",
-  "kice-phase",
-  "kice-energy-level",
-  "kice-polar",
-  "kice-ts-diagram",
-  "kice-contour",
-]);
-
 function isInteractiveSpec(spec: KiceChartSpec): boolean {
-  if (INTERACTIVE_TYPES.has(spec.type)) return true;
+  if (spec.type === "kice-table") return false;
   if (spec.type === "kice-panel") {
-    return spec.panels.some((p) => INTERACTIVE_TYPES.has(p.type));
+    return spec.panels.some((p) => p.type !== "kice-table");
   }
-  return false;
+  return true;
 }
 
 function measureSpecSize(spec: KiceChartSpec): [number, number] {

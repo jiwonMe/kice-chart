@@ -1,0 +1,74 @@
+{
+  "type": "kice-spectrum",
+  "width": 435,
+  "height": 285,
+  "caption": "(나)",
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.8,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  },
+  "domain": [
+    400,
+    700
+  ],
+  "ticks": [
+    400,
+    500,
+    600,
+    700
+  ],
+  "axisLabel": "파장(nm)",
+  "connectors": [
+    {
+      "value": 486,
+      "fromStrip": 0,
+      "toStrip": 1
+    }
+  ],
+  "strips": [
+    {
+      "kind": "emission",
+      "lines": [
+        {
+          "value": 434,
+          "badge": "㉠"
+        },
+        {
+          "value": 486
+        }
+      ]
+    },
+    {
+      "kind": "absorption",
+      "lines": [
+        {
+          "value": 486
+        },
+        {
+          "value": 656
+        }
+      ]
+    }
+  ]
+}

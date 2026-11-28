@@ -1,0 +1,259 @@
+{
+  "type": "kice-panel",
+  "width": 740,
+  "height": 360,
+  "columns": 2,
+  "gap": 18,
+  "theme": {
+    "gridDash": "3.5 2.5",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 19,
+      "unit": 17.5,
+      "tick": 19,
+      "dataLabel": 18.5,
+      "legend": 17,
+      "footnote": 15,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1.25,
+      "axis": 1.35,
+      "zeroLine": 1.2,
+      "grid": 0.95,
+      "tick": 1.05,
+      "dataLine": 2.2,
+      "leader": 1,
+      "dropLine": 1,
+      "legendBox": 1.05
+    }
+  },
+  "panels": [
+    {
+      "type": "kice-scatter",
+      "width": 350,
+      "height": 330,
+      "frame": "box",
+      "title": "〈1960년과 2015년의 도시화율〉",
+      "theme": {
+        "gridDash": "3.5 2.5",
+        "axisArrowScale": 1.6,
+        "fontSize": {
+          "title": 20,
+          "axisLabel": 19,
+          "unit": 17.5,
+          "tick": 19,
+          "dataLabel": 18.5,
+          "legend": 17,
+          "footnote": 15,
+          "caption": 22
+        },
+        "stroke": {
+          "frame": 1.25,
+          "axis": 1.35,
+          "zeroLine": 1.2,
+          "grid": 0.95,
+          "tick": 1.05,
+          "dataLine": 2.2,
+          "leader": 1,
+          "dropLine": 1,
+          "legendBox": 1.05
+        }
+      },
+      "xAxis": {
+        "domain": [
+          0,
+          100
+        ],
+        "ticks": [
+          0,
+          20,
+          40,
+          60,
+          80,
+          100
+        ],
+        "grid": true,
+        "unit": "(%)",
+        "label": "1960년",
+        "tickDir": "in"
+      },
+      "yAxis": {
+        "domain": [
+          0,
+          100
+        ],
+        "ticks": [
+          0,
+          20,
+          40,
+          60,
+          80,
+          100
+        ],
+        "grid": true,
+        "unit": "(%)",
+        "label": "2015년",
+        "labelLayout": {
+          "orientation": "vertical",
+          "align": "center"
+        },
+        "tickDir": "in"
+      },
+      "series": [
+        {
+          "label": "대륙",
+          "marker": "circle",
+          "markerRadius": 3.8,
+          "points": [
+            {
+              "x": 19,
+              "y": 42,
+              "label": "아프리카",
+              "labelOffset": [
+                0,
+                -14
+              ]
+            },
+            {
+              "x": 21,
+              "y": 48,
+              "label": "(가)",
+              "labelOffset": [
+                16,
+                4
+              ]
+            },
+            {
+              "x": 49,
+              "y": 80,
+              "label": "라틴\n아메리카",
+              "labelOffset": [
+                -26,
+                2
+              ]
+            },
+            {
+              "x": 56,
+              "y": 74,
+              "label": "(나)",
+              "labelOffset": [
+                -6,
+                -15
+              ]
+            },
+            {
+              "x": 65,
+              "y": 69,
+              "label": "(다)",
+              "labelOffset": [
+                14,
+                -4
+              ]
+            },
+            {
+              "x": 70,
+              "y": 82,
+              "label": "앵글로\n아메리카",
+              "labelOffset": [
+                26,
+                -2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "kice-bar",
+      "width": 350,
+      "height": 330,
+      "frame": "box",
+      "title": "〈도시 및 촌락 인구 증가율〉",
+      "footnotes": [
+        "* 2010~2015년 기준임."
+      ],
+      "theme": {
+        "gridDash": "3.5 2.5",
+        "axisArrowScale": 1.6,
+        "fontSize": {
+          "title": 20,
+          "axisLabel": 19,
+          "unit": 17.5,
+          "tick": 19,
+          "dataLabel": 18.5,
+          "legend": 17,
+          "footnote": 15,
+          "caption": 22
+        },
+        "stroke": {
+          "frame": 1.25,
+          "axis": 1.35,
+          "zeroLine": 1.2,
+          "grid": 0.95,
+          "tick": 1.05,
+          "dataLine": 2.2,
+          "leader": 1,
+          "dropLine": 1,
+          "legendBox": 1.05
+        }
+      },
+      "categories": [
+        "아프리카",
+        "(가)",
+        "(나)",
+        "(다)",
+        "라틴",
+        "앵글로"
+      ],
+      "yAxis": {
+        "domain": [
+          -1,
+          4
+        ],
+        "ticks": [
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "grid": true,
+        "unit": "(%)"
+      },
+      "legend": {
+        "position": "top-right",
+        "framed": true,
+        "layout": "column"
+      },
+      "series": [
+        {
+          "label": "도시 인구 증가율",
+          "fill": "solid-black",
+          "values": [
+            3.6,
+            2.4,
+            0.3,
+            1.5,
+            1.4,
+            1
+          ]
+        },
+        {
+          "label": "촌락 인구 증가율",
+          "fill": "solid-light",
+          "values": [
+            1.7,
+            -0.3,
+            -0.5,
+            1.5,
+            -0.1,
+            -0.2
+          ]
+        }
+      ]
+    }
+  ]
+}

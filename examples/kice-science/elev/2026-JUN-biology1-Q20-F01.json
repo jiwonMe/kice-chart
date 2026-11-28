@@ -1,0 +1,57 @@
+{
+  "type": "kice-elevation-zone",
+  "width": 280,
+  "height": 245,
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.6,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  },
+  "yLabel": "고도(상댓값)",
+  "leftEndLabel": "북",
+  "rightEndLabel": "남",
+  "zones": [
+    {
+      "label": "활엽수림",
+      "leftTop": 26,
+      "rightTop": 34
+    },
+    {
+      "label": "혼합림",
+      "leftTop": 54,
+      "rightTop": 64
+    },
+    {
+      "label": "침엽수림",
+      "leftTop": 78,
+      "rightTop": 86,
+      "outside": true
+    },
+    {
+      "label": "관목림",
+      "leftTop": 100,
+      "rightTop": 100,
+      "outside": true
+    }
+  ]
+}

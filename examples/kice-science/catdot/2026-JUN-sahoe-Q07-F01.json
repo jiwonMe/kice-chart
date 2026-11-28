@@ -1,0 +1,90 @@
+{
+  "type": "kice-combo",
+  "width": 440,
+  "height": 300,
+  "frame": "box",
+  "categoryDividers": true,
+  "theme": {
+    "gridDash": "3.5 2.5",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 19,
+      "unit": 17.5,
+      "tick": 19,
+      "dataLabel": 18.5,
+      "legend": 17,
+      "footnote": 15,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1.25,
+      "axis": 1.35,
+      "zeroLine": 1.2,
+      "grid": 0.95,
+      "tick": 1.05,
+      "dataLine": 2.2,
+      "leader": 1,
+      "dropLine": 1,
+      "legendBox": 1.05
+    }
+  },
+  "categories": [
+    "A",
+    "B"
+  ],
+  "yAxis": {
+    "domain": [
+      2,
+      10
+    ],
+    "ticks": [
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "grid": true,
+    "unit": "(천만 원)",
+    "axisBreak": true
+  },
+  "legend": {
+    "position": "right",
+    "framed": true,
+    "layout": "column"
+  },
+  "bars": [],
+  "lines": [
+    {
+      "label": "연평균 임금",
+      "values": [
+        7,
+        4.1
+      ],
+      "pointsOnly": true,
+      "marker": "circle",
+      "markerRadius": 4
+    },
+    {
+      "label": "하위 25%의 연평균 임금",
+      "values": [
+        4.2,
+        3.6
+      ],
+      "pointsOnly": true,
+      "marker": "square",
+      "markerRadius": 3.8
+    },
+    {
+      "label": "상위 25%의 연평균 임금",
+      "values": [
+        9,
+        4.7
+      ],
+      "pointsOnly": true,
+      "marker": "triangle",
+      "markerRadius": 4.2
+    }
+  ]
+}

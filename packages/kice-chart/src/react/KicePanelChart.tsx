@@ -1,4 +1,4 @@
-import { useId, useMemo } from "react";
+import { useId, useMemo, type ReactNode } from "react";
 import { renderLeafChart } from "../charts/panel";
 import { buildKiceChromeNodes, measureChrome } from "../core/frame";
 import { DefsRegistry } from "../core/svg";
@@ -7,6 +7,13 @@ import type { KiceLeafSpec, KicePanelSpec } from "../spec/types";
 import { KiceBarChart } from "./KiceBarChart";
 import { KiceComboChart } from "./KiceComboChart";
 import { KiceContourChart } from "./KiceContourChart";
+import {
+  KiceAreaChart,
+  KiceElevationZoneChart,
+  KiceEnergyBandChart,
+  KicePolarityStripChart,
+  KiceTreemapChart,
+} from "./KiceDiagramCharts";
 import { KiceEnergyLevelChart } from "./KiceEnergyLevelChart";
 import { KiceLineChart } from "./KiceLineChart";
 import { KicePhaseChart } from "./KicePhaseChart";
@@ -14,6 +21,13 @@ import { KicePieChart } from "./KicePieChart";
 import { KicePolarChart } from "./KicePolarChart";
 import { KicePyramidChart } from "./KicePyramidChart";
 import { KiceScatterChart } from "./KiceScatterChart";
+import {
+  KiceNumberLineChart,
+  KiceReactionPathChart,
+  KiceSpectrumChart,
+  KiceTernaryChart,
+  KiceWindBarbChart,
+} from "./KiceScientificCharts";
 import { KiceTSDiagramChart } from "./KiceTSDiagramChart";
 import { SvgAstList } from "./svgAst";
 import type { KiceBaseReactProps } from "./types";
@@ -22,22 +36,57 @@ export interface KicePanelChartProps extends KiceBaseReactProps {
   spec: KicePanelSpec;
 }
 
-const INTERACTIVE_LEAF_TYPES = new Set<KiceLeafSpec["type"]>([
-  "kice-bar",
-  "kice-pyramid",
-  "kice-combo",
-  "kice-pie",
-  "kice-line",
-  "kice-scatter",
-  "kice-phase",
-  "kice-energy-level",
-  "kice-polar",
-  "kice-ts-diagram",
-  "kice-contour",
-]);
-
 export function hasInteractivePanelChild(spec: KicePanelSpec): boolean {
-  return spec.panels.some((child) => INTERACTIVE_LEAF_TYPES.has(child.type));
+  return spec.panels.some((child) => child.type !== "kice-table");
+}
+
+function renderInteractiveLeaf(spec: KiceLeafSpec, common: KiceBaseReactProps): ReactNode | null {
+  switch (spec.type) {
+    case "kice-bar":
+      return <KiceBarChart spec={spec} {...common} />;
+    case "kice-pyramid":
+      return <KicePyramidChart spec={spec} {...common} />;
+    case "kice-combo":
+      return <KiceComboChart spec={spec} {...common} />;
+    case "kice-pie":
+      return <KicePieChart spec={spec} {...common} />;
+    case "kice-line":
+      return <KiceLineChart spec={spec} {...common} />;
+    case "kice-scatter":
+      return <KiceScatterChart spec={spec} {...common} />;
+    case "kice-phase":
+      return <KicePhaseChart spec={spec} {...common} />;
+    case "kice-energy-level":
+      return <KiceEnergyLevelChart spec={spec} {...common} />;
+    case "kice-polar":
+      return <KicePolarChart spec={spec} {...common} />;
+    case "kice-ts-diagram":
+      return <KiceTSDiagramChart spec={spec} {...common} />;
+    case "kice-contour":
+      return <KiceContourChart spec={spec} {...common} />;
+    case "kice-wind-barb":
+      return <KiceWindBarbChart spec={spec} {...common} />;
+    case "kice-spectrum":
+      return <KiceSpectrumChart spec={spec} {...common} />;
+    case "kice-number-line":
+      return <KiceNumberLineChart spec={spec} {...common} />;
+    case "kice-ternary":
+      return <KiceTernaryChart spec={spec} {...common} />;
+    case "kice-reaction-path":
+      return <KiceReactionPathChart spec={spec} {...common} />;
+    case "kice-energy-band":
+      return <KiceEnergyBandChart spec={spec} {...common} />;
+    case "kice-area":
+      return <KiceAreaChart spec={spec} {...common} />;
+    case "kice-polarity-strip":
+      return <KicePolarityStripChart spec={spec} {...common} />;
+    case "kice-treemap":
+      return <KiceTreemapChart spec={spec} {...common} />;
+    case "kice-elevation-zone":
+      return <KiceElevationZoneChart spec={spec} {...common} />;
+    case "kice-table":
+      return null;
+  }
 }
 
 export function KicePanelChart(props: KicePanelChartProps) {
@@ -140,87 +189,18 @@ export function KicePanelChart(props: KicePanelChartProps) {
           width: `${(item.width / layout.totalW) * 100}%`,
           height: `${(item.height / layout.totalH) * 100}%`,
         };
-        const common = {
+        const common: KiceBaseReactProps = {
           ...rest,
           idPrefix: childPrefix,
           mathRenderer,
           axisTitleRenderer,
           style: { width: "100%", height: "100%" },
         };
-        if (item.spec.type === "kice-bar") {
+        const interactiveChild = renderInteractiveLeaf(item.spec, common);
+        if (interactiveChild) {
           return (
             <div key={item.idx} style={childStyle}>
-              <KiceBarChart spec={item.spec} {...common} />
-            </div>
-          );
-        }
-        if (item.spec.type === "kice-pyramid") {
-          return (
-            <div key={item.idx} style={childStyle}>
-              <KicePyramidChart spec={item.spec} {...common} />
-            </div>
-          );
-        }
-        if (item.spec.type === "kice-combo") {
-          return (
-            <div key={item.idx} style={childStyle}>
-              <KiceComboChart spec={item.spec} {...common} />
-            </div>
-          );
-        }
-        if (item.spec.type === "kice-pie") {
-          return (
-            <div key={item.idx} style={childStyle}>
-              <KicePieChart spec={item.spec} {...common} />
-            </div>
-          );
-        }
-        if (item.spec.type === "kice-line") {
-          return (
-            <div key={item.idx} style={childStyle}>
-              <KiceLineChart spec={item.spec} {...common} />
-            </div>
-          );
-        }
-        if (item.spec.type === "kice-scatter") {
-          return (
-            <div key={item.idx} style={childStyle}>
-              <KiceScatterChart spec={item.spec} {...common} />
-            </div>
-          );
-        }
-        if (item.spec.type === "kice-phase") {
-          return (
-            <div key={item.idx} style={childStyle}>
-              <KicePhaseChart spec={item.spec} {...common} />
-            </div>
-          );
-        }
-        if (item.spec.type === "kice-energy-level") {
-          return (
-            <div key={item.idx} style={childStyle}>
-              <KiceEnergyLevelChart spec={item.spec} {...common} />
-            </div>
-          );
-        }
-        if (item.spec.type === "kice-polar") {
-          return (
-            <div key={item.idx} style={childStyle}>
-              <KicePolarChart spec={item.spec} {...common} />
-            </div>
-          );
-        }
-        if (item.spec.type === "kice-ts-diagram") {
-          return (
-            <div key={item.idx} style={childStyle}>
-              <KiceTSDiagramChart spec={item.spec} {...common} />
-            </div>
-          );
-        }
-        if (item.spec.type === "kice-contour") {
-          return (
-            <div key={item.idx} style={childStyle}>
-              <KiceContourChart spec={item.spec} {...common} />
+              {interactiveChild}
             </div>
           );
         }

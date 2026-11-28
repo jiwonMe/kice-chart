@@ -1,0 +1,130 @@
+{
+  "type": "kice-area",
+  "width": 410,
+  "height": 265,
+  "frame": "box",
+  "stacked": false,
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.6,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  },
+  "xAxis": {
+    "domain": [
+      0,
+      10
+    ],
+    "ticks": [],
+    "hideLabels": true,
+    "label": "시간",
+    "arrow": true
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      112
+    ],
+    "ticks": [
+      0,
+      50,
+      100
+    ],
+    "label": "질량비\n(%)",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "center"
+    }
+  },
+  "annotations": [
+    {
+      "kind": "hline",
+      "value": 100,
+      "lineStyle": "dashed"
+    }
+  ],
+  "series": [
+    {
+      "label": "질량비",
+      "strokeWidth": 2.6,
+      "points": [
+        [
+          0,
+          86
+        ],
+        [
+          0.8,
+          89
+        ],
+        [
+          2,
+          95
+        ],
+        [
+          3.5,
+          98.5
+        ],
+        [
+          8.6,
+          98.5
+        ],
+        [
+          9.2,
+          50
+        ],
+        [
+          9.4,
+          0
+        ]
+      ],
+      "markers": [
+        {
+          "x": 0.8,
+          "y": 89,
+          "label": "A",
+          "labelOffset": [
+            0,
+            18
+          ]
+        },
+        {
+          "x": 8.6,
+          "y": 98.5,
+          "label": "B",
+          "labelOffset": [
+            0,
+            18
+          ]
+        },
+        {
+          "x": 9.2,
+          "y": 50,
+          "label": "C",
+          "labelOffset": [
+            -18,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

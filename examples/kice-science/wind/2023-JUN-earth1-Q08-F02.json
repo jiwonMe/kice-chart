@@ -1,0 +1,51 @@
+{
+  "type": "kice-wind-barb",
+  "width": 432,
+  "height": 185,
+  "speedUnit": "m/s",
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.6,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  },
+  "observations": [
+    {
+      "time": "05 시",
+      "directionDeg": 112,
+      "speed": 12.5,
+      "cloudCover": 1
+    },
+    {
+      "time": "08 시",
+      "directionDeg": 145,
+      "speed": 17.5,
+      "cloudCover": 1
+    },
+    {
+      "time": "11 시",
+      "directionDeg": 225,
+      "speed": 22.5,
+      "cloudCover": 1
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "type": "kice-line",
+  "width": 410,
+  "height": 265,
+  "frame": "axes",
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.6,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  },
+  "series": [
+    {
+      "label": "X",
+      "curve": "smooth",
+      "lineStyle": "solid",
+      "strokeWidth": 2.7,
+      "points": [
+        [
+          400,
+          1
+        ],
+        [
+          425,
+          2.2
+        ],
+        [
+          440,
+          3.8
+        ],
+        [
+          460,
+          9.2
+        ],
+        [
+          485,
+          2
+        ],
+        [
+          520,
+          0.4
+        ],
+        [
+          580,
+          0.5
+        ],
+        [
+          630,
+          0.9
+        ],
+        [
+          655,
+          3.8
+        ],
+        [
+          670,
+          0.6
+        ],
+        [
+          700,
+          0.3
+        ]
+      ]
+    },
+    {
+      "label": "Y",
+      "curve": "smooth",
+      "lineStyle": "dashed",
+      "strokeWidth": 2.3,
+      "points": [
+        [
+          400,
+          1.5
+        ],
+        [
+          420,
+          4
+        ],
+        [
+          435,
+          6.4
+        ],
+        [
+          450,
+          1.8
+        ],
+        [
+          480,
+          0.4
+        ],
+        [
+          550,
+          0.4
+        ],
+        [
+          625,
+          0.6
+        ],
+        [
+          665,
+          5.6
+        ],
+        [
+          685,
+          1.2
+        ],
+        [
+          715,
+          0.3
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      400,
+      735
+    ],
+    "ticks": [
+      400,
+      450,
+      500,
+      550,
+      600,
+      650,
+      700
+    ],
+    "label": "파장(nm)",
+    "tickDir": "in"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      10.6
+    ],
+    "ticks": [],
+    "label": "빛의 흡수율",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "center"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": 430,
+      "y": 6.4,
+      "dx": -18,
+      "dy": 26,
+      "text": "X",
+      "leader": true
+    },
+    {
+      "kind": "callout",
+      "x": 660,
+      "y": 4.4,
+      "dx": -24,
+      "dy": 12,
+      "text": "Y",
+      "leader": true
+    }
+  ],
+  "legend": {
+    "position": "none"
+  }
+}
