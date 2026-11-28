@@ -1,0 +1,67 @@
+{
+  "type": "kice-pie",
+  "width": 216,
+  "height": 243,
+  "showValues": false,
+  "theme": {
+    "fontSize": {
+      "dataLabel": 26,
+      "caption": 26,
+      "title": 26,
+      "legend": 24,
+      "footnote": 22
+    }
+  },
+  "center": [
+    113,
+    141
+  ],
+  "radius": 88,
+  "slices": [
+    {
+      "value": 68.3,
+      "label": "C 68.3%",
+      "displayValue": "C\n68.3%",
+      "fill": "#bbb",
+      "labelAt": [
+        32,
+        15
+      ]
+    },
+    {
+      "value": 26.8,
+      "label": "B 26.8%",
+      "displayValue": "B\n26.8%",
+      "fill": "#e3e3e3",
+      "labelAt": [
+        -47,
+        -22
+      ]
+    },
+    {
+      "value": 4.9,
+      "label": "A 4.9%",
+      "displayValue": "A\n4.9%",
+      "fill": "#ffffff",
+      "labelAt": [
+        -72,
+        -104
+      ],
+      "leader": [
+        [
+          -15,
+          -60
+        ],
+        [
+          -28,
+          -107
+        ],
+        [
+          -52,
+          -107
+        ]
+      ],
+      "anchor": "middle"
+    }
+  ]
+}

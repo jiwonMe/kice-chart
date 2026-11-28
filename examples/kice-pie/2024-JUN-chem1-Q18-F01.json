@@ -1,0 +1,77 @@
+{
+  "type": "kice-pie",
+  "width": 399,
+  "height": 132,
+  "showValues": false,
+  "theme": {
+    "fontSize": {
+      "dataLabel": 24,
+      "caption": 24,
+      "title": 24,
+      "legend": 22,
+      "footnote": 20
+    }
+  },
+  "plots": [
+    {
+      "center": [
+        64,
+        66
+      ],
+      "radius": 55,
+      "slices": [
+        {
+          "value": 2,
+          "label": "$\\frac{2}{5}$",
+          "displayValue": "$\\frac{2}{5}$",
+          "fill": "#ffffff",
+          "outside": false
+        },
+        {
+          "value": 3,
+          "label": "$\\frac{3}{5}$",
+          "displayValue": "$\\frac{3}{5}$",
+          "fill": "#ffffff",
+          "outside": false
+        }
+      ],
+      "outlineWidth": 1.5
+    },
+    {
+      "center": [
+        332,
+        66
+      ],
+      "radius": 56,
+      "slices": [
+        {
+          "value": 4,
+          "label": "$\\frac{4}{11}$",
+          "displayValue": "$\\frac{4}{11}$",
+          "fill": "#ffffff",
+          "outside": false
+        },
+        {
+          "value": 7,
+          "label": "$\\frac{7}{11}$",
+          "displayValue": "$\\frac{7}{11}$",
+          "fill": "#ffffff",
+          "outside": false
+        }
+      ],
+      "outlineWidth": 1.5
+    }
+  ],
+  "rules": [
+    {
+      "from": [
+        198,
+        0
+      ],
+      "to": [
+        198,
+        132
+      ]
+    }
+  ]
+}

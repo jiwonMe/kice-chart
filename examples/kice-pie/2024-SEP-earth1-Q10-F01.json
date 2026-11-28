@@ -1,0 +1,115 @@
+{
+  "type": "kice-pie",
+  "width": 324,
+  "height": 333,
+  "showValues": false,
+  "sourceVoice": "gothic",
+  "theme": {
+    "fontSize": {
+      "dataLabel": 26,
+      "caption": 26,
+      "title": 26,
+      "legend": 24,
+      "footnote": 22
+    }
+  },
+  "source": "(단위: %)",
+  "center": [
+    178,
+    170
+  ],
+  "radius": 130,
+  "slices": [
+    {
+      "value": 49,
+      "label": "A 49.0",
+      "displayValue": "A\n49.0",
+      "fill": "#808080",
+      "labelAt": [
+        67,
+        57
+      ]
+    },
+    {
+      "value": 37.5,
+      "label": "B 37.5",
+      "displayValue": "B\n37.5",
+      "fill": "#e3e3e3",
+      "labelAt": [
+        -58,
+        89
+      ]
+    },
+    {
+      "value": 7.2,
+      "label": "C 7.2",
+      "displayValue": "C\n7.2",
+      "fill": "#ffffff",
+      "labelAt": [
+        -148,
+        -73
+      ],
+      "leader": [
+        [
+          -58,
+          -89
+        ],
+        [
+          -137,
+          -89
+        ]
+      ],
+      "anchor": "middle"
+    },
+    {
+      "value": 4.7,
+      "label": "D 4.7",
+      "displayValue": "D\n4.7",
+      "fill": "#ffffff",
+      "labelAt": [
+        -113,
+        -129
+      ],
+      "leader": [
+        [
+          -27,
+          -115
+        ],
+        [
+          -35,
+          -144
+        ],
+        [
+          -98,
+          -144
+        ]
+      ],
+      "anchor": "middle"
+    },
+    {
+      "value": 1.6,
+      "label": "E 1.6",
+      "displayValue": "E\n1.6",
+      "fill": "#ffffff",
+      "labelAt": [
+        103,
+        -129
+      ],
+      "leader": [
+        [
+          -6,
+          -110
+        ],
+        [
+          -7,
+          -144
+        ],
+        [
+          87,
+          -144
+        ]
+      ],
+      "anchor": "middle"
+    }
+  ]
+}

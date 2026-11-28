@@ -1,0 +1,164 @@
+{
+  "type": "kice-pie",
+  "width": 767,
+  "height": 305,
+  "showValues": false,
+  "labelVoices": {
+    "slice": "gothic"
+  },
+  "sourceVoice": "gothic",
+  "theme": {
+    "fontSize": {
+      "dataLabel": 21,
+      "caption": 21,
+      "title": 21,
+      "legend": 19,
+      "footnote": 17
+    }
+  },
+  "footnotes": [
+    "* 생산량 기준 상위 4개 지역만 표현하며, 나머지 지역은 기타로 함."
+  ],
+  "leftNote": "(2022)",
+  "source": "(농림축산식품부)",
+  "plots": [
+    {
+      "center": [
+        114,
+        113
+      ],
+      "radius": 106,
+      "slices": [
+        {
+          "value": 22.6,
+          "label": "전남 22.6(%)",
+          "displayValue": "전남\n22.6(%)",
+          "fill": "hatch-45",
+          "outside": false
+        },
+        {
+          "value": 12.8,
+          "label": "경북 12.8",
+          "displayValue": "경북\n12.8",
+          "fill": "#b2b2b2",
+          "outside": false
+        },
+        {
+          "value": 10.7,
+          "label": "경남 10.7",
+          "displayValue": "경남\n10.7",
+          "fill": "#e3e3e3",
+          "outside": false
+        },
+        {
+          "value": 10.7,
+          "label": "강원 10.7",
+          "displayValue": "강원\n10.7",
+          "fill": "#808080",
+          "outside": false
+        },
+        {
+          "value": 43.2,
+          "label": "기타 43.2",
+          "displayValue": "기타\n43.2",
+          "fill": "#ffffff",
+          "outside": false
+        }
+      ],
+      "innerRadiusRatio": 0.32,
+      "centerLabel": "(가)"
+    },
+    {
+      "center": [
+        383,
+        113
+      ],
+      "radius": 106,
+      "slices": [
+        {
+          "value": 19.7,
+          "label": "전남 19.7(%)",
+          "displayValue": "전남\n19.7(%)",
+          "fill": "hatch-45",
+          "outside": false
+        },
+        {
+          "value": 19.3,
+          "label": "충남 19.3",
+          "displayValue": "충남\n19.3",
+          "fill": "#b2b2b2",
+          "outside": false
+        },
+        {
+          "value": 16.5,
+          "label": "전북 16.5",
+          "displayValue": "전북\n16.5",
+          "fill": "#e3e3e3",
+          "outside": false
+        },
+        {
+          "value": 13.6,
+          "label": "경북 13.6",
+          "displayValue": "경북\n13.6",
+          "fill": "#808080",
+          "outside": false
+        },
+        {
+          "value": 30.9,
+          "label": "기타 30.9",
+          "displayValue": "기타\n30.9",
+          "fill": "#ffffff",
+          "outside": false
+        }
+      ],
+      "innerRadiusRatio": 0.32,
+      "centerLabel": "(나)"
+    },
+    {
+      "center": [
+        653,
+        113
+      ],
+      "radius": 106,
+      "slices": [
+        {
+          "value": 30.9,
+          "label": "경북 30.9(%)",
+          "displayValue": "경북\n30.9(%)",
+          "fill": "hatch-45",
+          "outside": false
+        },
+        {
+          "value": 28.3,
+          "label": "제주 28.3",
+          "displayValue": "제주\n28.3",
+          "fill": "#b2b2b2",
+          "outside": false
+        },
+        {
+          "value": 9.7,
+          "label": "경남 9.7",
+          "displayValue": "경남\n9.7",
+          "fill": "#e3e3e3",
+          "outside": false
+        },
+        {
+          "value": 7.8,
+          "label": "전남 7.8",
+          "displayValue": "전남\n7.8",
+          "fill": "#808080",
+          "outside": false
+        },
+        {
+          "value": 23.3,
+          "label": "기타 23.3",
+          "displayValue": "기타\n23.3",
+          "fill": "#ffffff",
+          "outside": false
+        }
+      ],
+      "innerRadiusRatio": 0.32,
+      "centerLabel": "(다)"
+    }
+  ]
+}

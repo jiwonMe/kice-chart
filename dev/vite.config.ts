@@ -8,7 +8,12 @@ const repoRoot = resolve(devDir, "..");
 const referencesDir = join(repoRoot, "references");
 const examplesDir = join(repoRoot, "examples", "kice-bar");
 
+const pieDir = join(repoRoot, "examples", "kice-pie");
+const exampleRoots = [examplesDir, pieDir];
+const isExample = (path: string) => exampleRoots.some(root => path.startsWith(root + sep));
+
 const GROUP_FOLDERS: Record<string, string[]> = {
+  pie: ["구성비 원·도넛 그래프"],
   comparison: ["범주 비교 막대"],
   composition: ["누적 막대·구성비 띠"],
   related: ["막대·선 복합 그래프", "막대·점 복합 그래프", "좌우 대칭 막대·인구 피라미드"],
@@ -112,7 +117,7 @@ function buildCatalog() {
 
   const items: Record<string, unknown>[] = [];
   for (const [group, folders] of Object.entries(GROUP_FOLDERS)) {
-    const groupDir = join(examplesDir, group);
+    const groupDir = group === "pie" ? pieDir : join(examplesDir, group);
     const jsonFiles = walkFiles(groupDir, ".json");
     const crops: Record<string, [number, number, number, number]> = Object.assign(
       {},
@@ -187,9 +192,9 @@ function kiceDevCatalogPlugin() {
   return {
     name: "kice-dev-catalog",
     configureServer(server: ViteDevServerLike) {
-      server.watcher.add(examplesDir);
+      exampleRoots.forEach(root => server.watcher.add(root));
       server.watcher.on("change", (file) => {
-        if (file.startsWith(examplesDir) && file.endsWith(".json")) {
+        if (isExample(file) && file.endsWith(".json")) {
           server.ws.send({ type: "custom", event: "kice-catalog-updated", data: { file } });
         }
       });
@@ -240,9 +245,9 @@ function kiceDevCatalogPlugin() {
               return;
             }
             const target = resolve(repoRoot, body.specPath);
-            if (!target.startsWith(examplesDir + sep) || !target.endsWith(".json")) {
+            if (!isExample(target) || !target.endsWith(".json")) {
               res.statusCode = 403;
-              res.end(JSON.stringify({ error: "Only JSON files inside examples/kice-bar/ can be saved" }));
+              res.end(JSON.stringify({ error: "Only JSON files in the chart example directories can be saved" }));
               return;
             }
             writeFileSync(target, JSON.stringify(body.spec, null, 2) + "\n", "utf8");

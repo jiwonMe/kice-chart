@@ -1,0 +1,113 @@
+{
+  "type": "kice-pie",
+  "width": 727,
+  "height": 227,
+  "showValues": false,
+  "labelVoices": {
+    "heading": "gothic"
+  },
+  "theme": {
+    "fontSize": {
+      "dataLabel": 22,
+      "caption": 22,
+      "title": 22,
+      "legend": 20,
+      "footnote": 18
+    }
+  },
+  "plots": [
+    {
+      "center": [
+        95,
+        130
+      ],
+      "radius": 86,
+      "slices": [
+        {
+          "value": 20,
+          "label": "A 20%",
+          "displayValue": "A\n20%",
+          "fill": "#ffffff",
+          "outside": false
+        },
+        {
+          "value": 10,
+          "label": "B 10%",
+          "displayValue": "B\n10%",
+          "fill": "#ddd",
+          "outside": false
+        },
+        {
+          "value": 70,
+          "label": "C 70%",
+          "displayValue": "C\n70%",
+          "fill": "#b2b2b2",
+          "outside": false
+        }
+      ],
+      "heading": "조부모 세대"
+    },
+    {
+      "center": [
+        363,
+        130
+      ],
+      "radius": 86,
+      "slices": [
+        {
+          "value": 50,
+          "label": "A 50%",
+          "displayValue": "A\n50%",
+          "fill": "#ffffff",
+          "outside": false
+        },
+        {
+          "value": 20,
+          "label": "B 20%",
+          "displayValue": "B\n20%",
+          "fill": "#ddd",
+          "outside": false
+        },
+        {
+          "value": 30,
+          "label": "C 30%",
+          "displayValue": "C\n30%",
+          "fill": "#b2b2b2",
+          "outside": false
+        }
+      ],
+      "heading": "부모 세대"
+    },
+    {
+      "center": [
+        630,
+        130
+      ],
+      "radius": 86,
+      "slices": [
+        {
+          "value": 20,
+          "label": "A 20%",
+          "displayValue": "A\n20%",
+          "fill": "#ffffff",
+          "outside": false
+        },
+        {
+          "value": 30,
+          "label": "B 30%",
+          "displayValue": "B\n30%",
+          "fill": "#ddd",
+          "outside": false
+        },
+        {
+          "value": 50,
+          "label": "C 50%",
+          "displayValue": "C\n50%",
+          "fill": "#b2b2b2",
+          "outside": false
+        }
+      ],
+      "heading": "자녀 세대"
+    }
+  ]
+}

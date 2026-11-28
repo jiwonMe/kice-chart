@@ -1,0 +1,126 @@
+{
+  "type": "kice-pie",
+  "width": 387,
+  "height": 318,
+  "showValues": false,
+  "labelVoices": {
+    "slice": "gothic"
+  },
+  "captionVoice": "gothic",
+  "theme": {
+    "fontSize": {
+      "dataLabel": 23,
+      "caption": 23,
+      "title": 23,
+      "legend": 21,
+      "footnote": 19
+    },
+    "dots": {
+      "spacing": 7,
+      "radius": 1.4
+    }
+  },
+  "caption": "(총 매장량: 1억 2천8백만 톤)",
+  "center": [
+    189,
+    154
+  ],
+  "radius": 114,
+  "slices": [
+    {
+      "value": 13,
+      "label": "납(13.0%)",
+      "displayValue": "납(13.0%)",
+      "fill": "#333",
+      "labelAt": [
+        71,
+        -130
+      ],
+      "leader": [
+        [
+          41,
+          -91
+        ],
+        [
+          51,
+          -126
+        ],
+        [
+          68,
+          -126
+        ]
+      ],
+      "anchor": "start"
+    },
+    {
+      "value": 35.3,
+      "label": "철 (35.3%)",
+      "displayValue": "철\n(35.3%)",
+      "fill": "#e3e3e3",
+      "labelAt": [
+        58,
+        12
+      ]
+    },
+    {
+      "value": 11.6,
+      "label": "텅스텐 (11.6%)",
+      "displayValue": "텅스텐\n(11.6%)",
+      "fill": "dots",
+      "labelAt": [
+        -136,
+        96
+      ],
+      "leader": [
+        [
+          -33,
+          101
+        ],
+        [
+          -51,
+          114
+        ],
+        [
+          -85,
+          114
+        ]
+      ],
+      "anchor": "middle"
+    },
+    {
+      "value": 19.8,
+      "label": "희토류 (19.8%)",
+      "displayValue": "희토류\n(19.8%)",
+      "fill": "#b2b2b2",
+      "labelAt": [
+        -135,
+        -113
+      ],
+      "leader": [
+        [
+          -99,
+          1
+        ],
+        [
+          -135,
+          -5
+        ],
+        [
+          -135,
+          -80
+        ]
+      ],
+      "anchor": "middle"
+    },
+    {
+      "value": 20.3,
+      "label": "기타 (20.3%)",
+      "displayValue": "기타\n(20.3%)",
+      "fill": "#ffffff",
+      "labelAt": [
+        -44,
+        -54
+      ]
+    }
+  ]
+}

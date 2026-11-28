@@ -1,0 +1,200 @@
+{
+  "type": "kice-pie",
+  "width": 587,
+  "height": 335,
+  "showValues": false,
+  "labelVoices": {
+    "slice": "gothic",
+    "heading": "gothic"
+  },
+  "theme": {
+    "fontSize": {
+      "dataLabel": 21,
+      "caption": 21,
+      "title": 21,
+      "legend": 19,
+      "footnote": 17
+    },
+    "dots": {
+      "spacing": 7,
+      "radius": 0.8
+    }
+  },
+  "footnotes": [
+    "* 처분 가능 소득 = 소득 − 비소비 지출"
+  ],
+  "plots": [
+    {
+      "center": [
+        163,
+        175
+      ],
+      "radius": 103,
+      "slices": [
+        {
+          "value": 70,
+          "label": "월급 70%",
+          "displayValue": "월급\n70%",
+          "fill": "#ffffff",
+          "labelAt": [
+            44,
+            18
+          ]
+        },
+        {
+          "value": 5,
+          "label": "주식 배당금 5%",
+          "displayValue": "주식\n배당금\n5%",
+          "fill": "#d8d8d8",
+          "labelAt": [
+            -126,
+            72
+          ],
+          "leader": [
+            [
+              -85,
+              11
+            ],
+            [
+              -126,
+              18
+            ],
+            [
+              -126,
+              38
+            ]
+          ],
+          "anchor": "middle"
+        },
+        {
+          "value": 5,
+          "label": "복권 당첨금 5%",
+          "displayValue": "복권\n당첨금\n5%",
+          "fill": "hatch-135",
+          "labelAt": [
+            -126,
+            -72
+          ],
+          "leader": [
+            [
+              -85,
+              -13
+            ],
+            [
+              -126,
+              -19
+            ],
+            [
+              -126,
+              -38
+            ]
+          ],
+          "anchor": "middle"
+        },
+        {
+          "value": 20,
+          "label": "출산 축하금 20%",
+          "displayValue": "출산\n축하금\n20%",
+          "fill": "#808080",
+          "labelAt": [
+            -36,
+            -55
+          ]
+        }
+      ],
+      "heading": "〈소득〉",
+      "headingGap": 52
+    },
+    {
+      "center": [
+        473,
+        175
+      ],
+      "radius": 103,
+      "slices": [
+        {
+          "value": 40,
+          "label": "식료품비 40%",
+          "displayValue": "식료품비\n40%",
+          "fill": "#ffffff",
+          "labelAt": [
+            51,
+            -4
+          ]
+        },
+        {
+          "value": 20,
+          "label": "의류비 20%",
+          "displayValue": "의류비\n20%",
+          "fill": "#e3e3e3",
+          "labelAt": [
+            0,
+            65
+          ]
+        },
+        {
+          "value": 20,
+          "label": "각종 세금 20%",
+          "displayValue": "각종 세금\n20%",
+          "fill": "#808080",
+          "labelAt": [
+            -56,
+            24
+          ]
+        },
+        {
+          "value": 10,
+          "label": "사회 보험료 10%",
+          "displayValue": "사회\n보험료\n10%",
+          "fill": "dots",
+          "labelAt": [
+            -143,
+            -70
+          ],
+          "leader": [
+            [
+              -68,
+              -53
+            ],
+            [
+              -94,
+              -71
+            ],
+            [
+              -113,
+              -71
+            ]
+          ],
+          "anchor": "middle"
+        },
+        {
+          "value": 10,
+          "label": "대출 이자 10%",
+          "displayValue": "대출\n이자\n10%",
+          "fill": "h-stripe",
+          "labelAt": [
+            -89,
+            -115
+          ],
+          "leader": [
+            [
+              -26,
+              -85
+            ],
+            [
+              -38,
+              -115
+            ],
+            [
+              -65,
+              -115
+            ]
+          ],
+          "anchor": "middle"
+        }
+      ],
+      "heading": "〈지출〉",
+      "headingGap": 52
+    }
+  ]
+}

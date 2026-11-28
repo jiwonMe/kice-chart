@@ -15,6 +15,7 @@ export type KiceFillStyle =
   | "hatch-45"
   | "hatch-135"
   | "crosshatch"
+  | "plus"
   | "dots"
   | "h-stripe"
   | "v-stripe";
@@ -120,6 +121,12 @@ export function resolveFill(fillStyle: KiceFillStyle | string | undefined, defs:
           el("line", { x1: 0, y1: size / 2, x2: size, y2: size / 2, stroke: theme.ink, "stroke-width": weight }),
         ),
       );
+      return `url(#${id})`;
+    }
+    case "plus": {
+      const id = defs.add("pat-plus", el("pattern", { width: 22, height: 22, patternUnits: "userSpaceOnUse" },
+        el("rect", { width: 22, height: 22, fill: theme.paper }),
+        el("path", { d: "M2 6h8 M6 2v8 M13 17h8 M17 13v8", fill: "none", stroke: theme.ink, "stroke-width": 1.6 })));
       return `url(#${id})`;
     }
     case "dots": {

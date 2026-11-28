@@ -1,0 +1,183 @@
+{
+  "type": "kice-pie",
+  "width": 700,
+  "height": 305,
+  "showValues": false,
+  "labelVoices": {
+    "slice": "gothic",
+    "heading": "gothic"
+  },
+  "theme": {
+    "fontSize": {
+      "dataLabel": 22,
+      "caption": 22,
+      "title": 22,
+      "legend": 20,
+      "footnote": 18
+    }
+  },
+  "plots": [
+    {
+      "center": [
+        187,
+        190
+      ],
+      "radius": 106,
+      "slices": [
+        {
+          "value": 5,
+          "label": "정기 예금 5%",
+          "displayValue": "정기 예금\n5%",
+          "fill": "#808080",
+          "labelAt": [
+            99,
+            -109
+          ],
+          "leader": [
+            [
+              13,
+              -73
+            ],
+            [
+              19,
+              -122
+            ],
+            [
+              56,
+              -122
+            ]
+          ],
+          "anchor": "middle"
+        },
+        {
+          "value": 38,
+          "label": "채권 38%",
+          "displayValue": "채권\n38%",
+          "fill": "#ffffff",
+          "labelAt": [
+            57,
+            -5
+          ]
+        },
+        {
+          "value": 45,
+          "label": "주식 45%",
+          "displayValue": "주식\n45%",
+          "fill": "#d8d8d8",
+          "labelAt": [
+            -37,
+            37
+          ]
+        },
+        {
+          "value": 12,
+          "label": "요구불 예금 12%",
+          "displayValue": "요구불 예금\n12%",
+          "fill": "#b2b2b2",
+          "labelAt": [
+            -130,
+            -109
+          ],
+          "leader": [
+            [
+              -35,
+              -86
+            ],
+            [
+              -51,
+              -122
+            ],
+            [
+              -75,
+              -122
+            ]
+          ],
+          "anchor": "middle"
+        }
+      ],
+      "heading": "(가) t 시점",
+      "headingGap": 62
+    },
+    {
+      "center": [
+        542,
+        190
+      ],
+      "radius": 106,
+      "slices": [
+        {
+          "value": 5,
+          "label": "정기 예금 5%",
+          "displayValue": "정기 예금\n5%",
+          "fill": "#808080",
+          "labelAt": [
+            99,
+            -109
+          ],
+          "leader": [
+            [
+              13,
+              -73
+            ],
+            [
+              19,
+              -122
+            ],
+            [
+              56,
+              -122
+            ]
+          ],
+          "anchor": "middle"
+        },
+        {
+          "value": 40,
+          "label": "채권 40%",
+          "displayValue": "채권\n40%",
+          "fill": "#ffffff",
+          "labelAt": [
+            57,
+            -5
+          ]
+        },
+        {
+          "value": 45,
+          "label": "주식 45%",
+          "displayValue": "주식\n45%",
+          "fill": "#d8d8d8",
+          "labelAt": [
+            -37,
+            37
+          ]
+        },
+        {
+          "value": 10,
+          "label": "요구불 예금 10%",
+          "displayValue": "요구불 예금\n10%",
+          "fill": "#b2b2b2",
+          "labelAt": [
+            -130,
+            -109
+          ],
+          "leader": [
+            [
+              -35,
+              -86
+            ],
+            [
+              -51,
+              -122
+            ],
+            [
+              -75,
+              -122
+            ]
+          ],
+          "anchor": "middle"
+        }
+      ],
+      "heading": "(나) t+1 시점",
+      "headingGap": 62
+    }
+  ]
+}

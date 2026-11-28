@@ -1,0 +1,104 @@
+{
+  "type": "kice-pie",
+  "width": 303,
+  "height": 132,
+  "showValues": false,
+  "theme": {
+    "fontSize": {
+      "dataLabel": 22,
+      "caption": 22,
+      "title": 22,
+      "legend": 20,
+      "footnote": 18
+    }
+  },
+  "plots": [
+    {
+      "center": [
+        69,
+        70
+      ],
+      "radius": 56,
+      "slices": [
+        {
+          "value": 3,
+          "label": "$\\frac{3}{13}$",
+          "displayValue": "$\\frac{3}{13}$",
+          "fill": "#ffffff",
+          "outside": false
+        },
+        {
+          "value": 5,
+          "label": "$\\frac{5}{13}$",
+          "displayValue": "$\\frac{5}{13}$",
+          "fill": "#ffffff",
+          "outside": false
+        },
+        {
+          "value": 5,
+          "label": "$\\frac{5}{13}$",
+          "displayValue": "$\\frac{5}{13}$",
+          "fill": "#ffffff",
+          "outside": false
+        }
+      ],
+      "outlineWidth": 1.5
+    },
+    {
+      "center": [
+        239,
+        69
+      ],
+      "radius": 55,
+      "slices": [
+        {
+          "value": 3,
+          "label": "$\\frac{3}{8}$",
+          "displayValue": "$\\frac{3}{8}$",
+          "fill": "#ffffff",
+          "outside": false
+        },
+        {
+          "value": 5,
+          "label": "$\\frac{5}{8}$",
+          "displayValue": "$\\frac{5}{8}$",
+          "fill": "#ffffff",
+          "outside": false
+        }
+      ],
+      "outlineWidth": 1.5
+    }
+  ],
+  "rules": [
+    {
+      "from": [
+        153,
+        0
+      ],
+      "to": [
+        153,
+        132
+      ]
+    },
+    {
+      "from": [
+        0,
+        1
+      ],
+      "to": [
+        303,
+        1
+      ]
+    },
+    {
+      "from": [
+        0,
+        130
+      ],
+      "to": [
+        303,
+        130
+      ]
+    }
+  ]
+}

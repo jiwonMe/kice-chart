@@ -1,0 +1,73 @@
+{
+  "type": "kice-pie",
+  "width": 176,
+  "height": 176,
+  "showValues": false,
+  "labelVoices": {
+    "center": "gothic"
+  },
+  "theme": {
+    "fontSize": {
+      "dataLabel": 18,
+      "caption": 18,
+      "title": 18,
+      "legend": 16,
+      "footnote": 14
+    }
+  },
+  "center": [
+    89,
+    96
+  ],
+  "radius": 79,
+  "slices": [
+    {
+      "value": 1.9,
+      "label": "1.9",
+      "displayValue": "1.9",
+      "fill": "#ffffff",
+      "labelAt": [
+        44,
+        -88
+      ],
+      "leader": [
+        [
+          4,
+          -73
+        ],
+        [
+          6,
+          -86
+        ],
+        [
+          30,
+          -86
+        ]
+      ],
+      "anchor": "middle"
+    },
+    {
+      "value": 26.2,
+      "label": "26.2",
+      "displayValue": "26.2",
+      "fill": "dots",
+      "outside": false
+    },
+    {
+      "value": 59.5,
+      "label": "59.5 (%)",
+      "displayValue": "59.5\n(%)",
+      "fill": "#e3e3e3",
+      "outside": false
+    },
+    {
+      "value": 12.4,
+      "label": "12.4",
+      "displayValue": "12.4",
+      "fill": "#808080",
+      "outside": false
+    }
+  ],
+  "innerRadiusRatio": 0.37,
+  "centerLabel": "59,893\n천 톤"
+}

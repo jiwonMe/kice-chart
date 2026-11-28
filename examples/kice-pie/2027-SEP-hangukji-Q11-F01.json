@@ -1,0 +1,171 @@
+{
+  "type": "kice-pie",
+  "width": 675,
+  "height": 315,
+  "showValues": false,
+  "sourceVoice": "gothic",
+  "theme": {
+    "fontSize": {
+      "dataLabel": 20,
+      "caption": 20,
+      "title": 20,
+      "legend": 18,
+      "footnote": 16
+    }
+  },
+  "legend": {
+    "position": "top-left",
+    "origin": [
+      148,
+      217
+    ],
+    "layout": "row",
+    "framed": false,
+    "items": [
+      {
+        "label": "대구",
+        "fill": "#e3e3e3"
+      },
+      {
+        "label": "인천",
+        "fill": "hatch-45"
+      },
+      {
+        "label": "대전",
+        "fill": "#808080"
+      },
+      {
+        "label": "제주",
+        "fill": "dots"
+      }
+    ],
+    "swatchSize": [
+      24,
+      19
+    ]
+  },
+  "footnotes": [
+    "* 각 기후 현상의 지역별 발생 일수 합을 100%로 했을 때, 각 지역이 차지하는 비율임.",
+    "** 1991~2020년의 평년값임."
+  ],
+  "source": "(기상청)",
+  "plots": [
+    {
+      "center": [
+        106,
+        105
+      ],
+      "radius": 96,
+      "slices": [
+        {
+          "value": 52.2,
+          "label": "52.2 (%)",
+          "displayValue": "52.2\n(%)",
+          "fill": "#e3e3e3",
+          "outside": false
+        },
+        {
+          "value": 8.3,
+          "label": "8.3",
+          "displayValue": "8.3",
+          "fill": "hatch-45",
+          "outside": false
+        },
+        {
+          "value": 22.9,
+          "label": "22.9",
+          "displayValue": "22.9",
+          "fill": "#808080",
+          "outside": false
+        },
+        {
+          "value": 16.6,
+          "label": "16.6",
+          "displayValue": "16.6",
+          "fill": "dots",
+          "outside": false
+        }
+      ],
+      "innerRadiusRatio": 0.46,
+      "centerLabel": "(가)"
+    },
+    {
+      "center": [
+        338,
+        105
+      ],
+      "radius": 96,
+      "slices": [
+        {
+          "value": 24.9,
+          "label": "24.9 (%)",
+          "displayValue": "24.9\n(%)",
+          "fill": "#e3e3e3",
+          "outside": false
+        },
+        {
+          "value": 29.4,
+          "label": "29.4",
+          "displayValue": "29.4",
+          "fill": "hatch-45",
+          "outside": false
+        },
+        {
+          "value": 24.2,
+          "label": "24.2",
+          "displayValue": "24.2",
+          "fill": "#808080",
+          "outside": false
+        },
+        {
+          "value": 21.5,
+          "label": "21.5",
+          "displayValue": "21.5",
+          "fill": "dots",
+          "outside": false
+        }
+      ],
+      "innerRadiusRatio": 0.46,
+      "centerLabel": "(나)"
+    },
+    {
+      "center": [
+        569,
+        105
+      ],
+      "radius": 96,
+      "slices": [
+        {
+          "value": 25.9,
+          "label": "25.9 (%)",
+          "displayValue": "25.9\n(%)",
+          "fill": "#e3e3e3",
+          "outside": false
+        },
+        {
+          "value": 13.7,
+          "label": "13.7",
+          "displayValue": "13.7",
+          "fill": "hatch-45",
+          "outside": false
+        },
+        {
+          "value": 16.0,
+          "label": "16.0",
+          "displayValue": "16.0",
+          "fill": "#808080",
+          "outside": false
+        },
+        {
+          "value": 44.4,
+          "label": "44.4",
+          "displayValue": "44.4",
+          "fill": "dots",
+          "outside": false
+        }
+      ],
+      "innerRadiusRatio": 0.46,
+      "centerLabel": "(다)"
+    }
+  ]
+}

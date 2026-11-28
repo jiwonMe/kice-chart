@@ -1,0 +1,175 @@
+{
+  "type": "kice-pie",
+  "width": 471,
+  "height": 399,
+  "showValues": false,
+  "theme": {
+    "fontSize": {
+      "dataLabel": 24,
+      "caption": 24,
+      "title": 24,
+      "legend": 22,
+      "footnote": 20
+    }
+  },
+  "unitBox": "단위: %",
+  "caption": "(나)",
+  "center": [
+    208,
+    181
+  ],
+  "radius": 143,
+  "slices": [
+    {
+      "value": 22.6,
+      "label": "㉡ 22.6",
+      "displayValue": "㉡\n22.6",
+      "fill": "#e3e3e3",
+      "labelAt": [
+        30,
+        -40
+      ]
+    },
+    {
+      "value": 42.6,
+      "label": "㉢ 42.6",
+      "displayValue": "㉢\n42.6",
+      "fill": "#b2b2b2",
+      "labelAt": [
+        14,
+        40
+      ]
+    },
+    {
+      "value": 34.8,
+      "label": "㉠ 34.8",
+      "displayValue": "㉠\n34.8",
+      "fill": "#666",
+      "labelAt": [
+        -39,
+        -27
+      ]
+    }
+  ],
+  "ringBoundaryRatio": 0.57,
+  "outerSlices": [
+    {
+      "value": 1.7,
+      "label": "신생대",
+      "displayValue": "신생대",
+      "fill": "#ffffff",
+      "labelAt": [
+        20,
+        -160
+      ],
+      "leader": [
+        [
+          7,
+          -135
+        ],
+        [
+          15,
+          -157
+        ],
+        [
+          19,
+          -157
+        ]
+      ],
+      "anchor": "start"
+    },
+    {
+      "value": 12.9,
+      "label": "중생대",
+      "displayValue": "중생대",
+      "fill": "#ffffff",
+      "labelAt": [
+        54,
+        -87
+      ]
+    },
+    {
+      "value": 8,
+      "label": "고생대",
+      "displayValue": "고생대",
+      "fill": "#ffffff",
+      "labelAt": [
+        146,
+        -65
+      ],
+      "leader": [
+        [
+          125,
+          -35
+        ],
+        [
+          143,
+          -47
+        ]
+      ],
+      "anchor": "start"
+    },
+    {
+      "value": 2.2,
+      "label": "원생 누대",
+      "displayValue": "원생 누대",
+      "fill": "#ffffff",
+      "labelAt": [
+        151,
+        12
+      ],
+      "leader": [
+        [
+          136,
+          -3
+        ],
+        [
+          154,
+          8
+        ]
+      ],
+      "anchor": "start"
+    },
+    {
+      "value": 40.4,
+      "label": "시생 누대",
+      "displayValue": "시생 누대",
+      "fill": "#ffffff",
+      "labelAt": [
+        20,
+        111
+      ]
+    },
+    {
+      "value": 4.5,
+      "label": "신생대",
+      "displayValue": "신생대",
+      "fill": "#ffffff",
+      "labelAt": [
+        -130,
+        87
+      ],
+      "leader": [
+        [
+          -123,
+          64
+        ],
+        [
+          -138,
+          79
+        ]
+      ],
+      "anchor": "end"
+    },
+    {
+      "value": 30.3,
+      "label": "중생대",
+      "displayValue": "중생대",
+      "fill": "#ffffff",
+      "labelAt": [
+        -67,
+        -70
+      ]
+    }
+  ]
+}

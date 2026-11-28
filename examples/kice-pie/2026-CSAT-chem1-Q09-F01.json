@@ -1,0 +1,95 @@
+{
+  "type": "kice-pie",
+  "width": 534,
+  "height": 186,
+  "showValues": false,
+  "theme": {
+    "fontSize": {
+      "dataLabel": 25,
+      "caption": 25,
+      "title": 25,
+      "legend": 23,
+      "footnote": 21
+    }
+  },
+  "plots": [
+    {
+      "center": [
+        74,
+        77
+      ],
+      "radius": 64,
+      "slices": [
+        {
+          "value": 1,
+          "label": "",
+          "displayValue": "",
+          "fill": "#ffffff",
+          "outside": false
+        },
+        {
+          "value": 1,
+          "label": "",
+          "displayValue": "",
+          "fill": "#ffffff",
+          "outside": false
+        }
+      ],
+      "outlineWidth": 2,
+      "divisions": 2,
+      "below": "X"
+    },
+    {
+      "center": [
+        269,
+        77
+      ],
+      "radius": 64,
+      "slices": [
+        {
+          "value": 1,
+          "label": "",
+          "displayValue": "",
+          "fill": "#ffffff",
+          "outside": false
+        },
+        {
+          "value": 2,
+          "label": "",
+          "displayValue": "",
+          "fill": "#ffffff",
+          "outside": false
+        }
+      ],
+      "outlineWidth": 2,
+      "divisions": 3,
+      "below": "Y"
+    },
+    {
+      "center": [
+        463,
+        77
+      ],
+      "radius": 64,
+      "slices": [
+        {
+          "value": 1,
+          "label": "",
+          "displayValue": "",
+          "fill": "#ffffff",
+          "outside": false
+        },
+        {
+          "value": 4,
+          "label": "",
+          "displayValue": "",
+          "fill": "#ffffff",
+          "outside": false
+        }
+      ],
+      "outlineWidth": 2,
+      "divisions": 5,
+      "below": "Z"
+    }
+  ]
+}

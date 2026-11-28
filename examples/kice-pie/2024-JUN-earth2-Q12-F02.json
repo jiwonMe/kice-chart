@@ -1,0 +1,67 @@
+{
+  "type": "kice-pie",
+  "width": 378,
+  "height": 366,
+  "showValues": false,
+  "labelVoices": {
+    "slice": "gothic"
+  },
+  "theme": {
+    "fontSize": {
+      "dataLabel": 25,
+      "caption": 25,
+      "title": 25,
+      "legend": 23,
+      "footnote": 21
+    }
+  },
+  "center": [
+    189,
+    172
+  ],
+  "radius": 162,
+  "slices": [
+    {
+      "value": 43,
+      "label": "선캄브리아 시대 43%",
+      "displayValue": "선캄브리아\n시대\n43%",
+      "fill": "#ffffff",
+      "labelAt": [
+        90,
+        -22
+      ]
+    },
+    {
+      "value": 11,
+      "label": "㉡ 11%",
+      "displayValue": "㉡\n11%",
+      "fill": "#ffffff",
+      "labelAt": [
+        8,
+        104
+      ]
+    },
+    {
+      "value": 40,
+      "label": "중생대 40%",
+      "displayValue": "중생대\n40%",
+      "fill": "#ffffff",
+      "labelAt": [
+        -108,
+        37
+      ]
+    },
+    {
+      "value": 6,
+      "label": "㉠ 6%",
+      "displayValue": "㉠\n6%",
+      "fill": "#ffffff",
+      "labelAt": [
+        -23,
+        -115
+      ]
+    }
+  ],
+  "innerRadiusRatio": 0.34,
+  "depth": 19
+}

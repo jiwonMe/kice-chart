@@ -1,0 +1,159 @@
+{
+  "type": "kice-pie",
+  "width": 735,
+  "height": 232,
+  "showValues": false,
+  "labelVoices": {
+    "heading": "gothic"
+  },
+  "theme": {
+    "fontSize": {
+      "dataLabel": 23,
+      "caption": 23,
+      "title": 23,
+      "legend": 21,
+      "footnote": 19
+    }
+  },
+  "legend": {
+    "position": "top-left",
+    "origin": [
+      662,
+      135
+    ],
+    "layout": "column",
+    "framed": true,
+    "items": [
+      {
+        "label": "A",
+        "fill": "#ffffff"
+      },
+      {
+        "label": "B",
+        "fill": "#e3e3e3"
+      },
+      {
+        "label": "C",
+        "fill": "#999"
+      }
+    ],
+    "swatchSize": [
+      20,
+      14
+    ],
+    "rowHeight": 26
+  },
+  "plots": [
+    {
+      "center": [
+        101,
+        132
+      ],
+      "radius": 87,
+      "slices": [
+        {
+          "value": 50,
+          "label": "50%",
+          "displayValue": "50%",
+          "fill": "#ffffff",
+          "outside": false
+        },
+        {
+          "value": 20,
+          "label": "20%",
+          "displayValue": "20%",
+          "fill": "#e3e3e3",
+          "outside": false
+        },
+        {
+          "value": 30,
+          "label": "30%",
+          "displayValue": "30%",
+          "fill": "#999",
+          "outside": false
+        }
+      ],
+      "heading": "〈갑국〉"
+    },
+    {
+      "center": [
+        317,
+        132
+      ],
+      "radius": 87,
+      "slices": [
+        {
+          "value": 10,
+          "label": "10%",
+          "displayValue": "10%",
+          "fill": "#ffffff",
+          "labelAt": [
+            83,
+            -93
+          ],
+          "leader": [
+            [
+              20,
+              -49
+            ],
+            [
+              44,
+              -92
+            ],
+            [
+              60,
+              -92
+            ]
+          ],
+          "anchor": "middle"
+        },
+        {
+          "value": 50,
+          "label": "50%",
+          "displayValue": "50%",
+          "fill": "#e3e3e3",
+          "outside": false
+        },
+        {
+          "value": 40,
+          "label": "40%",
+          "displayValue": "40%",
+          "fill": "#999",
+          "outside": false
+        }
+      ],
+      "heading": "〈을국〉"
+    },
+    {
+      "center": [
+        533,
+        132
+      ],
+      "radius": 87,
+      "slices": [
+        {
+          "value": 25,
+          "label": "25%",
+          "displayValue": "25%",
+          "fill": "#ffffff",
+          "outside": false
+        },
+        {
+          "value": 25,
+          "label": "25%",
+          "displayValue": "25%",
+          "fill": "#e3e3e3",
+          "outside": false
+        },
+        {
+          "value": 50,
+          "label": "50%",
+          "displayValue": "50%",
+          "fill": "#999",
+          "outside": false
+        }
+      ],
+      "heading": "〈병국〉"
+    }
+  ]
+}

@@ -174,6 +174,14 @@ export interface KiceLegendSpec {
   items?: KiceLegendItem[];
 }
 
+/** Measured legend layout for print reproductions. */
+export interface KiceMeasuredLegendSpec extends KiceLegendSpec {
+  columns?: number;
+  swatchSize?: [number, number];
+  rowHeight?: number;
+  origin?: [number, number];
+}
+
 export interface KiceDropLineAnnotation {
   kind: "dropline";
   /** Data x value (numeric or category string) */
@@ -270,6 +278,8 @@ export interface KiceBaseSpec {
   titleVoice?: KiceFontVoice;
   /** Sub-figure caption centered below chart (e.g. "(가)", "(나)") */
   caption?: string;
+  /** Korean voice of the bottom caption (default: serif for panel identifiers). */
+  captionVoice?: KiceFontVoice;
   /** Boxed unit badge placed at bottom-right / corner (e.g. "단위: %") */
   unitBox?: string;
   /** Left-aligned footnotes at bottom (e.g. ["* 기후 값 차이 = A지역 - B지역"]) */
@@ -280,6 +290,8 @@ export interface KiceBaseSpec {
   leftNote?: string;
   /** Right-aligned source attribution (e.g. "(기상청)", "(통계청)") */
   source?: string;
+  /** Korean voice of the source attribution (default: serif). */
+  sourceVoice?: KiceFontVoice;
   /** Frame style: "box" (4-sided closed), "axes" (L-shaped with arrows), "none" */
   frame?: KiceFrameStyle;
   /** Legend configuration */
@@ -395,15 +407,7 @@ export interface KiceBarSpec extends KiceBaseSpec {
     /** Mark only the value spine and crossing bars instead of the full plot. */
     local?: boolean;
   };
-  legend?: KiceLegendSpec & {
-    /** Maximum items per row (row-major reading order). */
-    columns?: number;
-    /** Exact swatch width/height and legend row pitch in native SVG pixels. */
-    swatchSize?: [number, number];
-    rowHeight?: number;
-    /** Exact upper-left corner in SVG pixels; overrides position-based placement. */
-    origin?: [number, number];
-  };
+  legend?: KiceMeasuredLegendSpec;
   xAxis?: KiceAxisSpec;
   yAxis?: KiceAxisSpec;
   /** Show value labels on/inside bars */
@@ -563,30 +567,66 @@ export interface KicePyramidSpec extends KiceBaseSpec {
 // ---------------------------------------------------------------------------
 // 6. kice-pie: 구성비 원·도넛 그래프 + 이중 원그래프
 // ---------------------------------------------------------------------------
+/** SVG pixel coordinate pair; positive y points down. */
+export type PiePoint = [number, number];
 export interface KicePieSlice {
   label: string;
   value: number;
-  /** Optional inner text (e.g. "34.8" or "ㄱ\n34.8") */
+  /** Printed lines, including standalone $TeX$; empty string suppresses the label. */
   displayValue?: string;
   fill?: KiceFillStyle | string;
-  /** Force leader line outside slice */
   outside?: boolean;
+  labelAt?: PiePoint;
+  anchor?: "start" | "middle" | "end";
+  /** Optional polyline vertices relative to the center; [] disables the automatic leader. */
+  leader?: PiePoint[];
+  labelColor?: string;
+  /** Override the Korean voice of this slice, inside or outside the ring. */
+  labelVoice?: KiceFontVoice;
+  halo?: boolean;
+  /** Distance in pixels to pull the slice along its angle bisector. */
+  explode?: number;
 }
 
-export interface KicePieSpec extends KiceBaseSpec {
-  type: "kice-pie";
-  /** Primary pie or inner pie slices (clockwise from 12 o'clock) */
+/** One independently editable pie, or a pair of concentric data rings. */
+export interface KicePiePlot {
   slices: KicePieSlice[];
-  /** Optional outer ring slices for concentric dual-ring pie (이중 원그래프) */
   outerSlices?: KicePieSlice[];
-  /** Inner hole ratio 0..0.7 (0 = pie, >0 = donut) */
+  center?: PiePoint;
+  radius?: number;
   innerRadiusRatio?: number;
-  /** Center label inside donut hole */
+  /** Outer radius of the primary ring divided by the entire pie radius. */
+  ringBoundaryRatio?: number;
   centerLabel?: string;
-  /** Start angle in degrees clockwise from 12 o'clock (default 0) */
   startAngle?: number;
-  /** Show percentage/value labels on slices (default true) */
+  /** Number of equally spaced inward marks on the perimeter, independent of slice boundaries. */
+  divisions?: number;
+  outlineWidth?: number;
+  depth?: number;
+  heading?: string;
+  /** Distance between the rim and heading center in pixels. */
+  headingGap?: number;
+  /** Choice marker to the upper left of the pie. */
+  tag?: string;
+  below?: string;
+}
+
+/** Measured multi-pie plates share document chrome, a legend and a coordinate space. */
+interface KicePieDocument extends KiceBaseSpec {
+  type: "kice-pie";
   showValues?: boolean;
+  /** Korean text voices by role, shared across plots. Numbers, math and enclosed symbols keep their own fonts. */
+  labelVoices?: Partial<Record<"slice" | "center" | "heading" | "below", KiceFontVoice>>;
+  /** Table/panel divider segments in canvas coordinates, independent of sector boundaries. */
+  rules?: { from: PiePoint; to: PiePoint }[];
+  legend?: KiceMeasuredLegendSpec;
+}
+
+/** Original single-pie API; `slices` remains required and directly accessible. */
+export interface KicePieSpec extends KicePieDocument, KicePiePlot {}
+
+export interface KicePiePlateSpec extends KicePieDocument {
+  plots: KicePiePlot[];
 }
 
 // ---------------------------------------------------------------------------
@@ -978,6 +1018,7 @@ export type KiceLeafSpec =
   | KiceScatterSpec
   | KicePyramidSpec
   | KicePieSpec
+  | KicePiePlateSpec
   | KicePhaseSpec
   | KiceEnergyLevelSpec
   | KicePolarSpec

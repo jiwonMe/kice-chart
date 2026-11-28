@@ -1,0 +1,183 @@
+{
+  "type": "kice-pie",
+  "width": 745,
+  "height": 365,
+  "showValues": false,
+  "theme": {
+    "fontSize": {
+      "dataLabel": 23,
+      "caption": 23,
+      "title": 23,
+      "legend": 21,
+      "footnote": 19
+    }
+  },
+  "legend": {
+    "position": "top-left",
+    "origin": [
+      186,
+      316
+    ],
+    "layout": "row",
+    "framed": true,
+    "items": [
+      {
+        "label": "1차 산업",
+        "fill": "#444444"
+      },
+      {
+        "label": "2차 산업",
+        "fill": "#e3e3e3"
+      },
+      {
+        "label": "3차 산업",
+        "fill": "#bbb"
+      }
+    ],
+    "swatchSize": [
+      24,
+      18
+    ]
+  },
+  "source": "(2018)",
+  "plots": [
+    {
+      "center": [
+        120,
+        176
+      ],
+      "radius": 106,
+      "slices": [
+        {
+          "value": 7.3,
+          "label": "7.3",
+          "displayValue": "7.3",
+          "fill": "#444444",
+          "outside": false,
+          "halo": false,
+          "labelColor": "#ffffff",
+          "labelAt": [
+            20,
+            -81
+          ]
+        },
+        {
+          "value": 39.9,
+          "label": "39.9",
+          "displayValue": "39.9",
+          "fill": "#e3e3e3",
+          "outside": false,
+          "halo": false,
+          "labelColor": "#111"
+        },
+        {
+          "value": 52.8,
+          "label": "52.8 (%)",
+          "displayValue": "52.8 (%)",
+          "fill": "#bbb",
+          "outside": false,
+          "halo": false,
+          "labelColor": "#111"
+        }
+      ],
+      "heading": "(가)",
+      "headingGap": 45
+    },
+    {
+      "center": [
+        373,
+        176
+      ],
+      "radius": 106,
+      "slices": [
+        {
+          "value": 17.1,
+          "label": "17.1",
+          "displayValue": "17.1",
+          "fill": "#444444",
+          "outside": false,
+          "halo": false,
+          "labelColor": "#ffffff",
+          "labelAt": [
+            35,
+            -72
+          ]
+        },
+        {
+          "value": 28.9,
+          "label": "28.9",
+          "displayValue": "28.9",
+          "fill": "#e3e3e3",
+          "outside": false,
+          "halo": false,
+          "labelColor": "#111"
+        },
+        {
+          "value": 54.0,
+          "label": "54.0 (%)",
+          "displayValue": "54.0 (%)",
+          "fill": "#bbb",
+          "outside": false,
+          "halo": false,
+          "labelColor": "#111"
+        }
+      ],
+      "heading": "(나)",
+      "headingGap": 45
+    },
+    {
+      "center": [
+        627,
+        176
+      ],
+      "radius": 106,
+      "slices": [
+        {
+          "value": 2.3,
+          "label": "2.3",
+          "displayValue": "2.3",
+          "fill": "#444444",
+          "labelAt": [
+            39,
+            -120
+          ],
+          "leader": [
+            [
+              7,
+              -97
+            ],
+            [
+              7,
+              -120
+            ],
+            [
+              23,
+              -120
+            ]
+          ],
+          "anchor": "middle"
+        },
+        {
+          "value": 27.1,
+          "label": "27.1",
+          "displayValue": "27.1",
+          "fill": "#e3e3e3",
+          "outside": false,
+          "halo": false,
+          "labelColor": "#111"
+        },
+        {
+          "value": 70.6,
+          "label": "70.6 (%)",
+          "displayValue": "70.6 (%)",
+          "fill": "#bbb",
+          "outside": false,
+          "halo": false,
+          "labelColor": "#111"
+        }
+      ],
+      "heading": "(다)",
+      "headingGap": 45
+    }
+  ]
+}

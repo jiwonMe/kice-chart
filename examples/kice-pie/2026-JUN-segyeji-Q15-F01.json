@@ -1,0 +1,334 @@
+{
+  "type": "kice-pie",
+  "width": 775,
+  "height": 297,
+  "showValues": false,
+  "labelVoices": {
+    "slice": "gothic",
+    "center": "gothic"
+  },
+  "theme": {
+    "fontSize": {
+      "dataLabel": 23,
+      "caption": 23,
+      "title": 23,
+      "legend": 21,
+      "footnote": 19
+    }
+  },
+  "source": "(2023년)",
+  "plots": [
+    {
+      "center": [
+        147,
+        159
+      ],
+      "radius": 98,
+      "slices": [
+        {
+          "value": 38,
+          "label": "석유",
+          "displayValue": "석유",
+          "fill": "#e3e3e3",
+          "outside": false
+        },
+        {
+          "value": 34,
+          "labelVoice": "serif",
+          "label": "(가)",
+          "displayValue": "(가)",
+          "fill": "dots",
+          "outside": false
+        },
+        {
+          "value": 9,
+          "labelVoice": "serif",
+          "label": "(나)",
+          "displayValue": "(나)",
+          "fill": "#888",
+          "outside": false
+        },
+        {
+          "value": 9,
+          "labelVoice": "serif",
+          "label": "(다)",
+          "displayValue": "(다)",
+          "fill": "hatch-45",
+          "outside": false
+        },
+        {
+          "value": 7.5,
+          "label": "원자력",
+          "displayValue": "원자력",
+          "fill": "#ffffff",
+          "labelAt": [
+            -80,
+            -107
+          ],
+          "leader": [
+            [
+              -35,
+              -85
+            ],
+            [
+              -43,
+              -107
+            ],
+            [
+              -74,
+              -107
+            ]
+          ],
+          "anchor": "end"
+        },
+        {
+          "value": 2.5,
+          "label": "수력",
+          "displayValue": "수력",
+          "fill": "#555",
+          "labelAt": [
+            -80,
+            -137
+          ],
+          "leader": [
+            [
+              -7,
+              -92
+            ],
+            [
+              -15,
+              -137
+            ],
+            [
+              -74,
+              -137
+            ]
+          ],
+          "anchor": "end"
+        }
+      ],
+      "innerRadiusRatio": 0.43,
+      "centerLabel": "미국"
+    },
+    {
+      "center": [
+        371,
+        159
+      ],
+      "radius": 98,
+      "slices": [
+        {
+          "value": 35.5,
+          "label": "석유",
+          "displayValue": "석유",
+          "fill": "#e3e3e3",
+          "outside": false
+        },
+        {
+          "value": 23.5,
+          "labelVoice": "serif",
+          "label": "(가)",
+          "displayValue": "(가)",
+          "fill": "dots",
+          "outside": false
+        },
+        {
+          "value": 23,
+          "labelVoice": "serif",
+          "label": "(나)",
+          "displayValue": "(나)",
+          "fill": "#888",
+          "outside": false
+        },
+        {
+          "value": 16,
+          "labelVoice": "serif",
+          "label": "(다)",
+          "displayValue": "(다)",
+          "fill": "hatch-45",
+          "outside": false
+        },
+        {
+          "value": 1,
+          "label": "원자력",
+          "displayValue": "원자력",
+          "fill": "#ffffff",
+          "labelAt": [
+            -80,
+            -107
+          ],
+          "leader": [
+            [
+              -9,
+              -92
+            ],
+            [
+              -17,
+              -107
+            ],
+            [
+              -74,
+              -107
+            ]
+          ],
+          "anchor": "end"
+        },
+        {
+          "value": 1,
+          "label": "수력",
+          "displayValue": "수력",
+          "fill": "#555",
+          "labelAt": [
+            -80,
+            -137
+          ],
+          "leader": [
+            [
+              -3,
+              -92
+            ],
+            [
+              -11,
+              -137
+            ],
+            [
+              -74,
+              -137
+            ]
+          ],
+          "anchor": "end"
+        }
+      ],
+      "innerRadiusRatio": 0.43,
+      "centerLabel": "독일"
+    },
+    {
+      "center": [
+        596,
+        159
+      ],
+      "radius": 98,
+      "slices": [
+        {
+          "value": 27,
+          "label": "석유",
+          "displayValue": "석유",
+          "fill": "#e3e3e3",
+          "outside": false
+        },
+        {
+          "value": 5.5,
+          "labelVoice": "serif",
+          "label": "(가)",
+          "displayValue": "(가)",
+          "fill": "dots",
+          "labelAt": [
+            125,
+            38
+          ],
+          "leader": [
+            [
+              85,
+              29
+            ],
+            [
+              113,
+              37
+            ],
+            [
+              120,
+              37
+            ]
+          ],
+          "anchor": "start"
+        },
+        {
+          "value": 6.5,
+          "labelVoice": "serif",
+          "label": "(나)",
+          "displayValue": "(나)",
+          "fill": "#888",
+          "labelAt": [
+            125,
+            76
+          ],
+          "leader": [
+            [
+              70,
+              55
+            ],
+            [
+              94,
+              76
+            ],
+            [
+              120,
+              76
+            ]
+          ],
+          "anchor": "start"
+        },
+        {
+          "value": 57,
+          "labelVoice": "serif",
+          "label": "(다)",
+          "displayValue": "(다)",
+          "fill": "hatch-45",
+          "outside": false
+        },
+        {
+          "value": 2,
+          "label": "원자력",
+          "displayValue": "원자력",
+          "fill": "#ffffff",
+          "labelAt": [
+            -80,
+            -107
+          ],
+          "leader": [
+            [
+              -17,
+              -90
+            ],
+            [
+              -25,
+              -107
+            ],
+            [
+              -74,
+              -107
+            ]
+          ],
+          "anchor": "end"
+        },
+        {
+          "value": 2,
+          "label": "수력",
+          "displayValue": "수력",
+          "fill": "#555",
+          "labelAt": [
+            -80,
+            -137
+          ],
+          "leader": [
+            [
+              -6,
+              -92
+            ],
+            [
+              -14,
+              -137
+            ],
+            [
+              -74,
+              -137
+            ]
+          ],
+          "anchor": "end"
+        }
+      ],
+      "innerRadiusRatio": 0.43,
+      "centerLabel": "인도"
+    }
+  ]
+}

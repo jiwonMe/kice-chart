@@ -857,7 +857,7 @@ export function buildKiceDocument(opts: {
             anchor: "end",
             baseline: "central",
             size: theme.fontSize.footnote,
-            voice: "serif",
+            voice: spec.sourceVoice ?? "serif",
             theme,
           }),
         );
@@ -886,7 +886,7 @@ export function buildKiceDocument(opts: {
           anchor: "end",
           baseline: "central",
           size: theme.fontSize.footnote,
-          voice: "serif",
+          voice: spec.sourceVoice ?? "serif",
           theme,
         }),
       );
@@ -902,7 +902,7 @@ export function buildKiceDocument(opts: {
         anchor: "middle",
         baseline: "central",
         size: theme.fontSize.caption,
-        voice: "serif",
+        voice: spec.captionVoice ?? "serif",
         theme,
       }),
     );

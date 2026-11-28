@@ -23,7 +23,7 @@ interface ReferenceInfo {
 interface CatalogItem {
   id: string;
   key: string;
-  group: "comparison" | "composition" | "related" | "fixtures";
+  group: "comparison" | "composition" | "related" | "fixtures" | "pie";
   title?: string;
   chartType: string;
   year: string | null;
@@ -96,6 +96,7 @@ const GROUP_LABELS: Record<CatalogItem["group"], string> = {
   comparison: "범주 비교",
   composition: "누적·구성비",
   related: "복합·피라미드",
+  pie: "원·도넛",
   fixtures: "22종 픽스처",
 };
 

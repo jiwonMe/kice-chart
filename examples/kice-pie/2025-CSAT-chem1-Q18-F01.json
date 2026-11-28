@@ -1,0 +1,135 @@
+{
+  "type": "kice-pie",
+  "width": 471,
+  "height": 150,
+  "showValues": false,
+  "theme": {
+    "fontSize": {
+      "dataLabel": 25,
+      "caption": 25,
+      "title": 25,
+      "legend": 23,
+      "footnote": 21
+    }
+  },
+  "plots": [
+    {
+      "center": [
+        74,
+        76
+      ],
+      "radius": 64,
+      "slices": [
+        {
+          "value": 1,
+          "label": "$\\frac{1}{5}$",
+          "displayValue": "$\\frac{1}{5}$",
+          "fill": "#ffffff",
+          "outside": false,
+          "labelAt": [
+            23,
+            -34
+          ]
+        },
+        {
+          "value": 1,
+          "label": "$\\frac{1}{5}$",
+          "displayValue": "$\\frac{1}{5}$",
+          "fill": "#ffffff",
+          "outside": false,
+          "labelAt": [
+            38,
+            18
+          ]
+        },
+        {
+          "value": 3,
+          "label": "$\\frac{3}{5}$",
+          "displayValue": "$\\frac{3}{5}$",
+          "fill": "#ffffff",
+          "outside": false,
+          "labelAt": [
+            -26,
+            3
+          ]
+        }
+      ],
+      "outlineWidth": 1.5
+    },
+    {
+      "center": [
+        397,
+        76
+      ],
+      "radius": 64,
+      "slices": [
+        {
+          "value": 1,
+          "label": "$\\frac{1}{5}$",
+          "displayValue": "$\\frac{1}{5}$",
+          "fill": "#ffffff",
+          "outside": false,
+          "labelAt": [
+            23,
+            -34
+          ]
+        },
+        {
+          "value": 1,
+          "label": "$\\frac{1}{5}$",
+          "displayValue": "$\\frac{1}{5}$",
+          "fill": "#ffffff",
+          "outside": false,
+          "labelAt": [
+            38,
+            18
+          ]
+        },
+        {
+          "value": 3,
+          "label": "$\\frac{3}{5}$",
+          "displayValue": "$\\frac{3}{5}$",
+          "fill": "#ffffff",
+          "outside": false,
+          "labelAt": [
+            -26,
+            3
+          ]
+        }
+      ],
+      "outlineWidth": 1.5
+    }
+  ],
+  "rules": [
+    {
+      "from": [
+        154,
+        0
+      ],
+      "to": [
+        154,
+        150
+      ]
+    },
+    {
+      "from": [
+        316,
+        0
+      ],
+      "to": [
+        316,
+        150
+      ]
+    },
+    {
+      "from": [
+        0,
+        1
+      ],
+      "to": [
+        471,
+        1
+      ]
+    }
+  ]
+}

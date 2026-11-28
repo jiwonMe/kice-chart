@@ -1,0 +1,164 @@
+{
+  "type": "kice-pie",
+  "width": 605,
+  "height": 280,
+  "showValues": false,
+  "labelVoices": {
+    "center": "gothic"
+  },
+  "theme": {
+    "fontSize": {
+      "dataLabel": 17,
+      "caption": 17,
+      "title": 17,
+      "legend": 15,
+      "footnote": 13
+    },
+    "dots": {
+      "spacing": 5,
+      "radius": 0.6
+    }
+  },
+  "legend": {
+    "position": "top-left",
+    "origin": [
+      75,
+      234
+    ],
+    "layout": "row",
+    "framed": true,
+    "items": [
+      {
+        "label": "농축산물",
+        "fill": "hatch-45"
+      },
+      {
+        "label": "연료 및 광물",
+        "fill": "dots"
+      },
+      {
+        "label": "공산품",
+        "fill": "#888"
+      },
+      {
+        "label": "기타",
+        "fill": "#ffffff"
+      }
+    ],
+    "swatchSize": [
+      24,
+      17
+    ]
+  },
+  "source": "(2024)",
+  "plots": [
+    {
+      "center": [
+        98,
+        134
+      ],
+      "radius": 90,
+      "slices": [
+        {
+          "value": 2,
+          "label": "",
+          "displayValue": "",
+          "fill": "hatch-45"
+        },
+        {
+          "value": 75,
+          "label": "",
+          "displayValue": "",
+          "fill": "dots"
+        },
+        {
+          "value": 22,
+          "label": "",
+          "displayValue": "",
+          "fill": "#888"
+        },
+        {
+          "value": 1,
+          "label": "",
+          "displayValue": "",
+          "fill": "#ffffff"
+        }
+      ],
+      "innerRadiusRatio": 0.5,
+      "centerLabel": "총수출액\n305,499\n(백만 달러)",
+      "heading": "(가)"
+    },
+    {
+      "center": [
+        303,
+        134
+      ],
+      "radius": 90,
+      "slices": [
+        {
+          "value": 6,
+          "label": "",
+          "displayValue": "",
+          "fill": "hatch-45"
+        },
+        {
+          "value": 88,
+          "label": "",
+          "displayValue": "",
+          "fill": "dots"
+        },
+        {
+          "value": 4,
+          "label": "",
+          "displayValue": "",
+          "fill": "#888"
+        },
+        {
+          "value": 2,
+          "label": "",
+          "displayValue": "",
+          "fill": "#ffffff"
+        }
+      ],
+      "innerRadiusRatio": 0.5,
+      "centerLabel": "총수출액\n53,320\n(백만 달러)",
+      "heading": "(나)"
+    },
+    {
+      "center": [
+        507,
+        134
+      ],
+      "radius": 90,
+      "slices": [
+        {
+          "value": 13,
+          "label": "",
+          "displayValue": "",
+          "fill": "hatch-45"
+        },
+        {
+          "value": 10,
+          "label": "",
+          "displayValue": "",
+          "fill": "dots"
+        },
+        {
+          "value": 73,
+          "label": "",
+          "displayValue": "",
+          "fill": "#888"
+        },
+        {
+          "value": 4,
+          "label": "",
+          "displayValue": "",
+          "fill": "#ffffff"
+        }
+      ],
+      "innerRadiusRatio": 0.5,
+      "centerLabel": "총수출액\n261,778\n(백만 달러)",
+      "heading": "(다)"
+    }
+  ]
+}

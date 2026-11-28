@@ -1,0 +1,102 @@
+{
+  "type": "kice-pie",
+  "width": 543,
+  "height": 180,
+  "showValues": false,
+  "theme": {
+    "fontSize": {
+      "dataLabel": 25,
+      "caption": 25,
+      "title": 25,
+      "legend": 23,
+      "footnote": 21
+    }
+  },
+  "plots": [
+    {
+      "center": [
+        70,
+        75
+      ],
+      "radius": 58,
+      "slices": [
+        {
+          "value": 1,
+          "label": "X",
+          "displayValue": "X",
+          "fill": "#ffffff",
+          "outside": false
+        },
+        {
+          "value": 1,
+          "label": "H",
+          "displayValue": "H",
+          "fill": "#ffffff",
+          "outside": false
+        }
+      ],
+      "outlineWidth": 1.5,
+      "divisions": 2,
+      "below": "(가)"
+    },
+    {
+      "center": [
+        271,
+        75
+      ],
+      "radius": 58,
+      "slices": [
+        {
+          "value": 1,
+          "label": "Y",
+          "displayValue": "Y",
+          "fill": "#ffffff",
+          "outside": false
+        },
+        {
+          "value": 2,
+          "label": "H",
+          "displayValue": "H",
+          "fill": "#ffffff",
+          "outside": false
+        }
+      ],
+      "outlineWidth": 1.5,
+      "divisions": 3,
+      "below": "(나)"
+    },
+    {
+      "center": [
+        472,
+        75
+      ],
+      "radius": 58,
+      "slices": [
+        {
+          "value": 1,
+          "label": "X",
+          "displayValue": "X",
+          "fill": "#ffffff",
+          "outside": false
+        },
+        {
+          "value": 1,
+          "label": "Y",
+          "displayValue": "Y",
+          "fill": "#ffffff",
+          "outside": false
+        },
+        {
+          "value": 1,
+          "label": "H",
+          "displayValue": "H",
+          "fill": "#ffffff",
+          "outside": false
+        }
+      ],
+      "outlineWidth": 1.5,
+      "divisions": 3,
+      "below": "(다)"
+    }
+  ]
+}

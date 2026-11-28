@@ -1,0 +1,105 @@
+{
+  "type": "kice-pie",
+  "width": 698,
+  "height": 210,
+  "showValues": false,
+  "labelVoices": {
+    "heading": "gothic"
+  },
+  "theme": {
+    "fontSize": {
+      "dataLabel": 20,
+      "caption": 20,
+      "title": 20,
+      "legend": 18,
+      "footnote": 16
+    }
+  },
+  "footnotes": [
+    "* 세 무늬는 각각 A~C당 중 하나이며, 두 시기의 같은 무늬는 같은 정당을 의미함."
+  ],
+  "plots": [
+    {
+      "center": [
+        217,
+        99
+      ],
+      "radius": 66,
+      "slices": [
+        {
+          "value": 30,
+          "label": "30%",
+          "displayValue": "30%",
+          "fill": "plus",
+          "outside": false
+        },
+        {
+          "value": 25,
+          "label": "25%",
+          "displayValue": "25%",
+          "fill": "dots",
+          "outside": false
+        },
+        {
+          "value": 45,
+          "label": "45%",
+          "displayValue": "45%",
+          "fill": "hatch-45",
+          "outside": false
+        }
+      ],
+      "heading": "〈t+1 시기〉"
+    },
+    {
+      "center": [
+        482,
+        99
+      ],
+      "radius": 66,
+      "slices": [
+        {
+          "value": 40,
+          "label": "40%",
+          "displayValue": "40%",
+          "fill": "plus",
+          "outside": false
+        },
+        {
+          "value": 5,
+          "label": "5%",
+          "displayValue": "5%",
+          "fill": "dots",
+          "outside": false,
+          "labelAt": [
+            73,
+            63
+          ],
+          "anchor": "start",
+          "leader": [
+            [
+              25,
+              50
+            ],
+            [
+              33,
+              65
+            ],
+            [
+              53,
+              65
+            ]
+          ],
+          "halo": false
+        },
+        {
+          "value": 55,
+          "label": "55%",
+          "displayValue": "55%",
+          "fill": "hatch-45",
+          "outside": false
+        }
+      ],
+      "heading": "〈t+2 시기〉"
+    }
+  ]
+}

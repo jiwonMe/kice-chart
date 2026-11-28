@@ -1,0 +1,83 @@
+{
+  "type": "kice-pie",
+  "width": 480,
+  "height": 250,
+  "showValues": false,
+  "labelVoices": {
+    "slice": "gothic",
+    "heading": "gothic"
+  },
+  "theme": {
+    "fontSize": {
+      "dataLabel": 22,
+      "caption": 22,
+      "title": 22,
+      "legend": 20,
+      "footnote": 18
+    }
+  },
+  "plots": [
+    {
+      "center": [
+        108,
+        142
+      ],
+      "radius": 99,
+      "slices": [
+        {
+          "value": 44,
+          "label": "정기 예금 44%",
+          "displayValue": "정기 예금\n44%",
+          "fill": "#e3e3e3",
+          "outside": false
+        },
+        {
+          "value": 20,
+          "label": "주식 20%",
+          "displayValue": "주식\n20%",
+          "fill": "#ffffff",
+          "outside": false
+        },
+        {
+          "value": 36,
+          "label": "채권 36%",
+          "displayValue": "채권\n36%",
+          "fill": "#ccc",
+          "outside": false
+        }
+      ],
+      "heading": "〈상황 1〉"
+    },
+    {
+      "center": [
+        371,
+        142
+      ],
+      "radius": 99,
+      "slices": [
+        {
+          "value": 22,
+          "label": "정기 예금 22%",
+          "displayValue": "정기 예금\n22%",
+          "fill": "#e3e3e3",
+          "outside": false
+        },
+        {
+          "value": 60,
+          "label": "주식 60%",
+          "displayValue": "주식\n60%",
+          "fill": "#ffffff",
+          "outside": false
+        },
+        {
+          "value": 18,
+          "label": "채권 18%",
+          "displayValue": "채권\n18%",
+          "fill": "#ccc",
+          "outside": false
+        }
+      ],
+      "heading": "〈상황 2〉"
+    }
+  ]
+}

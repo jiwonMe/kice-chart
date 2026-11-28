@@ -1,0 +1,110 @@
+{
+  "type": "kice-pie",
+  "width": 560,
+  "height": 228,
+  "showValues": false,
+  "labelVoices": {
+    "heading": "gothic"
+  },
+  "theme": {
+    "fontSize": {
+      "dataLabel": 22,
+      "caption": 22,
+      "title": 22,
+      "legend": 20,
+      "footnote": 18
+    }
+  },
+  "legend": {
+    "position": "top-left",
+    "origin": [
+      249,
+      94
+    ],
+    "layout": "column",
+    "framed": true,
+    "items": [
+      {
+        "label": "A",
+        "fill": "#aaa"
+      },
+      {
+        "label": "B",
+        "fill": "dots"
+      },
+      {
+        "label": "C",
+        "fill": "#e3e3e3"
+      }
+    ],
+    "swatchSize": [
+      23,
+      23
+    ],
+    "rowHeight": 35
+  },
+  "plots": [
+    {
+      "center": [
+        98,
+        130
+      ],
+      "radius": 88,
+      "slices": [
+        {
+          "value": 30,
+          "label": "30%",
+          "displayValue": "30%",
+          "fill": "#aaa",
+          "outside": false
+        },
+        {
+          "value": 20,
+          "label": "20%",
+          "displayValue": "20%",
+          "fill": "dots",
+          "outside": false
+        },
+        {
+          "value": 50,
+          "label": "50%",
+          "displayValue": "50%",
+          "fill": "#e3e3e3",
+          "outside": false
+        }
+      ],
+      "heading": "[예측 1]"
+    },
+    {
+      "center": [
+        463,
+        130
+      ],
+      "radius": 88,
+      "slices": [
+        {
+          "value": 20,
+          "label": "20%",
+          "displayValue": "20%",
+          "fill": "#aaa",
+          "outside": false
+        },
+        {
+          "value": 65,
+          "label": "65%",
+          "displayValue": "65%",
+          "fill": "dots",
+          "outside": false
+        },
+        {
+          "value": 15,
+          "label": "15%",
+          "displayValue": "15%",
+          "fill": "#e3e3e3",
+          "outside": false
+        }
+      ],
+      "heading": "[예측 2]"
+    }
+  ]
+}

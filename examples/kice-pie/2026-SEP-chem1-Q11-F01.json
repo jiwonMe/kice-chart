@@ -1,0 +1,77 @@
+{
+  "type": "kice-pie",
+  "width": 543,
+  "height": 213,
+  "showValues": false,
+  "theme": {
+    "fontSize": {
+      "dataLabel": 26,
+      "caption": 26,
+      "title": 26,
+      "legend": 24,
+      "footnote": 22
+    }
+  },
+  "plots": [
+    {
+      "center": [
+        105,
+        104
+      ],
+      "radius": 95,
+      "slices": [
+        {
+          "value": 20,
+          "label": "^{2a}X 20%",
+          "displayValue": "^{2a}X\n20%",
+          "fill": "#ffffff",
+          "outside": false
+        },
+        {
+          "value": 80,
+          "label": "^{b}X 80%",
+          "displayValue": "^{b}X\n80%",
+          "fill": "#ffffff",
+          "outside": false
+        }
+      ],
+      "outlineWidth": 1.5
+    },
+    {
+      "center": [
+        437,
+        104
+      ],
+      "radius": 95,
+      "slices": [
+        {
+          "value": 40,
+          "label": "^{12a+b}Y 40%",
+          "displayValue": "^{12a+b}Y\n40%",
+          "fill": "#ffffff",
+          "outside": false
+        },
+        {
+          "value": 60,
+          "label": "^{16a−b}Y 60%",
+          "displayValue": "^{16a−b}Y\n60%",
+          "fill": "#ffffff",
+          "outside": false
+        }
+      ],
+      "outlineWidth": 1.5
+    }
+  ],
+  "rules": [
+    {
+      "from": [
+        271,
+        0
+      ],
+      "to": [
+        271,
+        213
+      ]
+    }
+  ]
+}

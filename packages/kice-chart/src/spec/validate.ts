@@ -2,6 +2,7 @@
  * Runtime validation for all 22 KICE chart specs with concise diagnostic paths.
  */
 
+import { validatePie } from "./validatePie";
 import { validateBar } from "./validateBar";
 import type { KiceChartSpec } from "./types";
 
@@ -86,9 +87,7 @@ export function validateKiceSpec(spec: unknown): KiceValidationResult {
         }
         break;
       case "kice-pie":
-        if (!Array.isArray(typed.slices) || typed.slices.length === 0) {
-          errors.push({ path: `${prefix}.slices`, message: "must contain at least one slice" });
-        }
+        validatePie(typed, prefix, errors);
         break;
       case "kice-phase":
       case "kice-reaction-path":

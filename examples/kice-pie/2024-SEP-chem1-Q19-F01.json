@@ -1,0 +1,137 @@
+{
+  "type": "kice-pie",
+  "width": 543,
+  "height": 150,
+  "showValues": false,
+  "theme": {
+    "fontSize": {
+      "dataLabel": 24,
+      "caption": 24,
+      "title": 24,
+      "legend": 22,
+      "footnote": 20
+    }
+  },
+  "plots": [
+    {
+      "center": [
+        75,
+        76
+      ],
+      "radius": 64,
+      "slices": [
+        {
+          "value": 1,
+          "label": "$\\frac{1}{3}$",
+          "displayValue": "$\\frac{1}{3}$",
+          "fill": "#ffffff",
+          "outside": false
+        },
+        {
+          "value": 2,
+          "label": "$\\frac{2}{3}$",
+          "displayValue": "$\\frac{2}{3}$",
+          "fill": "#ffffff",
+          "outside": false
+        }
+      ],
+      "outlineWidth": 1.5
+    },
+    {
+      "center": [
+        271,
+        76
+      ],
+      "radius": 64,
+      "slices": [
+        {
+          "value": 1,
+          "label": "$\\frac{1}{6}$",
+          "displayValue": "$\\frac{1}{6}$",
+          "fill": "#ffffff",
+          "outside": false,
+          "labelAt": [
+            18,
+            -42
+          ]
+        },
+        {
+          "value": 2,
+          "label": "$\\frac{1}{3}$",
+          "displayValue": "$\\frac{1}{3}$",
+          "fill": "#ffffff",
+          "outside": false,
+          "labelAt": [
+            32,
+            17
+          ]
+        },
+        {
+          "value": 3,
+          "label": "$\\frac{1}{2}$",
+          "displayValue": "$\\frac{1}{2}$",
+          "fill": "#ffffff",
+          "outside": false,
+          "labelAt": [
+            -30,
+            0
+          ]
+        }
+      ],
+      "outlineWidth": 1.5
+    },
+    {
+      "center": [
+        466,
+        76
+      ],
+      "radius": 64,
+      "slices": [
+        {
+          "value": 1,
+          "label": "$\\frac{1}{3}$",
+          "displayValue": "$\\frac{1}{3}$",
+          "fill": "#ffffff",
+          "outside": false
+        },
+        {
+          "value": 1,
+          "label": "$\\frac{1}{3}$",
+          "displayValue": "$\\frac{1}{3}$",
+          "fill": "#ffffff",
+          "outside": false
+        },
+        {
+          "value": 1,
+          "label": "$\\frac{1}{3}$",
+          "displayValue": "$\\frac{1}{3}$",
+          "fill": "#ffffff",
+          "outside": false
+        }
+      ],
+      "outlineWidth": 1.5
+    }
+  ],
+  "rules": [
+    {
+      "from": [
+        172,
+        0
+      ],
+      "to": [
+        172,
+        150
+      ]
+    },
+    {
+      "from": [
+        368,
+        0
+      ],
+      "to": [
+        368,
+        150
+      ]
+    }
+  ]
+}

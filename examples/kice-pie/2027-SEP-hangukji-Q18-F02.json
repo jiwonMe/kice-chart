@@ -1,0 +1,144 @@
+{
+  "type": "kice-pie",
+  "width": 385,
+  "height": 305,
+  "showValues": false,
+  "labelVoices": {
+    "slice": "gothic"
+  },
+  "sourceVoice": "gothic",
+  "theme": {
+    "fontSize": {
+      "dataLabel": 18,
+      "caption": 18,
+      "title": 18,
+      "legend": 16,
+      "footnote": 14
+    }
+  },
+  "title": "〈지질 시대별 암석 구성비〉",
+  "legend": {
+    "position": "top-left",
+    "origin": [
+      260,
+      133
+    ],
+    "layout": "column",
+    "framed": true,
+    "items": [
+      {
+        "label": "시생대",
+        "fill": "#aaa"
+      },
+      {
+        "label": "원생대",
+        "fill": "#666"
+      },
+      {
+        "label": "고생대",
+        "fill": "hatch-45"
+      },
+      {
+        "label": "중생대",
+        "fill": "#e3e3e3"
+      },
+      {
+        "label": "신생대",
+        "fill": "dots"
+      }
+    ],
+    "swatchSize": [
+      29,
+      17
+    ],
+    "rowHeight": 24
+  },
+  "source": "(국토지리정보원)",
+  "center": [
+    121,
+    154
+  ],
+  "radius": 113,
+  "slices": [
+    {
+      "value": 22.6,
+      "label": "퇴적암 22.6",
+      "displayValue": "퇴적암\n22.6",
+      "fill": "#ffffff",
+      "labelAt": [
+        29,
+        -26
+      ]
+    },
+    {
+      "value": 42.6,
+      "label": "변성암 42.6(%)",
+      "displayValue": "변성암\n42.6(%)",
+      "fill": "#ffffff",
+      "labelAt": [
+        13,
+        27
+      ]
+    },
+    {
+      "value": 34.8,
+      "label": "화성암 34.8",
+      "displayValue": "화성암\n34.8",
+      "fill": "#ffffff",
+      "labelAt": [
+        -31,
+        -12
+      ]
+    }
+  ],
+  "ringBoundaryRatio": 0.58,
+  "outerSlices": [
+    {
+      "value": 1.7,
+      "label": "",
+      "displayValue": "",
+      "fill": "dots"
+    },
+    {
+      "value": 12.9,
+      "label": "A",
+      "displayValue": "A",
+      "fill": "#e3e3e3",
+      "outside": false
+    },
+    {
+      "value": 8,
+      "label": "B",
+      "displayValue": "B",
+      "fill": "hatch-45",
+      "outside": false
+    },
+    {
+      "value": 2.2,
+      "label": "",
+      "displayValue": "",
+      "fill": "#666"
+    },
+    {
+      "value": 40.4,
+      "label": "C",
+      "displayValue": "C",
+      "fill": "#aaa",
+      "outside": false
+    },
+    {
+      "value": 4.5,
+      "label": "D",
+      "displayValue": "D",
+      "fill": "dots",
+      "outside": false
+    },
+    {
+      "value": 30.3,
+      "label": "E",
+      "displayValue": "E",
+      "fill": "#e3e3e3",
+      "outside": false
+    }
+  ]
+}

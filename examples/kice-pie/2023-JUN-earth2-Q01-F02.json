@@ -1,0 +1,97 @@
+{
+  "type": "kice-pie",
+  "width": 384,
+  "height": 318,
+  "showValues": false,
+  "labelVoices": {
+    "slice": "gothic"
+  },
+  "captionVoice": "gothic",
+  "theme": {
+    "fontSize": {
+      "dataLabel": 23,
+      "caption": 23,
+      "title": 23,
+      "legend": 21,
+      "footnote": 19
+    }
+  },
+  "caption": "(총 매장량: 166억 7천6백만 톤)",
+  "center": [
+    214,
+    154
+  ],
+  "radius": 114,
+  "slices": [
+    {
+      "value": 79.3,
+      "label": "석회석 (79.3%)",
+      "displayValue": "석회석\n(79.3%)",
+      "fill": "#e3e3e3",
+      "labelAt": [
+        40,
+        19
+      ]
+    },
+    {
+      "value": 18.1,
+      "label": "규석 (18.1%)",
+      "displayValue": "규석\n(18.1%)",
+      "fill": "hatch-45",
+      "labelAt": [
+        -57,
+        -70
+      ]
+    },
+    {
+      "value": 0.7,
+      "label": "고령토(0.7%)",
+      "displayValue": "고령토(0.7%)",
+      "fill": "#808080",
+      "labelAt": [
+        -52,
+        -128
+      ],
+      "leader": [
+        [
+          -15,
+          -105
+        ],
+        [
+          -22,
+          -126
+        ],
+        [
+          -45,
+          -126
+        ]
+      ],
+      "anchor": "end"
+    },
+    {
+      "value": 1.9,
+      "label": "기타(1.9%)",
+      "displayValue": "기타(1.9%)",
+      "fill": "#ffffff",
+      "labelAt": [
+        29,
+        -128
+      ],
+      "leader": [
+        [
+          -6,
+          -104
+        ],
+        [
+          0,
+          -126
+        ],
+        [
+          22,
+          -126
+        ]
+      ],
+      "anchor": "start"
+    }
+  ]
+}

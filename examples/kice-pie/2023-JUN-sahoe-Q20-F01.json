@@ -1,0 +1,106 @@
+{
+  "type": "kice-pie",
+  "width": 537,
+  "height": 238,
+  "showValues": false,
+  "labelVoices": {
+    "slice": "gothic",
+    "below": "gothic"
+  },
+  "theme": {
+    "fontSize": {
+      "dataLabel": 21,
+      "caption": 21,
+      "title": 21,
+      "legend": 19,
+      "footnote": 17
+    }
+  },
+  "title": "〈갑국 전체 인구 중 유소년 인구의 비율 변화〉",
+  "plots": [
+    {
+      "center": [
+        113,
+        139
+      ],
+      "radius": 59,
+      "slices": [
+        {
+          "value": 25,
+          "label": "유소년 인구 25.0%",
+          "displayValue": "유소년 인구\n25.0%",
+          "fill": "#b2b2b2",
+          "labelAt": [
+            53,
+            -62
+          ],
+          "leader": [
+            [
+              27,
+              -26
+            ],
+            [
+              27,
+              -68
+            ],
+            [
+              50,
+              -68
+            ]
+          ],
+          "anchor": "start",
+          "explode": 7
+        },
+        {
+          "value": 75,
+          "label": "",
+          "displayValue": "",
+          "fill": "#ffffff"
+        }
+      ],
+      "below": "t년"
+    },
+    {
+      "center": [
+        359,
+        139
+      ],
+      "radius": 59,
+      "slices": [
+        {
+          "value": 12.5,
+          "label": "유소년 인구 12.5%",
+          "displayValue": "유소년 인구\n12.5%",
+          "fill": "#b2b2b2",
+          "labelAt": [
+            53,
+            -62
+          ],
+          "leader": [
+            [
+              27,
+              -26
+            ],
+            [
+              27,
+              -68
+            ],
+            [
+              50,
+              -68
+            ]
+          ],
+          "anchor": "start",
+          "explode": 7
+        },
+        {
+          "value": 87.5,
+          "label": "",
+          "displayValue": "",
+          "fill": "#ffffff"
+        }
+      ],
+      "below": "t+100년"
+    }
+  ]
+}
