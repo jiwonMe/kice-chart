@@ -1,0 +1,118 @@
+{
+  "type": "kice-line",
+  "width": 384,
+  "height": 276,
+  "frame": "axes",
+  "caption": "(나)",
+  "series": [
+    {
+      "label": "A",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "B",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "C",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      3.8
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": "*t*_0"
+      },
+      {
+        "value": 2,
+        "label": "2*t*_0"
+      },
+      {
+        "value": 3,
+        "label": "3*t*_0"
+      }
+    ],
+    "label": "시간",
+    "tickDir": "none",
+    "showOrigin": true
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      1.25
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": "*v*_0"
+      }
+    ],
+    "label": "속력",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": 0.55,
+      "y": 0.16,
+      "text": "A"
+    },
+    {
+      "kind": "callout",
+      "x": 1.32,
+      "y": 0.16,
+      "text": "B"
+    },
+    {
+      "kind": "callout",
+      "x": 2.65,
+      "y": 0.28,
+      "text": "C"
+    }
+  ],
+  "legend": {
+    "position": "none"
+  }
+}

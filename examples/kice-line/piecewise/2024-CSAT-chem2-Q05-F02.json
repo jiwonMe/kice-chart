@@ -1,0 +1,121 @@
+{
+  "type": "kice-line",
+  "width": 381,
+  "height": 330,
+  "frame": "axes",
+  "caption": "(나)",
+  "series": [
+    {
+      "label": "㉠",
+      "strokeWidth": 2,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          0.5,
+          4.2
+        ],
+        [
+          4,
+          4.2
+        ],
+        [
+          4.15,
+          5.1
+        ]
+      ]
+    },
+    {
+      "label": "㉡",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          0.55,
+          3.1
+        ],
+        [
+          3.9,
+          3.1
+        ],
+        [
+          4.05,
+          4
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      4.7
+    ],
+    "ticks": [],
+    "showOrigin": true,
+    "label": "가한 열량",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      6
+    ],
+    "ticks": [
+      {
+        "value": 3.1,
+        "label": "*t*_2"
+      },
+      {
+        "value": 4.2,
+        "label": "*t*_3"
+      }
+    ],
+    "label": "온도\n(℃)",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 0.5,
+      "y": 4.2,
+      "toX": false
+    },
+    {
+      "kind": "dropline",
+      "x": 3.9,
+      "y": 3.1,
+      "toX": false
+    },
+    {
+      "kind": "callout",
+      "x": 4.1,
+      "y": 4.75,
+      "dx": 26,
+      "dy": -6,
+      "text": "㉠",
+      "leader": true
+    },
+    {
+      "kind": "callout",
+      "x": 4,
+      "y": 3.6,
+      "dx": 26,
+      "dy": -4,
+      "text": "㉡",
+      "leader": true
+    }
+  ],
+  "legend": {
+    "position": "none"
+  }
+}

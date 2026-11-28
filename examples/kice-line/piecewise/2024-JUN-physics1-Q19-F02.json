@@ -1,0 +1,123 @@
+{
+  "type": "kice-line",
+  "width": 310,
+  "height": 315,
+  "frame": "axes",
+  "caption": "(나)",
+  "series": [
+    {
+      "label": "*S*_{AB}",
+      "lineStyle": "solid",
+      "strokeWidth": 1.9,
+      "points": [
+        [
+          0,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          6,
+          12
+        ]
+      ]
+    },
+    {
+      "label": "*S*_{BC}",
+      "lineStyle": "dashed",
+      "strokeWidth": 1.7,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          6,
+          0
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      7.1
+    ],
+    "ticks": [
+      {
+        "value": 2,
+        "label": "2*t*_0"
+      },
+      {
+        "value": 4,
+        "label": "4*t*_0"
+      },
+      {
+        "value": 6,
+        "label": "6*t*_0"
+      }
+    ],
+    "showOrigin": true,
+    "label": "*t*",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      14
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": "*L*"
+      },
+      {
+        "value": 6,
+        "label": "6*L*"
+      },
+      {
+        "value": 12,
+        "label": "12*L*"
+      }
+    ],
+    "label": "거리",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 2,
+      "y": 6
+    },
+    {
+      "kind": "dropline",
+      "x": 6,
+      "y": 12
+    },
+    {
+      "kind": "callout",
+      "x": 4.3,
+      "y": 9.8,
+      "text": "*S*_{AB}"
+    },
+    {
+      "kind": "callout",
+      "x": 4.7,
+      "y": 3.6,
+      "text": "*S*_{BC}"
+    }
+  ],
+  "legend": {
+    "position": "none"
+  }
+}

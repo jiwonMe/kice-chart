@@ -1,0 +1,116 @@
+{
+  "type": "kice-line",
+  "width": 393,
+  "height": 411,
+  "frame": "axes",
+  "caption": "(나)",
+  "series": [
+    {
+      "label": "Ⅰ",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "points": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "Ⅱ",
+      "lineStyle": "dashed",
+      "strokeWidth": 1.9,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      4.7
+    ],
+    "ticks": [
+      {
+        "value": 2,
+        "label": "2*t*_0"
+      },
+      {
+        "value": 4,
+        "label": "4*t*_0"
+      }
+    ],
+    "crossZero": true,
+    "showOrigin": true,
+    "label": "*t*",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      -1.7,
+      3.8
+    ],
+    "ticks": [
+      {
+        "value": 3,
+        "label": "3*B*_0"
+      },
+      {
+        "value": -1,
+        "label": "−*B*_0"
+      }
+    ],
+    "label": "자기장",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 2,
+      "y": 3
+    },
+    {
+      "kind": "dropline",
+      "x": 2,
+      "y": -1
+    },
+    {
+      "kind": "callout",
+      "x": 3.15,
+      "y": 1.8,
+      "text": "Ⅰ"
+    },
+    {
+      "kind": "callout",
+      "x": 3.05,
+      "y": -0.95,
+      "text": "Ⅱ"
+    }
+  ],
+  "legend": {
+    "position": "none"
+  }
+}

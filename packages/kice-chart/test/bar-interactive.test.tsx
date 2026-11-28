@@ -13,7 +13,7 @@ import {
   type KiceChartEvent,
 } from "../src/react";
 import { kicePrintTheme, type KiceBarSpec, type KiceChartSpec, type KiceComboSpec, type KicePanelSpec, type KicePyramidSpec } from "../src/index";
-import { chemPhBarFixture, climateDiffFixture, cropStackedBarFixture, geologyDualPieFixture, populationPyramidFixture } from "./fixtures";
+import { chemPhBarFixture, climateBubbleFixture, climateDiffFixture, cropStackedBarFixture, populationPyramidFixture } from "./fixtures";
 
 const chemBar = chemPhBarFixture as KiceBarSpec;
 const cropBar = cropStackedBarFixture as KiceBarSpec;
@@ -277,8 +277,8 @@ describe("kice-chart/react SSR rendering", () => {
     expect(panelHtml).toContain("ssr-panel-p1");
   });
 
-  it("falls back to static SVG for non-bar chart types", () => {
-    const html = renderToStaticMarkup(<KiceChart spec={geologyDualPieFixture} idPrefix="ssr-pie" />);
+  it("falls back to static SVG for non-interactive chart types", () => {
+    const html = renderToStaticMarkup(<KiceChart spec={climateBubbleFixture} idPrefix="ssr-scatter" />);
     expect(html).toContain("<svg");
     expect(html).not.toContain('class="kc-root"');
   });

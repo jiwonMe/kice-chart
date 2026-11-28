@@ -9,11 +9,13 @@ const referencesDir = join(repoRoot, "references");
 const examplesDir = join(repoRoot, "examples", "kice-bar");
 
 const pieDir = join(repoRoot, "examples", "kice-pie");
-const exampleRoots = [examplesDir, pieDir];
+const lineDir = join(repoRoot, "examples", "kice-line");
+const exampleRoots = [examplesDir, pieDir, lineDir];
 const isExample = (path: string) => exampleRoots.some(root => path.startsWith(root + sep));
 
 const GROUP_FOLDERS: Record<string, string[]> = {
   pie: ["구성비 원·도넛 그래프"],
+  piecewise: ["구간별 직선·운동 그래프"],
   comparison: ["범주 비교 막대"],
   composition: ["누적 막대·구성비 띠"],
   related: ["막대·선 복합 그래프", "막대·점 복합 그래프", "좌우 대칭 막대·인구 피라미드"],
@@ -117,7 +119,7 @@ function buildCatalog() {
 
   const items: Record<string, unknown>[] = [];
   for (const [group, folders] of Object.entries(GROUP_FOLDERS)) {
-    const groupDir = group === "pie" ? pieDir : join(examplesDir, group);
+    const groupDir = group === "pie" ? pieDir : group === "piecewise" ? join(lineDir, "piecewise") : join(examplesDir, group);
     const jsonFiles = walkFiles(groupDir, ".json");
     const crops: Record<string, [number, number, number, number]> = Object.assign(
       {},

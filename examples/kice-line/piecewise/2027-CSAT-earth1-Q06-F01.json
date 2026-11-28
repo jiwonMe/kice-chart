@@ -1,0 +1,130 @@
+{
+  "type": "kice-line",
+  "width": 486,
+  "height": 297,
+  "frame": "box",
+  "caption": "(가)",
+  "axisIndicators": {
+    "left": {
+      "label": "연령",
+      "direction": "up",
+      "voice": "gothic"
+    },
+    "bottom": {
+      "label": "거리",
+      "direction": "right",
+      "voice": "gothic"
+    }
+  },
+  "series": [
+    {
+      "label": "연령",
+      "strokeWidth": 2,
+      "points": [
+        [
+          0,
+          0.2
+        ],
+        [
+          0.24,
+          0.36
+        ],
+        null,
+        [
+          0.49,
+          0.84
+        ],
+        [
+          0.78,
+          0
+        ],
+        [
+          1,
+          0.76
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      1
+    ],
+    "ticks": [],
+    "hideLabels": true,
+    "tickDir": "none",
+    "showOrigin": true
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      1
+    ],
+    "ticks": [],
+    "hideLabels": true,
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "xband",
+      "from": 0.23,
+      "to": 0.26,
+      "fill": "solid-mid",
+      "opacity": 0.85
+    },
+    {
+      "kind": "xband",
+      "from": 0.765,
+      "to": 0.795,
+      "fill": "solid-mid",
+      "opacity": 0.85
+    },
+    {
+      "kind": "span",
+      "from": 0,
+      "to": 0.245,
+      "position": "top",
+      "offset": -10,
+      "label": "해양 지각",
+      "arrows": "both",
+      "endCaps": true,
+      "voice": "gothic"
+    },
+    {
+      "kind": "span",
+      "from": 0.245,
+      "to": 0.49,
+      "position": "top",
+      "offset": -10,
+      "label": "대륙 지각",
+      "arrows": "both",
+      "endCaps": true,
+      "voice": "gothic"
+    },
+    {
+      "kind": "span",
+      "from": 0.49,
+      "to": 1,
+      "position": "top",
+      "offset": -10,
+      "label": "해양 지각",
+      "arrows": "both",
+      "endCaps": true,
+      "voice": "gothic"
+    },
+    {
+      "kind": "callout",
+      "x": 0.245,
+      "y": 0,
+      "dy": 16,
+      "text": "㉠"
+    },
+    {
+      "kind": "callout",
+      "x": 0.78,
+      "y": 0,
+      "dy": 16,
+      "text": "㉡"
+    }
+  ]
+}

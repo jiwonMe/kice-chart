@@ -1,0 +1,112 @@
+{
+  "type": "kice-line",
+  "width": 470,
+  "height": 330,
+  "frame": "axes",
+  "caption": "(나)",
+  "series": [
+    {
+      "label": "*V*_x",
+      "lineStyle": "solid",
+      "strokeWidth": 2.1,
+      "points": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "segment": "jump-dashed"
+        },
+        {
+          "x": 3,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "label": "*V*_y",
+      "lineStyle": "dashed",
+      "strokeWidth": 1.9,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          -1
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      3.55
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": "*t*_0"
+      },
+      {
+        "value": 2,
+        "label": "2*t*_0"
+      },
+      {
+        "value": 3,
+        "label": "3*t*_0"
+      }
+    ],
+    "crossZero": true,
+    "showOrigin": true,
+    "label": "*t*",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      -1.45,
+      1.55
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": "*v*_0"
+      },
+      {
+        "value": -1,
+        "label": "−*v*_0"
+      }
+    ],
+    "label": "*V*의\n*x*,*y* 성분",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 1,
+      "y": 1,
+      "toX": false
+    },
+    {
+      "kind": "dropline",
+      "x": 3,
+      "y": -1
+    }
+  ],
+  "legend": {
+    "position": "top-right",
+    "framed": false,
+    "layout": "column"
+  }
+}

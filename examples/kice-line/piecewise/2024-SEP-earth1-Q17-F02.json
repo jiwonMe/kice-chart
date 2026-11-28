@@ -1,0 +1,78 @@
+{
+  "type": "kice-line",
+  "width": 285,
+  "height": 273,
+  "frame": "box",
+  "axisIndicators": {
+    "left": {
+      "label": "연령",
+      "direction": "down",
+      "voice": "gothic"
+    },
+    "topCorners": [
+      "X",
+      "Y"
+    ]
+  },
+  "series": [
+    {
+      "label": "연령",
+      "strokeWidth": 1.9,
+      "points": [
+        {
+          "x": 0,
+          "y": 0.56
+        },
+        {
+          "x": 0.2,
+          "y": 0.41
+        },
+        {
+          "x": 0.2,
+          "y": 0.14,
+          "segment": "jump-dashed"
+        },
+        {
+          "x": 0.28,
+          "y": 0.14
+        },
+        {
+          "x": 0.28,
+          "y": 0.37,
+          "segment": "jump-dashed"
+        },
+        {
+          "x": 0.52,
+          "y": 0.26
+        },
+        {
+          "x": 0.52,
+          "y": 0.56,
+          "segment": "jump-dashed"
+        },
+        {
+          "x": 1,
+          "y": 0.9
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      1
+    ],
+    "ticks": [],
+    "hideLabels": true,
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      1
+    ],
+    "ticks": [],
+    "hideLabels": true,
+    "tickDir": "none"
+  }
+}

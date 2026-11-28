@@ -1,0 +1,79 @@
+{
+  "type": "kice-line",
+  "width": 438,
+  "height": 294,
+  "frame": "axes",
+  "caption": "(나)",
+  "gridBounds": {
+    "xMin": 0,
+    "xMax": 7,
+    "yMin": 0,
+    "yMax": 3
+  },
+  "series": [
+    {
+      "label": "*B*",
+      "strokeWidth": 2.1,
+      "points": [
+        [
+          0,
+          0.5
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          7,
+          1
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      8.2
+    ],
+    "ticks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "grid": true,
+    "showOrigin": true,
+    "label": "시간(초)",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      3.7
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": "*B*_0"
+      },
+      {
+        "value": 2,
+        "label": "2*B*_0"
+      },
+      {
+        "value": 3,
+        "label": "3*B*_0"
+      }
+    ],
+    "grid": true,
+    "label": "*B*",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  }
+}

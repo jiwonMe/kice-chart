@@ -1,0 +1,76 @@
+{
+  "type": "kice-line",
+  "width": 351,
+  "height": 243,
+  "frame": "axes",
+  "caption": "(나)",
+  "series": [
+    {
+      "label": "힘",
+      "strokeWidth": 2,
+      "areaFill": "solid-light",
+      "areaOpacity": 0.9,
+      "areaBaseY": 0,
+      "areaLabel": "6 N·s",
+      "areaLabelOffset": [
+        0,
+        18
+      ],
+      "points": [
+        {
+          "x": 0.15,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0.85,
+          "segment": "cubic",
+          "cp1": [
+            0.55,
+            0.05
+          ],
+          "cp2": [
+            0.55,
+            0.85
+          ]
+        },
+        {
+          "x": 1.85,
+          "y": 0,
+          "segment": "cubic",
+          "cp1": [
+            1.45,
+            0.85
+          ],
+          "cp2": [
+            1.45,
+            0.05
+          ]
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      2.7
+    ],
+    "ticks": [],
+    "label": "시간(s)",
+    "tickDir": "none",
+    "showOrigin": true
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      1.1
+    ],
+    "ticks": [],
+    "label": "힘(N)",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  }
+}

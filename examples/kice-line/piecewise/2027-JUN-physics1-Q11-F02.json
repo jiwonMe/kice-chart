@@ -1,0 +1,121 @@
+{
+  "type": "kice-line",
+  "width": 453,
+  "height": 363,
+  "frame": "axes",
+  "caption": "(나)",
+  "series": [
+    {
+      "label": "A",
+      "lineStyle": "dashed",
+      "strokeWidth": 1.9,
+      "points": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "segment": "quad",
+          "cp1": [
+            0.35,
+            0.35
+          ]
+        }
+      ]
+    },
+    {
+      "label": "B",
+      "lineStyle": "solid",
+      "strokeWidth": 2,
+      "points": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 0.25,
+          "segment": "quad",
+          "cp1": [
+            0.45,
+            0.55
+          ]
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "segment": "quad",
+          "cp1": [
+            1.45,
+            0.04
+          ]
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      2.35
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": "*t*_0"
+      },
+      {
+        "value": 2,
+        "label": "2*t*_0"
+      }
+    ],
+    "showOrigin": true,
+    "label": "*t*",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      1.25
+    ],
+    "ticks": [
+      {
+        "value": 0.25,
+        "label": "$\\frac{1}{4} v_0$"
+      },
+      {
+        "value": 1,
+        "label": "*v*_0"
+      }
+    ],
+    "label": "속력",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 1,
+      "y": 0.25
+    },
+    {
+      "kind": "callout",
+      "x": 0.25,
+      "y": 0.45,
+      "text": "A"
+    },
+    {
+      "kind": "callout",
+      "x": 0.78,
+      "y": 0.55,
+      "text": "B"
+    }
+  ],
+  "legend": {
+    "position": "none"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "type": "kice-line",
+  "width": 453,
+  "height": 246,
+  "frame": "axes",
+  "series": [
+    {
+      "label": "Ⅰ",
+      "strokeColor": "#666666",
+      "strokeWidth": 2.1,
+      "directLabel": "end",
+      "directLabelOffset": [
+        8,
+        0
+      ],
+      "points": [
+        [
+          0,
+          3
+        ],
+        [
+          2.4,
+          5.5
+        ],
+        [
+          4,
+          5.5
+        ]
+      ]
+    },
+    {
+      "label": "Ⅱ",
+      "lineStyle": "solid",
+      "strokeColor": "#0D0D0D",
+      "strokeWidth": 2.1,
+      "directLabel": "end",
+      "directLabelOffset": [
+        8,
+        0
+      ],
+      "points": [
+        [
+          0,
+          3
+        ],
+        [
+          0.8,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      4.5
+    ],
+    "ticks": [],
+    "showOrigin": true,
+    "label": "넣어 준 금속의 양(mol)",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      6.4
+    ],
+    "ticks": [
+      {
+        "value": 2,
+        "label": "*x*"
+      },
+      {
+        "value": 3,
+        "label": "3*N*"
+      }
+    ],
+    "axisBreak": true,
+    "label": "전체 양이온의\n양(mol)",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 0.8,
+      "y": 2,
+      "toX": false
+    }
+  ],
+  "legend": {
+    "position": "none"
+  }
+}

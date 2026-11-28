@@ -1,0 +1,99 @@
+{
+  "type": "kice-line",
+  "width": 363,
+  "height": 219,
+  "frame": "axes",
+  "caption": "(나)",
+  "series": [
+    {
+      "label": "*x*",
+      "strokeWidth": 2,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1.5,
+          1
+        ],
+        [
+          2.5,
+          1
+        ],
+        [
+          3.5,
+          0
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      3.9
+    ],
+    "ticks": [
+      {
+        "value": 0.75,
+        "label": "*t*_1"
+      },
+      {
+        "value": 2,
+        "label": "*t*_2"
+      },
+      {
+        "value": 3,
+        "label": "*t*_3"
+      }
+    ],
+    "label": "*t*",
+    "tickDir": "none",
+    "showOrigin": true
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      1.35
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": "*d*"
+      }
+    ],
+    "label": "*x*",
+    "verticalStack": false,
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 0.75,
+      "y": 0.5,
+      "toY": false
+    },
+    {
+      "kind": "dropline",
+      "x": 1.5,
+      "y": 1,
+      "toX": false
+    },
+    {
+      "kind": "dropline",
+      "x": 2,
+      "y": 1,
+      "toY": false
+    },
+    {
+      "kind": "dropline",
+      "x": 3,
+      "y": 0.5,
+      "toY": false
+    }
+  ]
+}

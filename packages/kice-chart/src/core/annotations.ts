@@ -6,7 +6,7 @@
  * - Direct callout labels with optional straight leader lines
  */
 
-import { resolveFill, lineDashArray, registerArrowMarker } from "./patterns";
+import { resolveFill, lineDashArray, registerArrowMarker, registerStartArrowMarker } from "./patterns";
 import { crisp, el, type DefsRegistry, type SvgElement } from "./svg";
 import { renderCircledJamo, richText } from "./text";
 import type { KiceTheme } from "./theme";
@@ -17,6 +17,8 @@ export interface AnnotationContext {
   plotY: number;
   plotW: number;
   plotH: number;
+  /** Pixel Y of the X-axis (equals `yScale(0)` when `crossZero` is true, otherwise `plotY + plotH`) */
+  xAxisY?: number;
   xToPx: (x: number | string) => number | undefined;
   yToPx: (y: number, axis?: "y" | "y2") => number | undefined;
   theme: KiceTheme;
@@ -107,12 +109,40 @@ export function renderAnnotationsUnder(annotations: readonly KiceAnnotation[] | 
         );
       }
       if (toX) {
+        const xAxisTarget = crisp(ctx.xAxisY ?? plotY + plotH);
         out.push(
           el("line", {
             x1: cx,
             y1: cy,
             x2: cx,
-            y2: plotY + plotH,
+            y2: xAxisTarget,
+            stroke: theme.ink,
+            "stroke-width": theme.stroke.dropLine,
+            "stroke-dasharray": theme.gridDash,
+          }),
+        );
+      }
+    } else if (ann.kind === "span" && ann.guides) {
+      const a = xToPx(ann.from);
+      const b = xToPx(ann.to);
+      if (a === undefined || b === undefined) continue;
+      const spanY =
+        ann.y !== undefined
+          ? (yToPx(ann.y) ?? plotY) + (ann.offset ?? 0)
+          : ann.position === "bottom"
+            ? plotY + plotH + (ann.offset ?? 16)
+            : plotY + (ann.offset ?? -12);
+      const targetY =
+        ann.guideToY !== undefined
+          ? (yToPx(ann.guideToY) ?? (ctx.xAxisY ?? plotY + plotH))
+          : (ctx.xAxisY ?? plotY + plotH);
+      for (const gx of [a, b]) {
+        out.push(
+          el("line", {
+            x1: crisp(gx),
+            y1: crisp(spanY),
+            x2: crisp(gx),
+            y2: crisp(targetY),
             stroke: theme.ink,
             "stroke-width": theme.stroke.dropLine,
             "stroke-dasharray": theme.gridDash,
@@ -193,30 +223,36 @@ export function renderAnnotationsOver(annotations: readonly KiceAnnotation[] | u
       const toX = ann.toX !== false;
       const toY = ann.toY !== false;
 
+      const xAxisBase = ctx.xAxisY ?? plotBottom;
       if (toY && ann.yLabel) {
+        const rightSide = ann.yLabelSide ? ann.yLabelSide === "right" : ann.axis === "y2";
         out.push(
           richText(ann.yLabel, {
-            x: ann.axis === "y2" ? plotRight + 6 : plotX - 6,
+            x: rightSide ? plotRight + 6 : plotX - 6,
             y: py,
-            anchor: ann.axis === "y2" ? "start" : "end",
+            anchor: rightSide ? "start" : "end",
             size: theme.fontSize.tick,
+            voice: ann.voice,
             theme,
           }),
         );
       }
       if (toX && ann.xLabel) {
+        const topSide = ann.xLabelSide === "top";
         out.push(
           richText(ann.xLabel, {
             x: px,
-            y: plotBottom + 13,
+            y: topSide ? xAxisBase - 12 : xAxisBase + 13,
             anchor: "middle",
             size: theme.fontSize.tick,
+            voice: ann.voice,
             theme,
+            halo: ctx.xAxisY !== undefined,
           }),
         );
       }
       if (ann.dot) {
-        out.push(el("circle", { cx: px, cy: py, r: 3.2, fill: theme.ink }));
+        out.push(el("circle", { cx: px, cy: py, r: ann.dotRadius ?? 3.2, fill: theme.ink }));
       }
       if (ann.label) {
         const [dx, dy] = ann.labelOffset ?? [14, -18];
@@ -333,6 +369,66 @@ export function renderAnnotationsOver(annotations: readonly KiceAnnotation[] | u
       if (ann.label) {
         const [ldx, ldy] = ann.labelOffset ?? [0, -12];
         out.push(richText(ann.label, { x: (x1 + x2) / 2 + ldx, y: (y1 + y2) / 2 + ldy, anchor: "middle", size: theme.fontSize.dataLabel - 0.5, voice: ann.voice ?? "gothic", theme, halo: true }));
+      }
+    } else if (ann.kind === "span") {
+      const a = xToPx(ann.from);
+      const b = xToPx(ann.to);
+      if (a === undefined || b === undefined) continue;
+      const x0 = Math.min(a, b);
+      const x1 = Math.max(a, b);
+      const sy = crisp(
+        ann.y !== undefined
+          ? (yToPx(ann.y) ?? plotY) + (ann.offset ?? 0)
+          : ann.position === "bottom"
+            ? plotBottom + (ann.offset ?? 16)
+            : plotY + (ann.offset ?? -12),
+      );
+      const arrowMode = ann.arrows ?? "both";
+      const endId = registerArrowMarker(ctx.defs, theme, "span-arrow-end", 0.72);
+      const startId = registerStartArrowMarker(ctx.defs, theme, "span-arrow-start", 0.72);
+      const strokeW = theme.stroke.tick * 1.1;
+
+      if (ann.endCaps) {
+        for (const cx of [x0, x1]) {
+          out.push(el("line", { x1: crisp(cx), y1: sy - 5, x2: crisp(cx), y2: sy + 5, stroke: theme.ink, "stroke-width": strokeW }));
+        }
+      }
+
+      if (arrowMode === "inward") {
+        const stub = 12;
+        out.push(
+          el("line", { x1: x0 - stub, y1: sy, x2: x0 - 1, y2: sy, stroke: theme.ink, "stroke-width": strokeW, "marker-end": `url(#${endId})` }),
+          el("line", { x1: x1 + stub, y1: sy, x2: x1 + 1, y2: sy, stroke: theme.ink, "stroke-width": strokeW, "marker-end": `url(#${endId})` }),
+        );
+      } else {
+        out.push(
+          el("line", {
+            x1: x0 + (arrowMode === "both" ? 1 : 0),
+            y1: sy,
+            x2: x1 - (arrowMode === "both" ? 1 : 0),
+            y2: sy,
+            stroke: theme.ink,
+            "stroke-width": strokeW,
+            "marker-start": arrowMode === "both" ? `url(#${startId})` : undefined,
+            "marker-end": arrowMode === "both" ? `url(#${endId})` : undefined,
+          }),
+        );
+      }
+
+      if (ann.label) {
+        const lpos = ann.labelPosition ?? "above";
+        const ly = lpos === "below" ? sy + theme.fontSize.dataLabel * 0.75 : lpos === "middle" ? sy : sy - theme.fontSize.dataLabel * 0.65;
+        out.push(
+          richText(ann.label, {
+            x: (x0 + x1) / 2,
+            y: ly,
+            anchor: "middle",
+            size: theme.fontSize.dataLabel - 0.5,
+            voice: ann.voice,
+            theme,
+            halo: lpos === "middle",
+          }),
+        );
       }
     }
   }

@@ -32,7 +32,7 @@ export interface ResolvedTick {
 }
 
 export function resolveTicks(scale: LinearScale, axis?: KiceAxisSpec, defaultCount = 5): ResolvedTick[] {
-  if (axis?.ticks && axis.ticks.length > 0) {
+  if (axis?.ticks !== undefined) {
     return axis.ticks.map((t) =>
       typeof t === "number"
         ? { value: t, label: formatKiceNumber(t, axis.decimals) }
@@ -149,10 +149,16 @@ export function renderNumericYAxis(opts: {
   frame: KiceFrameStyle;
   theme: KiceTheme;
   defs: DefsRegistry;
+  /** Optional horizontal pixel extent `[x0, x1]` for gridlines (defaults to `[plot.x, plot.x + plot.w]`) */
+  gridRange?: [number, number];
+  /** Optional Y pixel of an internal zero X-axis (`crossZero`) so bottom-edge negative gridlines still draw */
+  xAxisY?: number;
 }): { grid: SvgElement[]; axis: SvgElement[] } {
   const { scale, ticks, axis, side, plot, frame, theme, defs } = opts;
   const isRight = side === "right";
   const axisX = isRight ? plot.x + plot.w : plot.x;
+  const gridX0 = opts.gridRange ? opts.gridRange[0] : plot.x;
+  const gridX1 = opts.gridRange ? opts.gridRange[1] : plot.x + plot.w;
   const tickDir = axis?.tickDir ?? "in";
   const tickLen = tickDir === "none" ? 0 : 3.5;
   const minorLen = tickDir === "none" ? 0 : 2.2;
@@ -160,7 +166,7 @@ export function renderNumericYAxis(opts: {
 
   const sides = resolveFrameSides(frame);
   const hasTopBorder = sides ? sides.top : false;
-  const hasBottomBorder = sides ? sides.bottom : frame === "axes";
+  const hasBottomBorder = sides ? sides.bottom : frame === "axes" && opts.xAxisY === undefined;
 
   const gridNodes: SvgElement[] = [];
   const axisNodes: SvgElement[] = [];
@@ -170,14 +176,17 @@ export function renderNumericYAxis(opts: {
     const py = scale(t.value);
     if (!Number.isFinite(py) || py < plot.y - 1 || py > plot.y + plot.h + 1) continue;
     const cy = crisp(py);
-    const onBorder = (hasTopBorder && Math.abs(py - plot.y) < 1) || (hasBottomBorder && Math.abs(py - (plot.y + plot.h)) < 1);
+    const onBorder =
+      (hasTopBorder && Math.abs(py - plot.y) < 1) ||
+      (hasBottomBorder && Math.abs(py - (plot.y + plot.h)) < 1) ||
+      (opts.xAxisY !== undefined && Math.abs(py - opts.xAxisY) < 1);
 
     if (axis?.grid && !onBorder) {
       gridNodes.push(
         el("line", {
-          x1: plot.x,
+          x1: gridX0,
           y1: cy,
-          x2: plot.x + plot.w,
+          x2: gridX1,
           y2: cy,
           stroke: theme.grid,
           "stroke-width": theme.stroke.grid,
@@ -224,9 +233,9 @@ export function renderNumericYAxis(opts: {
       if (axis.minorGrid) {
         gridNodes.push(
           el("line", {
-            x1: plot.x,
+            x1: gridX0,
             y1: crisp(py),
-            x2: plot.x + plot.w,
+            x2: gridX1,
             y2: crisp(py),
             stroke: theme.grid,
             "stroke-width": theme.stroke.grid,
@@ -386,10 +395,14 @@ export function renderNumericXAxis(opts: {
   defs: DefsRegistry;
   /** Optional custom axisY override (used when axis.crossZero places X-axis at y=0 inside plot) */
   axisYOverride?: number;
+  /** Optional vertical pixel extent `[y0, y1]` for gridlines (defaults to `[plot.y, plot.y + plot.h]`) */
+  gridRange?: [number, number];
 }): { grid: SvgElement[]; axis: SvgElement[] } {
   const { scale, ticks, axis, plot, frame, theme, defs } = opts;
   const isTop = axis?.position === "top";
   const axisY = opts.axisYOverride ?? (isTop ? plot.y : plot.y + plot.h);
+  const gridY0 = opts.gridRange ? opts.gridRange[0] : plot.y;
+  const gridY1 = opts.gridRange ? opts.gridRange[1] : plot.y + plot.h;
   const tickDir = axis?.tickDir ?? "in";
   const tickLen = tickDir === "none" ? 0 : tickDir === "cross" ? 4.5 : 3.5;
   const minorLen = tickDir === "none" ? 0 : tickDir === "cross" ? 3.8 : 2.2;
@@ -412,9 +425,9 @@ export function renderNumericXAxis(opts: {
       gridNodes.push(
         el("line", {
           x1: cx,
-          y1: plot.y,
+          y1: gridY0,
           x2: cx,
-          y2: plot.y + plot.h,
+          y2: gridY1,
           stroke: theme.grid,
           "stroke-width": theme.stroke.grid,
           "stroke-dasharray": theme.gridDash === "none" ? undefined : theme.gridDash,

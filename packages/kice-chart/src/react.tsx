@@ -13,13 +13,17 @@ import { renderKiceChart } from "./spec/render";
 import type { KiceChartSpec } from "./spec/types";
 import { KiceBarChart, type KiceBarChartProps } from "./react/KiceBarChart";
 import { KiceComboChart, type KiceComboChartProps } from "./react/KiceComboChart";
+import { KiceLineChart, type KiceLineChartProps } from "./react/KiceLineChart";
 import { hasInteractivePanelChild, KicePanelChart, type KicePanelChartProps } from "./react/KicePanelChart";
+import { KicePieChart, type KicePieChartProps } from "./react/KicePieChart";
 import { KicePyramidChart, type KicePyramidChartProps } from "./react/KicePyramidChart";
 import type { KiceBaseReactProps } from "./react/types";
 
 export { KiceBarChart, type KiceBarChartProps } from "./react/KiceBarChart";
 export { KicePyramidChart, type KicePyramidChartProps } from "./react/KicePyramidChart";
 export { KiceComboChart, type KiceComboChartProps } from "./react/KiceComboChart";
+export { KicePieChart, type KicePieChartProps } from "./react/KicePieChart";
+export { KiceLineChart, type KiceLineChartProps } from "./react/KiceLineChart";
 export { KicePanelChart, type KicePanelChartProps } from "./react/KicePanelChart";
 export { KiceChartFrame, SR_ONLY, type KiceChartFrameProps } from "./react/KiceChartFrame";
 export { useKiceChart, type KiceChartCtx, type KiceActiveVia, type KiceChartSetupDefaults } from "./react/useKiceChart";
@@ -71,6 +75,12 @@ export function KiceChart(props: KiceChartProps) {
   }
   if (spec.type === "kice-combo") {
     return <KiceComboChart spec={spec} {...(rest as Omit<KiceComboChartProps, "spec">)} />;
+  }
+  if (spec.type === "kice-pie") {
+    return <KicePieChart spec={spec} {...(rest as Omit<KicePieChartProps, "spec">)} />;
+  }
+  if (spec.type === "kice-line") {
+    return <KiceLineChart spec={spec} {...(rest as Omit<KiceLineChartProps, "spec">)} />;
   }
   if (spec.type === "kice-panel" && hasInteractivePanelChild(spec)) {
     return <KicePanelChart spec={spec} {...(rest as Omit<KicePanelChartProps, "spec">)} />;

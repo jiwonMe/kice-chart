@@ -196,16 +196,24 @@ export interface KiceDropLineAnnotation {
   toY?: boolean;
   /** Optional symbolic tick label placed on X axis at this drop-line */
   xLabel?: string;
+  /** Side of X axis for xLabel (default "bottom") */
+  xLabelSide?: "bottom" | "top";
   /** Optional symbolic tick label placed on Y axis at this drop-line */
   yLabel?: string;
+  /** Side of Y axis for yLabel (default "left" for y, "right" for y2) */
+  yLabelSide?: "left" | "right";
   /** Highlight point dot at (x, y) */
   dot?: boolean;
+  /** Optional dot radius override (default 3.2) */
+  dotRadius?: number;
   /** Optional point callout label */
   label?: string;
   /** Offset [dx, dy] for callout label */
   labelOffset?: [number, number];
   /** Draw thin straight leader line from point to label */
   leader?: boolean;
+  /** Optional Korean font voice override for callout/tick labels */
+  voice?: KiceFontVoice;
 }
 
 export interface KiceReferenceLineAnnotation {
@@ -258,12 +266,38 @@ export interface KiceArrowAnnotation {
   voice?: KiceFontVoice;
 }
 
+export interface KiceSpanAnnotation {
+  kind: "span";
+  from: number | string;
+  to: number | string;
+  /** Data Y coordinate for the span bar; omit to anchor relative to plot top/bottom via `position` */
+  y?: number;
+  /** Anchor relative to plot edge when `y` is omitted (default "top") */
+  position?: "top" | "bottom";
+  /** Vertical pixel offset from `y` or plot edge */
+  offset?: number;
+  /** Interval label (e.g. "2*t*_0", "Ⅰ", "해양 지각") */
+  label?: string;
+  /** Label placement relative to the span bar (default "above") */
+  labelPosition?: "above" | "below" | "middle";
+  /** Arrowhead style: "both" (|← →|), "inward" (→| |←), or "none" */
+  arrows?: "both" | "inward" | "none";
+  /** Draw dashed vertical guide lines from span endpoints down to `guideToY` (or X-axis) */
+  guides?: boolean;
+  /** Data Y coordinate where dashed guides end (defaults to X-axis) */
+  guideToY?: number;
+  /** Draw crisp vertical end-cap ticks at `from` and `to` */
+  endCaps?: boolean;
+  voice?: KiceFontVoice;
+}
+
 export type KiceAnnotation =
   | KiceDropLineAnnotation
   | KiceReferenceLineAnnotation
   | KiceBandAnnotation
   | KiceTextAnnotation
-  | KiceArrowAnnotation;
+  | KiceArrowAnnotation
+  | KiceSpanAnnotation;
 
 export interface KiceBaseSpec {
   /** Chart width in CSS/SVG px (default 440) */
@@ -427,43 +461,94 @@ export interface KiceBarSpec extends KiceBaseSpec {
 // ---------------------------------------------------------------------------
 // 3. kice-line: 시계열·계열 비교선 / 함수·관계 곡선 / 구간별 직선 / 계단형 / 연직 분포선
 // ---------------------------------------------------------------------------
+export type KiceLineSegmentKind =
+  | "linear"
+  | "smooth"
+  | "sigmoid"
+  | "quad"
+  | "cubic"
+  | "step-after"
+  | "step-before"
+  | "jump-dashed"
+  | "jump-solid";
+
 export interface KiceXYPoint {
   x: number;
   y: number;
   label?: string;
+  /** Per-segment connection mode from the previous point to this point (overrides series `curve`) */
+  segment?: KiceLineSegmentKind;
+  /** Data-space control point 1 for `segment: "quad" | "cubic"` */
+  cp1?: [number, number];
+  /** Data-space control point 2 for `segment: "cubic"` */
+  cp2?: [number, number];
+  /** Optional per-point marker override (e.g. filled/open circle at kink or jump endpoint) */
+  marker?: KiceMarkerShape;
+  /** Optional offset [dx, dy] for vertex label */
+  labelOffset?: [number, number];
 }
 
 export interface KiceLineSeries {
   label: string;
-  /** Either numeric [x, y] points or { x, y } objects */
-  points: ([number, number] | KiceXYPoint)[];
+  /** Numeric [x, y] pairs, rich KiceXYPoint objects, or null to create a clean discontinuity gap */
+  points: ([number, number] | KiceXYPoint | null)[];
   lineStyle?: KiceLineStyle;
   strokeWidth?: number;
-  /** Optional stroke color override (e.g. "#666666" for secondary melting curves) */
+  /** Optional stroke color override (e.g. "#666666" for secondary curves) */
   strokeColor?: string;
+  /** Stroke linejoin for piecewise corners (default "miter" for linear, "round" for smooth) */
+  lineJoin?: "miter" | "round" | "bevel";
   marker?: KiceMarkerShape;
   markerRadius?: number;
-  /** Curve interpolation: "linear" (default), "smooth", "step-after", "step-before", "step-open" (dashed vertical jumps) */
-  curve?: "linear" | "smooth" | "step-after" | "step-before" | "step-open";
+  /** Curve interpolation: "linear" (default), "smooth", "sigmoid", "step-after", "step-before", "step-open" */
+  curve?: "linear" | "smooth" | "sigmoid" | "step-after" | "step-before" | "step-open";
   /** Draw arrowhead at the final point of the curve (e.g. stellar evolutionary track) */
   arrowEnd?: boolean;
-  /** Place direct label at the end (or start) of the curve, e.g. "Ⅰ", "Ⅱ" */
+  /** Place direct label at the end (or start) of the curve, e.g. "Ⅰ", "Ⅱ", "A" */
   directLabel?: "end" | "start" | false;
+  /** Fine-tune direct label offset [dx, dy] in px */
+  directLabelOffset?: [number, number];
+  /** Anchor override for directLabel */
+  directLabelAnchor?: "start" | "middle" | "end";
+  /** Korean voice override for directLabel */
+  directLabelVoice?: KiceFontVoice;
   /** Optional highlighted milestone dots along the curve (e.g. A_0, A_1, A_2) */
   milestones?: KiceScatterPoint[];
   /** Optional area fill under curve (to baseline) */
   areaFill?: KiceFillStyle | string;
   areaOpacity?: number;
+  /** Data Y baseline for area fill (defaults to X-axis / 0 when crossZero or plot bottom) */
+  areaBaseY?: number;
+  /** Optional centered label inside the shaded area (e.g. "6 N·s", "2*S*") */
+  areaLabel?: string;
+  /** Fine-tune [dx, dy] offset in px for areaLabel */
+  areaLabelOffset?: [number, number];
+}
+
+export interface KiceBoxAxisIndicators {
+  /** Vertical text + directional arrow beside left box edge (e.g. { label: "연령", direction: "down" }) */
+  left?: { label: string; direction: "up" | "down"; voice?: KiceFontVoice };
+  /** Horizontal text + directional arrow below bottom box edge (e.g. { label: "거리", direction: "right" }) */
+  bottom?: { label: string; direction: "left" | "right"; voice?: KiceFontVoice };
+  /** Optional corner markers above left and right edges of box (e.g. ["X", "Y"]) */
+  topCorners?: [string, string];
 }
 
 export interface KiceLineSpec extends KiceBaseSpec {
   type: "kice-line";
+  /** Exact plot rectangle in SVG px for measured reproductions */
+  plotRect?: { x: number; y: number; w: number; h: number };
   series: KiceLineSeries[];
   /** Optional categorical X-axis labels (maps index 0..n-1) */
   categories?: string[];
   xAxis?: KiceAxisSpec;
   yAxis?: KiceAxisSpec;
   y2Axis?: KiceAxisSpec;
+  legend?: KiceMeasuredLegendSpec;
+  /** Clamp dashed gridlines to specific data bounds so open-axis grids stop cleanly before arrow tips */
+  gridBounds?: { xMin?: number; xMax?: number; yMin?: number; yMax?: number };
+  /** Optional boxed-frame directional axis indicators (e.g. Earth Science age/distance profiles) */
+  axisIndicators?: KiceBoxAxisIndicators;
 }
 
 // ---------------------------------------------------------------------------

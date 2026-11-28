@@ -1,0 +1,139 @@
+{
+  "type": "kice-line",
+  "width": 390,
+  "height": 309,
+  "frame": "axes",
+  "caption": "(나)",
+  "series": [
+    {
+      "label": "A",
+      "strokeWidth": 1.9,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          5,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "C",
+      "lineStyle": "solid",
+      "strokeWidth": 1.9,
+      "points": [
+        [
+          0,
+          18
+        ],
+        [
+          3,
+          15
+        ],
+        [
+          5,
+          21
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      5.8
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": "*t*_0"
+      },
+      {
+        "value": 2,
+        "label": "2*t*_0"
+      },
+      {
+        "value": 3,
+        "label": "3*t*_0"
+      },
+      {
+        "value": 4,
+        "label": "4*t*_0"
+      },
+      {
+        "value": 5,
+        "label": "5*t*_0"
+      }
+    ],
+    "label": "시간",
+    "tickDir": "none",
+    "showOrigin": true
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      24
+    ],
+    "ticks": [
+      {
+        "value": 8,
+        "label": "8*L*"
+      },
+      {
+        "value": 15,
+        "label": "15*L*"
+      },
+      {
+        "value": 18,
+        "label": "18*L*"
+      },
+      {
+        "value": 21,
+        "label": "21*L*"
+      }
+    ],
+    "label": "위치",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 1,
+      "y": 8
+    },
+    {
+      "kind": "dropline",
+      "x": 3,
+      "y": 15
+    },
+    {
+      "kind": "dropline",
+      "x": 5,
+      "y": 21
+    },
+    {
+      "kind": "callout",
+      "x": 4.35,
+      "y": 17.5,
+      "text": "C"
+    },
+    {
+      "kind": "callout",
+      "x": 4.35,
+      "y": 3.6,
+      "text": "A"
+    }
+  ],
+  "legend": {
+    "position": "none"
+  }
+}

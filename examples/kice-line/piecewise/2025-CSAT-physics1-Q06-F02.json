@@ -1,0 +1,112 @@
+{
+  "type": "kice-line",
+  "width": 384,
+  "height": 285,
+  "frame": "axes",
+  "caption": "(나)",
+  "series": [
+    {
+      "label": "속도",
+      "strokeWidth": 2,
+      "points": [
+        {
+          "x": 0,
+          "y": 5
+        },
+        {
+          "x": 1,
+          "y": 5
+        },
+        {
+          "x": 1.6,
+          "y": -3,
+          "segment": "sigmoid"
+        },
+        {
+          "x": 3.6,
+          "y": -3
+        },
+        {
+          "x": 4.8,
+          "y": -1,
+          "segment": "sigmoid"
+        },
+        {
+          "x": 5.5,
+          "y": -1
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      6.7
+    ],
+    "ticks": [],
+    "crossZero": true,
+    "showOrigin": true,
+    "label": "시간",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      -4.5,
+      7.2
+    ],
+    "ticks": [
+      {
+        "value": 5,
+        "label": "5*v*"
+      },
+      {
+        "value": -1,
+        "label": "−*v*"
+      },
+      {
+        "value": -3,
+        "label": "−3*v*"
+      }
+    ],
+    "label": "속도",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 1.6,
+      "y": -3,
+      "toX": false
+    },
+    {
+      "kind": "dropline",
+      "x": 4.8,
+      "y": -1,
+      "toX": false
+    },
+    {
+      "kind": "span",
+      "from": 1,
+      "to": 1.6,
+      "y": 6.2,
+      "label": "*t*_0",
+      "arrows": "inward",
+      "guides": true,
+      "guideToY": -3
+    },
+    {
+      "kind": "span",
+      "from": 3.6,
+      "to": 4.8,
+      "y": 6.2,
+      "label": "2*t*_0",
+      "arrows": "both",
+      "guides": true,
+      "guideToY": -3
+    }
+  ]
+}

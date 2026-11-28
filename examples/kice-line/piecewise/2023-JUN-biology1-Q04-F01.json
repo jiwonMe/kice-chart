@@ -1,0 +1,86 @@
+{
+  "type": "kice-line",
+  "width": 387,
+  "height": 267,
+  "frame": "axes",
+  "series": [
+    {
+      "label": "DNA 상대량",
+      "strokeWidth": 2.2,
+      "points": [
+        [
+          0,
+          2
+        ],
+        [
+          1.2,
+          2
+        ],
+        [
+          2.5,
+          4
+        ],
+        [
+          3.8,
+          4
+        ],
+        [
+          3.8,
+          2
+        ],
+        [
+          4.8,
+          2
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      5.2
+    ],
+    "ticks": [],
+    "showOrigin": true,
+    "label": "시기",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      5.2
+    ],
+    "ticks": [
+      2,
+      4
+    ],
+    "label": "DNA 상대량",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "center"
+    },
+    "tickDir": "in"
+  },
+  "annotations": [
+    {
+      "kind": "span",
+      "from": 0.4,
+      "to": 1.15,
+      "y": 4.5,
+      "label": "Ⅰ",
+      "arrows": "both",
+      "guides": true,
+      "guideToY": 0
+    },
+    {
+      "kind": "span",
+      "from": 2.5,
+      "to": 3.8,
+      "y": 4.5,
+      "label": "Ⅱ",
+      "arrows": "both",
+      "guides": true,
+      "guideToY": 0
+    }
+  ]
+}

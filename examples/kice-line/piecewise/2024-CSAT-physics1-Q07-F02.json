@@ -1,0 +1,181 @@
+{
+  "type": "kice-panel",
+  "width": 340,
+  "height": 372,
+  "columns": 1,
+  "gap": 6,
+  "caption": "(나)",
+  "panels": [
+    {
+      "type": "kice-line",
+      "width": 320,
+      "height": 176,
+      "frame": "axes",
+      "series": [
+        {
+          "label": "속도",
+          "strokeWidth": 2,
+          "points": [
+            {
+              "x": 0,
+              "y": 3
+            },
+            {
+              "x": 0.3,
+              "y": 3
+            },
+            {
+              "x": 0.7,
+              "y": -2,
+              "segment": "sigmoid"
+            },
+            {
+              "x": 1.05,
+              "y": -2
+            }
+          ]
+        }
+      ],
+      "xAxis": {
+        "domain": [
+          0,
+          1.3
+        ],
+        "ticks": [
+          {
+            "value": 0.3,
+            "label": "0.3"
+          },
+          {
+            "value": 0.7,
+            "label": "0.7"
+          }
+        ],
+        "crossZero": true,
+        "showOrigin": true,
+        "label": "*t*(s)",
+        "tickDir": "none"
+      },
+      "yAxis": {
+        "domain": [
+          -3.2,
+          4.5
+        ],
+        "ticks": [
+          3,
+          -2
+        ],
+        "label": "속도(m/s)",
+        "labelLayout": {
+          "orientation": "horizontal",
+          "align": "top"
+        },
+        "tickDir": "none"
+      },
+      "annotations": [
+        {
+          "kind": "dropline",
+          "x": 0.3,
+          "y": 3,
+          "toY": false
+        },
+        {
+          "kind": "dropline",
+          "x": 0.7,
+          "y": -2
+        }
+      ]
+    },
+    {
+      "type": "kice-line",
+      "width": 320,
+      "height": 146,
+      "frame": "axes",
+      "series": [
+        {
+          "label": "힘의 크기",
+          "strokeWidth": 2,
+          "areaFill": "solid-light",
+          "areaOpacity": 0.9,
+          "areaBaseY": 0,
+          "points": [
+            {
+              "x": 0.3,
+              "y": 0
+            },
+            {
+              "x": 0.5,
+              "y": 1,
+              "segment": "cubic",
+              "cp1": [
+                0.42,
+                0.05
+              ],
+              "cp2": [
+                0.42,
+                1
+              ]
+            },
+            {
+              "x": 0.7,
+              "y": 0,
+              "segment": "cubic",
+              "cp1": [
+                0.58,
+                1
+              ],
+              "cp2": [
+                0.58,
+                0.05
+              ]
+            }
+          ]
+        }
+      ],
+      "xAxis": {
+        "domain": [
+          0,
+          1.3
+        ],
+        "ticks": [
+          {
+            "value": 0.3,
+            "label": "0.3"
+          },
+          {
+            "value": 0.7,
+            "label": "0.7"
+          }
+        ],
+        "showOrigin": true,
+        "label": "*t*(s)",
+        "tickDir": "none"
+      },
+      "yAxis": {
+        "domain": [
+          0,
+          1.35
+        ],
+        "ticks": [],
+        "label": "힘의 크기\n(N)",
+        "labelLayout": {
+          "orientation": "horizontal",
+          "align": "top"
+        },
+        "tickDir": "none"
+      },
+      "annotations": [
+        {
+          "kind": "callout",
+          "x": 0.54,
+          "y": 0.36,
+          "dx": 48,
+          "dy": -22,
+          "text": "10 N·s",
+          "leader": true,
+          "anchor": "start"
+        }
+      ]
+    }
+  ]
+}

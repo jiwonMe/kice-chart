@@ -26,7 +26,7 @@ interface ReferenceInfo {
 interface CatalogItem {
   id: string;
   key: string;
-  group: "comparison" | "composition" | "related" | "fixtures" | "pie";
+  group: "comparison" | "composition" | "related" | "fixtures" | "pie" | "piecewise";
   title?: string;
   chartType: string;
   year: string | null;
@@ -104,6 +104,7 @@ const GROUP_LABELS: Record<CatalogItem["group"], string> = {
   composition: "누적·구성비",
   related: "복합·피라미드",
   pie: "원·도넛",
+  piecewise: "구간별 직선",
   fixtures: "22종 픽스처",
 };
 
@@ -301,9 +302,9 @@ function rerenderGridInteractive() {
 }
 
 function isInteractiveSpec(spec: KiceChartSpec): boolean {
-  if (spec.type === "kice-bar" || spec.type === "kice-pyramid" || spec.type === "kice-combo") return true;
+  if (spec.type === "kice-bar" || spec.type === "kice-pyramid" || spec.type === "kice-combo" || spec.type === "kice-pie" || spec.type === "kice-line") return true;
   if (spec.type === "kice-panel") {
-    return spec.panels.some((p) => p.type === "kice-bar" || p.type === "kice-pyramid" || p.type === "kice-combo");
+    return spec.panels.some((p) => p.type === "kice-bar" || p.type === "kice-pyramid" || p.type === "kice-combo" || p.type === "kice-pie" || p.type === "kice-line");
   }
   return false;
 }

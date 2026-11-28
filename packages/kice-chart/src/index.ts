@@ -75,7 +75,23 @@ export {
   type KiceBarSegment,
   type KiceBarConnector,
 } from "./charts/bar";
-export { renderKiceLine } from "./charts/line";
+export {
+  renderKiceLine,
+  computeKiceLineLayout,
+  animatedDashArray,
+  compileSeriesGeometry,
+  resolveSeriesPoints,
+  sampleSeriesAtDataX,
+  type KiceLineLayout,
+  type KiceLineSeriesLayout,
+  type KiceLineStop,
+  type KiceLineStopEntry,
+  type CompiledSeriesGeometry,
+  type CompiledLineRun,
+  type CompiledSegment,
+  type CompiledJump,
+  type ResolvedLinePoint,
+} from "./charts/line";
 export { renderKiceScatter } from "./charts/scatter";
 export {
   renderKicePyramid,
@@ -84,7 +100,13 @@ export {
   type KicePyramidPanelLayout,
   type KicePyramidBar,
 } from "./charts/pyramid";
-export { renderKicePie } from "./charts/pie";
+export {
+  renderKicePie,
+  computeKicePieLayout,
+  type KicePieLayout,
+  type KicePiePlotLayout,
+  type KicePieSliceLayout,
+} from "./charts/pie";
 export { renderKicePhase } from "./charts/phase";
 export { renderKiceEnergyLevel } from "./charts/energyLevel";
 export { renderKicePolar } from "./charts/polar";
@@ -134,6 +156,8 @@ export type {
   KiceBarValueBreak,
   KiceLineSpec,
   KiceLineSeries,
+  KiceLineSegmentKind,
+  KiceBoxAxisIndicators,
   KiceXYPoint,
   KiceScatterSpec,
   KiceScatterSeries,
@@ -183,4 +207,5 @@ export type {
   KiceTableSpec,
   KicePanelSpec,
   KiceArrowAnnotation,
+  KiceSpanAnnotation,
 } from "./spec/types";

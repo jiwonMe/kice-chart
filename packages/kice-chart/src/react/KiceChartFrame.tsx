@@ -150,7 +150,10 @@ export function KiceChartFrame(props: KiceChartFrameProps) {
 
   const activeEvent = c.active !== null ? events[c.active] ?? null : null;
   const tip = c.showTooltip && props.renderTip !== false ? props.tip : null;
-  const scale = tip && svgRef.current && width > 0 ? svgRef.current.getBoundingClientRect().width / width || 1 : 1;
+  // Use untransformed local CSS layout width (clientWidth) so tooltips stay pixel-accurate
+  // both in responsive containers AND inside CSS-scaled pan/zoom canvases.
+  const localW = tip ? c.node?.clientWidth || svgRef.current?.clientWidth || 0 : 0;
+  const scale = tip && localW > 0 && width > 0 ? localW / width : 1;
   const customTip = typeof props.renderTip === "function" && activeEvent ? props.renderTip(activeEvent) : null;
 
   const live =

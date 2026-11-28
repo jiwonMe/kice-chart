@@ -4,6 +4,7 @@
 
 import { validatePie } from "./validatePie";
 import { validateBar } from "./validateBar";
+import { validateLine } from "./validateLine";
 import type { KiceChartSpec } from "./types";
 
 export interface KiceValidationIssue {
@@ -74,6 +75,8 @@ export function validateKiceSpec(spec: unknown): KiceValidationResult {
         validateBar(typed, prefix, errors);
         break;
       case "kice-line":
+        validateLine(typed, prefix, errors);
+        break;
       case "kice-scatter":
       case "kice-ts-diagram":
       case "kice-area":
