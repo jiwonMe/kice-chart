@@ -3,7 +3,8 @@ import { measureYAxisMargin, renderNumericXAxis, renderNumericYAxis, type Resolv
 import { createKatexRenderer, createMathJaxRenderer, extractTex, texToKiceInline, type KiceMathRenderer } from "../src/core/math";
 import { scaleLinear } from "../src/core/scale";
 import { DefsRegistry, el, isSvgElement, serializeSvg, type SvgChild, type SvgElement } from "../src/core/svg";
-import { kicePrintTheme as theme, type KiceTheme } from "../src/core/theme";
+import { KICE_MATH_FONT, kicePrintTheme as theme, type KiceTheme } from "../src/core/theme";
+import { richText } from "../src/core/text";
 import { renderKiceChart } from "../src/spec/render";
 import type { KiceAxisSpec, KiceAxisTitleRenderer } from "../src/spec/types";
 
@@ -312,5 +313,20 @@ describe("TeX math & pluggable MathJax / KaTeX / custom renderers", () => {
       },
     });
     expect(perAxis.map(serializeSvg).join("")).toContain("kc-per-axis-title");
+  });
+
+  it("keeps KICE_MATH_FONT valid unquoted CSS identifiers and applies unified textScaleX (장평) while keeping circled glyphs circular", () => {
+    // Unquoted integer tokens (e.g. "LM Roman 10") invalidate the entire CSS font-family declaration in browsers.
+    for (const family of KICE_MATH_FONT.split(",").map((s) => s.trim())) {
+      expect(family).not.toMatch(/(?:^|\s)\d/);
+    }
+    const num = richText("150", { x: 40, y: 20, anchor: "end", theme });
+    expect(num.attrs.transform).toBe("translate(40, 20) scale(0.92, 1) translate(-40, -20)");
+    const ko = richText("생성 엔탈피", { x: 40, y: 20, anchor: "middle", theme });
+    expect(ko.attrs.transform).toBe("translate(40, 20) scale(0.92, 1) translate(-40, -20)");
+    const unscaled = richText("150", { x: 40, y: 20, anchor: "end", theme: { ...theme, textScaleX: 1 } });
+    expect(unscaled.attrs.transform).toBeUndefined();
+    const circled = richText("㉠", { x: 40, y: 20, anchor: "middle", theme });
+    expect(circled.attrs.transform).toBeUndefined();
   });
 });

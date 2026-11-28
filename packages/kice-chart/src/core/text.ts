@@ -11,7 +11,7 @@
  * - Vector circled Hangul badges for ㉠㉡㉢㉣
  */
 
-import { el, type SvgChild, type SvgElement } from "./svg";
+import { el, n, type SvgChild, type SvgElement } from "./svg";
 import type { KiceFontVoice, KiceTheme } from "./theme";
 
 /** Format a numeric tick label with typographic minus sign (−) and optional decimal precision */
@@ -89,7 +89,7 @@ function measurePlainChars(plain: string, fontSize: number): number {
     } else if (ch === "−" || ch === "-" || ch === "+") {
       w += fontSize * 0.56;
     } else if (cp >= 0x30 && cp <= 0x39) {
-      w += fontSize * 0.48;
+      w += fontSize * 0.45;
     } else {
       w += fontSize * 0.52;
     }
@@ -98,7 +98,7 @@ function measurePlainChars(plain: string, fontSize: number): number {
 }
 
 /** Estimate rendered text width in px for Hangul, Latin, numerals, subscripts/superscripts, and math symbols */
-export function measureText(text: string, fontSize: number, weight = 400): number {
+export function measureText(text: string, fontSize: number, weight = 400, scaleX = 0.92): number {
   const tokenRe = /(\*[^*]+\*|[_^](?:\{[^}]+\}|[A-Za-z0-9+-]))/g;
   let w = 0;
   let last = 0;
@@ -119,7 +119,8 @@ export function measureText(text: string, fontSize: number, weight = 400): numbe
   if (last < text.length) {
     w += measurePlainChars(text.slice(last), fontSize);
   }
-  return weight >= 600 ? w * 1.04 : w;
+  const scaled = isCircledSymbol(text) ? w : w * scaleX;
+  return weight >= 600 ? scaled * 1.04 : scaled;
 }
 
 /** Strip inline math markup (*x*, _sub, ^sup) for plain width measurement */
@@ -344,6 +345,8 @@ export interface RichTextOpts {
   voice?: KiceFontVoice;
   theme: KiceTheme;
   italic?: boolean;
+  /** Optional horizontal scale (장평) override; defaults to `theme.textScaleX` (standalone circled glyphs stay 1:1). */
+  scaleX?: number;
   /** Optional white text halo (for labels inside dark pie slices or over gridlines) */
   halo?: boolean;
   haloWidth?: number;
@@ -352,6 +355,7 @@ export interface RichTextOpts {
 export function richText(text: string, opts: RichTextOpts): SvgElement {
   const size = opts.size ?? opts.theme.fontSize.tick;
   const children = renderRichTextChildren(text, opts.theme, size, opts.voice);
+  const scaleX = opts.scaleX ?? opts.theme.textScaleX ?? 1;
   const attrs: Record<string, string | number | undefined> = {
     x: opts.x,
     y: opts.y,
@@ -365,6 +369,9 @@ export function richText(text: string, opts: RichTextOpts): SvgElement {
     "font-family": opts.fontFamily ?? opts.theme.hangulSerifFont,
     fill: opts.fill ?? opts.theme.ink,
   };
+  if (scaleX > 0 && scaleX !== 1 && !isCircledSymbol(text)) {
+    attrs.transform = `translate(${n(opts.x)}, ${n(opts.y)}) scale(${n(scaleX)}, 1) translate(${n(-opts.x)}, ${n(-opts.y)})`;
+  }
   if (opts.halo) {
     attrs.stroke = opts.theme.paper;
     attrs["stroke-width"] = opts.haloWidth ?? 3.4;

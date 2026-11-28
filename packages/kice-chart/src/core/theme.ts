@@ -51,6 +51,8 @@ export interface KiceTheme {
   mathFontFamily: string;
   /** Letter spacing for Latin Modern Math runs (tightens wide OpenType Math side-bearings) */
   mathLetterSpacing: string;
+  /** Global horizontal text scale / 장평 (default 0.92, matching KICE exam typesetting; set 1 to disable). Circled glyphs stay circular. */
+  textScaleX?: number;
   /** Vertical baseline-shift for Latin Modern Math runs to optically align with SM중명조 */
   mathBaselineShift: string;
   /** Vertical baseline-shift for Gothic Korean runs (AppleGothic/신명중고딕) to optically align with SM중명조 */
@@ -81,7 +83,7 @@ export interface KiceTheme {
 
 // Unquoted CSS font-family lists work identically in browsers AND resvg/usvg (which skips quoted fallback lists)
 export const KICE_MATH_FONT =
-  "Latin Modern Math, Latin Modern Math 10, LM Roman 10, Latin Modern Roman, CMU Serif, STIX Two Text, Times New Roman, Georgia, serif";
+  "Latin Modern Math, Latin Modern Roman, CMU Serif, STIX Two Text, Times New Roman, Georgia, serif";
 export const KICE_HANGUL_SERIF_FONT =
   "SM JMyungJo Std, SM중명조 Std, SM중명조, 신명중명조, KoPubWorldBatang, Hakgyoansim Bareonbatang, AppleMyungjo, Nanum Myeongjo, Noto Serif KR, Batang, serif";
 export const KICE_HANGUL_GOTHIC_FONT =
@@ -124,6 +126,7 @@ export const kicePrintTheme: KiceTheme = {
   fontFamily: KICE_SERIF_FONT,
   mathFontFamily: KICE_MATH_FONT,
   mathLetterSpacing: "-0.03em",
+  textScaleX: 0.92,
   mathBaselineShift: "-0.035em",
   gothicBaselineShift: "-0.05em",
   hangulSerifFont: KICE_HANGUL_SERIF_FONT,
