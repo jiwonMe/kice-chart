@@ -5,7 +5,7 @@ import { resolveKiceTheme, type KiceTheme } from "../core/theme";
 import type { KiceLineSpec } from "../spec/types";
 import { KiceChartFrame } from "./KiceChartFrame";
 import type { Mark } from "./motion";
-import { SvgAstList } from "./svgAst";
+import { renderSvgChild, SvgAstList } from "./svgAst";
 import type { KiceBaseReactProps, KiceChartEvent, KiceTooltipData, KiceTooltipRow } from "./types";
 import { useKiceChart } from "./useKiceChart";
 import { useMotion } from "./useMotion";
@@ -258,10 +258,18 @@ export function KiceLineChart(props: KiceLineChartProps) {
                   />
                 );
               })}
-              {s.milestoneNodes.length > 0 || s.markerNodes.length > 0 ? (
+              {s.milestoneNodes.length > 0 ? (
                 <g opacity={n(detailFade)}>
                   <SvgAstList nodes={s.milestoneNodes} />
-                  <SvgAstList nodes={s.markerNodes} />
+                </g>
+              ) : null}
+              {s.timedMarkers.length > 0 ? (
+                <g>
+                  {s.timedMarkers.map((tm, mi) => {
+                    const reached = prog >= 0.999 || (prog > 0.005 && penDist >= tm.arcOffset - 0.5);
+                    if (!reached) return null;
+                    return renderSvgChild(tm.node, `tm-${mi}`);
+                  })}
                 </g>
               ) : null}
             </g>

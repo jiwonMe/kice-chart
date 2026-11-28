@@ -1,0 +1,116 @@
+{
+  "type": "kice-scatter",
+  "width": 380,
+  "height": 330,
+  "frame": "box",
+  "leftNote": "(2021)",
+  "source": "(통계청)",
+  "series": [
+    {
+      "marker": "circle",
+      "markerRadius": 4,
+      "points": [
+        {
+          "x": 3.8,
+          "y": 17.5,
+          "label": "(가)",
+          "labelOffset": [
+            -2,
+            13
+          ]
+        },
+        {
+          "x": 21.3,
+          "y": 14.8,
+          "label": "(나)",
+          "labelOffset": [
+            4,
+            13
+          ]
+        },
+        {
+          "x": 18.6,
+          "y": 1.5,
+          "label": "(다)",
+          "labelOffset": [
+            -6,
+            -13
+          ]
+        },
+        {
+          "x": 8.6,
+          "y": 0.3,
+          "label": "(라)",
+          "labelOffset": [
+            -4,
+            -14
+          ]
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      25
+    ],
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25
+    ],
+    "grid": true,
+    "unit": "(%)",
+    "label": "2차 산업",
+    "tickDir": "in"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      20
+    ],
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20
+    ],
+    "grid": true,
+    "unit": "(%)",
+    "label": "1차 산업",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "center"
+    },
+    "tickDir": "in"
+  },
+  "theme": {
+    "gridDash": "3.5 2.5",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 19,
+      "unit": 17.5,
+      "tick": 19,
+      "dataLabel": 18.5,
+      "legend": 17,
+      "footnote": 15,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1.25,
+      "axis": 1.35,
+      "zeroLine": 1.2,
+      "grid": 0.95,
+      "tick": 1.05,
+      "dataLine": 2.3,
+      "leader": 1,
+      "dropLine": 1,
+      "legendBox": 1.05
+    }
+  }
+}

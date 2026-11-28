@@ -1,0 +1,146 @@
+{
+  "type": "kice-scatter",
+  "width": 477,
+  "height": 297,
+  "frame": "axes",
+  "series": [
+    {
+      "label": "*l*",
+      "interactive": false,
+      "connect": true,
+      "marker": "none",
+      "strokeWidth": 2.6,
+      "points": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 325,
+          "y": 21125
+        }
+      ]
+    },
+    {
+      "label": "은하",
+      "marker": "circle",
+      "markerRadius": 4.3,
+      "points": [
+        {
+          "x": 100,
+          "y": 6500,
+          "label": "A",
+          "labelOffset": [
+            -10,
+            -10
+          ]
+        },
+        {
+          "x": 250,
+          "y": 19500,
+          "label": "B",
+          "labelOffset": [
+            0,
+            -13
+          ]
+        },
+        {
+          "x": 300,
+          "y": 19500,
+          "label": "C",
+          "labelOffset": [
+            0,
+            -13
+          ]
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      380
+    ],
+    "ticks": [
+      {
+        "value": 300,
+        "label": "300"
+      }
+    ],
+    "showOrigin": true,
+    "label": "거리(Mpc)",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      24000
+    ],
+    "ticks": [
+      {
+        "value": 6500,
+        "label": "6500"
+      }
+    ],
+    "label": "후퇴\n속도\n(km/s)",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "center"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 100,
+      "y": 6500
+    },
+    {
+      "kind": "dropline",
+      "x": 250,
+      "y": 19500
+    },
+    {
+      "kind": "dropline",
+      "x": 300,
+      "y": 19500
+    },
+    {
+      "kind": "callout",
+      "x": 175,
+      "y": 11375,
+      "dx": 24,
+      "dy": 14,
+      "text": "*l*",
+      "leader": true
+    }
+  ],
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.9,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  }
+}

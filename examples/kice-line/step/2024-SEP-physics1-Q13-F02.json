@@ -1,0 +1,127 @@
+{
+  "type": "kice-line",
+  "width": 345,
+  "height": 171,
+  "frame": "axes",
+  "series": [
+    {
+      "label": "유도 전류",
+      "curve": "step-open",
+      "strokeWidth": 3.2,
+      "points": [
+        [
+          0,
+          -1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          6,
+          -2
+        ],
+        [
+          8,
+          -2
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      9.2
+    ],
+    "ticks": [
+      {
+        "value": 2,
+        "label": "2*d*"
+      },
+      {
+        "value": 4,
+        "label": "4*d*"
+      },
+      {
+        "value": 6,
+        "label": "6*d*"
+      },
+      {
+        "value": 8,
+        "label": "8*d*"
+      }
+    ],
+    "crossZero": true,
+    "showOrigin": true,
+    "label": "*x*",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      -2.7,
+      2.9
+    ],
+    "ticks": [],
+    "label": "유도\n전류",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 2,
+      "y": 1,
+      "toX": false
+    },
+    {
+      "kind": "dropline",
+      "x": 4,
+      "y": 2,
+      "toX": false
+    },
+    {
+      "kind": "dropline",
+      "x": 6,
+      "y": -2,
+      "toX": false
+    },
+    {
+      "kind": "dropline",
+      "x": 8,
+      "y": -2,
+      "toY": false
+    }
+  ],
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.8,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  }
+}

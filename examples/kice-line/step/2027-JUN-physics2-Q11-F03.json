@@ -1,0 +1,122 @@
+{
+  "type": "kice-line",
+  "width": 240,
+  "height": 250,
+  "frame": "axes",
+  "gridBounds": {
+    "xMin": 0,
+    "xMax": 2,
+    "yMin": -1,
+    "yMax": 1
+  },
+  "series": [
+    {
+      "label": "*I*_2",
+      "curve": "step-open",
+      "strokeWidth": 3.2,
+      "points": [
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1.5,
+          0.5
+        ],
+        [
+          2,
+          0.5
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      2.6
+    ],
+    "ticks": [
+      {
+        "value": 0.5,
+        "label": ""
+      },
+      {
+        "value": 1,
+        "label": "*t*_0"
+      },
+      {
+        "value": 1.5,
+        "label": ""
+      },
+      {
+        "value": 2,
+        "label": "2*t*_0"
+      }
+    ],
+    "grid": true,
+    "crossZero": true,
+    "showOrigin": true,
+    "label": "*t*",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      -1.35,
+      1.5
+    ],
+    "ticks": [
+      {
+        "value": -1,
+        "label": "−*i*_0"
+      },
+      {
+        "value": -0.5,
+        "label": ""
+      },
+      {
+        "value": 0.5,
+        "label": ""
+      },
+      {
+        "value": 1,
+        "label": "*i*_0"
+      }
+    ],
+    "grid": true,
+    "label": "*I*_2",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.8,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  }
+}

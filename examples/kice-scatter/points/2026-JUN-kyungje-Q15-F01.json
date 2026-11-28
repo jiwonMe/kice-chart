@@ -1,0 +1,148 @@
+{
+  "type": "kice-scatter",
+  "width": 455,
+  "height": 345,
+  "frame": "axes",
+  "gridBounds": {
+    "xMin": 700,
+    "xMax": 1200,
+    "yMin": 700,
+    "yMax": 1200
+  },
+  "series": [
+    {
+      "marker": "circle",
+      "markerRadius": 4,
+      "points": [
+        {
+          "x": 800,
+          "y": 800,
+          "label": "C",
+          "labelOffset": [
+            -12,
+            0
+          ]
+        },
+        {
+          "x": 1000,
+          "y": 1000,
+          "label": "E",
+          "labelOffset": [
+            10,
+            12
+          ]
+        },
+        {
+          "x": 1000,
+          "y": 1100,
+          "label": "A",
+          "labelOffset": [
+            -12,
+            0
+          ]
+        },
+        {
+          "x": 1100,
+          "y": 1000,
+          "label": "B",
+          "labelOffset": [
+            12,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      700,
+      1340
+    ],
+    "ticks": [
+      800,
+      900,
+      1000,
+      1100,
+      1200
+    ],
+    "grid": true,
+    "axisBreak": true,
+    "label": "원/100엔",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      700,
+      1270
+    ],
+    "ticks": [
+      800,
+      900,
+      1000,
+      1100,
+      1200
+    ],
+    "grid": true,
+    "axisBreak": true,
+    "label": "원/달러",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "arrow",
+      "x1": 800,
+      "y1": 800,
+      "x2": 1000,
+      "y2": 1000,
+      "startDot": false,
+      "endDot": false
+    },
+    {
+      "kind": "arrow",
+      "x1": 1000,
+      "y1": 1000,
+      "x2": 1000,
+      "y2": 1100,
+      "startDot": false,
+      "endDot": false
+    },
+    {
+      "kind": "arrow",
+      "x1": 1000,
+      "y1": 1000,
+      "x2": 1100,
+      "y2": 1000,
+      "startDot": false,
+      "endDot": false
+    }
+  ],
+  "theme": {
+    "gridDash": "3.5 2.5",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 19,
+      "unit": 17.5,
+      "tick": 19,
+      "dataLabel": 18.5,
+      "legend": 17,
+      "footnote": 15,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1.25,
+      "axis": 1.35,
+      "zeroLine": 1.2,
+      "grid": 0.95,
+      "tick": 1.05,
+      "dataLine": 2.3,
+      "leader": 1,
+      "dropLine": 1,
+      "legendBox": 1.05
+    }
+  }
+}

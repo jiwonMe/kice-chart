@@ -1,0 +1,108 @@
+{
+  "type": "kice-line",
+  "width": 420,
+  "height": 295,
+  "frame": "axes",
+  "series": [
+    {
+      "label": "환율",
+      "lineStyle": "solid",
+      "strokeWidth": 2.3,
+      "marker": "circle",
+      "markerRadius": 3.7,
+      "points": [
+        [
+          1,
+          5.2
+        ],
+        [
+          2,
+          2.8
+        ],
+        [
+          3,
+          7.6
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      4.1
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": "t"
+      },
+      {
+        "value": 2,
+        "label": "t+1"
+      },
+      {
+        "value": 3,
+        "label": "t+2"
+      }
+    ],
+    "showOrigin": true,
+    "label": "연도(년)",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      9.6
+    ],
+    "ticks": [],
+    "axisBreak": true,
+    "label": "환율\n(원/달러)",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 1,
+      "y": 5.2
+    },
+    {
+      "kind": "dropline",
+      "x": 2,
+      "y": 2.8
+    },
+    {
+      "kind": "dropline",
+      "x": 3,
+      "y": 7.6
+    }
+  ],
+  "theme": {
+    "gridDash": "3.5 2.5",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 19,
+      "unit": 17.5,
+      "tick": 19,
+      "dataLabel": 18.5,
+      "legend": 17,
+      "footnote": 15,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1.25,
+      "axis": 1.35,
+      "zeroLine": 1.2,
+      "grid": 0.95,
+      "tick": 1.05,
+      "dataLine": 2.3,
+      "leader": 1,
+      "dropLine": 1,
+      "legendBox": 1.05
+    }
+  }
+}

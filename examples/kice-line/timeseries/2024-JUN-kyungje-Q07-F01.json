@@ -1,0 +1,168 @@
+{
+  "type": "kice-line",
+  "width": 555,
+  "height": 290,
+  "frame": "axes",
+  "series": [
+    {
+      "label": "(가)",
+      "lineStyle": "dashed",
+      "strokeWidth": 2.1,
+      "marker": "circle-open",
+      "markerRadius": 3.7,
+      "points": [
+        {
+          "x": 1,
+          "y": 70,
+          "label": "70",
+          "labelOffset": [
+            0,
+            -13
+          ]
+        },
+        {
+          "x": 2,
+          "y": 80,
+          "label": "80",
+          "labelOffset": [
+            0,
+            -13
+          ]
+        },
+        {
+          "x": 3,
+          "y": 75,
+          "label": "75",
+          "labelOffset": [
+            0,
+            -13
+          ]
+        }
+      ]
+    },
+    {
+      "label": "(나)",
+      "lineStyle": "dashed",
+      "strokeWidth": 2.1,
+      "marker": "square",
+      "markerRadius": 3.7,
+      "points": [
+        {
+          "x": 1,
+          "y": 60,
+          "label": "60",
+          "labelOffset": [
+            0,
+            14
+          ]
+        },
+        {
+          "x": 2,
+          "y": 70,
+          "label": "70",
+          "labelOffset": [
+            0,
+            14
+          ]
+        },
+        {
+          "x": 3,
+          "y": 70,
+          "label": "70",
+          "labelOffset": [
+            0,
+            14
+          ]
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      4.3
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": "t"
+      },
+      {
+        "value": 2,
+        "label": "t+1"
+      },
+      {
+        "value": 3,
+        "label": "t+2"
+      }
+    ],
+    "label": "연도(년)",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      40,
+      100
+    ],
+    "ticks": [
+      50,
+      60,
+      70,
+      80,
+      90
+    ],
+    "axisBreak": true,
+    "unit": "(%)",
+    "tickDir": "in"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 1,
+      "y": 70,
+      "toY": false
+    },
+    {
+      "kind": "dropline",
+      "x": 2,
+      "y": 80,
+      "toY": false
+    },
+    {
+      "kind": "dropline",
+      "x": 3,
+      "y": 75,
+      "toY": false
+    }
+  ],
+  "legend": {
+    "position": "bottom-right",
+    "framed": true,
+    "layout": "column"
+  },
+  "theme": {
+    "gridDash": "3.5 2.5",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 19,
+      "unit": 17.5,
+      "tick": 19,
+      "dataLabel": 18.5,
+      "legend": 17,
+      "footnote": 15,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1.25,
+      "axis": 1.35,
+      "zeroLine": 1.2,
+      "grid": 0.95,
+      "tick": 1.05,
+      "dataLine": 2.3,
+      "leader": 1,
+      "dropLine": 1,
+      "legendBox": 1.05
+    }
+  }
+}

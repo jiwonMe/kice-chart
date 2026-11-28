@@ -1,0 +1,110 @@
+{
+  "type": "kice-scatter",
+  "width": 425,
+  "height": 285,
+  "frame": "axes",
+  "series": [
+    {
+      "marker": "circle",
+      "markerRadius": 4,
+      "points": [
+        {
+          "x": -1.4,
+          "y": 1.8,
+          "label": "A",
+          "labelOffset": [
+            -12,
+            0
+          ]
+        },
+        {
+          "x": -1.4,
+          "y": -1.8,
+          "label": "B",
+          "labelOffset": [
+            -12,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      -3.2,
+      3.2
+    ],
+    "ticks": [],
+    "crossZero": true,
+    "arrowStart": true,
+    "showOrigin": true,
+    "label": "거래량 변화율(%)",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      -3.2,
+      3.2
+    ],
+    "ticks": [],
+    "crossZero": true,
+    "arrowStart": true,
+    "label": "가격 변화율(%)",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": 0.45,
+      "y": 2.9,
+      "text": "(+)"
+    },
+    {
+      "kind": "callout",
+      "x": 0.45,
+      "y": -2.9,
+      "text": "(−)"
+    },
+    {
+      "kind": "callout",
+      "x": -2.7,
+      "y": -0.55,
+      "text": "(−)"
+    },
+    {
+      "kind": "callout",
+      "x": 2,
+      "y": -0.55,
+      "text": "(+)"
+    }
+  ],
+  "theme": {
+    "gridDash": "3.5 2.5",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 19,
+      "unit": 17.5,
+      "tick": 19,
+      "dataLabel": 18.5,
+      "legend": 17,
+      "footnote": 15,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1.25,
+      "axis": 1.35,
+      "zeroLine": 1.2,
+      "grid": 0.95,
+      "tick": 1.05,
+      "dataLine": 2.3,
+      "leader": 1,
+      "dropLine": 1,
+      "legendBox": 1.05
+    }
+  }
+}

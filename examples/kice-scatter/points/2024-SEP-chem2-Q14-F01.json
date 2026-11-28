@@ -1,0 +1,122 @@
+{
+  "type": "kice-scatter",
+  "width": 414,
+  "height": 363,
+  "frame": "axes",
+  "series": [
+    {
+      "marker": "circle",
+      "markerRadius": 4.3,
+      "points": [
+        {
+          "x": 0.2,
+          "y": 2,
+          "label": "Ⅰ",
+          "labelOffset": [
+            10,
+            -10
+          ]
+        },
+        {
+          "x": 0.4,
+          "y": 1,
+          "label": "Ⅱ",
+          "labelOffset": [
+            10,
+            -10
+          ]
+        },
+        {
+          "x": 0.6,
+          "y": 3,
+          "label": "Ⅲ",
+          "labelOffset": [
+            10,
+            -10
+          ]
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      0.72
+    ],
+    "ticks": [
+      0.2,
+      0.4,
+      0.6
+    ],
+    "label": "초기 A(*g*)의 양(mol)",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      3.8
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": "*a*"
+      },
+      {
+        "value": 2,
+        "label": "2*a*"
+      },
+      {
+        "value": 3,
+        "label": "3×10^{-4}"
+      }
+    ],
+    "label": "초기 반응\n속도(M·s^{-1})",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 0.2,
+      "y": 2
+    },
+    {
+      "kind": "dropline",
+      "x": 0.4,
+      "y": 1
+    },
+    {
+      "kind": "dropline",
+      "x": 0.6,
+      "y": 3
+    }
+  ],
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.9,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  }
+}

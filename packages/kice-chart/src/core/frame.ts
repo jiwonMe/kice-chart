@@ -8,7 +8,7 @@
  */
 
 import { minorTicksBetween, type BandScale, type LinearScale } from "./scale";
-import { registerAxisArrowMarker } from "./patterns";
+import { registerAxisArrowMarker, registerStartArrowMarker } from "./patterns";
 import { resolveAxisTitle } from "./axisTitle";
 import { extractTex, renderMath } from "./math";
 import { crisp, DefsRegistry, el, n, serializeSvg, type SvgChild, type SvgElement } from "./svg";
@@ -153,15 +153,17 @@ export function renderNumericYAxis(opts: {
   gridRange?: [number, number];
   /** Optional Y pixel of an internal zero X-axis (`crossZero`) so bottom-edge negative gridlines still draw */
   xAxisY?: number;
+  /** Optional custom X pixel for an internal zero Y-axis (`yAxis.crossZero`) */
+  axisXOverride?: number;
 }): { grid: SvgElement[]; axis: SvgElement[] } {
   const { scale, ticks, axis, side, plot, frame, theme, defs } = opts;
   const isRight = side === "right";
-  const axisX = isRight ? plot.x + plot.w : plot.x;
+  const axisX = opts.axisXOverride ?? (isRight ? plot.x + plot.w : plot.x);
   const gridX0 = opts.gridRange ? opts.gridRange[0] : plot.x;
   const gridX1 = opts.gridRange ? opts.gridRange[1] : plot.x + plot.w;
   const tickDir = axis?.tickDir ?? "in";
-  const tickLen = tickDir === "none" ? 0 : 3.5;
-  const minorLen = tickDir === "none" ? 0 : 2.2;
+  const tickLen = tickDir === "none" ? 0 : tickDir === "cross" ? 4.2 : 3.5;
+  const minorLen = tickDir === "none" ? 0 : tickDir === "cross" ? 3.2 : 2.2;
   const sign = (isRight ? -1 : 1) * (tickDir === "out" ? -1 : 1);
 
   const sides = resolveFrameSides(frame);
@@ -198,9 +200,9 @@ export function renderNumericYAxis(opts: {
     if (tickLen > 0) {
       axisNodes.push(
         el("line", {
-          x1: crisp(axisX),
+          x1: tickDir === "cross" ? crisp(axisX) - tickLen : crisp(axisX),
           y1: cy,
-          x2: crisp(axisX) + sign * tickLen,
+          x2: tickDir === "cross" ? crisp(axisX) + tickLen : crisp(axisX) + sign * tickLen,
           y2: cy,
           stroke: theme.ink,
           "stroke-width": theme.stroke.tick,
@@ -263,14 +265,16 @@ export function renderNumericYAxis(opts: {
   const axisTop = hasArrow ? plot.y - 10 : plot.y;
   if (hasArrow) {
     const arrowId = registerAxisArrowMarker(defs, theme);
+    const startArrowId = axis?.arrowStart ? registerStartArrowMarker(defs, theme, "axis-arrow-start", theme.axisArrowScale ?? 2) : null;
     axisNodes.push(
       el("line", {
         x1: crisp(axisX),
-        y1: crisp(plot.y + plot.h),
+        y1: crisp(plot.y + plot.h + (axis?.arrowStart ? 10 : 0)),
         x2: crisp(axisX),
         y2: crisp(axisTop),
         stroke: theme.ink,
         "stroke-width": theme.stroke.axis,
+        "marker-start": startArrowId ? `url(#${startArrowId})` : undefined,
         "marker-end": `url(#${arrowId})`,
       }),
     );
@@ -395,6 +399,8 @@ export function renderNumericXAxis(opts: {
   defs: DefsRegistry;
   /** Optional custom axisY override (used when axis.crossZero places X-axis at y=0 inside plot) */
   axisYOverride?: number;
+  /** Optional custom origin X pixel (used when yAxis.crossZero places Y-axis at x=0 inside plot) */
+  originX?: number;
   /** Optional vertical pixel extent `[y0, y1]` for gridlines (defaults to `[plot.y, plot.y + plot.h]`) */
   gridRange?: [number, number];
 }): { grid: SvgElement[]; axis: SvgElement[] } {
@@ -448,12 +454,14 @@ export function renderNumericXAxis(opts: {
       );
     }
 
+    const tickOffsetDown = Math.max(tickDir === "out" ? tickLen + 10 : tickDir === "cross" ? 15 : 13, theme.fontSize.tick * (tickDir === "cross" ? 0.8 : 0.72));
+    const tickOffsetUp = Math.max(tickDir === "out" ? tickLen + 8 : 11, theme.fontSize.tick * 0.68);
     if (!axis?.hideLabels && !(axis?.hideZero && t.value === 0)) {
       axisNodes.push(
         renderTickLabel(
           t.label,
           px,
-          isTop ? axisY - (tickDir === "out" ? tickLen + 8 : 11) : axisY + (tickDir === "out" ? tickLen + 10 : tickDir === "cross" ? 15 : 13),
+          isTop ? axisY - tickOffsetUp : axisY + tickOffsetDown,
           "middle",
           theme,
         ),
@@ -484,14 +492,16 @@ export function renderNumericXAxis(opts: {
 
   if (frame === "axes" && !isTop && axis?.arrow !== false) {
     const arrowId = registerAxisArrowMarker(defs, theme);
+    const startArrowId = axis?.arrowStart ? registerStartArrowMarker(defs, theme, "axis-arrow-start", theme.axisArrowScale ?? 2) : null;
     axisNodes.push(
       el("line", {
-        x1: crisp(plot.x),
+        x1: crisp(plot.x - (axis?.arrowStart ? 10 : 0)),
         y1: crisp(axisY),
         x2: crisp(plot.x + plot.w + 10),
         y2: crisp(axisY),
         stroke: theme.ink,
         "stroke-width": theme.stroke.axis,
+        "marker-start": startArrowId ? `url(#${startArrowId})` : undefined,
         "marker-end": `url(#${arrowId})`,
       }),
     );
@@ -512,12 +522,17 @@ export function renderNumericXAxis(opts: {
     );
   }
 
+  const originOffset = Math.max(12, theme.fontSize.tick * 0.68);
+  const xTickDown = Math.max(tickDir === "out" ? tickLen + 10 : tickDir === "cross" ? 15 : 13, theme.fontSize.tick * (tickDir === "cross" ? 0.8 : 0.72));
+  const xTitleDown = Math.max(35, xTickDown + theme.fontSize.tick * 0.55 + theme.fontSize.axisLabel * 0.65);
+
   // Optional origin "0" label at bottom-left / zero-cross intersection
   if (axis?.showOrigin) {
+    const ox = opts.originX ?? plot.x;
     axisNodes.push(
       richText("0", {
-        x: plot.x - 8,
-        y: opts.axisYOverride !== undefined ? axisY : axisY + 12,
+        x: ox - 8,
+        y: opts.axisYOverride !== undefined ? (opts.originX !== undefined ? axisY + originOffset : axisY) : axisY + originOffset,
         anchor: "end",
         baseline: "central",
         size: theme.fontSize.tick,
@@ -535,7 +550,7 @@ export function renderNumericXAxis(opts: {
     axisNodes.push(
       richText(axis.unit, {
         x: unitX,
-        y: isTop ? axisY - 11 : axisY + 13,
+        y: isTop ? axisY - Math.max(11, theme.fontSize.tick * 0.68) : axisY + xTickDown,
         anchor: "start",
         baseline: "central",
         size: theme.fontSize.unit,
@@ -550,15 +565,16 @@ export function renderNumericXAxis(opts: {
     const [dx, dy] = axis.labelLayout?.offset ?? [0, 0];
     const ly = isTop
       ? axisY - (axis.hideLabels ? 16 : 33) - xTitle.height / 2
-      : axisY + (axis.hideLabels ? 18 : 35) - xTitle.height / 2;
+      : axisY + (axis.hideLabels ? Math.max(18, theme.fontSize.axisLabel * 0.9) : xTitleDown) - xTitle.height / 2;
     axisNodes.push(xTitle.render(plot.x + plot.w / 2 + dx, ly + dy));
   } else if (axis?.label) {
-    const isShortSymbol = frame === "axes" && measureText(axis.label, theme.fontSize.axisLabel) <= 36;
+    const isShortSymbol = frame === "axes" && measureText(axis.label, theme.fontSize.axisLabel) <= Math.max(36, theme.fontSize.axisLabel * 2.25);
+    const hasVisibleTicks = !axis.hideLabels && ticks.some((t) => Boolean(t.label));
     const ly = isTop
       ? axisY - (axis.hideLabels ? 16 : 33)
-      : opts.axisYOverride !== undefined || isShortSymbol
-        ? axisY + (tickDir === "cross" ? 16 : 14)
-        : axisY + (axis.hideLabels ? 18 : 35);
+      : opts.axisYOverride !== undefined || isShortSymbol || !hasVisibleTicks
+        ? axisY + Math.max(tickDir === "cross" ? 16 : 14, theme.fontSize.axisLabel * 0.78)
+        : axisY + xTitleDown;
     axisNodes.push(
       richText(axis.label, {
         x: frame === "axes" ? plot.x + plot.w + 8 : plot.x + plot.w / 2,
@@ -865,7 +881,7 @@ export function buildKiceChromeNodes(opts: {
             anchor: "end",
             baseline: "central",
             size: theme.fontSize.footnote,
-            voice: spec.sourceVoice ?? "serif",
+            voice: spec.sourceVoice ?? theme.defaultVoice,
             theme,
           }),
         );
@@ -881,7 +897,7 @@ export function buildKiceChromeNodes(opts: {
           anchor: "start",
           baseline: "central",
           size: theme.fontSize.footnote,
-          voice: "serif",
+          voice: theme.defaultVoice,
           theme,
         }),
       );
@@ -894,7 +910,7 @@ export function buildKiceChromeNodes(opts: {
           anchor: "end",
           baseline: "central",
           size: theme.fontSize.footnote,
-          voice: spec.sourceVoice ?? "serif",
+          voice: spec.sourceVoice ?? theme.defaultVoice,
           theme,
         }),
       );

@@ -1,0 +1,157 @@
+{
+  "type": "kice-scatter",
+  "width": 405,
+  "height": 330,
+  "frame": "box",
+  "series": [
+    {
+      "marker": "circle",
+      "markerRadius": 4.3,
+      "points": [
+        {
+          "x": 0,
+          "y": -2
+        },
+        {
+          "x": 1,
+          "y": 2.7
+        },
+        {
+          "x": 2,
+          "y": 0.8
+        },
+        {
+          "x": 3,
+          "y": -7
+        },
+        {
+          "x": 4,
+          "y": -0.8
+        },
+        {
+          "x": 5,
+          "y": 1.7
+        },
+        {
+          "x": 6,
+          "y": 5.5
+        },
+        {
+          "x": 7,
+          "y": -0.5
+        },
+        {
+          "x": 8,
+          "y": 1.5
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      -0.4,
+      8.6
+    ],
+    "ticks": [
+      {
+        "value": 0,
+        "label": "Y"
+      },
+      {
+        "value": 1,
+        "label": ""
+      },
+      {
+        "value": 2,
+        "label": ""
+      },
+      {
+        "value": 3,
+        "label": "Y+3"
+      },
+      {
+        "value": 4,
+        "label": ""
+      },
+      {
+        "value": 5,
+        "label": ""
+      },
+      {
+        "value": 6,
+        "label": "Y+6"
+      },
+      {
+        "value": 7,
+        "label": ""
+      },
+      {
+        "value": 8,
+        "label": ""
+      }
+    ],
+    "label": "시간(년)",
+    "tickDir": "in"
+  },
+  "yAxis": {
+    "domain": [
+      -10,
+      10
+    ],
+    "ticks": [
+      -10,
+      -5,
+      0,
+      5,
+      10
+    ],
+    "label": "수증기량 편차",
+    "unit": "(kg/m^2)",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "center"
+    },
+    "tickDir": "in"
+  },
+  "annotations": [
+    {
+      "kind": "event",
+      "x": 3,
+      "position": "top",
+      "label": "A",
+      "guide": true
+    },
+    {
+      "kind": "event",
+      "x": 6,
+      "position": "top",
+      "label": "B",
+      "guide": true
+    }
+  ],
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.9,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  }
+}

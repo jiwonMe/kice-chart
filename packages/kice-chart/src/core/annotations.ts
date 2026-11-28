@@ -19,6 +19,8 @@ export interface AnnotationContext {
   plotH: number;
   /** Pixel Y of the X-axis (equals `yScale(0)` when `crossZero` is true, otherwise `plotY + plotH`) */
   xAxisY?: number;
+  /** Pixel X of the Y-axis (equals `xScale(0)` when `yAxis.crossZero` is true, otherwise `plotX`) */
+  yAxisX?: number;
   xToPx: (x: number | string) => number | undefined;
   yToPx: (y: number, axis?: "y" | "y2") => number | undefined;
   theme: KiceTheme;
@@ -94,7 +96,7 @@ export function renderAnnotationsUnder(annotations: readonly KiceAnnotation[] | 
       const cy = crisp(py);
       const toX = ann.toX !== false;
       const toY = ann.toY !== false;
-      const yAxisX = ann.axis === "y2" ? plotX + plotW : plotX;
+      const yAxisX = ann.axis === "y2" ? plotX + plotW : (ctx.yAxisX ?? plotX);
       if (toY) {
         out.push(
           el("line", {
@@ -149,6 +151,23 @@ export function renderAnnotationsUnder(annotations: readonly KiceAnnotation[] | 
           }),
         );
       }
+    } else if (ann.kind === "event" && ann.guide) {
+      const gx = xToPx(ann.x);
+      if (gx === undefined) continue;
+      const isTop = ann.position === "top";
+      const y1 = isTop ? plotY : (ctx.xAxisY ?? plotY + plotH);
+      const y2 = ann.guideToY !== undefined ? (yToPx(ann.guideToY) ?? (isTop ? plotY + plotH : plotY)) : (isTop ? plotY + plotH : plotY);
+      out.push(
+        el("line", {
+          x1: crisp(gx),
+          y1: crisp(y1),
+          x2: crisp(gx),
+          y2: crisp(y2),
+          stroke: theme.ink,
+          "stroke-width": theme.stroke.dropLine,
+          "stroke-dasharray": theme.gridDash,
+        }),
+      );
     }
   }
   return out;
@@ -429,6 +448,46 @@ export function renderAnnotationsOver(annotations: readonly KiceAnnotation[] | u
             halo: lpos === "middle",
           }),
         );
+      }
+    } else if (ann.kind === "event") {
+      const gx = xToPx(ann.x);
+      if (gx === undefined) continue;
+      const isTop = ann.position === "top";
+      const arrowId = registerArrowMarker(ctx.defs, theme, "event-arrow", 0.75);
+      const len = 14;
+      const axisY = isTop ? plotY : (ctx.xAxisY ?? plotBottom);
+      const startY = isTop ? axisY - len - 2 : axisY + len + 2;
+      const endY = isTop ? axisY - 1.5 : axisY + 1.5;
+      out.push(
+        el("line", {
+          x1: crisp(gx),
+          y1: crisp(startY),
+          x2: crisp(gx),
+          y2: crisp(endY),
+          stroke: theme.ink,
+          "stroke-width": theme.stroke.axis * 0.9,
+          "marker-end": `url(#${arrowId})`,
+        }),
+      );
+      if (ann.label) {
+        const lines = ann.label.split("\n");
+        const fs = theme.fontSize.tick - 0.5;
+        const lh = fs * 1.15;
+        lines.forEach((line, li) => {
+          const ly = isTop
+            ? startY - 6 - (lines.length - 1 - li) * lh
+            : startY + 9 + li * lh;
+          out.push(
+            richText(line, {
+              x: gx,
+              y: ly,
+              anchor: "middle",
+              size: fs,
+              voice: ann.voice,
+              theme,
+            }),
+          );
+        });
       }
     }
   }

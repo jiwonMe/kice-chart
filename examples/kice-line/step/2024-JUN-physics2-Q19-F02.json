@@ -1,0 +1,121 @@
+{
+  "type": "kice-line",
+  "width": 393,
+  "height": 453,
+  "frame": "axes",
+  "caption": "(나)",
+  "series": [
+    {
+      "label": "유도 기전력",
+      "curve": "step-open",
+      "strokeWidth": 3.3,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          -3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      4.4
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": "*d*"
+      },
+      {
+        "value": 2,
+        "label": "2*d*"
+      },
+      {
+        "value": 3,
+        "label": "3*d*"
+      }
+    ],
+    "crossZero": true,
+    "showOrigin": true,
+    "label": "p의\n위치",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      -3.7,
+      4.5
+    ],
+    "ticks": [
+      {
+        "value": -3,
+        "label": "−3*V*_0"
+      },
+      {
+        "value": 1,
+        "label": "*V*_0"
+      },
+      {
+        "value": 3,
+        "label": "3*V*_0"
+      }
+    ],
+    "label": "유도\n기전력",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 1,
+      "y": -3,
+      "toX": false
+    },
+    {
+      "kind": "dropline",
+      "x": 3,
+      "y": 3,
+      "toX": false
+    }
+  ],
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.9,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  }
+}

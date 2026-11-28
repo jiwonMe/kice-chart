@@ -1,0 +1,206 @@
+{
+  "type": "kice-line",
+  "width": 540,
+  "height": 330,
+  "frame": "box",
+  "source": "(농림축산식품부)",
+  "series": [
+    {
+      "label": "(가)",
+      "lineStyle": "solid",
+      "strokeWidth": 2.3,
+      "marker": "circle",
+      "markerRadius": 3.7,
+      "directLabel": "end",
+      "directLabelOffset": [
+        6,
+        0
+      ],
+      "points": [
+        [
+          1980,
+          120
+        ],
+        [
+          1990,
+          134
+        ],
+        [
+          2000,
+          165
+        ],
+        [
+          2010,
+          148
+        ],
+        [
+          2020,
+          149
+        ]
+      ]
+    },
+    {
+      "label": "(나)",
+      "lineStyle": "solid",
+      "strokeWidth": 2.3,
+      "marker": "square-open",
+      "markerRadius": 3.7,
+      "directLabel": "end",
+      "directLabelOffset": [
+        6,
+        -4
+      ],
+      "points": [
+        [
+          1980,
+          134
+        ],
+        [
+          1990,
+          118
+        ],
+        [
+          2000,
+          93
+        ],
+        [
+          2010,
+          72
+        ],
+        [
+          2020,
+          57
+        ]
+      ]
+    },
+    {
+      "label": "(다)",
+      "lineStyle": "solid",
+      "strokeWidth": 2.3,
+      "marker": "triangle",
+      "markerRadius": 3.7,
+      "directLabel": "end",
+      "directLabelOffset": [
+        6,
+        7
+      ],
+      "points": [
+        [
+          1980,
+          21
+        ],
+        [
+          1990,
+          42
+        ],
+        [
+          2000,
+          57
+        ],
+        [
+          2010,
+          56
+        ],
+        [
+          2020,
+          51
+        ]
+      ]
+    },
+    {
+      "label": "(라)",
+      "lineStyle": "solid",
+      "strokeWidth": 2.3,
+      "marker": "circle-open",
+      "markerRadius": 3.7,
+      "directLabel": "end",
+      "directLabelOffset": [
+        6,
+        0
+      ],
+      "points": [
+        [
+          1980,
+          15
+        ],
+        [
+          1990,
+          3
+        ],
+        [
+          2000,
+          3
+        ],
+        [
+          2010,
+          2.5
+        ],
+        [
+          2020,
+          2
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      1980,
+      2020
+    ],
+    "ticks": [
+      1980,
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "unit": "(년)",
+    "tickDir": "in"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      180
+    ],
+    "ticks": [
+      0,
+      30,
+      60,
+      90,
+      120,
+      150,
+      180
+    ],
+    "grid": true,
+    "unit": "(kg)",
+    "tickDir": "in"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "gridDash": "3.5 2.5",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 19,
+      "unit": 17.5,
+      "tick": 19,
+      "dataLabel": 18.5,
+      "legend": 17,
+      "footnote": 15,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1.25,
+      "axis": 1.35,
+      "zeroLine": 1.2,
+      "grid": 0.95,
+      "tick": 1.05,
+      "dataLine": 2.3,
+      "leader": 1,
+      "dropLine": 1,
+      "legendBox": 1.05
+    }
+  }
+}

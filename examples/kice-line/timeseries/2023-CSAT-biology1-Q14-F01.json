@@ -1,0 +1,168 @@
+{
+  "type": "kice-line",
+  "width": 432,
+  "height": 290,
+  "frame": "axes",
+  "title": "생쥐 Ⅲ",
+  "series": [
+    {
+      "label": "항체 농도",
+      "lineStyle": "solid",
+      "strokeWidth": 2.9,
+      "points": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0.5,
+          "y": 0
+        },
+        {
+          "x": 1.2,
+          "y": 1.9,
+          "segment": "cubic",
+          "cp1": [
+            0.85,
+            0.2
+          ],
+          "cp2": [
+            0.95,
+            1.9
+          ]
+        },
+        {
+          "x": 2,
+          "y": 0.3,
+          "segment": "cubic",
+          "cp1": [
+            1.5,
+            1.9
+          ],
+          "cp2": [
+            1.65,
+            0.3
+          ]
+        },
+        {
+          "x": 3.3,
+          "y": 0.25
+        },
+        {
+          "x": 4.5,
+          "y": 6.5,
+          "segment": "cubic",
+          "cp1": [
+            3.85,
+            0.5
+          ],
+          "cp2": [
+            4,
+            6.5
+          ]
+        },
+        {
+          "x": 5.6,
+          "y": 4.6,
+          "segment": "quad",
+          "cp1": [
+            5.1,
+            6
+          ]
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      6
+    ],
+    "ticks": [],
+    "showOrigin": true,
+    "label": "시간",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      8.8
+    ],
+    "ticks": [],
+    "label": "항체 농도\t(상댓값)",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "center"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "xband",
+      "from": 0.65,
+      "to": 1.1,
+      "fill": "solid-light",
+      "opacity": 0.85
+    },
+    {
+      "kind": "span",
+      "from": 0.65,
+      "to": 1.1,
+      "y": 7.4,
+      "label": "㉠",
+      "arrows": "both"
+    },
+    {
+      "kind": "hline",
+      "value": 6.5,
+      "lineStyle": "dashed"
+    },
+    {
+      "kind": "event",
+      "x": 0.2,
+      "label": "X\n주사",
+      "voice": "gothic"
+    },
+    {
+      "kind": "event",
+      "x": 1.2,
+      "label": "*t*_1"
+    },
+    {
+      "kind": "event",
+      "x": 3.3,
+      "label": "Y\n주사",
+      "voice": "gothic"
+    },
+    {
+      "kind": "event",
+      "x": 4.6,
+      "label": "*t*_2"
+    }
+  ],
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.9,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  }
+}

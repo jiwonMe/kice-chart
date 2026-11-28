@@ -1,0 +1,128 @@
+{
+  "type": "kice-scatter",
+  "width": 414,
+  "height": 276,
+  "frame": "axes",
+  "series": [
+    {
+      "marker": "circle",
+      "markerRadius": 4.3,
+      "points": [
+        {
+          "x": 1,
+          "y": 2,
+          "label": "A",
+          "labelOffset": [
+            0,
+            -13
+          ]
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "label": "B",
+          "labelOffset": [
+            0,
+            -13
+          ]
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "label": "C",
+          "labelOffset": [
+            0,
+            -13
+          ]
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      4.9
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": "*m*_0"
+      },
+      {
+        "value": 2,
+        "label": "2*m*_0"
+      },
+      {
+        "value": 4,
+        "label": "4*m*_0"
+      }
+    ],
+    "showOrigin": true,
+    "label": "질량",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      2.75
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": "*y*_0"
+      },
+      {
+        "value": 2,
+        "label": "2*y*_0"
+      }
+    ],
+    "label": "$\\frac{1}{\\text{물질파 파장}}$",
+    "labelLayout": {
+      "math": "\\frac{1}{\\text{물질파 파장}}",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 1,
+      "y": 2
+    },
+    {
+      "kind": "dropline",
+      "x": 2,
+      "y": 1
+    },
+    {
+      "kind": "dropline",
+      "x": 4,
+      "y": 2
+    }
+  ],
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.9,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  }
+}

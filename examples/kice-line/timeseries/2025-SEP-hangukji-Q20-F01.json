@@ -1,0 +1,209 @@
+{
+  "type": "kice-line",
+  "width": 440,
+  "height": 418,
+  "frame": "box",
+  "title": "〈제조업 종사자 수 변화〉",
+  "footnotes": [
+    "* 전 사업체를 대상으로 함."
+  ],
+  "source": "(통계청)",
+  "series": [
+    {
+      "label": "(가)",
+      "lineStyle": "dotted",
+      "strokeWidth": 2.1,
+      "marker": "triangle-open",
+      "markerRadius": 3.7,
+      "directLabel": "end",
+      "directLabelOffset": [
+        6,
+        0
+      ],
+      "points": [
+        [
+          2001,
+          7.6
+        ],
+        [
+          2006,
+          12.1
+        ],
+        [
+          2011,
+          15.8
+        ],
+        [
+          2016,
+          20.5
+        ],
+        [
+          2021,
+          24.4
+        ]
+      ]
+    },
+    {
+      "label": "(나)",
+      "lineStyle": "dashed",
+      "strokeWidth": 2.1,
+      "marker": "diamond",
+      "markerRadius": 3.7,
+      "directLabel": "end",
+      "directLabelOffset": [
+        6,
+        0
+      ],
+      "points": [
+        [
+          2001,
+          7.3
+        ],
+        [
+          2006,
+          9
+        ],
+        [
+          2011,
+          9.4
+        ],
+        [
+          2016,
+          9.3
+        ],
+        [
+          2021,
+          8.2
+        ]
+      ]
+    },
+    {
+      "label": "(다)",
+      "lineStyle": "solid",
+      "strokeWidth": 2.3,
+      "marker": "circle-open",
+      "markerRadius": 3.7,
+      "directLabel": "end",
+      "directLabelOffset": [
+        6,
+        2
+      ],
+      "points": [
+        [
+          2001,
+          0.6
+        ],
+        [
+          2006,
+          1
+        ],
+        [
+          2011,
+          1.9
+        ],
+        [
+          2016,
+          2.8
+        ],
+        [
+          2021,
+          3.6
+        ]
+      ]
+    },
+    {
+      "label": "(라)",
+      "lineStyle": "dashed",
+      "strokeWidth": 2.1,
+      "marker": "square",
+      "markerRadius": 3.7,
+      "directLabel": "end",
+      "directLabelOffset": [
+        6,
+        4
+      ],
+      "points": [
+        [
+          2001,
+          1.9
+        ],
+        [
+          2006,
+          1.7
+        ],
+        [
+          2011,
+          1.8
+        ],
+        [
+          2016,
+          2.1
+        ],
+        [
+          2021,
+          2.4
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      2001,
+      2021
+    ],
+    "ticks": [
+      2001,
+      2006,
+      2011,
+      2016,
+      2021
+    ],
+    "unit": "(년)",
+    "tickDir": "in"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      25
+    ],
+    "ticks": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25
+    ],
+    "grid": true,
+    "unit": "(만 명)",
+    "tickDir": "in"
+  },
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "gridDash": "3.5 2.5",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 19,
+      "unit": 17.5,
+      "tick": 19,
+      "dataLabel": 18.5,
+      "legend": 17,
+      "footnote": 15,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1.25,
+      "axis": 1.35,
+      "zeroLine": 1.2,
+      "grid": 0.95,
+      "tick": 1.05,
+      "dataLine": 2.3,
+      "leader": 1,
+      "dropLine": 1,
+      "legendBox": 1.05
+    }
+  }
+}

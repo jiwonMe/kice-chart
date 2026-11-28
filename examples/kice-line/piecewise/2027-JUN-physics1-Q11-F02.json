@@ -8,7 +8,7 @@
     {
       "label": "A",
       "lineStyle": "dashed",
-      "strokeWidth": 1.9,
+      "strokeWidth": 2.5,
       "points": [
         {
           "x": 0,
@@ -28,7 +28,7 @@
     {
       "label": "B",
       "lineStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 2.9,
       "points": [
         {
           "x": 0,
@@ -117,5 +117,30 @@
   ],
   "legend": {
     "position": "none"
+  },
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.9,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
   }
 }

@@ -1,0 +1,125 @@
+{
+  "type": "kice-line",
+  "width": 340,
+  "height": 267,
+  "frame": "axes",
+  "series": [
+    {
+      "label": "Ⅰ",
+      "lineStyle": "solid",
+      "strokeWidth": 2.9,
+      "points": [
+        [
+          0,
+          6.2
+        ],
+        [
+          3.6,
+          6.4
+        ]
+      ]
+    },
+    {
+      "label": "Ⅱ",
+      "lineStyle": "dashed",
+      "strokeWidth": 2.5,
+      "points": [
+        {
+          "x": 0,
+          "y": 6.2
+        },
+        {
+          "x": 0.9,
+          "y": 6.1
+        },
+        {
+          "x": 2.5,
+          "y": 1.4,
+          "segment": "sigmoid"
+        },
+        {
+          "x": 3.6,
+          "y": 1.4
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      4.1
+    ],
+    "ticks": [],
+    "showOrigin": true,
+    "label": "시간(분)",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      10
+    ],
+    "ticks": [],
+    "label": "㉠\n(상댓값)",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "center"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "event",
+      "x": 0.3,
+      "label": "*t*_1"
+    },
+    {
+      "kind": "event",
+      "x": 2.9,
+      "label": "*t*_2"
+    },
+    {
+      "kind": "callout",
+      "x": 2.9,
+      "y": 6.3,
+      "dx": 10,
+      "dy": -28,
+      "text": "Ⅰ",
+      "leader": true
+    },
+    {
+      "kind": "callout",
+      "x": 3,
+      "y": 2.5,
+      "text": "Ⅱ"
+    }
+  ],
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.9,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  }
+}

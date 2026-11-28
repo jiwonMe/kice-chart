@@ -1,0 +1,133 @@
+{
+  "type": "kice-line",
+  "width": 342,
+  "height": 195,
+  "frame": "axes",
+  "series": [
+    {
+      "label": "유도 전류",
+      "curve": "step-open",
+      "strokeWidth": 3.2,
+      "points": [
+        [
+          -2,
+          1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          -1
+        ],
+        [
+          6,
+          -1
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      -3.2,
+      7.2
+    ],
+    "ticks": [
+      {
+        "value": -2,
+        "label": "−2*d*"
+      },
+      {
+        "value": 2,
+        "label": "2*d*"
+      },
+      {
+        "value": 4,
+        "label": "4*d*"
+      },
+      {
+        "value": 6,
+        "label": "6*d*"
+      }
+    ],
+    "crossZero": true,
+    "showOrigin": true,
+    "label": "*x*",
+    "tickDir": "cross"
+  },
+  "yAxis": {
+    "domain": [
+      -2.3,
+      2.6
+    ],
+    "ticks": [
+      {
+        "value": -2,
+        "label": ""
+      },
+      {
+        "value": -1,
+        "label": ""
+      },
+      {
+        "value": 1,
+        "label": ""
+      },
+      {
+        "value": 2,
+        "label": ""
+      }
+    ],
+    "crossZero": true,
+    "label": "유도 전류",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "cross"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": -2,
+      "y": 1,
+      "toY": false
+    },
+    {
+      "kind": "dropline",
+      "x": 6,
+      "y": -1,
+      "toY": false
+    }
+  ],
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.8,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  }
+}

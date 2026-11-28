@@ -1,0 +1,175 @@
+{
+  "type": "kice-line",
+  "width": 408,
+  "height": 330,
+  "frame": "axes",
+  "gridBounds": {
+    "xMin": 0,
+    "xMax": 3,
+    "yMin": 0,
+    "yMax": 4
+  },
+  "series": [
+    {
+      "label": "A",
+      "lineStyle": "solid",
+      "strokeWidth": 2.9,
+      "points": [
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "segment": "quad",
+          "cp1": [
+            0.45,
+            1.4
+          ]
+        },
+        {
+          "x": 2,
+          "y": 0.5,
+          "segment": "quad",
+          "cp1": [
+            1.45,
+            0.7
+          ]
+        },
+        {
+          "x": 3,
+          "y": 0.25,
+          "segment": "quad",
+          "cp1": [
+            2.45,
+            0.35
+          ]
+        }
+      ]
+    },
+    {
+      "label": "B",
+      "lineStyle": "dashed",
+      "strokeWidth": 2.5,
+      "points": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "segment": "quad",
+          "cp1": [
+            0.45,
+            1.2
+          ]
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "segment": "quad",
+          "cp1": [
+            1.45,
+            2.6
+          ]
+        },
+        {
+          "x": 3,
+          "y": 3.5,
+          "segment": "quad",
+          "cp1": [
+            2.45,
+            3.3
+          ]
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      3.35
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": "*t*"
+      },
+      {
+        "value": 2,
+        "label": "2*t*"
+      },
+      {
+        "value": 3,
+        "label": "3*t*"
+      }
+    ],
+    "grid": true,
+    "showOrigin": true,
+    "label": "반응 시간",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      4.4
+    ],
+    "ticks": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "grid": true,
+    "label": "농도\n(M)",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "callout",
+      "x": 2.6,
+      "y": 3.65,
+      "text": "B"
+    },
+    {
+      "kind": "callout",
+      "x": 2.55,
+      "y": 0.75,
+      "text": "A"
+    }
+  ],
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.9,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  }
+}

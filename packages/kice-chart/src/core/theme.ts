@@ -126,7 +126,7 @@ export const kicePrintTheme: KiceTheme = {
     dropLine: 0.68,
     legendBox: 0.8,
   },
-  defaultVoice: "serif",
+  defaultVoice: "gothic",
   fontFamily: KICE_SERIF_FONT,
   mathFontFamily: KICE_MATH_FONT,
   mathLetterSpacing: "-0.03em",

@@ -164,11 +164,18 @@ function isMathCoreChar(ch: string): boolean {
 type ScriptRunKind = "math" | "hangul" | "serifSymbol";
 
 /**
+ * Standard Korean item identifiers that stay in Myeongjo (serif) in official KICE exams:
+ * (가)(나)(다)(라)(마)(바)(사)(아)(자)(차)(카)(타)(파)(하) and (ㄱ)~(ㅎ).
+ * Units like (년), (월), (초), (분), (개), (명) are intentionally excluded so they stay gothic.
+ */
+const KOREAN_SERIF_ITEM_RE = /\([가나다라마바사아자차카타파하ㄱ-ㅎ]\)/g;
+
+/**
  * Split a plain text run into script-appropriate font spans:
  * - ASCII Latin/numerals/math symbols -> `mathFont` (Latin Modern Math)
- * - Circled symbols (`㉠㉡㉢`, `ⓐⓑⓒ`, `①②③`) and Roman numerals (`ⅠⅡⅢⅣ`) -> `serifFont` (SM중명조),
- *   matching official CSAT print where these glyphs stay in Myeongjo even alongside gothic Korean labels.
- * - Hangul and adjacent punctuation (`()`, `[]`, `:`, `,`, `℃`) -> `hangulFont` for tight Korean kerning.
+ * - Parenthesized Korean item tags (`(가)`~`(하)`, `(ㄱ)`~`(ㅎ)`), circled symbols (`㉠㉡㉢`, `ⓐⓑⓒ`, `①②③`),
+ *   and Roman numerals (`ⅠⅡⅢⅣ`) -> `serifFont` (SM중명조), matching official CSAT print.
+ * - All other Hangul and adjacent punctuation (`()`, `[]`, `:`, `,`, `℃`) -> `hangulFont` (default gothic).
  */
 function splitByScript(
   text: string,
@@ -208,25 +215,39 @@ function splitByScript(
     buf = "";
   };
 
-  for (const ch of text) {
-    const cp = ch.codePointAt(0) ?? 0;
-    let kind: ScriptRunKind;
-    if (isCircledSymbolChar(cp) || isRomanNumeralChar(cp)) {
-      kind = "serifSymbol";
-    } else if (isMathCoreChar(ch)) {
-      kind = "math";
-    } else if (ch === "." && bufKind === "math") {
-      // Keep decimal points inside numeric runs (e.g. "34.8")
-      kind = "math";
-    } else {
-      kind = "hangul";
+  const pushPlain = (chunk: string) => {
+    for (const ch of chunk) {
+      const cp = ch.codePointAt(0) ?? 0;
+      let kind: ScriptRunKind;
+      if (isCircledSymbolChar(cp) || isRomanNumeralChar(cp)) {
+        kind = "serifSymbol";
+      } else if (isMathCoreChar(ch)) {
+        kind = "math";
+      } else if (ch === "." && bufKind === "math") {
+        // Keep decimal points inside numeric runs (e.g. "34.8")
+        kind = "math";
+      } else {
+        kind = "hangul";
+      }
+      if (bufKind !== null && kind !== bufKind) {
+        flush();
+      }
+      bufKind = kind;
+      buf += ch;
     }
-    if (bufKind !== null && kind !== bufKind) {
-      flush();
-    }
-    bufKind = kind;
-    buf += ch;
+  };
+
+  KOREAN_SERIF_ITEM_RE.lastIndex = 0;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = KOREAN_SERIF_ITEM_RE.exec(text)) !== null) {
+    if (m.index > last) pushPlain(text.slice(last, m.index));
+    if (bufKind !== null && bufKind !== "serifSymbol") flush();
+    bufKind = "serifSymbol";
+    buf += m[0];
+    last = m.index + m[0].length;
   }
+  if (last < text.length) pushPlain(text.slice(last));
   flush();
   return out;
 }

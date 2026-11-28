@@ -1,0 +1,245 @@
+{
+  "type": "kice-line",
+  "width": 558,
+  "height": 360,
+  "frame": "box",
+  "series": [
+    {
+      "label": "편각",
+      "axis": "y",
+      "curve": "smooth",
+      "lineStyle": "solid",
+      "strokeWidth": 2.3,
+      "points": [
+        [
+          2.5,
+          4
+        ],
+        [
+          2.25,
+          -14
+        ],
+        [
+          2.05,
+          8
+        ],
+        [
+          1.85,
+          6
+        ],
+        [
+          1.7,
+          11
+        ],
+        [
+          1.55,
+          2
+        ],
+        [
+          1.35,
+          17
+        ],
+        [
+          1.15,
+          7
+        ],
+        [
+          0.95,
+          11
+        ],
+        [
+          0.8,
+          13
+        ],
+        [
+          0.6,
+          -2
+        ],
+        [
+          0.35,
+          -7
+        ],
+        [
+          0.15,
+          3
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "label": "복각",
+      "axis": "y2",
+      "curve": "smooth",
+      "lineStyle": "dashed",
+      "strokeWidth": 2.1,
+      "points": [
+        [
+          2.5,
+          56
+        ],
+        [
+          2.25,
+          50
+        ],
+        [
+          2.05,
+          63
+        ],
+        [
+          1.85,
+          57
+        ],
+        [
+          1.7,
+          60
+        ],
+        [
+          1.55,
+          56
+        ],
+        [
+          1.35,
+          42
+        ],
+        [
+          1.15,
+          48
+        ],
+        [
+          0.95,
+          40
+        ],
+        [
+          0.8,
+          52
+        ],
+        [
+          0.6,
+          56
+        ],
+        [
+          0.35,
+          49
+        ],
+        [
+          0.15,
+          48
+        ],
+        [
+          0,
+          44
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      2.5
+    ],
+    "reverse": true,
+    "ticks": [
+      2,
+      1,
+      0
+    ],
+    "label": "시간(천년 전)",
+    "tickDir": "in"
+  },
+  "yAxis": {
+    "domain": [
+      -30,
+      30
+    ],
+    "ticks": [
+      -30,
+      -20,
+      -10,
+      0,
+      10,
+      20,
+      30
+    ],
+    "label": "편각(°)",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "center"
+    },
+    "tickDir": "in"
+  },
+  "y2Axis": {
+    "domain": [
+      30,
+      70
+    ],
+    "ticks": [
+      30,
+      40,
+      50,
+      60,
+      70
+    ],
+    "label": "복각(°)",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "center"
+    },
+    "tickDir": "in"
+  },
+  "annotations": [
+    {
+      "kind": "event",
+      "x": 1,
+      "position": "top",
+      "label": "A",
+      "guide": true
+    },
+    {
+      "kind": "event",
+      "x": 0.82,
+      "position": "top",
+      "label": "B",
+      "guide": true
+    },
+    {
+      "kind": "callout",
+      "x": 2.05,
+      "y": -11,
+      "dx": 24,
+      "dy": -8,
+      "text": "㉠",
+      "leader": true
+    }
+  ],
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "gridDash": "3.5 2.5",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 19,
+      "unit": 17.5,
+      "tick": 19,
+      "dataLabel": 18.5,
+      "legend": 17,
+      "footnote": 15,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1.25,
+      "axis": 1.35,
+      "zeroLine": 1.2,
+      "grid": 0.95,
+      "tick": 1.05,
+      "dataLine": 2.3,
+      "leader": 1,
+      "dropLine": 1,
+      "legendBox": 1.05
+    }
+  }
+}

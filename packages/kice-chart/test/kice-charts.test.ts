@@ -35,9 +35,25 @@ describe("kice-chart core utilities", () => {
     expect(splitVerticalStackLines("겉보기\n등급\n(m_V)")).toEqual(["겉보기", "등급", "(m_V)"]);
   });
 
+  it("defaults Hangul to gothic while keeping (가)~(하), (ㄱ)~(ㅎ), circled symbols, and Roman numerals in serif", () => {
+    const svg = renderKiceSvg({
+      type: "kice-line",
+      title: "〈국가별 (가), (나) 변화〉",
+      series: [{ label: "속도", points: [[0, 1], [1, 2]] }],
+      xAxis: { label: "시간(초)", ticks: [{ value: 1, label: "(ㄱ)" }] },
+      yAxis: { label: "속도" },
+    });
+    expect(svg).toContain(`font-family="${kicePrintTheme.hangulGothicFont}"`);
+    expect(svg).toContain(`font-family="${kicePrintTheme.hangulSerifFont}">(가)`);
+    expect(svg).toContain(`font-family="${kicePrintTheme.hangulSerifFont}">(나)`);
+    expect(svg).toContain(`font-family="${kicePrintTheme.hangulSerifFont}">(ㄱ)`);
+    expect(svg).toContain(`>시간(초)</tspan>`);
+  });
+
   it("provides sharp print themes and ztd-charts theme bridge", () => {
     expect(kicePrintTheme.radius).toBe(0);
     expect(kicePrintTheme.radiusMark).toBe(0);
+    expect(kicePrintTheme.defaultVoice).toBe("gothic");
     expect(kiceGothicTheme.name).toBe("kice-gothic");
     expect(kiceZtdTheme.radius).toBe(0);
     expect(kiceZtdTheme.bg).toBe("#FFFFFF");

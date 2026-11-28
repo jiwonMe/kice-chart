@@ -1,0 +1,112 @@
+{
+  "type": "kice-scatter",
+  "width": 375,
+  "height": 276,
+  "frame": "axes",
+  "caption": "(나)",
+  "series": [
+    {
+      "marker": "circle",
+      "markerRadius": 4.3,
+      "points": [
+        {
+          "x": 1,
+          "y": 2.2,
+          "label": "P",
+          "labelOffset": [
+            0,
+            -14
+          ]
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "label": "Q",
+          "labelOffset": [
+            0,
+            -14
+          ]
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      3.1
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": "*E*_0"
+      },
+      {
+        "value": 2,
+        "label": "2*E*_0"
+      }
+    ],
+    "showOrigin": true,
+    "label": "*E*_K",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      3
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": "$\\lambda_0$"
+      },
+      {
+        "value": 2.2,
+        "label": "㉠"
+      }
+    ],
+    "axisBreak": true,
+    "label": "$\\lambda$",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 1,
+      "y": 2.2
+    },
+    {
+      "kind": "dropline",
+      "x": 2,
+      "y": 1
+    }
+  ],
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.9,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  }
+}

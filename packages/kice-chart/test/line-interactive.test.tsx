@@ -18,8 +18,11 @@ import {
 import { KiceChart, KiceLineChart, type KiceChartEvent } from "../src/react";
 
 const HTML = "http://www.w3.org/1999/xhtml";
-const piecewiseDir = resolve(__dirname, "../../../examples/kice-line/piecewise");
-const loadLineSpec = (file: string) => JSON.parse(readFileSync(join(piecewiseDir, file), "utf8")) as KiceChartSpec;
+const lineExamplesRoot = resolve(__dirname, "../../../examples/kice-line");
+const piecewiseDir = join(lineExamplesRoot, "piecewise");
+const stepDir = join(lineExamplesRoot, "step");
+const tsDir = join(lineExamplesRoot, "timeseries");
+const loadLineSpec = (file: string, dir = piecewiseDir) => JSON.parse(readFileSync(join(dir, file), "utf8")) as KiceChartSpec;
 
 class FakeNode {
   childNodes: FakeNode[] = [];
@@ -252,12 +255,16 @@ describe("kice-line modular geometry & validation", () => {
   });
 });
 
-describe("kice-line piecewise reference corpus (18 plates)", () => {
-  it("validates and renders every reference JSON in examples/kice-line/piecewise via both static SVG and interactive SSR", () => {
-    const files = readdirSync(piecewiseDir).filter((f) => f.endsWith(".json")).sort();
-    expect(files.length).toBeGreaterThanOrEqual(18);
+describe("kice-line reference corpora (piecewise 18 + step 12 + timeseries 14)", () => {
+  it.each([
+    ["piecewise", piecewiseDir, 18],
+    ["step", stepDir, 12],
+    ["timeseries", tsDir, 14],
+  ] as const)("validates and renders every %s reference JSON via static SVG and interactive SSR", (_name, dir, minCount) => {
+    const files = readdirSync(dir).filter((f) => f.endsWith(".json")).sort();
+    expect(files.length).toBeGreaterThanOrEqual(minCount);
     for (let i = 0; i < files.length; i++) {
-      const spec = loadLineSpec(files[i]);
+      const spec = loadLineSpec(files[i], dir);
       const v = validateKiceSpec(spec);
       expect(v.valid, `${files[i]}: ${JSON.stringify(v.errors)}`).toBe(true);
       const staticSvg = renderKiceSvg(spec, { idPrefix: `st-${i}` });
@@ -266,6 +273,25 @@ describe("kice-line piecewise reference corpus (18 plates)", () => {
       expect(ssr, files[i]).toContain("kc-root");
       expect(ssr, files[i]).toContain("kc-lines");
     }
+  });
+
+  it("computes step-open before->after jump labels, internal yAxis.crossZero, and dual y2Axis layout", () => {
+    // 1. step-open jump transition tooltip (0 -> 3p at t_0)
+    const stepSpec = loadLineSpec("2027-CSAT-physics1-Q14-F02.json", stepDir) as KiceLineSpec;
+    const stepLayout = computeKiceLineLayout(stepSpec);
+    const jumpStop = stepLayout.stops.find((s) => Math.abs(s.dataX - 1) < 1e-6);
+    expect(jumpStop?.entries[0].formattedY).toBe("0 → 3p");
+
+    // 2. yAxis.crossZero places Y-axis internally inside plot
+    const crossSpec = loadLineSpec("2024-CSAT-physics1-Q17-F04.json", stepDir) as KiceLineSpec;
+    const crossSvg = renderKiceSvg(crossSpec);
+    expect(crossSvg).toContain("−2");
+
+    // 3. Dual y2Axis + reversed X-axis
+    const dualSpec = loadLineSpec("2023-JUN-earth2-Q18-F01.json", tsDir) as KiceLineSpec;
+    const dualLayout = computeKiceLineLayout(dualSpec);
+    expect(dualLayout.series.map((s) => s.axis)).toEqual(["y", "y2"]);
+    expect(dualLayout.stops[0].entries).toHaveLength(2);
   });
 });
 
@@ -424,6 +450,29 @@ describe("kice-line browser animation & interaction", () => {
     await act(async () => flush(150));
     await act(async () => flush(6000));
 
+    await m.unmount();
+  });
+
+  it("reveals vertex markers progressively along declared path order on multi-series time-series charts", async () => {
+    frames.length = 0;
+    const tsSpec = loadLineSpec("2024-CSAT-hangukji-Q10-F01.json", tsDir) as KiceLineSpec;
+    const m = await mount(<DynKiceLineChart spec={tsSpec} animateOnView={false} />);
+    const linesG = () => findAll(m.container, (n) => n.attrs.get("class") === "kc-lines")[0];
+    const markerShapes = () =>
+      findAll(linesG(), (n) => n.tagName === "CIRCLE" || n.tagName === "RECT" || (n.tagName === "PATH" && n.attrs.get("fill") !== "none"));
+
+    // Before entrance begins, no vertex markers are drawn
+    expect(markerShapes()).toHaveLength(0);
+
+    // Mid-entrance: some markers have appeared as the pen reaches them, fewer than total 20
+    await act(async () => flush(140));
+    const midCount = markerShapes().length;
+    expect(midCount).toBeGreaterThan(0);
+    expect(midCount).toBeLessThan(20);
+
+    // End of entrance: all 4 series x 5 years = 20 markers drawn
+    await act(async () => flush(6000));
+    expect(markerShapes()).toHaveLength(20);
     await m.unmount();
   });
 });

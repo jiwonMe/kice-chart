@@ -84,6 +84,7 @@ export {
   sampleSeriesAtDataX,
   type KiceLineLayout,
   type KiceLineSeriesLayout,
+  type KiceLineTimedMarker,
   type KiceLineStop,
   type KiceLineStopEntry,
   type CompiledSeriesGeometry,
@@ -92,7 +93,16 @@ export {
   type CompiledJump,
   type ResolvedLinePoint,
 } from "./charts/line";
-export { renderKiceScatter } from "./charts/scatter";
+export {
+  renderKiceScatter,
+  computeKiceScatterLayout,
+  compileScatterTrajectory,
+  type KiceScatterLayout,
+  type KiceScatterSeriesLayout,
+  type KiceScatterPointLayout,
+  type CompiledScatterTrajectory,
+  type CompiledScatterPathPiece,
+} from "./charts/scatter";
 export {
   renderKicePyramid,
   computeKicePyramidLayout,
@@ -208,4 +218,5 @@ export type {
   KicePanelSpec,
   KiceArrowAnnotation,
   KiceSpanAnnotation,
+  KiceEventAnnotation,
 } from "./spec/types";

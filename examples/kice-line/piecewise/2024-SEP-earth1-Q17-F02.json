@@ -17,7 +17,7 @@
   "series": [
     {
       "label": "연령",
-      "strokeWidth": 1.9,
+      "strokeWidth": 2.8,
       "points": [
         {
           "x": 0,
@@ -74,5 +74,30 @@
     "ticks": [],
     "hideLabels": true,
     "tickDir": "none"
+  },
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.8,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
   }
 }

@@ -1,0 +1,105 @@
+{
+  "type": "kice-line",
+  "width": 357,
+  "height": 225,
+  "frame": "axes",
+  "series": [
+    {
+      "label": "유도 전류",
+      "curve": "step-open",
+      "strokeWidth": 3.2,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          -2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      5.2
+    ],
+    "ticks": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "crossZero": true,
+    "showOrigin": true,
+    "label": "시간(s)",
+    "tickDir": "cross"
+  },
+  "yAxis": {
+    "domain": [
+      -2.7,
+      2.5
+    ],
+    "ticks": [],
+    "label": "유도\n전류",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 3,
+      "y": 1,
+      "toX": false
+    },
+    {
+      "kind": "dropline",
+      "x": 1,
+      "y": -2,
+      "toX": false
+    },
+    {
+      "kind": "dropline",
+      "x": 4,
+      "y": 1,
+      "toY": false
+    }
+  ],
+  "theme": {
+    "gridDash": "4 3",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 20,
+      "unit": 18,
+      "tick": 21,
+      "dataLabel": 20,
+      "legend": 18,
+      "footnote": 15,
+      "caption": 23
+    },
+    "stroke": {
+      "frame": 1.35,
+      "axis": 1.4,
+      "zeroLine": 1.35,
+      "grid": 1.05,
+      "tick": 1.15,
+      "dataLine": 2.8,
+      "leader": 1.05,
+      "dropLine": 1.05,
+      "legendBox": 1.1
+    }
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "type": "kice-scatter",
+  "width": 520,
+  "height": 360,
+  "frame": "box",
+  "title": "〈국가별 (가), (나) 화석 에너지 소비량 비율〉",
+  "source": "(2021)",
+  "series": [
+    {
+      "label": "브릭스(BRICS)",
+      "marker": "circle",
+      "markerRadius": 4,
+      "points": [
+        {
+          "x": 4,
+          "y": 76
+        },
+        {
+          "x": 8,
+          "y": 64
+        },
+        {
+          "x": 11,
+          "y": 67
+        },
+        {
+          "x": 23,
+          "y": 12,
+          "label": "A",
+          "labelOffset": [
+            0,
+            -11
+          ]
+        },
+        {
+          "x": 64,
+          "y": 13,
+          "label": "B",
+          "labelOffset": [
+            0,
+            -11
+          ]
+        }
+      ]
+    },
+    {
+      "label": "선진 7개국(G7)",
+      "marker": "circle-open",
+      "markerRadius": 4,
+      "points": [
+        {
+          "x": 25,
+          "y": 29,
+          "label": "일본",
+          "labelOffset": [
+            0,
+            -11
+          ],
+          "voice": "gothic"
+        },
+        {
+          "x": 35,
+          "y": 23,
+          "label": "독일",
+          "labelOffset": [
+            0,
+            -11
+          ],
+          "voice": "gothic"
+        },
+        {
+          "x": 39,
+          "y": 14,
+          "label": "미국",
+          "labelOffset": [
+            -14,
+            0
+          ],
+          "voice": "gothic"
+        },
+        {
+          "x": 45,
+          "y": 6,
+          "label": "캐나다",
+          "labelOffset": [
+            0,
+            -10
+          ],
+          "voice": "gothic"
+        },
+        {
+          "x": 28,
+          "y": 2,
+          "label": "프랑스",
+          "labelOffset": [
+            -16,
+            0
+          ],
+          "voice": "gothic"
+        },
+        {
+          "x": 52,
+          "y": 2,
+          "label": "이탈리아",
+          "labelOffset": [
+            16,
+            -2
+          ],
+          "voice": "gothic"
+        },
+        {
+          "x": 49,
+          "y": 1.5,
+          "label": "영국",
+          "labelOffset": [
+            12,
+            9
+          ],
+          "voice": "gothic"
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      80
+    ],
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80
+    ],
+    "grid": true,
+    "unit": "(%)",
+    "label": "(나)",
+    "tickDir": "in"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      80
+    ],
+    "ticks": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80
+    ],
+    "grid": true,
+    "unit": "(%)",
+    "label": "(가)",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "center"
+    },
+    "tickDir": "in"
+  },
+  "legend": {
+    "position": "top-right",
+    "framed": true,
+    "layout": "column"
+  },
+  "theme": {
+    "gridDash": "3.5 2.5",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 19,
+      "unit": 17.5,
+      "tick": 19,
+      "dataLabel": 18.5,
+      "legend": 17,
+      "footnote": 15,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1.25,
+      "axis": 1.35,
+      "zeroLine": 1.2,
+      "grid": 0.95,
+      "tick": 1.05,
+      "dataLine": 2.3,
+      "leader": 1,
+      "dropLine": 1,
+      "legendBox": 1.05
+    }
+  }
+}

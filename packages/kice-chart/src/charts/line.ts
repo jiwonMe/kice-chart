@@ -15,6 +15,7 @@ export {
   computeKiceLineLayout,
   type KiceLineLayout,
   type KiceLineSeriesLayout,
+  type KiceLineTimedMarker,
   type KiceLineStop,
   type KiceLineStopEntry,
 } from "./line/layout";

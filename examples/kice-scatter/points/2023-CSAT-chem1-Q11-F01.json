@@ -1,0 +1,130 @@
+{
+  "type": "kice-scatter",
+  "width": 417,
+  "height": 309,
+  "frame": "box",
+  "series": [
+    {
+      "marker": "circle",
+      "markerRadius": 4.3,
+      "points": [
+        {
+          "x": 2,
+          "y": 6,
+          "label": "(가)",
+          "labelOffset": [
+            18,
+            0
+          ]
+        },
+        {
+          "x": 3,
+          "y": 12,
+          "label": "(나)",
+          "labelOffset": [
+            18,
+            0
+          ]
+        },
+        {
+          "x": 3,
+          "y": 9,
+          "label": "(다)",
+          "labelOffset": [
+            18,
+            0
+          ]
+        },
+        {
+          "x": 4,
+          "y": 8,
+          "label": "(라)",
+          "labelOffset": [
+            18,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      1,
+      5
+    ],
+    "ticks": [
+      2,
+      3,
+      4
+    ],
+    "label": "*n*+*l*",
+    "tickDir": "in"
+  },
+  "yAxis": {
+    "domain": [
+      5,
+      13
+    ],
+    "ticks": [
+      6,
+      8,
+      9,
+      12
+    ],
+    "label": "$\\frac{n+l+m_l}{n}$",
+    "unit": "(상댓값)",
+    "labelLayout": {
+      "math": "\\frac{n+l+m_l}{n}",
+      "align": "center"
+    },
+    "tickDir": "in"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 2,
+      "y": 6
+    },
+    {
+      "kind": "dropline",
+      "x": 3,
+      "y": 12
+    },
+    {
+      "kind": "dropline",
+      "x": 3,
+      "y": 9,
+      "toX": false
+    },
+    {
+      "kind": "dropline",
+      "x": 4,
+      "y": 8
+    }
+  ],
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.9,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  }
+}

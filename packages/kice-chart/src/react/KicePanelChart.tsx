@@ -9,6 +9,7 @@ import { KiceComboChart } from "./KiceComboChart";
 import { KiceLineChart } from "./KiceLineChart";
 import { KicePieChart } from "./KicePieChart";
 import { KicePyramidChart } from "./KicePyramidChart";
+import { KiceScatterChart } from "./KiceScatterChart";
 import { SvgAstList } from "./svgAst";
 import type { KiceBaseReactProps } from "./types";
 
@@ -16,7 +17,7 @@ export interface KicePanelChartProps extends KiceBaseReactProps {
   spec: KicePanelSpec;
 }
 
-const INTERACTIVE_LEAF_TYPES = new Set<KiceLeafSpec["type"]>(["kice-bar", "kice-pyramid", "kice-combo", "kice-pie", "kice-line"]);
+const INTERACTIVE_LEAF_TYPES = new Set<KiceLeafSpec["type"]>(["kice-bar", "kice-pyramid", "kice-combo", "kice-pie", "kice-line", "kice-scatter"]);
 
 export function hasInteractivePanelChild(spec: KicePanelSpec): boolean {
   return spec.panels.some((child) => INTERACTIVE_LEAF_TYPES.has(child.type));
@@ -161,6 +162,13 @@ export function KicePanelChart(props: KicePanelChartProps) {
           return (
             <div key={item.idx} style={childStyle}>
               <KiceLineChart spec={item.spec} {...common} />
+            </div>
+          );
+        }
+        if (item.spec.type === "kice-scatter") {
+          return (
+            <div key={item.idx} style={childStyle}>
+              <KiceScatterChart spec={item.spec} {...common} />
             </div>
           );
         }

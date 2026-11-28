@@ -128,6 +128,8 @@ export interface KiceAxisSpec {
   position?: "bottom" | "top" | "left" | "right";
   /** Draw arrowhead at positive axis end (default true when frameStyle === "axes") */
   arrow?: boolean;
+  /** Also draw arrowhead at negative/start axis end (e.g. bidirectional Y-axis ↑↓) */
+  arrowStart?: boolean;
   /** Hide tick labels while keeping ticks/grid */
   hideLabels?: boolean;
   /** Hide the 0 tick label (useful when X=0 and Y=0 share one corner label) */
@@ -153,6 +155,7 @@ export interface KiceLegendItem {
   lineStyle?: KiceLineStyle;
   marker?: KiceMarkerShape;
   strokeWidth?: number;
+  strokeColor?: string;
 }
 
 export interface KiceLegendSpec {
@@ -291,13 +294,29 @@ export interface KiceSpanAnnotation {
   voice?: KiceFontVoice;
 }
 
+export interface KiceEventAnnotation {
+  kind: "event";
+  /** Data x position of the event along the horizontal axis */
+  x: number | string;
+  /** Event label placed beyond the arrow tail (e.g. "t_1", "X 주사", "A") */
+  label?: string;
+  /** Place arrow below the X-axis pointing up (default "bottom") or above plot pointing down ("top") */
+  position?: "bottom" | "top";
+  /** Draw dashed vertical guideline across plot at this x */
+  guide?: boolean;
+  /** Optional data Y end for dashed guideline */
+  guideToY?: number;
+  voice?: KiceFontVoice;
+}
+
 export type KiceAnnotation =
   | KiceDropLineAnnotation
   | KiceReferenceLineAnnotation
   | KiceBandAnnotation
   | KiceTextAnnotation
   | KiceArrowAnnotation
-  | KiceSpanAnnotation;
+  | KiceSpanAnnotation
+  | KiceEventAnnotation;
 
 export interface KiceBaseSpec {
   /** Chart width in CSS/SVG px (default 440) */
@@ -492,6 +511,8 @@ export interface KiceLineSeries {
   label: string;
   /** Numeric [x, y] pairs, rich KiceXYPoint objects, or null to create a clean discontinuity gap */
   points: ([number, number] | KiceXYPoint | null)[];
+  /** Target Y axis when chart defines a dual `y2Axis` (default "y") */
+  axis?: "y" | "y2";
   lineStyle?: KiceLineStyle;
   strokeWidth?: number;
   /** Optional stroke color override (e.g. "#666666" for secondary curves) */
@@ -578,6 +599,10 @@ export interface KiceScatterSeries {
   marker?: KiceMarkerShape;
   markerRadius?: number;
   fill?: KiceFillStyle | string;
+  /** Optional stroke color override for markers and connecting lines */
+  strokeColor?: string;
+  /** Optional stroke width override for connecting lines */
+  strokeWidth?: number;
   /** Connect points sequentially (두 변수 좌표의 변화 경로 / 상태 경로·순환선) */
   connect?: boolean;
   /** Draw direction arrowheads on connected segments */
@@ -585,6 +610,8 @@ export interface KiceScatterSeries {
   /** Close loop from last point back to first (상태 경로·순환선) */
   closed?: boolean;
   lineStyle?: KiceLineStyle;
+  /** Whether points in this series participate in hover/keyboard focus (default true; set false for dense background star clouds) */
+  interactive?: boolean;
 }
 
 export interface KiceSizeLegendSpec {
@@ -595,9 +622,15 @@ export interface KiceSizeLegendSpec {
 
 export interface KiceScatterSpec extends KiceBaseSpec {
   type: "kice-scatter";
+  /** Exact plot rectangle in SVG px for measured reproductions */
+  plotRect?: { x: number; y: number; w: number; h: number };
   series: KiceScatterSeries[];
   xAxis?: KiceAxisSpec;
   yAxis?: KiceAxisSpec;
+  y2Axis?: KiceAxisSpec;
+  legend?: KiceMeasuredLegendSpec;
+  /** Clamp dashed gridlines to specific data bounds so open-axis grids stop cleanly before arrow tips */
+  gridBounds?: { xMin?: number; xMax?: number; yMin?: number; yMax?: number };
   /** Min/max bubble radius [rMin, rMax] when `size` is used (default [6, 18]) */
   sizeRange?: [number, number];
   /** Optional nested concentric circle size legend box (크기 기호 산점도) */

@@ -1,0 +1,132 @@
+{
+  "type": "kice-line",
+  "width": 385,
+  "height": 265,
+  "frame": "axes",
+  "series": [
+    {
+      "label": "생물량",
+      "lineStyle": "solid",
+      "strokeWidth": 2.9,
+      "points": [
+        {
+          "x": 0,
+          "y": 6.2
+        },
+        {
+          "x": 1.1,
+          "y": 6.2
+        },
+        {
+          "x": 2.1,
+          "y": 1.2,
+          "segment": "sigmoid"
+        },
+        {
+          "x": 4.5,
+          "y": 6.4,
+          "segment": "sigmoid"
+        },
+        {
+          "x": 5.5,
+          "y": 6.2
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      6.2
+    ],
+    "ticks": [],
+    "label": "시간",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      9.5
+    ],
+    "ticks": [],
+    "label": "생물량(상댓값)",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "center"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "xband",
+      "from": 0.3,
+      "to": 1,
+      "fill": "solid-light",
+      "opacity": 0.85
+    },
+    {
+      "kind": "xband",
+      "from": 3.2,
+      "to": 3.9,
+      "fill": "solid-light",
+      "opacity": 0.85
+    },
+    {
+      "kind": "span",
+      "from": 0.3,
+      "to": 1,
+      "y": 8.3,
+      "label": "Ⅰ",
+      "arrows": "both"
+    },
+    {
+      "kind": "span",
+      "from": 3.2,
+      "to": 3.9,
+      "y": 8.3,
+      "label": "Ⅱ",
+      "arrows": "both"
+    },
+    {
+      "kind": "event",
+      "x": 1.2,
+      "label": "*t*_1"
+    },
+    {
+      "kind": "event",
+      "x": 2.3,
+      "label": "㉠ 시작",
+      "voice": "gothic"
+    },
+    {
+      "kind": "event",
+      "x": 5.6,
+      "label": "*t*_2"
+    }
+  ],
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.9,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "type": "kice-line",
+  "width": 490,
+  "height": 298,
+  "frame": "axes",
+  "series": [
+    {
+      "label": "물가 상승률",
+      "lineStyle": "solid",
+      "strokeWidth": 2.3,
+      "points": [
+        {
+          "x": 0.2,
+          "y": 1.4
+        },
+        {
+          "x": 2.2,
+          "y": 2.4,
+          "segment": "quad",
+          "cp1": [
+            1.5,
+            1.5
+          ]
+        },
+        {
+          "x": 3.2,
+          "y": 6.2,
+          "segment": "quad",
+          "cp1": [
+            2.8,
+            3.2
+          ]
+        }
+      ]
+    },
+    {
+      "label": "경제 성장률",
+      "lineStyle": "solid",
+      "strokeWidth": 2.3,
+      "points": [
+        {
+          "x": 0.2,
+          "y": 2.3
+        },
+        {
+          "x": 2.2,
+          "y": 0.4,
+          "segment": "quad",
+          "cp1": [
+            1.5,
+            2.2
+          ]
+        },
+        {
+          "x": 3.2,
+          "y": -3.5,
+          "segment": "quad",
+          "cp1": [
+            2.8,
+            -0.4
+          ]
+        }
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      5.5
+    ],
+    "ticks": [],
+    "crossZero": true,
+    "showOrigin": true,
+    "label": "시기",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      -5.2,
+      7.6
+    ],
+    "ticks": [],
+    "unit": "(%)",
+    "arrowStart": true,
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "hline",
+      "value": 2.6,
+      "lineStyle": "solid",
+      "label": "목표 물가 상승률"
+    },
+    {
+      "kind": "vline",
+      "value": 2.6,
+      "lineStyle": "dashed"
+    },
+    {
+      "kind": "vline",
+      "value": 3.2,
+      "lineStyle": "dashed"
+    },
+    {
+      "kind": "span",
+      "from": 2.6,
+      "to": 3.2,
+      "y": -4.4,
+      "label": "t",
+      "labelPosition": "below",
+      "arrows": "inward"
+    },
+    {
+      "kind": "callout",
+      "x": 3.2,
+      "y": 6,
+      "dx": 44,
+      "dy": 0,
+      "text": "물가 상승률",
+      "voice": "gothic"
+    },
+    {
+      "kind": "callout",
+      "x": 3.2,
+      "y": -3.2,
+      "dx": 44,
+      "dy": 0,
+      "text": "경제 성장률",
+      "voice": "gothic"
+    }
+  ],
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "gridDash": "3.5 2.5",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 19,
+      "unit": 17.5,
+      "tick": 19,
+      "dataLabel": 18.5,
+      "legend": 17,
+      "footnote": 15,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1.25,
+      "axis": 1.35,
+      "zeroLine": 1.2,
+      "grid": 0.95,
+      "tick": 1.05,
+      "dataLine": 2.3,
+      "leader": 1,
+      "dropLine": 1,
+      "legendBox": 1.05
+    }
+  }
+}

@@ -198,7 +198,7 @@ export function computeLegendBoxLayout(opts: {
           y1: curY,
           x2: curX + sw,
           y2: curY,
-          stroke: theme.ink,
+          stroke: item.strokeColor ?? theme.ink,
           "stroke-width": item.strokeWidth ?? theme.stroke.dataLine,
           "stroke-dasharray": lineDashArray(item.lineStyle),
         }),

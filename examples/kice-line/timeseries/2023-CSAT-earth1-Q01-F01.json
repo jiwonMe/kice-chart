@@ -1,0 +1,250 @@
+{
+  "type": "kice-line",
+  "width": 450,
+  "height": 360,
+  "frame": "box",
+  "caption": "(가)",
+  "series": [
+    {
+      "label": "아시아",
+      "lineStyle": "solid",
+      "strokeColor": "#0D0D0D",
+      "strokeWidth": 2.3,
+      "points": [
+        [
+          1850,
+          0.05
+        ],
+        [
+          1860,
+          -0.1
+        ],
+        [
+          1870,
+          0.05
+        ],
+        [
+          1880,
+          -0.15
+        ],
+        [
+          1890,
+          0
+        ],
+        [
+          1900,
+          0.1
+        ],
+        [
+          1910,
+          -0.1
+        ],
+        [
+          1920,
+          0.2
+        ],
+        [
+          1930,
+          0.3
+        ],
+        [
+          1940,
+          0.45
+        ],
+        [
+          1950,
+          0.25
+        ],
+        [
+          1960,
+          0.4
+        ],
+        [
+          1970,
+          0.35
+        ],
+        [
+          1980,
+          0.55
+        ],
+        [
+          1990,
+          0.85
+        ],
+        [
+          2000,
+          1.15
+        ],
+        [
+          2010,
+          1.45
+        ],
+        [
+          2020,
+          1.9
+        ]
+      ]
+    },
+    {
+      "label": "전 지구",
+      "lineStyle": "solid",
+      "strokeColor": "#7A7A7A",
+      "strokeWidth": 2.3,
+      "points": [
+        [
+          1850,
+          -0.05
+        ],
+        [
+          1860,
+          -0.02
+        ],
+        [
+          1870,
+          0.02
+        ],
+        [
+          1880,
+          -0.1
+        ],
+        [
+          1890,
+          -0.12
+        ],
+        [
+          1900,
+          -0.05
+        ],
+        [
+          1910,
+          -0.2
+        ],
+        [
+          1920,
+          -0.05
+        ],
+        [
+          1930,
+          0.1
+        ],
+        [
+          1940,
+          0.28
+        ],
+        [
+          1950,
+          0.15
+        ],
+        [
+          1960,
+          0.2
+        ],
+        [
+          1970,
+          0.22
+        ],
+        [
+          1980,
+          0.45
+        ],
+        [
+          1990,
+          0.62
+        ],
+        [
+          2000,
+          0.78
+        ],
+        [
+          2010,
+          0.92
+        ],
+        [
+          2020,
+          1.12
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      1850,
+      2020
+    ],
+    "ticks": [
+      1850,
+      1900,
+      1950,
+      2000
+    ],
+    "label": "시간(년)",
+    "tickDir": "in"
+  },
+  "yAxis": {
+    "domain": [
+      -1.4,
+      3.6
+    ],
+    "ticks": [
+      -1,
+      0,
+      1,
+      2,
+      3
+    ],
+    "decimals": 1,
+    "label": "기온 편차\n(℃)",
+    "labelLayout": {
+      "orientation": "vertical",
+      "align": "center"
+    },
+    "tickDir": "in"
+  },
+  "annotations": [
+    {
+      "kind": "xband",
+      "from": 1995,
+      "to": 2020,
+      "fill": "solid-light",
+      "opacity": 0.7
+    },
+    {
+      "kind": "span",
+      "from": 1995,
+      "to": 2020,
+      "y": 3.15,
+      "label": "A",
+      "arrows": "both"
+    }
+  ],
+  "legend": {
+    "position": "top-left",
+    "framed": true,
+    "layout": "column"
+  },
+  "theme": {
+    "gridDash": "3.5 2.5",
+    "axisArrowScale": 1.6,
+    "fontSize": {
+      "title": 20,
+      "axisLabel": 19,
+      "unit": 17.5,
+      "tick": 19,
+      "dataLabel": 18.5,
+      "legend": 17,
+      "footnote": 15,
+      "caption": 22
+    },
+    "stroke": {
+      "frame": 1.25,
+      "axis": 1.35,
+      "zeroLine": 1.2,
+      "grid": 0.95,
+      "tick": 1.05,
+      "dataLine": 2.3,
+      "leader": 1,
+      "dropLine": 1,
+      "legendBox": 1.05
+    }
+  }
+}

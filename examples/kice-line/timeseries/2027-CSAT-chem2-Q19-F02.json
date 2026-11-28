@@ -1,0 +1,167 @@
+{
+  "type": "kice-line",
+  "width": 390,
+  "height": 360,
+  "frame": "axes",
+  "caption": "(나)",
+  "series": [
+    {
+      "label": "Ⅰ",
+      "curve": "smooth",
+      "lineStyle": "solid",
+      "strokeWidth": 2.9,
+      "directLabel": "end",
+      "directLabelOffset": [
+        8,
+        0
+      ],
+      "points": [
+        [
+          0,
+          2.8
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2.5,
+          5.15
+        ]
+      ]
+    },
+    {
+      "label": "Ⅱ",
+      "curve": "smooth",
+      "lineStyle": "solid",
+      "strokeWidth": 2.9,
+      "directLabel": "end",
+      "directLabelOffset": [
+        8,
+        0
+      ],
+      "points": [
+        [
+          0,
+          5.7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2.5,
+          11.7
+        ]
+      ]
+    }
+  ],
+  "xAxis": {
+    "domain": [
+      0,
+      2.9
+    ],
+    "ticks": [
+      {
+        "value": 1,
+        "label": "*t*"
+      },
+      {
+        "value": 2,
+        "label": "2*t*"
+      }
+    ],
+    "label": "반응 시간",
+    "tickDir": "none"
+  },
+  "yAxis": {
+    "domain": [
+      0,
+      14.2
+    ],
+    "ticks": [
+      {
+        "value": 4,
+        "label": "4*a*"
+      },
+      {
+        "value": 5,
+        "label": "5*a*"
+      },
+      {
+        "value": 8,
+        "label": "8*a*"
+      },
+      {
+        "value": 11,
+        "label": "11*a*"
+      }
+    ],
+    "label": "[B]+[C]\n(M)",
+    "labelLayout": {
+      "orientation": "horizontal",
+      "align": "top"
+    },
+    "tickDir": "none"
+  },
+  "annotations": [
+    {
+      "kind": "dropline",
+      "x": 1,
+      "y": 8
+    },
+    {
+      "kind": "dropline",
+      "x": 1,
+      "y": 4,
+      "toX": false
+    },
+    {
+      "kind": "dropline",
+      "x": 2,
+      "y": 11
+    },
+    {
+      "kind": "dropline",
+      "x": 2,
+      "y": 5,
+      "toX": false
+    }
+  ],
+  "legend": {
+    "position": "none"
+  },
+  "theme": {
+    "gridDash": "4.5 3.5",
+    "axisArrowScale": 1.7,
+    "fontSize": {
+      "title": 23,
+      "axisLabel": 22,
+      "unit": 20,
+      "tick": 23,
+      "dataLabel": 22,
+      "legend": 20,
+      "footnote": 17,
+      "caption": 25
+    },
+    "stroke": {
+      "frame": 1.4,
+      "axis": 1.45,
+      "zeroLine": 1.35,
+      "grid": 1.1,
+      "tick": 1.2,
+      "dataLine": 2.9,
+      "leader": 1.1,
+      "dropLine": 1.1,
+      "legendBox": 1.15
+    }
+  }
+}

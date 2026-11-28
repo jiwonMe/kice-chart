@@ -26,15 +26,20 @@ export interface LineAxisSetup {
   plot: PlotRect;
   xDom: [number, number];
   yDom: [number, number];
+  y2Dom: [number, number] | null;
   xTicks: ResolvedTick[];
   yTicks: ResolvedTick[];
+  y2Ticks: ResolvedTick[];
   xScale: LinearScale;
   yScale: LinearScale;
+  y2Scale: LinearScale | null;
   catScale: BandScale | null;
   xAxisY: number;
+  yAxisX: number;
   crossZeroY: number | undefined;
+  crossZeroX: number | undefined;
   xToPx: (x: number | string) => number | undefined;
-  yToPx: (y: number) => number;
+  yToPx: (y: number, axis?: "y" | "y2") => number;
   legendPos: KiceLegendPosition;
   legendLayout: "row" | "column";
   legendMetrics: LegendBoxMetrics;
@@ -44,18 +49,20 @@ export interface LineAxisSetup {
   axisNodes: SvgElement[];
 }
 
-function collectRawCoords(spec: KiceLineSpec): { xs: number[]; ys: number[] } {
+function collectRawCoords(spec: KiceLineSpec): { xs: number[]; y1s: number[]; y2s: number[] } {
   const xs: number[] = [];
-  const ys: number[] = [];
+  const y1s: number[] = [];
+  const y2s: number[] = [];
   for (const s of spec.series) {
+    const targetY = s.axis === "y2" ? y2s : y1s;
     for (const raw of s.points) {
       if (raw === null) continue;
       const pt: KiceXYPoint = Array.isArray(raw) ? { x: raw[0], y: raw[1] } : raw;
       if (Number.isFinite(pt.x)) xs.push(pt.x);
-      if (Number.isFinite(pt.y)) ys.push(pt.y);
+      if (Number.isFinite(pt.y)) targetY.push(pt.y);
     }
   }
-  return { xs, ys };
+  return { xs, y1s, y2s };
 }
 
 function renderAxisIndicators(
@@ -206,17 +213,24 @@ export function buildLineAxes(
   const pad = spec.padding ?? 8;
   const W = spec.width ?? 360;
   const chrome = measureChrome(spec, theme);
-  const { xs, ys } = collectRawCoords(spec);
+  const { xs, y1s, y2s } = collectRawCoords(spec);
+  const hasY2 = Boolean(spec.y2Axis) || y2s.length > 0;
 
   const xDomBase: [number, number] =
     spec.xAxis?.domain ?? niceDomain(...extent(xs.length ? xs : [0, 1]), 5, { zero: spec.xAxis?.zero ?? false, step: spec.xAxis?.step });
   const xDom: [number, number] = spec.xAxis?.reverse ? [xDomBase[1], xDomBase[0]] : xDomBase;
   const yDomBase: [number, number] =
-    spec.yAxis?.domain ?? niceDomain(...extent(ys.length ? ys : [0, 1]), 5, { zero: spec.yAxis?.zero ?? false, step: spec.yAxis?.step });
+    spec.yAxis?.domain ?? niceDomain(...extent(y1s.length ? y1s : [0, 1]), 5, { zero: spec.yAxis?.zero ?? false, step: spec.yAxis?.step });
   const yDom: [number, number] = spec.yAxis?.reverse ? [yDomBase[1], yDomBase[0]] : yDomBase;
+  const y2DomBase: [number, number] | null = hasY2
+    ? (spec.y2Axis?.domain ?? niceDomain(...extent(y2s.length ? y2s : [0, 1]), 5, { zero: spec.y2Axis?.zero ?? false, step: spec.y2Axis?.step }))
+    : null;
+  const y2Dom: [number, number] | null = y2DomBase ? (spec.y2Axis?.reverse ? [y2DomBase[1], y2DomBase[0]] : y2DomBase) : null;
 
   const yScaleDummy = spec.yAxis?.scale === "log" ? scaleLog(yDom, [100, 0]) : scaleLinear(yDom, [100, 0]);
   const yTicks = resolveTicks(yScaleDummy, spec.yAxis, 5);
+  const y2ScaleDummy = y2Dom ? (spec.y2Axis?.scale === "log" ? scaleLog(y2Dom, [100, 0]) : scaleLinear(y2Dom, [100, 0])) : null;
+  const y2Ticks = y2ScaleDummy ? resolveTicks(y2ScaleDummy, spec.y2Axis, 5) : [];
   const xScaleDummy = spec.xAxis?.scale === "log" ? scaleLog(xDom, [0, 100]) : scaleLinear(xDom, [0, 100]);
   const xTicks = resolveTicks(xScaleDummy, spec.xAxis, 5);
 
@@ -238,21 +252,29 @@ export function buildLineAxes(
 
   const isTopX = spec.xAxis?.position === "top";
   const isCrossZeroX = Boolean(spec.xAxis?.crossZero);
+  const isCrossZeroY = Boolean(spec.yAxis?.crossZero);
   const indicatorLeftW = spec.axisIndicators?.left ? Math.max(24, theme.fontSize.axisLabel + 12) : 0;
   const hasTopSpan = Boolean(spec.annotations?.some((a) => a.kind === "span" && a.y === undefined && (a.position ?? "top") === "top"));
+  const hasTopEvent = Boolean(spec.annotations?.some((a) => a.kind === "event" && a.position === "top"));
+  const hasBottomEvent = Boolean(spec.annotations?.some((a) => a.kind === "event" && (a.position ?? "bottom") === "bottom"));
   const indicatorTopH = Math.max(
     spec.axisIndicators?.topCorners ? theme.fontSize.axisLabel + 8 : 0,
     hasTopSpan ? theme.fontSize.dataLabel + 18 : 0,
+    hasTopEvent ? theme.fontSize.tick + 22 : 0,
   );
-  const indicatorBottomH = spec.axisIndicators?.bottom ? theme.fontSize.axisLabel + 14 : 0;
+  const indicatorBottomH = Math.max(
+    spec.axisIndicators?.bottom ? theme.fontSize.axisLabel + 14 : 0,
+    hasBottomEvent ? theme.fontSize.tick * 2 + 22 : 0,
+  );
 
-  const leftM = pad + Math.max(indicatorLeftW, measureYAxisMargin(yTicks, spec.yAxis, theme));
+  const leftM = pad + Math.max(indicatorLeftW, isCrossZeroY ? 16 : measureYAxisMargin(yTicks, spec.yAxis, theme));
   const directLabelPad = hasDirectLabels
     ? Math.max(...spec.series.filter((s) => s.directLabel).map((s) => measureText(s.label, theme.fontSize.dataLabel) + 12), 18)
     : 0;
   const rightUnitPad = spec.xAxis?.unit ? measureText(spec.xAxis.unit, theme.fontSize.unit) + 12 : 0;
+  const rightY2Pad = y2Dom ? measureYAxisMargin(y2Ticks, spec.y2Axis, theme) : 0;
   const rightLegendPad = !spec.legend?.origin && legendPos === "right" ? legendMetrics.width + 12 : 0;
-  const rightM = pad + Math.max(frame === "axes" ? 20 : 12, directLabelPad, rightUnitPad, rightLegendPad);
+  const rightM = pad + Math.max(frame === "axes" ? 20 : 12, directLabelPad, rightUnitPad, rightY2Pad + rightLegendPad);
 
   const topAxisH = Math.max(
     indicatorTopH,
@@ -268,9 +290,16 @@ export function buildLineAxes(
   );
   const topM = pad + chrome.topTitleH + topLegendH + topAxisH;
 
+  const hasVisibleXTicks = !spec.xAxis?.hideLabels && xTicks.some((t) => Boolean(t.label));
+  const tickBandH = spec.xAxis?.hideLabels ? 8 : Math.max(22, theme.fontSize.tick * 1.25);
+  const labelBandH = spec.xAxis?.label
+    ? frame === "axes" && (!hasVisibleXTicks || measureText(spec.xAxis.label, theme.fontSize.axisLabel) <= Math.max(36, theme.fontSize.axisLabel * 2.25))
+      ? Math.max(6, theme.fontSize.axisLabel * 0.35)
+      : Math.max(20, theme.fontSize.axisLabel * 1.2)
+    : 0;
   const bottomAxisH = Math.max(
     indicatorBottomH,
-    isTopX || isCrossZeroX ? 12 : (spec.xAxis?.hideLabels ? 8 : 22) + (spec.xAxis?.label ? 20 : 0),
+    isTopX || isCrossZeroX ? Math.max(12, spec.yAxis?.arrowStart ? 20 : 12) : tickBandH + labelBandH,
   );
   const bottomM = pad + bottomAxisH + bottomLegendH + chrome.bottomFooterH;
 
@@ -285,8 +314,11 @@ export function buildLineAxes(
   const catScale = spec.categories ? scaleBand(spec.categories, [plot.x, plot.x + plot.w], 0.2, 0.25) : null;
   const xScale = spec.xAxis?.scale === "log" ? scaleLog(xDom, [plot.x, plot.x + plot.w]) : scaleLinear(xDom, [plot.x, plot.x + plot.w]);
   const yScale = spec.yAxis?.scale === "log" ? scaleLog(yDom, [plot.y + plot.h, plot.y]) : scaleLinear(yDom, [plot.y + plot.h, plot.y]);
+  const y2Scale = y2Dom ? (spec.y2Axis?.scale === "log" ? scaleLog(y2Dom, [plot.y + plot.h, plot.y]) : scaleLinear(y2Dom, [plot.y + plot.h, plot.y])) : null;
   const crossZeroY = isCrossZeroX ? yScale(0) : undefined;
+  const crossZeroX = isCrossZeroY ? xScale(0) : undefined;
   const xAxisY = crossZeroY ?? plot.y + plot.h;
+  const yAxisX = crossZeroX ?? plot.x;
 
   const xToPx = (x: number | string): number | undefined => {
     if (catScale) {
@@ -294,7 +326,7 @@ export function buildLineAxes(
     }
     return xScale(Number(x));
   };
-  const yToPx = (y: number) => yScale(y);
+  const yToPx = (y: number, axis?: "y" | "y2") => (axis === "y2" && y2Scale ? y2Scale(y) : yScale(y));
 
   // Resolve bounded grid pixel ranges when `gridBounds` is specified
   let gridRangeX: [number, number] | undefined;
@@ -319,7 +351,22 @@ export function buildLineAxes(
     defs,
     gridRange: gridRangeX,
     xAxisY: crossZeroY,
+    axisXOverride: crossZeroX,
   });
+  const y2Rendered = y2Scale
+    ? renderNumericYAxis({
+        scale: y2Scale,
+        ticks: y2Ticks,
+        axis: spec.y2Axis,
+        side: "right",
+        plot,
+        frame,
+        theme,
+        defs,
+        gridRange: gridRangeX,
+        xAxisY: crossZeroY,
+      })
+    : { grid: [], axis: [] };
   const xRendered = catScale
     ? { grid: [], axis: renderCategoryXAxis({ scale: catScale, axis: spec.xAxis, plot, frame, theme, defs }) }
     : renderNumericXAxis({
@@ -331,6 +378,7 @@ export function buildLineAxes(
         theme,
         defs,
         axisYOverride: crossZeroY,
+        originX: crossZeroX,
         gridRange: gridRangeY,
       });
 
@@ -342,13 +390,18 @@ export function buildLineAxes(
     plot,
     xDom,
     yDom,
+    y2Dom,
     xTicks,
     yTicks,
+    y2Ticks,
     xScale,
     yScale,
+    y2Scale,
     catScale,
     xAxisY,
+    yAxisX,
     crossZeroY,
+    crossZeroX,
     xToPx,
     yToPx,
     legendPos,
@@ -356,7 +409,7 @@ export function buildLineAxes(
     legendMetrics,
     bottomAxisH,
     topTitleH: chrome.topTitleH,
-    gridNodes: [...yRendered.grid, ...xRendered.grid],
-    axisNodes: [...yRendered.axis, ...xRendered.axis, ...indicatorNodes],
+    gridNodes: [...yRendered.grid, ...y2Rendered.grid, ...xRendered.grid],
+    axisNodes: [...yRendered.axis, ...y2Rendered.axis, ...xRendered.axis, ...indicatorNodes],
   };
 }

@@ -4,7 +4,7 @@ import { renderKiceChart, type KiceChartSpec } from "kice-chart";
 import { KiceChart } from "kice-chart/react";
 import { ALL_TYPE_FIXTURES } from "./fixtures";
 
-type GroupKey = "all" | "comparison" | "composition" | "related" | "pie" | "piecewise" | "fixtures";
+type GroupKey = "all" | "comparison" | "composition" | "related" | "pie" | "piecewise" | "step" | "timeseries" | "scatter" | "fixtures";
 type WheelMode = "pan" | "zoom";
 
 interface CatalogItem {
@@ -85,13 +85,16 @@ const GROUP_TABS: { key: GroupKey; label: string }[] = [
   { key: "related", label: "복합·피라미드" },
   { key: "pie", label: "원·도넛" },
   { key: "piecewise", label: "구간별 직선" },
+  { key: "step", label: "계단형" },
+  { key: "timeseries", label: "시계열·비교선" },
+  { key: "scatter", label: "산점도·좌표" },
   { key: "fixtures", label: "픽스처" },
 ];
 
 function isInteractiveSpec(spec: KiceChartSpec): boolean {
-  if (spec.type === "kice-bar" || spec.type === "kice-pyramid" || spec.type === "kice-combo" || spec.type === "kice-pie" || spec.type === "kice-line") return true;
+  if (spec.type === "kice-bar" || spec.type === "kice-pyramid" || spec.type === "kice-combo" || spec.type === "kice-pie" || spec.type === "kice-line" || spec.type === "kice-scatter") return true;
   if (spec.type === "kice-panel") {
-    return spec.panels.some((p) => p.type === "kice-bar" || p.type === "kice-pyramid" || p.type === "kice-combo" || p.type === "kice-pie" || p.type === "kice-line");
+    return spec.panels.some((p) => p.type === "kice-bar" || p.type === "kice-pyramid" || p.type === "kice-combo" || p.type === "kice-pie" || p.type === "kice-line" || p.type === "kice-scatter");
   }
   return false;
 }
@@ -361,7 +364,7 @@ function InfiniteCanvasApp() {
           catalogInteractive.push({
             id: raw.id,
             key: raw.key,
-            group: (raw.group === "comparison" || raw.group === "composition" || raw.group === "related" || raw.group === "pie" || raw.group === "piecewise"
+            group: (raw.group === "comparison" || raw.group === "composition" || raw.group === "related" || raw.group === "pie" || raw.group === "piecewise" || raw.group === "step" || raw.group === "timeseries" || raw.group === "scatter"
               ? raw.group
               : "fixtures") as Exclude<GroupKey, "all">,
             title: raw.title,
